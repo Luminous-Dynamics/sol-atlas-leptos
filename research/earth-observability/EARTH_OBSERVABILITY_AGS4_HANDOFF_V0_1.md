@@ -51,7 +51,8 @@ The local preflight checks the basic file envelope:
 
 - maximum file size of 50 MiB (the BGS UI limit);
 - ASCII bytes and CRLF record delimiters;
-- quoted cell parsing, including escaped double quotes and commas inside values;
+- AGS4 4.1.1 Rule 5-compliant quoted data descriptors and quoted fields, including escaped double quotes and commas inside values;
+The descriptor is itself the first quoted CSV cell: for example, `"GROUP","PROJ"`, not `GROUP,"PROJ"`. The parser deliberately rejects unquoted descriptors instead of accepting a non-conforming variant. This follows AGS4 4.1.1 Rule 5 (Section 4.1.1), which requires data descriptors, group names, headings, units, types and data variables to be enclosed in double quotes.
 - GROUP → HEADING → UNIT → TYPE → DATA descriptor ordering;
 - unique/non-empty headings;
 - unit/type/data row widths;
