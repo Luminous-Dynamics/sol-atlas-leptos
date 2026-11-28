@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.1.0",
+  "pilot_id": "EARTH-OBSERVABILITY-P-MEASUREMENT-PILOT-001",
+  "parent_issue": 1002,
+  "parent_pr": 762,
+  "status": "synthetic_development_only_not_blind",
+  "claim_boundary": "P-only matched substitution contract and missingness controls. No model score, field validation, physical sensor qualification or geological interpretation.",
+  "source_profile": {
+    "path": "research/earth-observability/fixtures/earth-observability-profile-synthetic-v0.1.json",
+    "fixture_id": "EARTH-OBSERVABILITY-PROFILE-SYNTHETIC-001",
+    "fixture_version": "0.1.0",
+    "github_blob_sha1": "6e6351a565a4297387e8c960ac21d123d6a2ac11",
+    "file_bytes": 12573,
+    "status": "synthetic_generated_not_field_data",
+    "geography": "abstract_non_geographic",
+    "claim_boundary": "Synthetic layered interface and noisy proxy observations only; no field location, sensor physics, engineering properties, or safety determination."
+  },
+  "fixed_episode_identity": {
+    "task_query": "Report the observed interface-depth profile at each available blind-transect sample support. Preserve all unobserved positions as unobserved.",
+    "task_policy_id": "EO-P-MEASUREMENT-PILOT-POLICY-001",
+    "source_fixture_id": "EARTH-OBSERVABILITY-PROFILE-SYNTHETIC-001",
+    "site_id": "synthetic-blind-transect",
+    "observation_ids": [
+      "sw-proxy-blind-000",
+      "sw-proxy-blind-010",
+      "sw-proxy-blind-020",
+      "sw-proxy-blind-030",
+      "sw-proxy-blind-040",
+      "sw-proxy-blind-050",
+      "sw-proxy-blind-060",
+      "sw-proxy-blind-070",
+      "sw-proxy-blind-080",
+      "sw-proxy-blind-090",
+      "sw-proxy-blind-100"
+    ],
+    "decision_need": "report_only_present_measurements_and_preserve_unobserved",
+    "resource_budget": {
+      "maximum_input_observations": 11,
+      "additional_sensor_acquisitions": 0,
+      "additional_source_queries": 0,
+      "external_network_requests": 0
+    }
+  },
+  "candidate_input_contract": {
+    "candidate_input_files": [
+      "research/earth-observability/oracle-attribution/eo-p-measurement-candidate-input-amber.json",
+      "research/earth-observability/oracle-attribution/eo-p-measurement-candidate-input-cobalt.json"
+    ],
+    "neutral_file_labels": true,
+    "no_intervention_label_in_candidate_payload": true,
+    "evaluator_truth_not_mounted_to_candidate": true,
+    "missing_values_remain_null": true
+  },
+  "evaluator_truth_file": {
+    "path": "research/earth-observability/oracle-attribution/eo-p-measurement-evaluator-truth.json",
+    "github_blob_sha1": "c820a45f9112a3803c75bff8fb9d671899da82e3",
+    "file_bytes": 3655,
+    "access": "evaluator_control_only"
+  },
+  "axis_identifiability": {
+    "P": {
+      "status": "PARTIALLY_IDENTIFIABLE",
+      "scope": "six present blind-transect proxy observations at chainages 0-50 m; exact-support synthetic validation values exist"
+    },
+    "F": {
+      "status": "NOT_IDENTIFIABLE",
+      "reason": "profile observations do not bind CRS, axis order, vertical datum, coordinate epoch or transform receipt"
+    },
+    "A": {
+      "status": "NOT_IDENTIFIABLE",
+      "reason": "profile has source/site/observation identifiers but no separately declared candidate-visible feature/entity association projection"
+    },
+    "M": {
+      "status": "NOT_IDENTIFIABLE",
+      "reason": "single profile has no acquisition time, valid/known-at time pair, revision ID or temporal history"
+    }
+  },
+  "conditions": [
+    {
+      "condition_id": "EO-P-MEASUREMENT-PILOT-001-AMBER",
+      "evaluator_intervention": {
+        "axis": "P",
+        "level": 0,
+        "description": "retain source proxy measurement values"
+      },
+      "candidate_input_file": "research/earth-observability/oracle-attribution/eo-p-measurement-candidate-input-amber.json",
+      "candidate_input_blob_sha1": "89ee7c6aba521a567755b86657702e6cac20f535"
+    },
+    {
+      "condition_id": "EO-P-MEASUREMENT-PILOT-001-COBALT",
+      "evaluator_intervention": {
+        "axis": "P",
+        "level": 1,
+        "description": "replace only the six present proxy measurement values with exact-support evaluator values"
+      },
+      "candidate_input_file": "research/earth-observability/oracle-attribution/eo-p-measurement-candidate-input-cobalt.json",
+      "candidate_input_blob_sha1": "312737847081769603ba713bd88e295620b89b66"
+    }
+  ],
+  "expected_counts": {
+    "total_samples": 11,
+    "present_samples": 6,
+    "unobserved_samples": 5,
+    "reference_values_injected": 6
+  },
+  "evaluation_state": {
+    "model_execution": "NOT_EXECUTED",
+    "baseline_score": "NOT_REPORTED",
+    "oracle_diagnostic_score": "NOT_REPORTED",
+    "field_validation": false,
+    "physical_sensor_validation": false,
+    "official_benchmark_score": false
+  },
+  "rights_and_assets": {
+    "external_data_downloaded": false,
+    "third_party_assets_admitted": false,
+    "source_profile_is_existing_synthetic_fixture": true
+  },
+  "claim_ceiling": [
+    "synthetic measurement-only diagnostic contract",
+    "not a model benchmark result",
+    "not field measurement or independent physical validation",
+    "no F/A/M attribution is possible from this profile",
+    "unobserved rows are not negative detections and receive no injected values"
+  ]
+}
