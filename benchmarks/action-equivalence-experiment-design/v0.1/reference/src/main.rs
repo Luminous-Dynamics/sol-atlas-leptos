@@ -429,6 +429,9 @@ fn evaluate(input: &Value) -> Result<Value, String> {
         }
         let admission = nonempty(observation, "admissionDisposition")?;
         if admission != "PERMITTED" {
+            if observation.get("costs").is_some() || observation.get("outcomes").is_some() {
+                return Err(format!("non-permitted observation {id} must not expose costs or outcome payloads"));
+            }
             let status = match admission {
                 "REJECT" => "REJECTED_BY_UPSTREAM_ADMISSION",
                 "ABSTAIN" => "ABSTAINED_BY_UPSTREAM_ADMISSION",
@@ -586,8 +589,8 @@ mod tests {
                 {"observationId":"physical-only","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"a","h2":"b","h3":"c","h4":"d"}},
                 {"observationId":"decision-relevant","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":1,"processing":1,"delay":1,"calibration":1,"fieldSafety":1,"humanReview":1,"disruption":1},"outcomes":{"h1":"a","h2":"a","h3":"b","h4":"c"}},
                 {"observationId":"no-decision-signal","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"same","h2":"same","h3":"same","h4":"unknown"}},
-                {"observationId":"denied-high-signal","admissionDisposition":"REJECT","costs":{"acquisition":0,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"x","h2":"y","h3":"z","h4":"w"}},
-                {"observationId":"unresolved-permission","admissionDisposition":"ABSTAIN","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"x","h2":"y","h3":"z","h4":"w"}}
+                {"observationId":"denied-high-signal","admissionDisposition":"REJECT"},
+                {"observationId":"unresolved-permission","admissionDisposition":"ABSTAIN"}
             ]
         })
     }
@@ -676,6 +679,13 @@ mod tests {
         assert_eq!(margin["status"], "NO_SWITCH_IN_ENUMERATED_ENVELOPE");
         assert!(margin["margin"].is_null());
         assert_eq!(margin["maximumEnumeratedPerturbationDistance"], 0.5);
+    }
+
+    #[test]
+    fn non_permitted_observations_cannot_smuggle_cost_or_outcome_payloads() {
+        let mut input = fixture();
+        input["observations"][3]["outcomes"] = json!({"h1":"restricted-measurement"});
+        assert!(evaluate(&input).unwrap_err().contains("must not expose costs or outcome payloads"));
     }
 
     #[test]
