@@ -84,9 +84,9 @@ fn evaluate(input: &Value) -> Result<Value, String> {
     let mut same_class_pairs = 0_u64;
     let mut hypothesis_ids: Vec<String> = ids.iter().cloned().collect();
     hypothesis_ids.sort();
-    for i in 0..hypothesis_ids.len() {
-        for j in (i + 1)..hypothesis_ids.len() {
-            let (Some(a), Some(b)) = (class_by_id.get(&hypothesis_ids[i]), class_by_id.get(&hypothesis_ids[j])) else {
+    for (i, left) in hypothesis_ids.iter().enumerate() {
+        for right in hypothesis_ids.iter().skip(i + 1) {
+            let (Some(a), Some(b)) = (class_by_id.get(left), class_by_id.get(right)) else {
                 continue;
             };
             if a == b { same_class_pairs += 1; } else { cross_class_pairs += 1; }
@@ -112,10 +112,8 @@ fn evaluate(input: &Value) -> Result<Value, String> {
         }
         let mut distinguished_cross = 0_u64;
         let mut distinguished_same = 0_u64;
-        for i in 0..hypothesis_ids.len() {
-            for j in (i + 1)..hypothesis_ids.len() {
-                let left = &hypothesis_ids[i];
-                let right = &hypothesis_ids[j];
+        for (i, left) in hypothesis_ids.iter().enumerate() {
+            for right in hypothesis_ids.iter().skip(i + 1) {
                 let (Some(a), Some(b)) = (class_by_id.get(left), class_by_id.get(right)) else {
                     continue;
                 };
