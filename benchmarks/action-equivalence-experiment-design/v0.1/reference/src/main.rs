@@ -544,13 +544,14 @@ mod tests {
             "contexts": [
                 {"contextId":"civil-nominal","assumptionFamilyId":"civil","nominal":true,"assumptions":{"utility_offset_m":0.0},"perturbationWeights":{"utility_offset_m":1.0}},
                 {"contextId":"civil-shift","assumptionFamilyId":"civil","nominal":false,"assumptions":{"utility_offset_m":0.25},"perturbationWeights":{"utility_offset_m":1.0}},
+                {"contextId":"civil-shift-far","assumptionFamilyId":"civil","nominal":false,"assumptions":{"utility_offset_m":0.5},"perturbationWeights":{"utility_offset_m":1.0}},
                 {"contextId":"safety-nominal","assumptionFamilyId":"safety","nominal":true,"assumptions":{"risk_multiplier":1.0},"perturbationWeights":{"risk_multiplier":1.0}},
                 {"contextId":"safety-shift","assumptionFamilyId":"safety","nominal":false,"assumptions":{"risk_multiplier":1.5},"perturbationWeights":{"risk_multiplier":1.0}}
             ],
             "hypotheses": [
-                {"hypothesisId":"h1","supportStatus":"qualified","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"safety-nominal":["build"],"safety-shift":["build"]}},
+                {"hypothesisId":"h1","supportStatus":"qualified","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"civil-shift-far":["build"],"safety-nominal":["build"],"safety-shift":["build"]}},
                 {"hypothesisId":"h2","supportStatus":"qualified","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"safety-nominal":["build"],"safety-shift":["build"]}},
-                {"hypothesisId":"h3","supportStatus":"qualified","actionsByContext":{"civil-nominal":["reroute"],"civil-shift":["build"],"safety-nominal":["reroute"],"safety-shift":["reroute"]}},
+                {"hypothesisId":"h3","supportStatus":"qualified","actionsByContext":{"civil-nominal":["reroute"],"civil-shift":["build"],"civil-shift-far":["build"],"safety-nominal":["reroute"],"safety-shift":["reroute"]}},
                 {"hypothesisId":"h4","supportStatus":"unknown","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"safety-nominal":["build"],"safety-shift":["build"]}}
             ],
             "observations": [
@@ -644,7 +645,7 @@ mod tests {
         let margin = margin_report(&report, "h1", "civil");
         assert_eq!(margin["status"], "NO_SWITCH_IN_ENUMERATED_ENVELOPE");
         assert!(margin["margin"].is_null());
-        assert_eq!(margin["maximumEnumeratedPerturbationDistance"], 0.25);
+        assert_eq!(margin["maximumEnumeratedPerturbationDistance"], 0.5);
     }
 
     #[test]
