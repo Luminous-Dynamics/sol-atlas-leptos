@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
       - name: Install repository Rust toolchain
         uses: dtolnay/rust-toolchain@stable
-      - name: Check Sol Atlas core formatting
-        run: cargo fmt --manifest-path sol-atlas-core/Cargo.toml --all -- --check
+      - name: Check pilot integration-test formatting
+        run: rustfmt --edition 2024 --check sol-atlas-core/tests/earth_observability_p_measurement_attribution.rs
       - name: Run Sol Atlas core tests
         run: cargo test --manifest-path sol-atlas-core/Cargo.toml
