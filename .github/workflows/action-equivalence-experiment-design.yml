@@ -41,6 +41,15 @@ jobs:
           assert report["claimCeiling"] == "SYNTHETIC_FINITE_REFERENCE_ONLY"
           assert report["decisionClassCount"] == 2
           assert report["unresolvedHypothesisIds"] == ["unknown-deep-support"]
+          margins = {
+              (item["hypothesisId"], item["assumptionFamilyId"]): item
+              for item in report["decisionBoundaryMargins"]
+          }
+          assert margins[("utility-crossing", "civil")]["status"] == "BOUNDARY_WITNESS_FOUND"
+          assert margins[("utility-crossing", "civil")]["margin"] == 0.25
+          assert margins[("utility-crossing", "civil")]["boundaryWitness"]["contextId"] == "civil-shift"
+          assert margins[("geology-clear-a", "civil")]["status"] == "NO_SWITCH_IN_ENUMERATED_ENVELOPE"
+          assert margins[("unknown-deep-support", "civil")]["status"] == "UNRESOLVED_SUPPORT"
           observations = {item["observationId"]: item for item in report["observations"]}
           assert observations["utility-radar"]["decisionClassDiscrimination"] == 1.0
           assert observations["repeat-radar"]["dependenceGroup"] == "utility-survey-campaign"
