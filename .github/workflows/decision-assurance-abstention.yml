@@ -1,0 +1,66 @@
+name: Decision Assurance and Abstention Reference
+
+on:
+  pull_request:
+    paths:
+      - "benchmarks/decision-assurance-abstention/**"
+      - ".github/workflows/decision-assurance-abstention.yml"
+  push:
+    branches: [main]
+    paths:
+      - "benchmarks/decision-assurance-abstention/**"
+      - ".github/workflows/decision-assurance-abstention.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  decision-assurance-abstention:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate frozen fixture against Draft 2020-12 schema
+        run: |
+          python -m pip install --disable-pip-version-check jsonschema==4.26.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          root = Path("benchmarks/decision-assurance-abstention/v0.1")
+          schema = json.loads((root / "schemas/decision-cases.schema.json").read_text())
+          fixture = json.loads((root / "fixtures/decision-cases.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          errors = list(Draft202012Validator(schema).iter_errors(fixture))
+          if errors:
+              raise SystemExit("; ".join(error.message for error in errors))
+          print("VALID: DAAB schema and frozen synthetic fixture")
+          PY
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting
+        run: cargo fmt --manifest-path benchmarks/decision-assurance-abstention/v0.1/reference/Cargo.toml -- --check
+      - name: Run oracle tests
+        run: cargo test --manifest-path benchmarks/decision-assurance-abstention/v0.1/reference/Cargo.toml
+      - name: Enforce strict Clippy
+        run: cargo clippy --manifest-path benchmarks/decision-assurance-abstention/v0.1/reference/Cargo.toml --all-targets -- -D warnings
+      - name: Execute frozen decision oracle
+        run: |
+          cargo run --manifest-path benchmarks/decision-assurance-abstention/v0.1/reference/Cargo.toml -- benchmarks/decision-assurance-abstention/v0.1/fixtures/decision-cases.json > /tmp/daab-report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/daab-report.json").read_text())
+          assert report["fixtureStatus"] == "synthetic"
+          assert report["claimCeiling"] == "SYNTHETIC_FINITE_REFERENCE_ONLY"
+          assert report["caseCount"] == 6
+          dispositions = {item["caseId"]: item["disposition"] for item in report["results"]}
+          assert dispositions["unauthorized-evidence"] == "REJECT"
+          assert dispositions["unknown-critical-support"] == "ABSTAIN"
+          assert dispositions["investigation-can-change-action"] == "INVESTIGATE"
+          assert dispositions["authorized-robust-recommendation"] == "RECOMMEND"
+          print("VALID: DAAB executable synthetic oracle")
+          PY
