@@ -191,3 +191,19 @@ Keep four dimensions separate:
 4. robustness to misspecified likelihoods, omitted scenarios and rights/support gaps.
 
 A method can win one dimension and lose another. Publish Pareto fronts and per-case results; do not collapse these dimensions into one leaderboard score.
+
+
+## GeoBCP competitor correction (2026-11-28)
+
+The public `pengtum/geoconformal` project documents **GeoBCP** alongside GeoCP and GeoSIMCP. Its README (observed at blob SHA `e26fd8b9924239042af0d625fb949eb91f1a5bc8`) describes a Bayesian posterior over each local prediction interval, with posterior spread, local effective sample size and probability that an interval is uninformative. The README identifies this as “uncertainty about the uncertainty.” It also documents an optional `include_test_atom=True` finite-sample mode: where sparse local calibration data cannot certify the requested level, the interval becomes (+\infty), providing an explicit conservative abstention.
+
+This is a relevant direct comparator for any Sol-Atlas claims about interval reliability, local evidence sufficiency or abstention under sparse spatial calibration. Therefore:
+- Include GeoBCP posterior interval reliability, effective sample size, informativeness probability and infinite-interval abstention in the #986 uncertainty tournament.
+- Compare on the same frozen spatial calibration cases, with identical base predictors, calibration/evaluation splits, locality features, confidence levels and access to evidence.
+- Report marginal and worst-site coverage, interval width including the frequency of (+\infty), reliability posterior calibration, effective sample size, abstention rate and downstream decision regret.
+- Distinguish predictive-interval uncertainty from evidence/rights admission and decision justification. GeoBCP's interval posterior does not by itself establish authority to use a source, semantic integrity across vendors, complete functional support or an action-level decision receipt.
+- Treat the package README's finite-sample guarantee according to its documented assumptions and implementation; reproduce it from the exact package revision before making comparative claims.
+
+This changes the novelty boundary: **uncertainty-of-uncertainty and conservative infinite-interval abstention are not unique Sol-Atlas ideas.** A defensible differentiation hypothesis remains the composition of spatial-functional and action-level qualification, upstream rights/evidence admission, multi-context action-equivalence, and exact dependency-bound decision receipts. This is a hypothesis to test, not a superiority result.
+
+Primary implementation reference: https://github.com/pengtum/geoconformal (README blob SHA above; README identifies GeoConformal package 0.3.0).
