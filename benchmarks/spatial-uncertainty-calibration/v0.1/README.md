@@ -89,3 +89,27 @@ Brier score is an overall proper forecast score, not a calibration-only measure:
 cargo test --manifest-path reference/Cargo.toml
 cargo run --manifest-path reference/Cargo.toml -- fixtures/calibration-case.json
 ```
+
+
+## Direct spatial uncertainty comparators (2026-11-28)
+
+The calibration tournament must include **GeoBCP** in addition to GeoCP, GeoSIMCP, LSCP and spatial block bootstrap. The public `pengtum/geoconformal` project (README observed at blob SHA `e26fd8b9924239042af0d625fb949eb91f1a5bc8`; package README identifies version 0.3.0) documents:
+- GeoCP geographic weighting and GeoSIMCP joint geographic + feature-similarity weighting;
+- GeoBCP, a Bayesian posterior over each local conformal interval threshold, with posterior standard deviation, local effective sample size and probability the interval is infinite/uninformative;
+- optional `include_test_atom=True` finite-sample correction: where local calibration support is insufficient, the interval becomes (+\infty), an explicit conservative abstention instead of silently narrow coverage.
+
+Benchmark GeoBCP against the same frozen base predictors, train/calibration/test partitions, support, confidence levels and candidate locations. Report nominal and empirical coverage, interval width including infinite-interval frequency, local effective sample size, posterior calibration of reliability diagnostics, abstention rate, worst-sensor/site performance and downstream decision regret. Do not equate GeoBCP's interval reliability posterior with legal/rights admission, source authenticity or action-level decision qualification.
+
+Also include **Localized Spatial Conformal Prediction (LSCP)** (ICML 2026/PMLR 306). Its stated marginal-coverage guarantee depends on spatial exchangeability; its asymptotic conditional-coverage result additionally depends on stationarity and spatial mixing. Benchmark inside those assumptions, then stress-test abrupt regime change, feature/acquisition-process shift and MAUP without asserting those guarantees persist outside their assumptions. Research repository: https://github.com/scotthanyang/Spatial-CP.
+
+**Utility-Directed Conformal Prediction (ICLR 2025)** is a separate utility-aware prediction-set comparator. Its contribution is to incorporate downstream decision loss and user-specified utility while retaining its stated conformal coverage guarantees. This is prior art against generic claims of decision-aware uncertainty; keep its prediction-set/coverage metrics separate from the spatial functional and action-equivalence metrics. https://proceedings.iclr.cc/paper_files/paper/2025/hash/0c6b452f1bbfb6905f6bac957d73b321-Abstract-Conference.html
+
+### Comparison axes must remain separate
+
+1. Pointwise predictive calibration and coverage.
+2. Local interval reliability / effective support.
+3. Functional or area-level coverage.
+4. Decision-set or action-level consequences.
+5. Rights/authority and semantic evidence admission.
+
+No single weighted score may allow good calibration to compensate for unsupported rights, missing critical support, or an invalid physical reference. GeoBCP, LSCP or UDCP may outperform Sol-Atlas on their specific predictive/UQ objectives; the Sol-Atlas research question is whether it composes those outputs with cross-provider evidence and action qualification more reliably.
