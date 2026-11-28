@@ -66,6 +66,7 @@ fn evaluate(input: &Value) -> Result<Value, String> {
         }
     }
     for members in signatures.values_mut() { members.sort(); }
+    unresolved.sort();
     let mut classes: Vec<Value> = signatures.iter().map(|(signature, members)| {
         json!({"signature": signature, "hypothesisIds": members})
     }).collect();
@@ -196,7 +197,8 @@ mod tests {
             ],
             "observations":[
                 {"observationId":"physical-only","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"a","h2":"b","h3":"c","h4":"d"}},
-                {"observationId":"decision-relevant","costs":{"acquisition":1,"access":1,"processing":1,"delay":1,"calibration":1,"fieldSafety":1,"humanReview":1,"disruption":1},"outcomes":{"h1":"a","h2":"a","h3":"b","h4":"c"}}
+                {"observationId":"decision-relevant","costs":{"acquisition":1,"access":1,"processing":1,"delay":1,"calibration":1,"fieldSafety":1,"humanReview":1,"disruption":1},"outcomes":{"h1":"a","h2":"a","h3":"b","h4":"c"}},
+                {"observationId":"no-decision-signal","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"same","h2":"same","h3":"same","h4":"unknown"}}
             ]
         })
     }
@@ -217,13 +219,21 @@ mod tests {
     }
 
     #[test]
-    fn observation_that_only_separates_same_class_has_zero_decision_value() {
+    fn no_decision_signal_has_zero_discrimination() {
+        let report = evaluate(&fixture()).unwrap();
+        let obs = report["observations"].as_array().unwrap();
+        let no_signal = obs.iter().find(|o| o["observationId"] == "no-decision-signal").unwrap();
+        assert_eq!(no_signal["distinguishedCrossClassPairs"], 0);
+        assert_eq!(no_signal["decisionClassDiscrimination"], 0.0);
+    }
+
+    #[test]
+    fn physical_detail_is_reported_separately_from_action_class_disagreement() {
         let report = evaluate(&fixture()).unwrap();
         let obs = report["observations"].as_array().unwrap();
         let physical = obs.iter().find(|o| o["observationId"] == "physical-only").unwrap();
-        assert_eq!(physical["distinguishedCrossClassPairs"], 2);
-        // h1/h2 are same class; this observation separates them, but also separates h3.
         assert_eq!(physical["distinguishedSameClassPairs"], 1);
+        assert_eq!(physical["crossClassPairs"], 2);
     }
 
     #[test]
@@ -231,11 +241,10 @@ mod tests {
         let mut a = fixture();
         let mut b = fixture();
         b["hypotheses"].as_array_mut().unwrap().reverse();
+        a["observations"].as_array_mut().unwrap().reverse();
         let ra = evaluate(&a).unwrap();
         let rb = evaluate(&b).unwrap();
-        assert_eq!(ra["decisionClasses"], rb["decisionClasses"]);
-        a["observations"].as_array_mut().unwrap().reverse();
-        let _ = evaluate(&a).unwrap();
+        assert_eq!(ra, rb);
     }
 
     #[test]
