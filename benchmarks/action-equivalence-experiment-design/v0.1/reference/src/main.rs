@@ -166,6 +166,15 @@ fn action_signature(hypothesis: &Value, contexts: &[Context]) -> Result<Option<S
     if hypothesis.get("supportStatus").and_then(Value::as_str) != Some("qualified") {
         return Ok(None);
     }
+    let actions = hypothesis
+        .get("actionsByContext")
+        .and_then(Value::as_object)
+        .ok_or("actionsByContext must be an object")?;
+    let expected_contexts: BTreeSet<&str> = contexts.iter().map(|context| context.id.as_str()).collect();
+    let actual_contexts: BTreeSet<&str> = actions.keys().map(String::as_str).collect();
+    if expected_contexts != actual_contexts {
+        return Err("actionsByContext keys must exactly match registered contexts".into());
+    }
     let mut parts = Vec::new();
     for context in contexts {
         let Some(actions) = action_set(hypothesis, &context.id)? else {
@@ -269,7 +278,25 @@ fn decision_boundary_margins(hypotheses: &[Value], contexts: &[Context]) -> Resu
                 }
             }
 
-            if let Some((margin, context_id, actions, delta)) = best {
+            if unresolved_candidate {
+                let known_witness = best.map(|(distance, context_id, actions, delta)| {
+                    json!({
+                        "distanceUpperBound": distance,
+                        "contextId": context_id,
+                        "actions": actions,
+                        "assumptionDelta": delta
+                    })
+                });
+                reports.push(json!({
+                    "hypothesisId": hypothesis_id,
+                    "assumptionFamilyId": family_id,
+                    "status": "UNRESOLVED_CONTEXT_ACTIONS",
+                    "metric": "WEIGHTED_L1_FINITE_SCENARIO_MARGIN",
+                    "margin": null,
+                    "maximumEnumeratedPerturbationDistance": maximum_distance,
+                    "knownBoundaryWitnessUpperBound": known_witness
+                }));
+            } else if let Some((margin, context_id, actions, delta)) = best {
                 reports.push(json!({
                     "hypothesisId": hypothesis_id,
                     "assumptionFamilyId": family_id,
@@ -534,7 +561,7 @@ mod tests {
         })
     }
 
-    fn margin_report(report: &Value, hypothesis_id: &str, family_id: &str) -> &Value {
+    fn margin_report<'a>(report: &'a Value, hypothesis_id: &str, family_id: &str) -> &'a Value {
         report["decisionBoundaryMargins"]
             .as_array()
             .expect("boundary margins are an array")
@@ -591,6 +618,24 @@ mod tests {
         assert_eq!(margin["margin"], 0.25);
         assert_eq!(margin["boundaryWitness"]["contextId"], "civil-shift");
         assert_eq!(margin["boundaryWitness"]["assumptionDelta"]["utility_offset_m"], 0.25);
+    }
+
+    #[test]
+    fn missing_candidate_actions_prevent_a_false_nearest_margin_claim() {
+        let mut input = fixture();
+        input["hypotheses"][2]["actionsByContext"].as_object_mut().unwrap().remove("civil-shift");
+        let report = evaluate(&input).unwrap();
+        let margin = margin_report(&report, "h3", "civil");
+        assert_eq!(margin["status"], "UNRESOLVED_CONTEXT_ACTIONS");
+        assert!(margin["margin"].is_null());
+        assert!(margin["knownBoundaryWitnessUpperBound"].is_object());
+    }
+
+    #[test]
+    fn unregistered_context_actions_are_rejected() {
+        let mut input = fixture();
+        input["hypotheses"][0]["actionsByContext"]["unregistered"] = json!(["build"]);
+        assert!(evaluate(&input).unwrap_err().contains("exactly match registered contexts"));
     }
 
     #[test]
