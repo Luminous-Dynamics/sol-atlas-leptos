@@ -14,6 +14,13 @@ struct Context {
     weights: BTreeMap<String, f64>,
 }
 
+struct BoundaryCandidate {
+    distance: f64,
+    context_id: String,
+    actions: Vec<String>,
+    delta: BTreeMap<String, f64>,
+}
+
 fn nonempty<'a>(value: &'a Value, key: &str) -> Result<&'a str, String> {
     value
         .get(key)
@@ -244,7 +251,7 @@ fn decision_boundary_margins(hypotheses: &[Value], contexts: &[Context]) -> Resu
             };
 
             let mut maximum_distance: f64 = 0.0;
-            let mut best: Option<(f64, String, Vec<String>, BTreeMap<String, f64>)> = None;
+            let mut best: Option<BoundaryCandidate> = None;
             let mut unresolved_candidate = false;
 
             for candidate in family_contexts.iter().filter(|context| !context.nominal) {
@@ -270,21 +277,26 @@ fn decision_boundary_margins(hypotheses: &[Value], contexts: &[Context]) -> Resu
                     })
                     .collect::<BTreeMap<_, _>>();
                 let replace = best.as_ref().is_none_or(|current| {
-                    distance.total_cmp(&current.0).is_lt()
-                        || (distance == current.0 && candidate.id < current.1)
+                    distance.total_cmp(&current.distance).is_lt()
+                        || (distance == current.distance && candidate.id < current.context_id)
                 });
                 if replace {
-                    best = Some((distance, candidate.id.clone(), candidate_actions, delta));
+                    best = Some(BoundaryCandidate {
+                        distance,
+                        context_id: candidate.id.clone(),
+                        actions: candidate_actions,
+                        delta,
+                    });
                 }
             }
 
             if unresolved_candidate {
-                let known_witness = best.map(|(distance, context_id, actions, delta)| {
+                let known_witness = best.map(|candidate| {
                     json!({
-                        "distanceUpperBound": distance,
-                        "contextId": context_id,
-                        "actions": actions,
-                        "assumptionDelta": delta
+                        "distanceUpperBound": candidate.distance,
+                        "contextId": candidate.context_id,
+                        "actions": candidate.actions,
+                        "assumptionDelta": candidate.delta
                     })
                 });
                 reports.push(json!({
@@ -296,20 +308,20 @@ fn decision_boundary_margins(hypotheses: &[Value], contexts: &[Context]) -> Resu
                     "maximumEnumeratedPerturbationDistance": maximum_distance,
                     "knownBoundaryWitnessUpperBound": known_witness
                 }));
-            } else if let Some((margin, context_id, actions, delta)) = best {
+            } else if let Some(candidate) = best {
                 reports.push(json!({
                     "hypothesisId": hypothesis_id,
                     "assumptionFamilyId": family_id,
                     "status": "BOUNDARY_WITNESS_FOUND",
                     "metric": "WEIGHTED_L1_FINITE_SCENARIO_MARGIN",
-                    "margin": margin,
+                    "margin": candidate.distance,
                     "baselineContextId": nominal.id,
                     "baselineActions": baseline_actions,
                     "maximumEnumeratedPerturbationDistance": maximum_distance,
                     "boundaryWitness": {
-                        "contextId": context_id,
-                        "actions": actions,
-                        "assumptionDelta": delta
+                        "contextId": candidate.context_id,
+                        "actions": candidate.actions,
+                        "assumptionDelta": candidate.delta
                     }
                 }));
             } else if unresolved_candidate {
