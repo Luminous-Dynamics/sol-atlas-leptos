@@ -1576,7 +1576,7 @@ mod tests {
             result
                 .findings
                 .iter()
-                .any(|finding| { finding.code == "PROOF_NOT_KNOWN_AT_EVALUATION" })
+                .any(|finding| { finding.code == "PROOF_NOT_KNOWN_AT_EVALUATION_TIME" })
         );
     }
 
