@@ -43,11 +43,13 @@ fn as_number(value: &Value, path: &str) -> Result<f64, String> {
 
 fn validate_digest(value: &Value, path: &str) -> Result<String, String> {
     let digest = as_string(value, path)?;
-    let hex = digest.strip_prefix("sha256:").ok_or_else(|| {
-        format!("{path} must use sha256:<64 lowercase hexadecimal characters>")
-    })?;
+    let hex = digest
+        .strip_prefix("sha256:")
+        .ok_or_else(|| format!("{path} must use sha256:<64 lowercase hexadecimal characters>"))?;
     if hex.len() != 64 || !hex.chars().all(|character| character.is_ascii_hexdigit()) {
-        return Err(format!("{path} must use sha256:<64 hexadecimal characters>"));
+        return Err(format!(
+            "{path} must use sha256:<64 hexadecimal characters>"
+        ));
     }
     Ok(digest)
 }
@@ -129,13 +131,13 @@ fn overlap_dimension(
         .iter()
         .map(|id| dimension(&observations[id]).clone())
         .collect();
-    train_values.intersection(&evaluation_values).cloned().collect()
+    train_values
+        .intersection(&evaluation_values)
+        .cloned()
+        .collect()
 }
 
-fn evaluate_case(
-    case: &Value,
-    all_cases: &BTreeMap<String, &Value>,
-) -> Result<Value, String> {
+fn evaluate_case(case: &Value, all_cases: &BTreeMap<String, &Value>) -> Result<Value, String> {
     let case_id = as_string(required(case, "caseId", "case")?, "case.caseId")?;
     let regime = as_string(required(case, "regime", "case")?, "case.regime")?;
     let allowed_regimes = [
@@ -177,7 +179,9 @@ fn evaluate_case(
     }
     for id in train.iter().chain(evaluation.iter()) {
         if !observations.contains_key(id) {
-            return Err(format!("case {case_id} references unknown observation {id}"));
+            return Err(format!(
+                "case {case_id} references unknown observation {id}"
+            ));
         }
     }
 
@@ -188,11 +192,13 @@ fn evaluate_case(
             "case.matchedToCaseId",
         )?;
         if reference_id == case_id {
-            return Err(format!("case {case_id} cannot use itself as its matched-size reference"));
+            return Err(format!(
+                "case {case_id} cannot use itself as its matched-size reference"
+            ));
         }
-        let reference = all_cases
-            .get(&reference_id)
-            .ok_or_else(|| format!("case {case_id} references unknown matched case {reference_id}"))?;
+        let reference = all_cases.get(&reference_id).ok_or_else(|| {
+            format!("case {case_id} references unknown matched case {reference_id}")
+        })?;
         let reference_regime = as_string(
             required(reference, "regime", "matched case")?,
             "matched case.regime",
@@ -218,7 +224,9 @@ fn evaluate_case(
             "matched case.datasetDigest",
         )?;
         if reference_digest != dataset_digest {
-            return Err(format!("case {case_id} matched control uses a different dataset digest"));
+            return Err(format!(
+                "case {case_id} matched control uses a different dataset digest"
+            ));
         }
         if train.len() != reference_train.len() {
             return Err(format!(
@@ -249,10 +257,14 @@ fn evaluate_case(
             "case.minimumSeparationMeters",
         )?;
         if threshold <= 0.0 {
-            return Err(format!("case {case_id} minimumSeparationMeters must be positive"));
+            return Err(format!(
+                "case {case_id} minimumSeparationMeters must be positive"
+            ));
         }
         if crs.trim().is_empty() {
-            return Err(format!("case {case_id} coordinateReferenceSystem must be declared"));
+            return Err(format!(
+                "case {case_id} coordinateReferenceSystem must be declared"
+            ));
         }
         let mut observed_minimum = f64::INFINITY;
         for train_id in &train {
@@ -325,8 +337,10 @@ fn evaluate_case(
 }
 
 fn evaluate_document(document: &Value) -> Result<Value, String> {
-    if as_string(required(document, "benchmarkId", "document")?, "document.benchmarkId")?
-        != "sol-atlas-tiered-spatial-validation-contracts"
+    if as_string(
+        required(document, "benchmarkId", "document")?,
+        "document.benchmarkId",
+    )? != "sol-atlas-tiered-spatial-validation-contracts"
     {
         return Err("unsupported benchmarkId".into());
     }
@@ -402,10 +416,10 @@ fn run() -> Result<(), String> {
     let path = env::args()
         .nth(1)
         .unwrap_or_else(|| "fixtures/validation-regimes-v0.1.json".to_string());
-    let input = fs::read_to_string(&path)
-        .map_err(|error| format!("cannot read {path}: {error}"))?;
-    let document: Value = serde_json::from_str(&input)
-        .map_err(|error| format!("invalid JSON in {path}: {error}"))?;
+    let input =
+        fs::read_to_string(&path).map_err(|error| format!("cannot read {path}: {error}"))?;
+    let document: Value =
+        serde_json::from_str(&input).map_err(|error| format!("invalid JSON in {path}: {error}"))?;
     let report = evaluate_document(&document)?;
     println!(
         "{}",
@@ -479,7 +493,10 @@ mod tests {
     #[test]
     fn matched_size_control_is_checked_against_spatial_split() {
         let report = evaluate_document(&fixture()).expect("fixture evaluates");
-        assert_eq!(case(&report, "t1-matched-random")["matchedTrainingCount"], 4);
+        assert_eq!(
+            case(&report, "t1-matched-random")["matchedTrainingCount"],
+            4
+        );
     }
 
     #[test]
@@ -510,36 +527,60 @@ mod tests {
     fn rejects_administrative_and_external_region_campaign_leakage() {
         let mut admin = fixture();
         admin["cases"][4]["observations"][4]["adminAreaId"] = json!("a1");
-        assert!(evaluate_document(&admin).unwrap_err().contains("adminAreaId"));
+        assert!(
+            evaluate_document(&admin)
+                .unwrap_err()
+                .contains("adminAreaId")
+        );
 
         let mut external = fixture();
         external["cases"][5]["observations"][4]["regionId"] = json!("r1");
-        assert!(evaluate_document(&external).unwrap_err().contains("regionId"));
+        assert!(
+            evaluate_document(&external)
+                .unwrap_err()
+                .contains("regionId")
+        );
     }
 
     #[test]
     fn rejects_matched_control_that_targets_a_random_diagnostic() {
         let mut document = fixture();
         document["cases"][1]["matchedToCaseId"] = json!("t0-random");
-        assert!(evaluate_document(&document).unwrap_err().contains("must be a spatial or external holdout"));
+        assert!(
+            evaluate_document(&document)
+                .unwrap_err()
+                .contains("must be a spatial or external holdout")
+        );
     }
 
     #[test]
     fn rejects_matched_control_with_different_training_size() {
         let mut document = fixture();
         document["cases"][1]["trainingObservationIds"] = json!(["o1", "o3", "o5"]);
-        assert!(evaluate_document(&document).unwrap_err().contains("does not match"));
+        assert!(
+            evaluate_document(&document)
+                .unwrap_err()
+                .contains("does not match")
+        );
     }
 
     #[test]
     fn rejects_identity_leakage_and_unsealed_protocol() {
         let mut overlap = fixture();
         overlap["cases"][0]["evaluationObservationIds"] = json!(["o1", "o4", "o6", "o8"]);
-        assert!(evaluate_document(&overlap).unwrap_err().contains("observation leakage"));
+        assert!(
+            evaluate_document(&overlap)
+                .unwrap_err()
+                .contains("observation leakage")
+        );
 
         let mut unsealed = fixture();
         unsealed["sealedBeforeScoring"] = json!(false);
-        assert!(evaluate_document(&unsealed).unwrap_err().contains("sealedBeforeScoring"));
+        assert!(
+            evaluate_document(&unsealed)
+                .unwrap_err()
+                .contains("sealedBeforeScoring")
+        );
     }
 
     #[test]
@@ -548,9 +589,18 @@ mod tests {
         let mut reversed = fixture();
         reversed["cases"].as_array_mut().unwrap().reverse();
         for case in reversed["cases"].as_array_mut().unwrap() {
-            case["trainingObservationIds"].as_array_mut().unwrap().reverse();
-            case["evaluationObservationIds"].as_array_mut().unwrap().reverse();
+            case["trainingObservationIds"]
+                .as_array_mut()
+                .unwrap()
+                .reverse();
+            case["evaluationObservationIds"]
+                .as_array_mut()
+                .unwrap()
+                .reverse();
         }
-        assert_eq!(baseline, evaluate_document(&reversed).expect("reversed fixture evaluates"));
+        assert_eq!(
+            baseline,
+            evaluate_document(&reversed).expect("reversed fixture evaluates")
+        );
     }
 }
