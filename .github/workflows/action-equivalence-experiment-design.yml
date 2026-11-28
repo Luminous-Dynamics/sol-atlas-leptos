@@ -45,5 +45,6 @@ jobs:
           assert observations["utility-radar"]["decisionClassDiscrimination"] == 1.0
           assert observations["repeat-radar"]["dependenceGroup"] == "utility-survey-campaign"
           assert observations["lithology-core"]["distinguishedSameClassPairs"] == 1
+          assert observations["archive-no-decision-signal"]["decisionClassDiscrimination"] == 0.0
           print("VALID: finite action-equivalence and observation-discrimination oracle")
           PY
