@@ -153,3 +153,41 @@ Required comparison:
 The tournament must declare non-comparable cases when GoBOED's differentiable convex decision model, amortized posterior, or data requirements cannot be matched to the finite unweighted-world setting. Do not retrofit a surrogate or probability model and then attribute its assumptions to the reference oracle. Compare decision regret, selected observations, acquisition cost, policy stability under model/likelihood shift, and compute cost on matched tasks.
 
 Reference: Go, Qian & Yoon (2026), [Goal-driven Bayesian Optimal Experimental Design for Robust Decision-Making Under Model Uncertainty](https://arxiv.org/abs/2605.26093), arXiv:2605.26093, submitted 25 May 2026. This is a preprint, not an independently established industry standard or a result reproduced by Sol-Atlas.
+
+
+## Additional robust design comparators (2026-11-28)
+
+### GoBOED: downstream decision objectives
+
+Go, Qian & Yoon, *Goal-driven Bayesian Optimal Experimental Design for Robust Decision-Making Under Model Uncertainty*, arXiv:2605.26093 (25 May 2026), proposes GoBOED. It couples an amortized variational posterior surrogate to a differentiable convex decision layer and optimizes a downstream decision objective rather than generic parameter information gain. It reports source-localization, epidemic-management and pharmacokinetic-control experiments.
+
+This is a direct comparator for decision-focused BOED, but the surfaced public record is an arXiv preprint / ICLR 2026 submission, not an accepted peer-reviewed publication. Do not describe it as an established industry standard or accepted ICLR paper. Compare only when the differentiable convex decision, likelihood, posterior and information assumptions can be represented faithfully; otherwise declare the task non-comparable. Do not force the unweighted finite-world oracle into a Bayesian surrogate merely to produce a ranking.
+
+Reference: https://arxiv.org/abs/2605.26093
+
+### GBOED: robustness to likelihood misspecification
+
+Barlas, Sloman & Kaski, *Robust Experimental Design via Generalised Bayesian Inference*, arXiv:2511.07671v2 (revised 16 October 2026), develops Generalised Bayesian Optimal Experimental Design using Gibbs expected information gain. Its motivation is robustness to outliers and misspecified observation-noise models by replacing the ordinary likelihood update with a loss-based generalized Bayesian update.
+
+Add it as a separate comparator from GoBOED:
+- GoBOED is goal-/decision-objective-directed BOED.
+- GBOED is loss-based generalized Bayesian design for model/noise robustness.
+- Nominal EVSI, robust EVSI, minimax regret and finite-support TV-DRO are the explicit decision/risk baselines already represented here.
+- The Sol-Atlas finite-unweighted-world lane remains probability-free; do not convert a GBOED or GoBOED score into a comparable metric unless the probability/loss and decision contracts match.
+
+Reference: https://arxiv.org/abs/2511.07671
+
+### Spatial uncertainty comparators and applicability
+
+- LSCP is a peer-reviewed ICML 2026/PMLR 306 paper. Its stated finite-sample marginal coverage requires spatial exchangeability; its asymptotic conditional coverage result further assumes stationarity and spatial mixing. Those conditions must be tested, not generalized to arbitrary spatial distribution shift. Reference: https://proceedings.mlr.press/v306/jiang26at.html
+- GeoSIMCP combines geographic proximity and feature-space similarity. Its own reported results show that the contribution of each component can vary by process and scale; for example, the optimized mixing can revert toward GeoCP where geographic distance dominates, while feature-space similarity can dominate for another process. The tournament must include geography-dominant, feature-dominant, mixed and abrupt regime-boundary challenges, plus sealed MAUP/scale experiments. Reference: https://doi.org/10.1080/24694452.2026.2639721
+
+### Benchmark interpretation
+
+Keep four dimensions separate:
+1. predictive calibration and coverage;
+2. decision-functional correctness and action-set agreement;
+3. acquisition policy performance under matched cost and evidence budgets;
+4. robustness to misspecified likelihoods, omitted scenarios and rights/support gaps.
+
+A method can win one dimension and lose another. Publish Pareto fronts and per-case results; do not collapse these dimensions into one leaderboard score.
