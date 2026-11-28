@@ -76,5 +76,9 @@ jobs:
           assert observations["unresolved-permission"]["observationStatus"] == "ABSTAINED_BY_UPSTREAM_ADMISSION"
           assert observations["denied-high-signal"]["discriminationPerCost"] is None
           assert observations["unresolved-permission"]["discriminationPerCost"] is None
-          print("VALID: finite action-equivalence, boundary and admission-gated observation oracle")
+          assert "costs" not in observations["denied-high-signal"]
+          assert "outcomes" not in observations["denied-high-signal"]
+          assert "costs" not in observations["unresolved-permission"]
+          assert "outcomes" not in observations["unresolved-permission"]
+          print("VALID: finite action-equivalence, boundary and privacy-preserving admission oracle")
           PY
