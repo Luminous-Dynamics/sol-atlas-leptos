@@ -118,10 +118,10 @@ fn parse_cells(support: &Value) -> Result<(Vec<Cell>, f64, f64), String> {
                         "{cell_path} must declare both lowerValue and upperValue or neither"
                     ));
                 }
-                if let (Some(lo), Some(hi)) = (lower, upper) {
-                    if lo > hi {
-                        return Err(format!("{cell_path} lowerValue exceeds upperValue"));
-                    }
+                if let (Some(lo), Some(hi)) = (lower, upper)
+                    && lo > hi
+                {
+                    return Err(format!("{cell_path} lowerValue exceeds upperValue"));
                 }
                 (false, lower, upper)
             }
