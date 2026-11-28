@@ -126,7 +126,10 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
     let mut hypotheses = BTreeMap::<String, BTreeMap<String, UnitEvidence>>::new();
     for (index, raw) in raw_hypotheses.iter().enumerate() {
         let path = format!("case.hypotheses[{index}]");
-        let id = string(required(raw, "hypothesisId", &path)?, &format!("{path}.hypothesisId"))?;
+        let id = string(
+            required(raw, "hypothesisId", &path)?,
+            &format!("{path}.hypothesisId"),
+        )?;
         let evidence_object = required(raw, "unitEvidence", &path)?
             .as_object()
             .ok_or_else(|| format!("{path}.unitEvidence must be an object"))?;
@@ -134,7 +137,9 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
         let mut evidence = BTreeMap::new();
         for (unit_id, raw_evidence) in evidence_object {
             if !all_unit_ids.contains(unit_id) {
-                return Err(format!("{path}.unitEvidence references unknown support unit {unit_id}"));
+                return Err(format!(
+                    "{path}.unitEvidence references unknown support unit {unit_id}"
+                ));
             }
             if !known_unit_ids.contains(unit_id) {
                 return Err(format!(
@@ -161,7 +166,9 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
                     &format!("{evidence_path}.actionLosses.{action}"),
                 )?;
                 if loss < 0.0 {
-                    return Err(format!("{evidence_path}.actionLosses.{action} must be non-negative"));
+                    return Err(format!(
+                        "{evidence_path}.actionLosses.{action} must be non-negative"
+                    ));
                 }
                 losses.insert(action.clone(), loss);
             }
@@ -184,10 +191,8 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
     let mut prediction_comparison_weight = 0.0;
     let mut weighted_prediction_range = 0.0;
     let mut maximum_cell_worst_regret = 0.0;
-    let mut regret_by_hypothesis: BTreeMap<String, f64> = hypotheses
-        .keys()
-        .map(|id| (id.clone(), 0.0))
-        .collect();
+    let mut regret_by_hypothesis: BTreeMap<String, f64> =
+        hypotheses.keys().map(|id| (id.clone(), 0.0)).collect();
     let mut unit_reports = Vec::new();
 
     for unit in &units {
@@ -205,10 +210,15 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
         let mut preferred = BTreeMap::<String, Vec<String>>::new();
         for (hypothesis_id, evidence) in &hypotheses {
             let unit_evidence = &evidence[&unit.id];
-            preferred.insert(hypothesis_id.clone(), optimal_actions(&unit_evidence.losses));
+            preferred.insert(
+                hypothesis_id.clone(),
+                optimal_actions(&unit_evidence.losses),
+            );
         }
         let first_preference = preferred.values().next().cloned().unwrap_or_default();
-        let disagrees = preferred.values().any(|candidate| candidate != &first_preference);
+        let disagrees = preferred
+            .values()
+            .any(|candidate| candidate != &first_preference);
         if disagrees {
             decision_disagreement_weight += unit.weight;
         }
@@ -219,7 +229,10 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
             .collect();
         let prediction_range = if predictions.len() == hypotheses.len() {
             let minimum = predictions.iter().copied().fold(f64::INFINITY, f64::min);
-            let maximum = predictions.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            let maximum = predictions
+                .iter()
+                .copied()
+                .fold(f64::NEG_INFINITY, f64::max);
             prediction_comparison_weight += unit.weight;
             let range = maximum - minimum;
             weighted_prediction_range += unit.weight * range;
@@ -245,7 +258,8 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
                 robust_action = Some(action.clone());
             }
         }
-        let selected_action = robust_action.ok_or_else(|| format!("no robust action for {}", unit.id))?;
+        let selected_action =
+            robust_action.ok_or_else(|| format!("no robust action for {}", unit.id))?;
         maximum_cell_worst_regret = maximum_cell_worst_regret.max(robust_score);
 
         let mut regret_contributions = BTreeMap::<String, f64>::new();
@@ -253,8 +267,9 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
             let losses = &evidence[&unit.id].losses;
             let best_loss = losses.values().copied().fold(f64::INFINITY, f64::min);
             let regret = losses[&selected_action] - best_loss;
-            *regret_by_hypothesis.get_mut(hypothesis_id).expect("registered hypothesis") +=
-                unit.weight * regret;
+            *regret_by_hypothesis
+                .get_mut(hypothesis_id)
+                .expect("registered hypothesis") += unit.weight * regret;
             regret_contributions.insert(hypothesis_id.clone(), regret);
         }
 
@@ -282,7 +297,10 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
     } else {
         "PARTIAL_OR_UNKNOWN_SUPPORT"
     };
-    let worst_case_weighted_regret = regret_by_hypothesis.values().copied().fold(0.0_f64, f64::max);
+    let worst_case_weighted_regret = regret_by_hypothesis
+        .values()
+        .copied()
+        .fold(0.0_f64, f64::max);
 
     Ok(json!({
         "caseId": case_id,
@@ -316,7 +334,10 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
 }
 
 fn evaluate_document(document: &Value) -> Result<Value, String> {
-    let benchmark_id = string(required(document, "benchmarkId", "document")?, "document.benchmarkId")?;
+    let benchmark_id = string(
+        required(document, "benchmarkId", "document")?,
+        "document.benchmarkId",
+    )?;
     if benchmark_id != "sol-atlas-decision-critical-disagreement" {
         return Err("unsupported benchmarkId".into());
     }
@@ -334,9 +355,7 @@ fn evaluate_document(document: &Value) -> Result<Value, String> {
         results.push(result);
     }
     unique(&case_ids, "document.cases.caseId")?;
-    results.sort_by(|left, right| {
-        left["caseId"].as_str().cmp(&right["caseId"].as_str())
-    });
+    results.sort_by(|left, right| left["caseId"].as_str().cmp(&right["caseId"].as_str()));
     Ok(json!({
         "benchmarkId": benchmark_id,
         "version": "0.1.0",
@@ -353,14 +372,15 @@ fn run() -> Result<(), String> {
     let path = env::args()
         .nth(1)
         .unwrap_or_else(|| "fixtures/disagreement-cases-v0.1.json".to_string());
-    let input = fs::read_to_string(&path)
-        .map_err(|error| format!("cannot read {path}: {error}"))?;
+    let input =
+        fs::read_to_string(&path).map_err(|error| format!("cannot read {path}: {error}"))?;
     let document: Value =
         serde_json::from_str(&input).map_err(|error| format!("invalid JSON in {path}: {error}"))?;
     let report = evaluate_document(&document)?;
     println!(
         "{}",
-        serde_json::to_string_pretty(&report).map_err(|error| format!("cannot serialize report: {error}"))?
+        serde_json::to_string_pretty(&report)
+            .map_err(|error| format!("cannot serialize report: {error}"))?
     );
     Ok(())
 }
