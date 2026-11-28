@@ -47,3 +47,13 @@ over enumerated contexts whose action set differs from the nominal action set. T
 The metric is a finite weighted-L1 sensitivity measure, not a probability, confidence level, continuous-space minimum, or claim that the registered assumptions exhaust all plausible conditions. Weight units and scaling are part of the benchmark input and must be justified by domain owners before any real-world interpretation. If any candidate context in a family has missing action support, the nearest-margin claim is unresolved; a known farther switch may be reported only as an upper bound, never as the exact margin.
 
 The frozen fixture includes a 0.25 weighted-distance action switch for the utility-crossing hypothesis, a 0.50 farther known switch, no switch for the clear-corridor hypotheses within the declared envelope, and an unresolved deep-support hypothesis. Negative controls verify that a missing nearer candidate blocks an exact margin and that unregistered context keys are rejected. Input/context permutation must leave the full report identical.
+
+
+## Upstream admission gate
+
+Each candidate observation carries an `admissionDisposition` supplied by the upstream evidence/decision-assurance boundary (#983 / #998):
+- `PERMITTED`: eligible for discrimination-per-cost scoring.
+- `REJECT`: retained in the report as `REJECTED_BY_UPSTREAM_ADMISSION`, with no cost or discrimination score.
+- `ABSTAIN`: retained as `ABSTAINED_BY_UPSTREAM_ADMISSION`, with no score until admission is resolved.
+
+The reference does not re-evaluate rights, legal authority, safety or provenance. It refuses to optimize over a candidate that the upstream owner has rejected or not yet qualified. This ensures that a highly discriminative but impermissible survey cannot win the acquisition ranking. The frozen fixture contains both a denied high-signal candidate and an unresolved-permission candidate as negative controls.
