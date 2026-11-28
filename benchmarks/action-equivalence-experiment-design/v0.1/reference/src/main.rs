@@ -425,6 +425,28 @@ fn evaluate(input: &Value) -> Result<Value, String> {
         if !observation_ids.insert(id.clone()) {
             return Err(format!("duplicate observationId {id}"));
         }
+        let admission = nonempty(observation, "admissionDisposition")?;
+        if admission != "PERMITTED" {
+            let status = match admission {
+                "REJECT" => "REJECTED_BY_UPSTREAM_ADMISSION",
+                "ABSTAIN" => "ABSTAINED_BY_UPSTREAM_ADMISSION",
+                _ => return Err(format!("observation {id} has unsupported admissionDisposition {admission}")),
+            };
+            scored.push(json!({
+                "observationId": id,
+                "observationStatus": status,
+                "totalCost": null,
+                "crossClassPairs": cross_class_pairs,
+                "distinguishedCrossClassPairs": null,
+                "sameClassPairs": same_class_pairs,
+                "distinguishedSameClassPairs": null,
+                "decisionClassDiscrimination": null,
+                "discriminationPerCost": null,
+                "dependenceGroup": observation.get("dependenceGroup").and_then(Value::as_str),
+                "claimCeiling": "SYNTHETIC_FINITE_REFERENCE_ONLY"
+            }));
+            continue;
+        }
         let costs = observation.get("costs").ok_or("observation costs are required")?;
         let mut total_cost = 0.0;
         for key in cost_keys {
@@ -474,6 +496,7 @@ fn evaluate(input: &Value) -> Result<Value, String> {
         };
         scored.push(json!({
             "observationId": id,
+            "observationStatus": "ELIGIBLE",
             "totalCost": total_cost,
             "crossClassPairs": cross_class_pairs,
             "distinguishedCrossClassPairs": distinguished_cross,
@@ -486,11 +509,14 @@ fn evaluate(input: &Value) -> Result<Value, String> {
         }));
     }
     scored.sort_by(|left, right| {
-        right["discriminationPerCost"]
+        let left_eligible = left["observationStatus"] == "ELIGIBLE";
+        let right_eligible = right["observationStatus"] == "ELIGIBLE";
+        right_eligible.cmp(&left_eligible).then_with(|| right["discriminationPerCost"]
             .as_f64()
             .unwrap_or(0.0)
             .total_cmp(&left["discriminationPerCost"].as_f64().unwrap_or(0.0))
             .then_with(|| left["observationId"].as_str().cmp(&right["observationId"].as_str()))
+        )
     });
 
     let margins = decision_boundary_margins(hypotheses, &contexts)?;
@@ -555,9 +581,12 @@ mod tests {
                 {"hypothesisId":"h4","supportStatus":"unknown","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"safety-nominal":["build"],"safety-shift":["build"]}}
             ],
             "observations": [
-                {"observationId":"physical-only","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"a","h2":"b","h3":"c","h4":"d"}},
-                {"observationId":"decision-relevant","costs":{"acquisition":1,"access":1,"processing":1,"delay":1,"calibration":1,"fieldSafety":1,"humanReview":1,"disruption":1},"outcomes":{"h1":"a","h2":"a","h3":"b","h4":"c"}},
-                {"observationId":"no-decision-signal","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"same","h2":"same","h3":"same","h4":"unknown"}}
+                {"observationId":"physical-only","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"a","h2":"b","h3":"c","h4":"d"}},
+                {"observationId":"decision-relevant","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":1,"processing":1,"delay":1,"calibration":1,"fieldSafety":1,"humanReview":1,"disruption":1},"outcomes":{"h1":"a","h2":"a","h3":"b","h4":"c"}},
+                {"observationId":"no-decision-signal","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"same","h2":"same","h3":"same","h4":"unknown"}}
+            ]
+                {"observationId":"denied-high-signal","admissionDisposition":"REJECT","costs":{"acquisition":0,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"x","h2":"y","h3":"z","h4":"w"}},
+                {"observationId":"unresolved-permission","admissionDisposition":"ABSTAIN","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"x","h2":"y","h3":"z","h4":"w"}}
             ]
         })
     }
