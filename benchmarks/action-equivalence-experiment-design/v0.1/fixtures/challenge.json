@@ -237,44 +237,12 @@
     {
       "observationId": "denied-high-signal",
       "admissionDisposition": "REJECT",
-      "dependenceGroup": "restricted-source",
-      "costs": {
-        "acquisition": 0,
-        "access": 0,
-        "processing": 0,
-        "delay": 0,
-        "calibration": 0,
-        "fieldSafety": 0,
-        "humanReview": 0,
-        "disruption": 0
-      },
-      "outcomes": {
-        "geology-clear-a": "x",
-        "geology-clear-b": "y",
-        "utility-crossing": "z",
-        "unknown-deep-support": "w"
-      }
+      "dependenceGroup": "restricted-source"
     },
     {
       "observationId": "unresolved-permission",
       "admissionDisposition": "ABSTAIN",
-      "dependenceGroup": "unresolved-source-rights",
-      "costs": {
-        "acquisition": 1,
-        "access": 0,
-        "processing": 0,
-        "delay": 0,
-        "calibration": 0,
-        "fieldSafety": 0,
-        "humanReview": 0,
-        "disruption": 0
-      },
-      "outcomes": {
-        "geology-clear-a": "x",
-        "geology-clear-b": "y",
-        "utility-crossing": "z",
-        "unknown-deep-support": "w"
-      }
+      "dependenceGroup": "unresolved-source-rights"
     }
   ]
 }
