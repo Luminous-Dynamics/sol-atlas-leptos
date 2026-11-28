@@ -110,3 +110,51 @@ A synthetic pass qualifies finite deterministic behavior only. It does not estab
 Compose #983/Mycelix for rights and provenance; #986/#988 for calibration and applicability; #991 for spatial functionals; #993 for disagreement and regret; #985/#987 for dependence and robust EVSI; Symthaea for hypothesis planning; Symtropy for qualified physical models.
 
 This programme owns only equivalence partitioning, decision-boundary margin semantics and experiment-design benchmark orchestration.
+
+## 10. Industry baseline: do not claim capabilities incumbents already provide
+
+The comparison must start from documented product capabilities, then test exact installed versions and licenses in a reproducible tournament.
+
+### Esri ArcGIS Pro / Geostatistical Analyst
+
+ArcGIS Pro already exposes cross-validation diagnostics including mean error, RMSE, average standard error, standardized error, interval coverage and (for supported Empirical Bayesian Kriging workflows) CRPS. Its Compare Geostatistical Layers tool can rank candidate layers using single criteria, weighted average ranks or hierarchical criteria, with exclusion thresholds.
+
+Therefore Sol-Atlas must not claim novelty for basic uncertainty metrics, model comparison, ranking, or threshold-based exclusion. The opportunity is to qualify cross-provider decision consequences, support completeness, rights, dependency, semantic lineage and observation value across the full decision chain.
+
+Official documentation:
+- https://pro.arcgis.com/en/pro-app/3.6/tool-reference/geostatistical-analyst/cross-validation.htm
+- https://pro.arcgis.com/en/pro-app/3.3/tool-reference/geostatistical-analyst/compare-geostatistical-layers.htm
+
+### Seequent Leapfrog Geo / Works
+
+Leapfrog already supports geological modelling, conditional simulation and operational drillhole/borehole planning. Conditional simulation has explicit stationarity, variogram, neighbourhood and conditioning assumptions; these must be represented in the comparison rather than treated as opaque black boxes.
+
+The opportunity is to preserve alternative geological explanations and independently qualify their action consequences and the value of discriminating surveys.
+
+Official documentation:
+- https://help.seequent.com/Geo/2026.2/en-GB/Content/consim/conditional-simulation.htm
+- https://help.seequent.com/Works/2026.2/en-GB/Content/geo-models/geo-models.htm
+- https://help.seequent.com/Works/2026.2/en-GB/Content/planned-drilling/groups-options.htm
+
+### Bentley iTwin
+
+Bentley documents iTwin as a platform for incorporating engineering data from diverse design tools into a living digital twin, aligning it with reality data and IoT-connected sensors/drones. Sol-Atlas should integrate with these workflows rather than claim to replace federation, visualization or asset lifecycle management.
+
+Official documentation:
+- https://developer.bentley.com/itwinplatform/
+
+### Safe Software FME
+
+FME explicitly supports structural transformation, content transformation, geometry and attribute changes, schema mapping, and reader/writer format translation. Round-trip testing must therefore go beyond proving that an adapter can parse and serialize a file.
+
+The Sol-Atlas test should declare expected invariants field by field, classify intentional transformations, preserve rights and lineage semantics, and fail on silent loss or unauthorized disclosure.
+
+Official documentation:
+- https://docs.safe.com/fme/2026.2/html/FME-Form-Documentation/FME-Form/Workbench/Understanding_Schema.htm
+- https://docs.safe.com/fme/2026.3/html/FME-Form-Documentation/FME-Form/Workbench/Understanding_Content_Transformation.htm
+
+### Fair tournament controls
+
+For every product and version, record license/module, build, settings, input/output formats, supported model families, operator effort, execution time, hardware, failures, and unsupported tasks. A missing license, unavailable feature, or NOT_RUN result is not a competitor failure.
+
+Use identical frozen inputs, support, utility, acquisition budget and sealed test cases. Publish both the native product result and any adapter/normalization layer required to compare it. Keep product-native strengths visible; Sol-Atlas should win only where the evidence demonstrates a genuine advantage.
