@@ -172,8 +172,8 @@ fn action_signature(hypothesis: &Value, contexts: &[Context]) -> Result<Option<S
         .ok_or("actionsByContext must be an object")?;
     let expected_contexts: BTreeSet<&str> = contexts.iter().map(|context| context.id.as_str()).collect();
     let actual_contexts: BTreeSet<&str> = actions.keys().map(String::as_str).collect();
-    if expected_contexts != actual_contexts {
-        return Err("actionsByContext keys must exactly match registered contexts".into());
+    if actual_contexts.difference(&expected_contexts).next().is_some() {
+        return Err("actionsByContext contains an unregistered context".into());
     }
     let mut parts = Vec::new();
     for context in contexts {
@@ -635,7 +635,7 @@ mod tests {
     fn unregistered_context_actions_are_rejected() {
         let mut input = fixture();
         input["hypotheses"][0]["actionsByContext"]["unregistered"] = json!(["build"]);
-        assert!(evaluate(&input).unwrap_err().contains("exactly match registered contexts"));
+        assert!(evaluate(&input).unwrap_err().contains("unregistered context"));
     }
 
     #[test]
