@@ -223,7 +223,43 @@
             "ABSTAIN"
           ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "admissionDisposition": {
+                "const": "PERMITTED"
+              }
+            },
+            "required": [
+              "admissionDisposition"
+            ]
+          },
+          "then": {
+            "required": [
+              "costs",
+              "outcomes"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "costs"
+                  ]
+                },
+                {
+                  "required": [
+                    "outcomes"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   }
 }
