@@ -1,6 +1,6 @@
 # Decision Assurance and Abstention Benchmark v0.1
 
-**Status:** research specification; synthetic reference not yet implemented  
+**Status:** research specification and finite synthetic Rust reference implemented; exact-head CI qualification pending  
 **Related issue:** [#997](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/997)  
 **Scope:** disposition semantics, robustness envelopes, abstention, and benchmark scoring
 
@@ -167,4 +167,4 @@ This programme owns only disposition semantics, decision envelopes, abstention, 
 
 ## 11. Claim ceiling
 
-The initial implementation will be a synthetic finite reference. Passing it demonstrates deterministic contract behavior only. It does not establish real-world risk probabilities, physical safety, legal authority, causal completeness, stakeholder legitimacy, or superiority over commercial systems.
+The current implementation is a finite synthetic reference. Passing it demonstrates deterministic contract behavior only. It does not establish real-world risk probabilities, physical safety, legal authority, causal completeness, stakeholder legitimacy, or superiority over commercial systems.
