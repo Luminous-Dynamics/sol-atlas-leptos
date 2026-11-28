@@ -137,3 +137,19 @@ Every strategy must receive the same frozen candidate sites, data, acquisition b
 
 The unbuilt extension is a spatial acquisition adapter that uses provider-native predictive distributions and covariance, but optimizes the *change in qualified decision functional* under acquisition cost, rights, and robust likelihood uncertainty. Do not interpret the focal-logit paper as permission to replace EVSI with a threshold heuristic: benchmark both. The useful synthesis is a cheap task-aligned screening score followed by full correlation-aware decision EVSI for a short-list.
 
+
+
+## Goal-driven BOED comparator (2026-11)
+
+A direct adjacent method must be included in future matched experiments: **GoBOED**, a May 2026 preprint on goal-driven Bayesian optimal experimental design under model uncertainty. It combines an amortized variational posterior surrogate with a differentiable convex decision layer and optimizes a specified downstream decision objective rather than generic parameter information gain. Its reported tasks include source localization, epidemic management and pharmacokinetic control. This means “decision-focused experimental design” by itself is not a sufficient Sol-Atlas novelty claim.
+
+Required comparison:
+- GoBOED / decision-focused BOED where its posterior, likelihood and differentiable-decision assumptions can be instantiated faithfully;
+- nominal Bayesian/expected information gain BOED;
+- robust EVSI / finite-support TV-DRO and minimax-regret policies in this benchmark;
+- spatial focal-logit / neighbourhood-aware active-learning baselines from Henkel et al. (2026);
+- variance, entropy, spatial diversity and expert investigation plans.
+
+The tournament must declare non-comparable cases when GoBOED's differentiable convex decision model, amortized posterior, or data requirements cannot be matched to the finite unweighted-world setting. Do not retrofit a surrogate or probability model and then attribute its assumptions to the reference oracle. Compare decision regret, selected observations, acquisition cost, policy stability under model/likelihood shift, and compute cost on matched tasks.
+
+Reference: Go, Qian & Yoon (2026), [Goal-driven Bayesian Optimal Experimental Design for Robust Decision-Making Under Model Uncertainty](https://arxiv.org/abs/2605.26093), arXiv:2605.26093, submitted 25 May 2026. This is a preprint, not an independently established industry standard or a result reproduced by Sol-Atlas.
