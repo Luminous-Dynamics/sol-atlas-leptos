@@ -168,7 +168,8 @@
         "geology-clear-b": "same",
         "utility-crossing": "same",
         "unknown-deep-support": "unknown"
-      }
+      },
+      "admissionDisposition": "PERMITTED"
     },
     {
       "observationId": "lithology-core",
@@ -188,7 +189,8 @@
         "geology-clear-b": "lithology-y",
         "utility-crossing": "utility-signal",
         "unknown-deep-support": "unknown"
-      }
+      },
+      "admissionDisposition": "PERMITTED"
     },
     {
       "observationId": "utility-radar",
@@ -208,7 +210,8 @@
         "geology-clear-b": "no-crossing",
         "utility-crossing": "crossing",
         "unknown-deep-support": "inconclusive"
-      }
+      },
+      "admissionDisposition": "PERMITTED"
     },
     {
       "observationId": "repeat-radar",
@@ -228,6 +231,49 @@
         "geology-clear-b": "no-crossing",
         "utility-crossing": "crossing",
         "unknown-deep-support": "inconclusive"
+      },
+      "admissionDisposition": "PERMITTED"
+    },
+    {
+      "observationId": "denied-high-signal",
+      "admissionDisposition": "REJECT",
+      "dependenceGroup": "restricted-source",
+      "costs": {
+        "acquisition": 0,
+        "access": 0,
+        "processing": 0,
+        "delay": 0,
+        "calibration": 0,
+        "fieldSafety": 0,
+        "humanReview": 0,
+        "disruption": 0
+      },
+      "outcomes": {
+        "geology-clear-a": "x",
+        "geology-clear-b": "y",
+        "utility-crossing": "z",
+        "unknown-deep-support": "w"
+      }
+    },
+    {
+      "observationId": "unresolved-permission",
+      "admissionDisposition": "ABSTAIN",
+      "dependenceGroup": "unresolved-source-rights",
+      "costs": {
+        "acquisition": 1,
+        "access": 0,
+        "processing": 0,
+        "delay": 0,
+        "calibration": 0,
+        "fieldSafety": 0,
+        "humanReview": 0,
+        "disruption": 0
+      },
+      "outcomes": {
+        "geology-clear-a": "x",
+        "geology-clear-b": "y",
+        "utility-crossing": "z",
+        "unknown-deep-support": "w"
       }
     }
   ]
