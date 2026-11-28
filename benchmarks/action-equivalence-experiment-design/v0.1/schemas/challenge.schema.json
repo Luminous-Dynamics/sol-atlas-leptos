@@ -189,6 +189,7 @@
       "additionalProperties": false,
       "required": [
         "observationId",
+        "admissionDisposition",
         "costs",
         "outcomes"
       ],
@@ -214,6 +215,13 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "admissionDisposition": {
+          "enum": [
+            "PERMITTED",
+            "REJECT",
+            "ABSTAIN"
+          ]
         }
       }
     }
