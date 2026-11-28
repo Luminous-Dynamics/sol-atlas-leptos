@@ -962,4 +962,3 @@ mod tests {
         assert_eq!(calculate(&fixture()), calculate(&case));
     }
 }
-
