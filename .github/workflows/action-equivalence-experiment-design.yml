@@ -19,6 +19,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate Draft 2020-12 challenge schema and fixture
+        run: |
+          python -m pip install --disable-pip-version-check jsonschema==4.26.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          root = Path("benchmarks/action-equivalence-experiment-design/v0.1")
+          schema = json.loads((root / "schemas/challenge.schema.json").read_text())
+          fixture = json.loads((root / "fixtures/challenge.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          errors = list(Draft202012Validator(schema).iter_errors(fixture))
+          if errors:
+              raise SystemExit("; ".join(error.message for error in errors))
+          print("VALID: action-equivalence schema and synthetic challenge")
+          PY
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
