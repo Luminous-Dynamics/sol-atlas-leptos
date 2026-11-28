@@ -30,9 +30,9 @@ fn action_signature(h: &Value, contexts: &[String]) -> Result<Option<String>, St
         names.sort_unstable();
         names.dedup();
         if names.len() != values.len() { return Err(format!("duplicate action in context {context}")); }
-        parts.push(format!("{context}={}", names.join("|")));
+        parts.push(json!({"context": context, "actions": names}));
     }
-    Ok(Some(parts.join(";")))
+    Ok(Some(serde_json::to_string(&parts).map_err(|error| error.to_string())?))
 }
 
 fn evaluate(input: &Value) -> Result<Value, String> {
@@ -104,7 +104,9 @@ fn evaluate(input: &Value) -> Result<Value, String> {
         let costs = observation.get("costs").ok_or("observation costs are required")?;
         let mut total_cost = 0.0;
         for key in cost_keys { total_cost += finite_nonnegative(costs, key)?; }
-        if total_cost <= 0.0 { return Err(format!("observation {id} total cost must be positive")); }
+        if !total_cost.is_finite() || total_cost <= 0.0 {
+            return Err(format!("observation {id} total cost must be finite and positive"));
+        }
         let outcomes = observation.get("outcomes").and_then(Value::as_object)
             .ok_or("outcomes must be an object")?;
         if outcomes.len() != ids.len() || ids.iter().any(|h| !outcomes.contains_key(h)) {
@@ -119,8 +121,10 @@ fn evaluate(input: &Value) -> Result<Value, String> {
                 };
                 let lo = outcomes.get(left).ok_or("missing observation outcome")?;
                 let ro = outcomes.get(right).ok_or("missing observation outcome")?;
-                let ls = lo.as_str().ok_or("observation outcome must be a string")?;
-                let rs = ro.as_str().ok_or("observation outcome must be a string")?;
+                let ls = lo.as_str().filter(|value| !value.is_empty())
+                    .ok_or("observation outcome must be a non-empty string")?;
+                let rs = ro.as_str().filter(|value| !value.is_empty())
+                    .ok_or("observation outcome must be a non-empty string")?;
                 if ls != rs {
                     if a == b { distinguished_same += 1; }
                     else { distinguished_cross += 1; }
@@ -243,6 +247,14 @@ mod tests {
         let ra = evaluate(&a).unwrap();
         let rb = evaluate(&b).unwrap();
         assert_eq!(ra, rb);
+    }
+
+    #[test]
+    fn action_names_with_delimiters_do_not_collide() {
+        let mut input = fixture();
+        input["hypotheses"][1]["actionsByContext"]["civil"] = json!(["build|reroute"]);
+        input["hypotheses"][1]["actionsByContext"]["safety"] = json!(["build|reroute"]);
+        assert_eq!(evaluate(&input).unwrap()["decisionClassCount"], 3);
     }
 
     #[test]
