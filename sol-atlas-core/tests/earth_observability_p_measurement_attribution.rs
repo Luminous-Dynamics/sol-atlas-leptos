@@ -39,13 +39,19 @@ fn p_only_pilot_binds_the_existing_synthetic_profile_revision() {
         source["status"].as_str(),
         Some("synthetic_generated_not_field_data")
     );
-    assert_eq!(source["geography"].as_str(), Some("abstract_non_geographic"));
+    assert_eq!(
+        source["geography"].as_str(),
+        Some("abstract_non_geographic")
+    );
     assert_eq!(
         source["geophysical_observations"].as_array().unwrap().len(),
         22
     );
     assert_eq!(
-        source["independent_validation_truth"].as_array().unwrap().len(),
+        source["independent_validation_truth"]
+            .as_array()
+            .unwrap()
+            .len(),
         11
     );
 
@@ -89,7 +95,10 @@ fn p_substitution_changes_only_six_present_measurement_values() {
         "task",
         "resource_budget",
     ] {
-        assert_eq!(amber[key], cobalt[key], "P-only contrast must preserve {key}");
+        assert_eq!(
+            amber[key], cobalt[key],
+            "P-only contrast must preserve {key}"
+        );
     }
 
     let source_rows = source["geophysical_observations"].as_array().unwrap();
@@ -130,19 +139,14 @@ fn p_substitution_changes_only_six_present_measurement_values() {
             Some("present") => {
                 present_count += 1;
                 assert_eq!(
-                    native["interface_depth_estimate_m"],
-                    source_row["interface_depth_estimate_m"],
+                    native["interface_depth_estimate_m"], source_row["interface_depth_estimate_m"],
                     "native arm must preserve the source proxy measurement"
                 );
                 assert_eq!(
-                    substituted["interface_depth_estimate_m"],
-                    truth_row["true_interface_depth_m"],
+                    substituted["interface_depth_estimate_m"], truth_row["true_interface_depth_m"],
                     "P substitution must use truth at the exact same site/chainage"
                 );
-                assert_eq!(
-                    truth_row["acquisition_state"].as_str(),
-                    Some("present")
-                );
+                assert_eq!(truth_row["acquisition_state"].as_str(), Some("present"));
             }
             Some("unobserved") => {
                 unobserved_count += 1;
@@ -151,10 +155,7 @@ fn p_substitution_changes_only_six_present_measurement_values() {
                 assert!(native["standard_uncertainty_m"].is_null());
                 assert!(substituted["standard_uncertainty_m"].is_null());
                 assert!(truth_row["true_interface_depth_m"].is_number());
-                assert_eq!(
-                    truth_row["acquisition_state"].as_str(),
-                    Some("unobserved")
-                );
+                assert_eq!(truth_row["acquisition_state"].as_str(), Some("unobserved"));
             }
             other => panic!("unexpected observation state: {other:?}"),
         }
