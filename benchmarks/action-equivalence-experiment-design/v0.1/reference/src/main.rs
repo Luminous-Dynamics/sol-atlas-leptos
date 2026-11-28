@@ -576,9 +576,9 @@ mod tests {
             ],
             "hypotheses": [
                 {"hypothesisId":"h1","supportStatus":"qualified","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"civil-shift-far":["build"],"safety-nominal":["build"],"safety-shift":["build"]}},
-                {"hypothesisId":"h2","supportStatus":"qualified","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"safety-nominal":["build"],"safety-shift":["build"]}},
+                {"hypothesisId":"h2","supportStatus":"qualified","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"civil-shift-far":["build"],"safety-nominal":["build"],"safety-shift":["build"]}},
                 {"hypothesisId":"h3","supportStatus":"qualified","actionsByContext":{"civil-nominal":["reroute"],"civil-shift":["build"],"civil-shift-far":["build"],"safety-nominal":["reroute"],"safety-shift":["reroute"]}},
-                {"hypothesisId":"h4","supportStatus":"unknown","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"safety-nominal":["build"],"safety-shift":["build"]}}
+                {"hypothesisId":"h4","supportStatus":"unknown","actionsByContext":{"civil-nominal":["build"],"civil-shift":["build"],"civil-shift-far":["build"],"safety-nominal":["build"],"safety-shift":["build"]}}
             ],
             "observations": [
                 {"observationId":"physical-only","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"a","h2":"b","h3":"c","h4":"d"}},
