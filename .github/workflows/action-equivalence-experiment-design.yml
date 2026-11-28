@@ -1,0 +1,84 @@
+name: Action Equivalence and Experiment Design Reference
+
+on:
+  pull_request:
+    paths:
+      - "benchmarks/action-equivalence-experiment-design/**"
+      - ".github/workflows/action-equivalence-experiment-design.yml"
+  push:
+    branches: [main]
+    paths:
+      - "benchmarks/action-equivalence-experiment-design/**"
+      - ".github/workflows/action-equivalence-experiment-design.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  action-equivalence-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Draft 2020-12 challenge schema and fixture
+        run: |
+          python -m pip install --disable-pip-version-check jsonschema==4.26.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          root = Path("benchmarks/action-equivalence-experiment-design/v0.1")
+          schema = json.loads((root / "schemas/challenge.schema.json").read_text())
+          fixture = json.loads((root / "fixtures/challenge.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          errors = list(Draft202012Validator(schema).iter_errors(fixture))
+          if errors:
+              raise SystemExit("; ".join(error.message for error in errors))
+          print("VALID: action-equivalence schema and synthetic challenge")
+          PY
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting
+        run: cargo fmt --manifest-path benchmarks/action-equivalence-experiment-design/v0.1/reference/Cargo.toml -- --check
+      - name: Run oracle tests
+        run: cargo test --manifest-path benchmarks/action-equivalence-experiment-design/v0.1/reference/Cargo.toml
+      - name: Enforce strict Clippy
+        run: cargo clippy --manifest-path benchmarks/action-equivalence-experiment-design/v0.1/reference/Cargo.toml --all-targets -- -D warnings
+      - name: Execute frozen challenge oracle
+        run: |
+          cargo run --manifest-path benchmarks/action-equivalence-experiment-design/v0.1/reference/Cargo.toml -- benchmarks/action-equivalence-experiment-design/v0.1/fixtures/challenge.json > /tmp/action-equivalence-report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/action-equivalence-report.json").read_text())
+          assert report["fixtureStatus"] == "synthetic"
+          assert report["claimCeiling"] == "SYNTHETIC_FINITE_REFERENCE_ONLY"
+          assert report["decisionClassCount"] == 2
+          assert report["unresolvedHypothesisIds"] == ["unknown-deep-support"]
+          margins = {
+              (item["hypothesisId"], item["assumptionFamilyId"]): item
+              for item in report["decisionBoundaryMargins"]
+          }
+          assert margins[("utility-crossing", "civil")]["status"] == "BOUNDARY_WITNESS_FOUND"
+          assert margins[("utility-crossing", "civil")]["margin"] == 0.25
+          assert margins[("utility-crossing", "civil")]["boundaryWitness"]["contextId"] == "civil-shift"
+          assert margins[("geology-clear-a", "civil")]["status"] == "NO_SWITCH_IN_ENUMERATED_ENVELOPE"
+          assert margins[("unknown-deep-support", "civil")]["status"] == "UNRESOLVED_SUPPORT"
+          observations = {item["observationId"]: item for item in report["observations"]}
+          assert observations["utility-radar"]["decisionClassDiscrimination"] == 1.0
+          assert observations["repeat-radar"]["dependenceGroup"] == "utility-survey-campaign"
+          assert observations["lithology-core"]["distinguishedSameClassPairs"] == 1
+          assert observations["archive-no-decision-signal"]["decisionClassDiscrimination"] == 0.0
+          assert observations["denied-high-signal"]["observationStatus"] == "REJECTED_BY_UPSTREAM_ADMISSION"
+          assert observations["unresolved-permission"]["observationStatus"] == "ABSTAINED_BY_UPSTREAM_ADMISSION"
+          assert observations["denied-high-signal"]["discriminationPerCost"] is None
+          assert observations["unresolved-permission"]["discriminationPerCost"] is None
+          assert "costs" not in observations["denied-high-signal"]
+          assert "outcomes" not in observations["denied-high-signal"]
+          assert "costs" not in observations["unresolved-permission"]
+          assert "outcomes" not in observations["unresolved-permission"]
+          print("VALID: finite action-equivalence, boundary and privacy-preserving admission oracle")
+          PY

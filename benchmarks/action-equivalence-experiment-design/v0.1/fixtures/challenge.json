@@ -1,0 +1,248 @@
+{
+  "benchmarkId": "sol-atlas-action-equivalence-experiment-design",
+  "schemaVersion": "0.1",
+  "fixtureStatus": "synthetic",
+  "contexts": [
+    {
+      "contextId": "civil-nominal",
+      "assumptionFamilyId": "civil",
+      "nominal": true,
+      "assumptions": {
+        "utility_offset_m": 0
+      },
+      "perturbationWeights": {
+        "utility_offset_m": 1
+      }
+    },
+    {
+      "contextId": "civil-shift",
+      "assumptionFamilyId": "civil",
+      "nominal": false,
+      "assumptions": {
+        "utility_offset_m": 0.25
+      },
+      "perturbationWeights": {
+        "utility_offset_m": 1
+      }
+    },
+    {
+      "contextId": "safety-nominal",
+      "assumptionFamilyId": "safety",
+      "nominal": true,
+      "assumptions": {
+        "risk_multiplier": 1
+      },
+      "perturbationWeights": {
+        "risk_multiplier": 1
+      }
+    },
+    {
+      "contextId": "safety-shift",
+      "assumptionFamilyId": "safety",
+      "nominal": false,
+      "assumptions": {
+        "risk_multiplier": 1.5
+      },
+      "perturbationWeights": {
+        "risk_multiplier": 1
+      }
+    },
+    {
+      "contextId": "civil-shift-far",
+      "assumptionFamilyId": "civil",
+      "nominal": false,
+      "assumptions": {
+        "utility_offset_m": 0.5
+      },
+      "perturbationWeights": {
+        "utility_offset_m": 1
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesisId": "geology-clear-a",
+      "physicalDescription": "Competent rock with no mapped utility",
+      "supportStatus": "qualified",
+      "actionsByContext": {
+        "civil-nominal": [
+          "build-corridor-a"
+        ],
+        "civil-shift": [
+          "build-corridor-a"
+        ],
+        "safety-nominal": [
+          "build-corridor-a"
+        ],
+        "safety-shift": [
+          "build-corridor-a"
+        ],
+        "civil-shift-far": [
+          "build-corridor-a"
+        ]
+      }
+    },
+    {
+      "hypothesisId": "geology-clear-b",
+      "physicalDescription": "Different lithological boundary; same feasible corridor",
+      "supportStatus": "qualified",
+      "actionsByContext": {
+        "civil-nominal": [
+          "build-corridor-a"
+        ],
+        "civil-shift": [
+          "build-corridor-a"
+        ],
+        "safety-nominal": [
+          "build-corridor-a"
+        ],
+        "safety-shift": [
+          "build-corridor-a"
+        ],
+        "civil-shift-far": [
+          "build-corridor-a"
+        ]
+      }
+    },
+    {
+      "hypothesisId": "utility-crossing",
+      "physicalDescription": "Undocumented utility crosses a narrow high-consequence segment",
+      "supportStatus": "qualified",
+      "actionsByContext": {
+        "civil-nominal": [
+          "reroute-corridor-b"
+        ],
+        "civil-shift": [
+          "build-corridor-a"
+        ],
+        "safety-nominal": [
+          "reroute-corridor-b"
+        ],
+        "safety-shift": [
+          "reroute-corridor-b"
+        ],
+        "civil-shift-far": [
+          "build-corridor-a"
+        ]
+      }
+    },
+    {
+      "hypothesisId": "unknown-deep-support",
+      "physicalDescription": "Deep support unresolved",
+      "supportStatus": "unknown",
+      "actionsByContext": {
+        "civil-nominal": [
+          "build-corridor-a"
+        ],
+        "civil-shift": [
+          "build-corridor-a"
+        ],
+        "safety-nominal": [
+          "build-corridor-a"
+        ],
+        "safety-shift": [
+          "build-corridor-a"
+        ],
+        "civil-shift-far": [
+          "build-corridor-a"
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "observationId": "archive-no-decision-signal",
+      "dependenceGroup": "archive-review",
+      "costs": {
+        "acquisition": 1,
+        "access": 0,
+        "processing": 0,
+        "delay": 0,
+        "calibration": 0,
+        "fieldSafety": 0,
+        "humanReview": 0,
+        "disruption": 0
+      },
+      "outcomes": {
+        "geology-clear-a": "same",
+        "geology-clear-b": "same",
+        "utility-crossing": "same",
+        "unknown-deep-support": "unknown"
+      },
+      "admissionDisposition": "PERMITTED"
+    },
+    {
+      "observationId": "lithology-core",
+      "dependenceGroup": "borehole-campaign-1",
+      "costs": {
+        "acquisition": 8,
+        "access": 2,
+        "processing": 3,
+        "delay": 1,
+        "calibration": 1,
+        "fieldSafety": 2,
+        "humanReview": 1,
+        "disruption": 1
+      },
+      "outcomes": {
+        "geology-clear-a": "lithology-x",
+        "geology-clear-b": "lithology-y",
+        "utility-crossing": "utility-signal",
+        "unknown-deep-support": "unknown"
+      },
+      "admissionDisposition": "PERMITTED"
+    },
+    {
+      "observationId": "utility-radar",
+      "dependenceGroup": "utility-survey-campaign",
+      "costs": {
+        "acquisition": 2,
+        "access": 1,
+        "processing": 1,
+        "delay": 0.5,
+        "calibration": 0.5,
+        "fieldSafety": 1,
+        "humanReview": 0.5,
+        "disruption": 0.5
+      },
+      "outcomes": {
+        "geology-clear-a": "no-crossing",
+        "geology-clear-b": "no-crossing",
+        "utility-crossing": "crossing",
+        "unknown-deep-support": "inconclusive"
+      },
+      "admissionDisposition": "PERMITTED"
+    },
+    {
+      "observationId": "repeat-radar",
+      "dependenceGroup": "utility-survey-campaign",
+      "costs": {
+        "acquisition": 1,
+        "access": 0.5,
+        "processing": 0.5,
+        "delay": 0.25,
+        "calibration": 0.25,
+        "fieldSafety": 0.5,
+        "humanReview": 0.25,
+        "disruption": 0.25
+      },
+      "outcomes": {
+        "geology-clear-a": "no-crossing",
+        "geology-clear-b": "no-crossing",
+        "utility-crossing": "crossing",
+        "unknown-deep-support": "inconclusive"
+      },
+      "admissionDisposition": "PERMITTED"
+    },
+    {
+      "observationId": "denied-high-signal",
+      "admissionDisposition": "REJECT",
+      "dependenceGroup": "restricted-source"
+    },
+    {
+      "observationId": "unresolved-permission",
+      "admissionDisposition": "ABSTAIN",
+      "dependenceGroup": "unresolved-source-rights"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[package]
+name = "sol-atlas-action-equivalence"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Finite synthetic reference for decision-equivalence and spatial observation discrimination"
+
+[dependencies]
+serde_json = "1"

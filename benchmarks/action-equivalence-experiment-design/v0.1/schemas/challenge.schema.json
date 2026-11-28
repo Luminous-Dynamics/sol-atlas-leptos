@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/sol-atlas/action-equivalence-experiment-design/0.1/challenge.schema.json",
+  "title": "Sol-Atlas Action Equivalence and Experiment Design Challenge",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmarkId",
+    "schemaVersion",
+    "fixtureStatus",
+    "contexts",
+    "hypotheses",
+    "observations"
+  ],
+  "properties": {
+    "benchmarkId": {
+      "const": "sol-atlas-action-equivalence-experiment-design"
+    },
+    "schemaVersion": {
+      "const": "0.1"
+    },
+    "fixtureStatus": {
+      "const": "synthetic"
+    },
+    "contexts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/context"
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/hypothesis"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    }
+  },
+  "$defs": {
+    "numericMap": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contextId",
+        "assumptionFamilyId",
+        "nominal",
+        "assumptions",
+        "perturbationWeights"
+      ],
+      "properties": {
+        "contextId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptionFamilyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nominal": {
+          "type": "boolean"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/numericMap"
+        },
+        "perturbationWeights": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hypothesisId",
+        "physicalDescription",
+        "supportStatus",
+        "actionsByContext"
+      ],
+      "properties": {
+        "hypothesisId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "physicalDescription": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supportStatus": {
+          "enum": [
+            "qualified",
+            "unknown",
+            "unqualified"
+          ]
+        },
+        "actionsByContext": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "costs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "acquisition",
+        "access",
+        "processing",
+        "delay",
+        "calibration",
+        "fieldSafety",
+        "humanReview",
+        "disruption"
+      ],
+      "properties": {
+        "acquisition": {
+          "type": "number",
+          "minimum": 0
+        },
+        "access": {
+          "type": "number",
+          "minimum": 0
+        },
+        "processing": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delay": {
+          "type": "number",
+          "minimum": 0
+        },
+        "calibration": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fieldSafety": {
+          "type": "number",
+          "minimum": 0
+        },
+        "humanReview": {
+          "type": "number",
+          "minimum": 0
+        },
+        "disruption": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observationId",
+        "admissionDisposition",
+        "costs",
+        "outcomes"
+      ],
+      "properties": {
+        "observationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependenceGroup": {
+          "type": "string",
+          "minLength": 1
+        },
+        "costs": {
+          "$ref": "#/$defs/costs"
+        },
+        "outcomes": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "admissionDisposition": {
+          "enum": [
+            "PERMITTED",
+            "REJECT",
+            "ABSTAIN"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "admissionDisposition": {
+                "const": "PERMITTED"
+              }
+            },
+            "required": [
+              "admissionDisposition"
+            ]
+          },
+          "then": {
+            "required": [
+              "costs",
+              "outcomes"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "costs"
+                  ]
+                },
+                {
+                  "required": [
+                    "outcomes"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
