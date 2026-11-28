@@ -158,3 +158,22 @@ Official documentation:
 For every product and version, record license/module, build, settings, input/output formats, supported model families, operator effort, execution time, hardware, failures, and unsupported tasks. A missing license, unavailable feature, or NOT_RUN result is not a competitor failure.
 
 Use identical frozen inputs, support, utility, acquisition budget and sealed test cases. Publish both the native product result and any adapter/normalization layer required to compare it. Keep product-native strengths visible; Sol-Atlas should win only where the evidence demonstrates a genuine advantage.
+
+
+## 11. Direct decision-/risk-aware comparators (2026-11-28)
+
+The baseline set must include more than predictive uncertainty heuristics:
+
+- **Utility-Directed Conformal Prediction (UDCP), ICLR 2025:** constructs conformal prediction sets using a downstream decision loss and user-specified utility while retaining its stated coverage guarantees. This is direct prior art against any broad claim that “decision-aware uncertainty” is new. Compare the prediction-set and utility contracts faithfully; do not claim the spatial action-equivalence relation is the same problem. https://proceedings.iclr.cc/paper_files/paper/2025/hash/0c6b452f1bbfb6905f6bac957d73b321-Abstract-Conference.html
+- **Risk-Aware Goal-Oriented Bayesian OED, arXiv:2609.08023 (September 2026):** composes risk over posterior predictive uncertainty for a QoI, across the prediction domain, and over plausible datasets. It compares average-vs-worst-case domain aggregation and tail-sensitive dataset risk. This is a direct comparator for rare, high-consequence spatial-functional acquisition. https://arxiv.org/abs/2609.08023
+- **GoBOED, arXiv:2605.26093 (May 2026):** decision-objective-directed BOED using an amortized variational posterior surrogate and differentiable convex decision layer. https://arxiv.org/abs/2605.26093
+- **GBOED, arXiv:2511.07671v2 (October 2026):** generalized Bayesian / Gibbs-EIG design for robustness to outliers and likelihood/noise misspecification. https://arxiv.org/abs/2511.07671
+- **GeoBCP, geoconformal 0.3.0:** the public geoconformal implementation documents posterior uncertainty over each local conformal interval, local effective sample size, posterior spread and probability of an uninformative/infinite interval. Its optional `include_test_atom=True` mode yields (+\infty) when local support cannot certify the requested level. This is a direct uncertainty-of-uncertainty and conservative-abstention baseline, not a unique Sol-Atlas novelty. https://github.com/pengtum/geoconformal
+
+### Fair comparison rules
+
+1. UDCP is a prediction-set method; compare its task and utility-aware coverage outputs directly, but do not pool its scores with a finite unweighted-world action-partition oracle.
+2. Risk-aware gOED, GoBOED and GBOED require probabilistic priors, likelihoods and/or posterior models. Use them when those assumptions can be supplied and independently grounded. If the Sol-Atlas task is explicitly an unweighted admissible-world problem with no justified probabilities, mark the Bayesian comparator `not_comparable` for that case rather than fabricating a prior.
+3. GeoBCP's local interval-reliability posterior is not equivalent to rights admission, complete spatial-functional support, cross-provider semantic integrity, or action-level decision qualification. Benchmark those dimensions separately.
+4. Report four axes separately: prediction coverage/calibration; functional prediction/area coverage; decision regret/action-set agreement; and experiment-design improvement per total cost and tail risk.
+5. No pooled leaderboard score may compensate a rights, safety, unknown-support or evidence-integrity violation.
