@@ -72,5 +72,9 @@ jobs:
           assert observations["repeat-radar"]["dependenceGroup"] == "utility-survey-campaign"
           assert observations["lithology-core"]["distinguishedSameClassPairs"] == 1
           assert observations["archive-no-decision-signal"]["decisionClassDiscrimination"] == 0.0
-          print("VALID: finite action-equivalence and observation-discrimination oracle")
+          assert observations["denied-high-signal"]["observationStatus"] == "REJECTED_BY_UPSTREAM_ADMISSION"
+          assert observations["unresolved-permission"]["observationStatus"] == "ABSTAINED_BY_UPSTREAM_ADMISSION"
+          assert observations["denied-high-signal"]["discriminationPerCost"] is None
+          assert observations["unresolved-permission"]["discriminationPerCost"] is None
+          print("VALID: finite action-equivalence, boundary and admission-gated observation oracle")
           PY
