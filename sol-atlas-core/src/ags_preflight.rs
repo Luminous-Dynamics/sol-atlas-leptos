@@ -615,7 +615,7 @@ mod tests {
 
     #[test]
     fn line_endings_must_be_crlf() {
-        let bytes = b"\"GROUP\",\"PROJ\"\nHEADING,\"PROJ_ID\"\nUNIT,\"\"\nTYPE,\"X\"\nDATA,\"P-1\"\n";
+        let bytes = b"\"GROUP\",\"PROJ\"\n\"HEADING\",\"PROJ_ID\"\n\"UNIT\",\"\"\n\"TYPE\",\"X\"\n\"DATA\",\"P-1\"\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::InvalidLineEnding)
