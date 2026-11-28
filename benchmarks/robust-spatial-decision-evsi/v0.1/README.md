@@ -207,3 +207,45 @@ This is a relevant direct comparator for any Sol-Atlas claims about interval rel
 This changes the novelty boundary: **uncertainty-of-uncertainty and conservative infinite-interval abstention are not unique Sol-Atlas ideas.** A defensible differentiation hypothesis remains the composition of spatial-functional and action-level qualification, upstream rights/evidence admission, multi-context action-equivalence, and exact dependency-bound decision receipts. This is a hypothesis to test, not a superiority result.
 
 Primary implementation reference: https://github.com/pengtum/geoconformal (README blob SHA above; README identifies GeoConformal package 0.3.0).
+
+
+## Risk-aware goal-oriented BOED comparator (2026-11-28)
+
+Jakeman, White, van Bloemen Waanders, Kouri and Alexanderian, **Risk-Aware Goal-Oriented Bayesian Optimal Experimental Design** (arXiv:2609.08023, September 2026), is a particularly relevant new baseline for high-consequence spatial investigation.
+
+The paper composes risk at three distinct levels:
+1. A deviation measure of posterior predictive uncertainty for each quantity of interest.
+2. A risk measure across the prediction domain, interpolating average / I-optimal and worst-case / G-optimal aggregation.
+3. A risk measure over possible datasets, making the design robust to rare or anomalous observations rather than only optimizing average expected performance.
+
+It derives these preferences from a regret function in a risk quadrangle, relaxes sensor allocations to continuous weights on a simplex, and uses a differentiable nested-quadrature estimator. It presents exact references in a linear-Gaussian lognormal model and a nonlinear extension, then demonstrates sensor placement in an advection-diffusion surface-water quality inverse problem. The paper reports that its risk-aware designs outperform expected-information-gain baselines in its demonstrated setting; do not transfer this result to Sol-Atlas or other spatial tasks.
+
+This is a direct comparator for **tail-sensitive spatial functional acquisition**. It means “risk-aware, neighbourhood-aware, or consequence-weighted acquisition” alone is not a sufficiently narrow novelty claim.
+
+### Required tournament lanes
+
+| Lane | Methods | What must be matched |
+|---|---|---|
+| Predictive spatial uncertainty | GeoCP, GeoSIMCP, LSCP, GeoBCP, spatial block bootstrap, kriging / provider-native joint samples | Base predictor, training/calibration/test splits, coordinate/feature support, nominal coverage, tuning budget |
+| Utility-directed uncertainty | Utility-Directed Conformal Prediction (ICLR 2025), decision-focused prediction sets | Decision loss, action mapping, coverage target, utility profile, data and calibration support |
+| Goal-/risk-oriented experiment design | Classical EIG, covariance/variance gOED, risk-aware gOED, GoBOED, GBOED, nominal EVSI, robust EVSI / DRO | QoI / decision objective, likelihood and posterior assumptions, candidate design space, risk functional, acquisition budget |
+| Spatial acquisition heuristics | Random, pointwise variance, entropy, spatial diversity, focal-logit / threshold-neighbourhood acquisition, expert plan | Same candidate sites, number/cost of observations, field access and safety, operational constraints |
+| Incumbent workflows | ArcGIS Pro, Leapfrog Geo/Works, Bentley iTwin, FME | Exact version/license/module, native input/output support, operator effort, hardware, settings, and all unsupported/not-run functions |
+
+Relevant paper links:
+- Risk-aware goal-oriented BOED (2026): https://arxiv.org/abs/2609.08023
+- Utility-Directed Conformal Prediction (ICLR 2025): https://proceedings.iclr.cc/paper_files/paper/2025/hash/0c6b452f1bbfb6905f6bac957d73b321-Abstract-Conference.html
+- GoBOED (2026 preprint): https://arxiv.org/abs/2605.26093
+- Generalised Bayesian OED / GBOED (2026 preprint): https://arxiv.org/abs/2511.07671
+
+### What Sol-Atlas should test that these baselines do not directly settle
+
+The proposed narrow contribution is **robust action-set equivalence over registered stakeholder, support and assumption contexts, under explicit evidence-admission and spatial-functional constraints**:
+- preserve each physical hypothesis rather than compressing it into a posterior-only representation;
+- partition only hypotheses with equal acceptable action sets across every registered context;
+- keep unknown, rights-denied and incomplete support outside equivalence claims;
+- expose finite action-switch witnesses and the exact assumption envelope, rather than converting a sensitivity distance into a probability;
+- connect an observation to the specific action classes it can distinguish, after upstream admission and the full investigation cost;
+- bind the result to the upstream functional, disagreement, admission and dependency receipts.
+
+The comparison must still include risk-aware gOED and Utility-Directed CP. These methods may be stronger in their own Bayesian/risk/coverage regimes. Sol-Atlas should only claim an advantage where the task requires the additional cross-provider evidence semantics, unweighted admissible-world reasoning, multi-context action-set guarantees, unknown-support handling and portable dependency-bound receipts, and where those are measured independently.
