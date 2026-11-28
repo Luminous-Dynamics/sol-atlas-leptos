@@ -31,3 +31,18 @@ The fixture is synthetic. A passing reference test establishes only deterministi
 - No unresolved hypothesis is merged into a qualified class.
 - No spatial geometry or topology engine is duplicated.
 - No field survey or action authorization is issued.
+
+
+## Decision-boundary margins
+
+Contexts are grouped into assumption families. Each family declares exactly one nominal context, numeric assumption vectors, and strictly positive coordinate weights. For each qualified hypothesis, the reference compares the nominal acceptable action set with the action sets in the other enumerated contexts of that same family.
+
+The reported finite sensitivity margin is:
+
+`margin = min_c Σ_j w_j |θ_j(c) - θ_j(nominal)|`
+
+over enumerated contexts whose action set differs from the nominal action set. The output includes the nearest boundary witness, changed action set and coordinate-wise assumption delta. A `NO_SWITCH_IN_ENUMERATED_ENVELOPE` result reports the maximum tested perturbation distance but leaves the margin null; it is not a global robustness certificate. Missing action support yields `UNRESOLVED_CONTEXT_ACTIONS`; unqualified hypothesis support yields `UNRESOLVED_SUPPORT`.
+
+The metric is a finite weighted-L1 sensitivity measure, not a probability, confidence level, continuous-space minimum, or claim that the registered assumptions exhaust all plausible conditions. Weight units and scaling are part of the benchmark input and must be justified by domain owners before any real-world interpretation.
+
+The frozen fixture includes a 0.25 weighted-distance action switch for the utility-crossing hypothesis, no switch for the clear-corridor hypotheses within the declared envelope, and an unresolved deep-support hypothesis. Input/context permutation must leave the full report identical.
