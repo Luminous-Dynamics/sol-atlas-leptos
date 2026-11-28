@@ -57,3 +57,14 @@ Each candidate observation carries an `admissionDisposition` supplied by the ups
 - `ABSTAIN`: retained as `ABSTAINED_BY_UPSTREAM_ADMISSION`, with no score or measurement payload until admission is resolved.
 
 The reference does not re-evaluate rights, legal authority, safety or provenance. It refuses to optimize over a candidate that the upstream owner has rejected or not yet qualified. This ensures that a highly discriminative but impermissible survey cannot win the acquisition ranking. Non-permitted entries are forbidden from carrying cost or outcome fields, preventing restricted measurements from entering the optimizer input just to be ignored. The frozen fixture contains both a denied high-signal candidate and an unresolved-permission candidate as negative controls.
+
+
+## Decision-reliance composition boundary
+
+This reference is a spatial-domain evidence provider, not a generic engineering decision-reliance receipt or authority engine. Compose its output with:
+- **#513 / #501 / #509:** proof-carrying, purpose/jurisdiction/scope- and time-qualified decision reliance. A separately qualified spatial decision report can be referenced through the existing `engineering_domain_validity` proof class, with exact subject, digest, evaluator build and claim limitations.
+- **#475 / #484:** lifecycle invalidation, sparse impact deltas and independent impact-frontier correctness. A changed upstream spatial receipt must trigger the appropriate revalidation obligation through the existing dependency graph.
+- **#347:** trust roots, signatures, transparency, revocation and canonicalization.
+- **#338:** pre-registered benchmark-run manifest and sealed comparison inputs.
+
+Do not create another `DecisionRelianceReceipt`, proof taxonomy, trust verifier, temporal event fold or dependency graph in this benchmark. A #1001 synthetic pass can establish finite action-equivalence semantics only; it does not establish source authenticity, current reliance, rights, professional approval or action authority. The composed reliance receipt remains non-authorizing (`action_authority = none`).
