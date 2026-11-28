@@ -42,8 +42,9 @@ fn evaluate(case: &Value) -> Result<Value, String> {
             values.push((*action, loss));
         }
         let best = values.iter().map(|(_, loss)| *loss).fold(f64::INFINITY, f64::min);
-        let preferred: Vec<&str> = values.iter().filter(|(_, loss)| (*loss - best).abs() <= 1e-12)
+        let mut preferred: Vec<&str> = values.iter().filter(|(_, loss)| (*loss - best).abs() <= 1e-12)
             .map(|(action, _)| *action).collect();
+        preferred.sort_unstable();
         let mut regrets = Vec::new();
         for (action, loss) in values {
             regrets.push((action, loss - best));
@@ -60,7 +61,7 @@ fn evaluate(case: &Value) -> Result<Value, String> {
         max_regret_by_action.push((*action, maximum));
     }
     let selected = max_regret_by_action.iter()
-        .min_by(|left, right| left.1.total_cmp(&right.1))
+        .min_by(|left, right| left.1.total_cmp(&right.1).then_with(|| left.0.cmp(right.0)))
         .ok_or("no candidate action")?;
     let max_regret = number(case, "maxRegret")?;
 
@@ -89,11 +90,14 @@ fn evaluate(case: &Value) -> Result<Value, String> {
         ("CONDITIONAL", "robust regret exceeds the declared envelope")
     };
 
-    let disagreement = optimal_actions.iter().any(|entry| {
-        let list = entry.get("preferredActions").and_then(Value::as_array).cloned().unwrap_or_default();
-        list.len() != 1 || list.first().and_then(Value::as_str) != optimal_actions.first()
-            .and_then(|first| first.get("preferredActions")).and_then(Value::as_array)
-            .and_then(|items| items.first()).and_then(Value::as_str)
+    let first_action_set = optimal_actions.first()
+        .and_then(|entry| entry.get("preferredActions"))
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let disagreement = optimal_actions.iter().skip(1).any(|entry| {
+        entry.get("preferredActions").and_then(Value::as_array)
+            .is_some_and(|actions| *actions != first_action_set)
     });
 
     Ok(json!({
@@ -212,6 +216,42 @@ mod tests {
         assert_eq!(first["disposition"], second["disposition"]);
         assert_eq!(first["minimaxRegret"], second["minimaxRegret"]);
         assert_eq!(first["minimaxRegretAction"], second["minimaxRegretAction"]);
+    }
+
+    #[test]
+    fn same_preferred_action_across_worlds_is_not_disagreement() {
+        let fixture = json!({
+            "caseId":"same-action",
+            "supportStatus":"complete",
+            "evidenceStatus":"qualified",
+            "rightsStatus":"authorized",
+            "safetyStatus":"pass",
+            "actions":["build","reroute"],
+            "maxRegret":2.0,
+            "worlds":[
+                {"worldId":"h1","losses":{"build":1.0,"reroute":8.0}},
+                {"worldId":"h2","losses":{"build":2.0,"reroute":7.0}}
+            ]
+        });
+        assert_eq!(evaluate(&fixture).expect("valid oracle")["actionDisagreementAcrossWorlds"], false);
+    }
+
+    #[test]
+    fn tied_minimax_actions_use_lexical_tie_break() {
+        let fixture = json!({
+            "caseId":"tie",
+            "supportStatus":"complete",
+            "evidenceStatus":"qualified",
+            "rightsStatus":"authorized",
+            "safetyStatus":"pass",
+            "actions":["zeta","alpha"],
+            "maxRegret":1.0,
+            "worlds":[
+                {"worldId":"h1","losses":{"zeta":0.0,"alpha":1.0}},
+                {"worldId":"h2","losses":{"zeta":1.0,"alpha":0.0}}
+            ]
+        });
+        assert_eq!(evaluate(&fixture).expect("valid oracle")["minimaxRegretAction"], "alpha");
     }
 
     #[test]
