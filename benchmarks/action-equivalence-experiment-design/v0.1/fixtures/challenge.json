@@ -43,6 +43,20 @@
   ],
   "observations": [
     {
+      "observationId": "archive-no-decision-signal",
+      "dependenceGroup": "archive-review",
+      "costs": {
+        "acquisition": 1.0, "access": 0.0, "processing": 0.0, "delay": 0.0,
+        "calibration": 0.0, "fieldSafety": 0.0, "humanReview": 0.0, "disruption": 0.0
+      },
+      "outcomes": {
+        "geology-clear-a": "same",
+        "geology-clear-b": "same",
+        "utility-crossing": "same",
+        "unknown-deep-support": "unknown"
+      }
+    },
+    {
       "observationId": "lithology-core",
       "dependenceGroup": "borehole-campaign-1",
       "costs": {
