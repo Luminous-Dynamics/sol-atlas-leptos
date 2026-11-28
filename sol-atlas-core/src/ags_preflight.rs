@@ -692,7 +692,7 @@ mod tests {
 
     #[test]
     fn missing_group_row_is_rejected() {
-        let bytes = b""HEADING",\"PROJ_ID\"\r\n\"UNIT\",\"\"\r\n\"TYPE\",\"X\"\r\n\"DATA\",\"P-1\"\r\n";
+        let bytes = b"\"HEADING\",\"PROJ_ID\"\r\n\"UNIT\",\"\"\r\n\"TYPE\",\"X\"\r\n\"DATA\",\"P-1\"\r\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::MissingGroupRow)
