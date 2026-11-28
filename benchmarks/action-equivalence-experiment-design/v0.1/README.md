@@ -53,7 +53,7 @@ The frozen fixture includes a 0.25 weighted-distance action switch for the utili
 
 Each candidate observation carries an `admissionDisposition` supplied by the upstream evidence/decision-assurance boundary (#983 / #998):
 - `PERMITTED`: eligible for discrimination-per-cost scoring.
-- `REJECT`: retained in the report as `REJECTED_BY_UPSTREAM_ADMISSION`, with no cost or discrimination score.
-- `ABSTAIN`: retained as `ABSTAINED_BY_UPSTREAM_ADMISSION`, with no score until admission is resolved.
+- `REJECT`: retained in the report as `REJECTED_BY_UPSTREAM_ADMISSION`, with no cost or discrimination score or measurement payload.
+- `ABSTAIN`: retained as `ABSTAINED_BY_UPSTREAM_ADMISSION`, with no score or measurement payload until admission is resolved.
 
-The reference does not re-evaluate rights, legal authority, safety or provenance. It refuses to optimize over a candidate that the upstream owner has rejected or not yet qualified. This ensures that a highly discriminative but impermissible survey cannot win the acquisition ranking. The frozen fixture contains both a denied high-signal candidate and an unresolved-permission candidate as negative controls.
+The reference does not re-evaluate rights, legal authority, safety or provenance. It refuses to optimize over a candidate that the upstream owner has rejected or not yet qualified. This ensures that a highly discriminative but impermissible survey cannot win the acquisition ranking. Non-permitted entries are forbidden from carrying cost or outcome fields, preventing restricted measurements from entering the optimizer input just to be ignored. The frozen fixture contains both a denied high-signal candidate and an unresolved-permission candidate as negative controls.
