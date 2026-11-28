@@ -1,0 +1,42 @@
+name: Earth Observability P-only measurement attribution pilot
+
+on:
+  push:
+    branches:
+      - research/earth-observability-oracle-attribution-v0
+    paths:
+      - "research/earth-observability/oracle-attribution/**"
+      - "sol-atlas-core/tests/earth_observability_p_measurement_attribution.rs"
+      - ".github/workflows/earth-observability-oracle-pilot.yml"
+  pull_request:
+    branches:
+      - research/earth-observability-benchmark-v0-1
+    paths:
+      - "research/earth-observability/oracle-attribution/**"
+      - "research/earth-observability/fixtures/earth-observability-profile-synthetic-v0.1.json"
+      - "sol-atlas-core/tests/earth_observability_p_measurement_attribution.rs"
+      - ".github/workflows/earth-observability-oracle-pilot.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: earth-observability-oracle-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-head-pilot-contract:
+    name: Exact-head P-only substitution and missingness contract
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout exact candidate head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install repository Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Check Sol Atlas core formatting
+        run: cargo fmt --manifest-path sol-atlas-core/Cargo.toml --all -- --check
+      - name: Run Sol Atlas core tests
+        run: cargo test --manifest-path sol-atlas-core/Cargo.toml
