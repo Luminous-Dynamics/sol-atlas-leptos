@@ -324,16 +324,6 @@ fn decision_boundary_margins(hypotheses: &[Value], contexts: &[Context]) -> Resu
                         "assumptionDelta": candidate.delta
                     }
                 }));
-            } else if unresolved_candidate {
-                reports.push(json!({
-                    "hypothesisId": hypothesis_id,
-                    "assumptionFamilyId": family_id,
-                    "status": "UNRESOLVED_CONTEXT_ACTIONS",
-                    "metric": "WEIGHTED_L1_FINITE_SCENARIO_MARGIN",
-                    "margin": null,
-                    "maximumEnumeratedPerturbationDistance": maximum_distance,
-                    "boundaryWitness": null
-                }));
             } else {
                 reports.push(json!({
                     "hypothesisId": hypothesis_id,
