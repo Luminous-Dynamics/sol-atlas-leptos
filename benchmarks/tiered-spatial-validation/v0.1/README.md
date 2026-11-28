@@ -40,3 +40,10 @@ A validation score must always be reported with its tier. A random-fold score ca
 ## Research reference
 
 Jiang, Wu & Liu (2026), [A tiered spatial validation workflow for geographic prediction models](https://doi.org/10.1016/j.mex.2026.104072), motivates the tiered regimes, matched-size control, graph-community splits, administrative holdouts and external regional stress test. The reported Baltimore experiment is a paper-specific result, not a Sol-Atlas benchmark score.
+
+
+## Execution ledger — 2026-11-28
+
+The previous dedicated run (GitHub Actions run 46159046909) validated the Draft 2020-12 schema and fixture, then failed at `cargo fmt -- --check`. Rust tests, strict Clippy and the executable validation oracle were skipped; they are not passes. The exact formatting-only differences in the Rust reference were corrected without changing validation semantics or gates. A fresh exact-head run is required before this reference can be considered CI-qualified.
+
+Claim ceiling remains split-integrity validation over the declared synthetic fixtures only.
