@@ -62,5 +62,7 @@ jobs:
           assert dispositions["unknown-critical-support"] == "ABSTAIN"
           assert dispositions["investigation-can-change-action"] == "INVESTIGATE"
           assert dispositions["authorized-robust-recommendation"] == "RECOMMEND"
+          same_action = next(item for item in report["results"] if item["caseId"] == "same-action-different-loss-scale")
+          assert same_action["actionDisagreementAcrossWorlds"] is False
           print("VALID: DAAB executable synthetic oracle")
           PY
