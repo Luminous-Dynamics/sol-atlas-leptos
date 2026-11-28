@@ -253,24 +253,54 @@ fn parse_quoted_row(line: &[u8]) -> Result<Vec<String>, AgsPreflightError> {
         return Err(AgsPreflightError::EmptyLine);
     }
 
-    // AGS4 descriptors are the one unquoted cell in each row:
-    // GROUP,"PROJ" / HEADING,"PROJ_ID" / UNIT,"" / TYPE,"X".
-    // All cells following the descriptor remain strictly quoted.
-    let descriptor_end = line
-        .iter()
-        .position(|byte| *byte == b',')
-        .ok_or(AgsPreflightError::HeaderWidthMismatch)?;
-    if descriptor_end == 0 {
+    // AGS4 Rule 5 requires the DATA DESCRIPTOR itself to be quoted, just like
+    // group names, headings, units, types and data variables:
+    // "GROUP","PROJ" / "HEADING","PROJ_ID" / "UNIT","" / "TYPE","X".
+    // Parse the descriptor as the first quoted CSV cell, then parse the
+    // remaining quoted cells using the same strict escaping rules.
+    if line[0] != b'"' {
+        return Err(AgsPreflightError::UnquotedField);
+    }
+
+    let mut index = 1usize;
+    let mut descriptor_bytes = Vec::new();
+    let mut descriptor_closed = false;
+    while index < line.len() {
+        match line[index] {
+            b'"' if index + 1 < line.len() && line[index + 1] == b'"' => {
+                descriptor_bytes.push(b'"');
+                index += 2;
+            }
+            b'"' => {
+                index += 1;
+                descriptor_closed = true;
+                break;
+            }
+            byte => {
+                descriptor_bytes.push(byte);
+                index += 1;
+            }
+        }
+    }
+
+    if !descriptor_closed {
+        return Err(AgsPreflightError::MalformedQuotedField);
+    }
+    if descriptor_bytes.is_empty() {
         return Err(AgsPreflightError::EmptyLine);
     }
-    let descriptor = String::from_utf8(line[..descriptor_end].to_vec())
+    let descriptor = String::from_utf8(descriptor_bytes)
         .map_err(|_| AgsPreflightError::NonAsciiByte)?;
-    if descriptor.trim().is_empty() {
-        return Err(AgsPreflightError::EmptyLine);
+
+    if index >= line.len() || line[index] != b',' {
+        return Err(AgsPreflightError::MalformedQuotedField);
+    }
+    index += 1;
+    if index >= line.len() {
+        return Err(AgsPreflightError::UnquotedField);
     }
 
     let mut fields = vec![descriptor];
-    let mut index = descriptor_end + 1;
 
     loop {
         if index >= line.len() || line[index] != b'"' {
@@ -320,8 +350,8 @@ fn parse_quoted_row(line: &[u8]) -> Result<Vec<String>, AgsPreflightError> {
 
 /// Parse AGS4's quoted group-row envelope.
 ///
-/// The parser enforces ASCII, CRLF-delimited rows, quoted cells, GROUP/HEADING/
-/// UNIT/TYPE order and field-width consistency. It does not validate the AGS
+/// The parser enforces ASCII, CRLF-delimited rows, quoted descriptors and
+/// quoted fields, GROUP/HEADING/UNIT/TYPE order and field-width consistency. It does not validate the AGS
 /// standard dictionary, units, geotechnical data, parent references, BGS
 /// submission rules, coordinate frames, or the correctness of any measurement.
 pub fn parse_ags4_preflight(bytes: &[u8]) -> Result<AgsDocument, AgsPreflightError> {
@@ -559,7 +589,7 @@ mod tests {
 
     #[test]
     fn parser_preserves_escaped_quotes_and_commas_inside_values() {
-        let bytes = b"GROUP,\"PROJ\"\r\nHEADING,\"PROJ_ID\",\"PROJ_NAME\"\r\nUNIT,\"\",\"\"\r\nTYPE,\"X\",\"X\"\r\nDATA,\"P-1\",\"Borehole, \"\"North\"\"\"\r\n";
+        let bytes = b""GROUP",\"PROJ\"\r\nHEADING,\"PROJ_ID\",\"PROJ_NAME\"\r\nUNIT,\"\",\"\"\r\nTYPE,\"X\",\"X\"\r\nDATA,\"P-1\",\"Borehole, \"\"North\"\"\"\r\n";
         let doc = parse_ags4_preflight(bytes).expect("quoted AGS value parses");
         assert_eq!(
             doc.group("PROJ").unwrap().values("PROJ_NAME").unwrap(),
@@ -568,8 +598,24 @@ mod tests {
     }
 
     #[test]
+    fn data_descriptors_must_be_quoted_per_ags4_rule_five() {
+        assert_eq!(
+            parse_quoted_row(b"GROUP,\"PROJ\""),
+            Err(AgsPreflightError::UnquotedField)
+        );
+        assert_eq!(
+            parse_quoted_row(b"\"GROUP\""),
+            Err(AgsPreflightError::MalformedQuotedField)
+        );
+        assert_eq!(
+            parse_quoted_row(b"\"\",\"PROJ\""),
+            Err(AgsPreflightError::EmptyLine)
+        );
+    }
+
+    #[test]
     fn line_endings_must_be_crlf() {
-        let bytes = b"GROUP,\"PROJ\"\nHEADING,\"PROJ_ID\"\nUNIT,\"\"\nTYPE,\"X\"\nDATA,\"P-1\"\n";
+        let bytes = b""GROUP",\"PROJ\"\nHEADING,\"PROJ_ID\"\nUNIT,\"\"\nTYPE,\"X\"\nDATA,\"P-1\"\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::InvalidLineEnding)
@@ -578,7 +624,7 @@ mod tests {
 
     #[test]
     fn non_ascii_bytes_are_rejected() {
-        let bytes = b"GROUP,\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"P-\xC3\x89\"\r\n";
+        let bytes = b""GROUP",\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"P-\xC3\x89\"\r\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::NonAsciiByte)
@@ -588,7 +634,7 @@ mod tests {
     #[test]
     fn header_order_is_enforced() {
         let bytes =
-            b"GROUP,\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nTYPE,\"X\"\r\nUNIT,\"\"\r\nDATA,\"P-1\"\r\n";
+            b""GROUP",\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nTYPE,\"X\"\r\nUNIT,\"\"\r\nDATA,\"P-1\"\r\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::HeaderOrder)
@@ -597,7 +643,7 @@ mod tests {
 
     #[test]
     fn data_rows_must_match_heading_width() {
-        let bytes = b"GROUP,\"PROJ\"\r\nHEADING,\"PROJ_ID\",\"PROJ_NAME\"\r\nUNIT,\"\",\"\"\r\nTYPE,\"X\",\"X\"\r\nDATA,\"P-1\"\r\n";
+        let bytes = b""GROUP",\"PROJ\"\r\nHEADING,\"PROJ_ID\",\"PROJ_NAME\"\r\nUNIT,\"\",\"\"\r\nTYPE,\"X\",\"X\"\r\nDATA,\"P-1\"\r\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::DataWidthMismatch)
@@ -606,7 +652,7 @@ mod tests {
 
     #[test]
     fn duplicate_headings_are_rejected() {
-        let bytes = b"GROUP,\"PROJ\"\r\nHEADING,\"PROJ_ID\",\"PROJ_ID\"\r\nUNIT,\"\",\"\"\r\nTYPE,\"X\",\"X\"\r\nDATA,\"P-1\",\"P-1\"\r\n";
+        let bytes = b""GROUP",\"PROJ\"\r\nHEADING,\"PROJ_ID\",\"PROJ_ID\"\r\nUNIT,\"\",\"\"\r\nTYPE,\"X\",\"X\"\r\nDATA,\"P-1\",\"P-1\"\r\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::DuplicateHeading)
@@ -615,7 +661,7 @@ mod tests {
 
     #[test]
     fn empty_groups_are_rejected() {
-        let bytes = b"GROUP,\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nGROUP,\"LOCA\"\r\nHEADING,\"LOCA_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"BH-1\"\r\n";
+        let bytes = b""GROUP",\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nGROUP,\"LOCA\"\r\nHEADING,\"LOCA_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"BH-1\"\r\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::GroupHasNoDataRows)
@@ -625,7 +671,7 @@ mod tests {
     #[test]
     fn missing_bgs_required_groups_are_reported_separately() {
         let bytes =
-            b"GROUP,\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"P-1\"\r\n";
+            b""GROUP",\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"P-1\"\r\n";
         let doc = parse_ags4_preflight(bytes).expect("structural preflight passes");
         let issues = doc.bgs_required_group_issues();
         assert!(issues.contains(&BgsAgsSubmissionIssue::MissingRequiredGroup("ABBR")));
@@ -637,7 +683,7 @@ mod tests {
     #[test]
     fn malformed_quotes_are_rejected() {
         let bytes =
-            b"GROUP,\"PROJ\"\r\nHEADING,\"PROJ_ID\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"P-1\"\r\n";
+            b""GROUP",\"PROJ\"\r\nHEADING,\"PROJ_ID\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"P-1\"\r\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::MalformedQuotedField)
@@ -646,7 +692,7 @@ mod tests {
 
     #[test]
     fn missing_group_row_is_rejected() {
-        let bytes = b"HEADING,\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"P-1\"\r\n";
+        let bytes = b""HEADING",\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nDATA,\"P-1\"\r\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::MissingGroupRow)
@@ -655,7 +701,7 @@ mod tests {
 
     #[test]
     fn unsupported_descriptors_are_rejected() {
-        let bytes = b"GROUP,\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nNOTE,\"not a valid AGS descriptor\"\r\n";
+        let bytes = b""GROUP",\"PROJ\"\r\nHEADING,\"PROJ_ID\"\r\nUNIT,\"\"\r\nTYPE,\"X\"\r\nNOTE,\"not a valid AGS descriptor\"\r\n";
         assert!(matches!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::UnsupportedDescriptor(_))
