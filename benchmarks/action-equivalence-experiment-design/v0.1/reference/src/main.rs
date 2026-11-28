@@ -14,7 +14,7 @@ struct Context {
     weights: BTreeMap<String, f64>,
 }
 
-fn nonempty(value: &Value, key: &str) -> Result<&str, String> {
+fn nonempty<'a>(value: &'a Value, key: &str) -> Result<&'a str, String> {
     value
         .get(key)
         .and_then(Value::as_str)
