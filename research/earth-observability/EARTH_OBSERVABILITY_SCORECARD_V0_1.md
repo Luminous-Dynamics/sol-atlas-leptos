@@ -240,3 +240,59 @@ A research hypothesis of 20% improvement in expected decision loss or survey cos
 - USGS lidar quality levels: https://www.usgs.gov/3d-elevation-program/topographic-data-quality-levels-qls
 - Bentley OpenGround: https://www.bentley.com/products/openground/
 - Seequent Leapfrog Works: https://www.seequent.com/products-solutions/leapfrog-works/
+
+
+## 8C. Geospatial AI industry benchmark crosswalk (checked 2026-11-28)
+
+### Axis Spatial Spatial Intelligence Index v2 / Spatial Agent Index v2
+
+The 25 November 2026 Axis Spatial release is a current commercial geospatial-work comparator, but **not** a universal embodied-spatial or subterranean-sensor leaderboard.
+
+Source pages:
+- Index and model results: https://www.axisspatial.com/arena
+- Shared methodology: https://www.axisspatial.com/arena/methodology
+- Task catalogue: https://www.axisspatial.com/arena/tasks
+- Evaluations: https://www.axisspatial.com/arena/evaluations
+
+Published scope and results:
+- 40 models from 13 labs in the Spatial Intelligence Index and 48 models from 14 labs / seven harnesses in the Spatial Agent Index.
+- Spatial Intelligence Index v2 is a weighted mixture of no-tool geospatial knowledge, coordinate/distance/bearing/place grounding, guided workflows and satellite/aerial vision; its current text-only weights are agent tasks 4/6, guided workflows 1/6 and knowledge 1/6. The text+vision view uses agent tasks 4/8, guided workflows 2/8, knowledge 1/8 and vision 1/8.
+- The 25 November model ranking gives Claude Opus 5.5 (xhigh) 88.7 and GPT-6.1 Sol (medium) 86.4 on the Spatial Intelligence Index. Axis estimates that differences under roughly 3 points are within task-sample noise; its bootstrap describes task selection uncertainty, not full repeated-run/model-serving variability.
+- The Spatial Agent Index combines Earth-Bench V2 (117 tasks), GeoBenchX (150), and GS-QA2 (221), each scored pass@1 under a common harness. The text-only agent view has 488 scored tasks; Text+Vision has 569. The top published agent configuration is Claude Opus 5.5 / Claude Code at 86, with GPT-6.1 Sol / Codex configurations at 82.
+- The index page reports up to 95/100 on geospatial knowledge, but only 33/100 for its strongest model on seeing change in aerial imagery. This is a different component and task family, not a calibrated change-detection accuracy or a result directly comparable with a closed-loop sensor benchmark.
+- The source methodology uses one scored attempt per task, with failed attempts included in cost/time; code checks source-data outputs and an AI judge reviews maps/traces. It notes that 124 tasks were excluded after execution when confirmed broken, and that many public tasks may have appeared in model training. It reports one-family task-choice noise of about ±2.2 points at 95% for the top model and about 3.3 points for model-to-model differences; this does not include full rerun variance.
+
+Do not compare the composite Axis index numerically with ROAM, ActSpace, OVO-S, SpaceCast, SLAM ATE/RPE, POD curves or the Sol-Atlas subsurface scorecard. Different outputs, task semantics, modalities, denominators and action regimes make those scores non-interchangeable.
+
+### Axis-reported coverage gaps that map to this programme
+
+Axis's own methodology states that it currently has no index task for SAR and does not cover point clouds, STAC catalogue search, desktop GIS interaction, finding places from raw names/coordinates, or long workflows that begin with messy inputs such as missing projections or scanned maps requiring georeferencing. It also notes that change-detection coverage is a small task stratum (25 tasks in its task-length/work-kind breakdown). These are concrete opportunities for Sol-Atlas to add value rather than copy the existing benchmark:
+1. **Multi-sensor change evidence:** optical + SAR + thermal, with cross-modal co-registration and sensor-specific observability envelopes; keep sensor/platform/processing changes distinct from physical change.
+2. **STAC-to-decision workflow:** catalogue discovery, item/asset selection, licensing, QA/cloud filtering, CRS/projection validation, temporal pairing, processing receipts and a final geospatial claim.
+3. **Point-cloud / survey interoperability:** LiDAR/point-cloud alignment, control-point qualification, datum/epoch transforms, MUDDI utility layers and repeat-survey change.
+4. **Messy-source recovery:** missing or conflicting CRS, incomplete metadata, unknown axis order, scanned plans, invalid geometry and partial coverage; the correct output may be a bounded repair or explicit NOT_EVALUATED, never silent defaulting.
+5. **Change as an interval-censored and decision-valued event:** irregular acquisition cadence, no-data windows, event-time bounds, class-specific minimum detectable change and a next-observation policy measured by expected regret reduction.
+6. **Independent field corroboration:** link retrospective EO signals to independently surveyed/field-assessed outcomes when admissible, without treating catalogue labels or synthetic masks as physical truth.
+
+These are integration opportunities for #795/#797/#804/#822/#830 and the existing #771 observability/EVSI stack. They are not a reason to create another asset catalogue, STAC service, sensor registry, rights authority or general EVSI planner.
+
+### Admission and licence caveats
+
+Axis states that it publishes scores only for several source benchmarks rather than redistributing their media/questions. Its methodology identifies, among other sources:
+- Earth-Bench V2 annotations under CC BY-NC 4.0; the benchmark is explicitly non-commercial for these annotations.
+- GS-QA2 questions/answers under ODbL 1.0, with OpenStreetMap-derived map data under ODbL and ASTER GDEM v3 as a separate METI/NASA source.
+- GeoBenchX as MIT code/data wrapper but with collected public datasets each retaining its own recorded source terms.
+- ThinkGeo and OpenEarthAgent with source-image provenance caveats; their score-only publication does not grant rights to underlying imagery.
+
+A source benchmark's code or wrapper licence does not automatically grant rights to each underlying imagery/data asset. Before any Sol-Atlas benchmark download, pin the exact revision and file inventory, inspect per-source terms, record permitted purpose (including commercial restrictions), and retain custodian approval where required. Treat Axis's published numbers as external reference values, not as permission to ingest its task media.
+
+### Proposed matched benchmark targets (prospective, not achieved)
+
+For a source-rights-admitted, exact-reproduction subset:
+- First reproduce each relevant Axis source track independently within its own scorer and task manifest; report task-level pass@1, repeated-run variance where possible, failure-inclusive attempts, cost, tokens and latency.
+- Use a confirmatory improvement target of at least +5 absolute points on the same fixed holdout for the specific task family being improved, with a clustered confidence interval and no hidden task removal. Do not claim improvement from a <3-point composite-index movement when Axis itself reports that this range is within task-sample noise.
+- Separately target 0 silent acceptance for invalid CRS/axis order, stale registration, rights mismatch, missing asset, no-data, out-of-domain or unqualified non-detection controls.
+- Report SAR, point cloud, STAC and messy-input tracks as new benchmark families, not retroactively mixed into the Axis index. Use matched conventional GIS/remote-sensing baselines and an independently checkable code/data receipt.
+- For EO change claims, require correct event interval bounds and no-change-within-envelope only where sensor-specific detection qualification, temporal coverage and minimum detectable change support it. Unknown or unobserved remains distinct from no change.
+
+The Axis crosswalk is a literature/leaderboard comparison only. No Axis tasks, benchmark media or external Earth-Bench/GeoBenchX/GS-QA2 payloads were downloaded by this update; no Axis model run or Sol-Atlas score is claimed.
