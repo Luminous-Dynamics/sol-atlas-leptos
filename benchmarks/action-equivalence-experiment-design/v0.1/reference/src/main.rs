@@ -583,8 +583,7 @@ mod tests {
             "observations": [
                 {"observationId":"physical-only","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"a","h2":"b","h3":"c","h4":"d"}},
                 {"observationId":"decision-relevant","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":1,"processing":1,"delay":1,"calibration":1,"fieldSafety":1,"humanReview":1,"disruption":1},"outcomes":{"h1":"a","h2":"a","h3":"b","h4":"c"}},
-                {"observationId":"no-decision-signal","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"same","h2":"same","h3":"same","h4":"unknown"}}
-            ]
+                {"observationId":"no-decision-signal","admissionDisposition":"PERMITTED","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"same","h2":"same","h3":"same","h4":"unknown"}},
                 {"observationId":"denied-high-signal","admissionDisposition":"REJECT","costs":{"acquisition":0,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"x","h2":"y","h3":"z","h4":"w"}},
                 {"observationId":"unresolved-permission","admissionDisposition":"ABSTAIN","costs":{"acquisition":1,"access":0,"processing":0,"delay":0,"calibration":0,"fieldSafety":0,"humanReview":0,"disruption":0},"outcomes":{"h1":"x","h2":"y","h3":"z","h4":"w"}}
             ]
