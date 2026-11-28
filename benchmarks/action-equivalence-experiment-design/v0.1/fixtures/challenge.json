@@ -2,15 +2,70 @@
   "benchmarkId": "sol-atlas-action-equivalence-experiment-design",
   "schemaVersion": "0.1",
   "fixtureStatus": "synthetic",
-  "contexts": ["civilian-route", "safety-envelope"],
+  "contexts": [
+    {
+      "contextId": "civil-nominal",
+      "assumptionFamilyId": "civil",
+      "nominal": true,
+      "assumptions": {
+        "utility_offset_m": 0
+      },
+      "perturbationWeights": {
+        "utility_offset_m": 1
+      }
+    },
+    {
+      "contextId": "civil-shift",
+      "assumptionFamilyId": "civil",
+      "nominal": false,
+      "assumptions": {
+        "utility_offset_m": 0.25
+      },
+      "perturbationWeights": {
+        "utility_offset_m": 1
+      }
+    },
+    {
+      "contextId": "safety-nominal",
+      "assumptionFamilyId": "safety",
+      "nominal": true,
+      "assumptions": {
+        "risk_multiplier": 1
+      },
+      "perturbationWeights": {
+        "risk_multiplier": 1
+      }
+    },
+    {
+      "contextId": "safety-shift",
+      "assumptionFamilyId": "safety",
+      "nominal": false,
+      "assumptions": {
+        "risk_multiplier": 1.5
+      },
+      "perturbationWeights": {
+        "risk_multiplier": 1
+      }
+    }
+  ],
   "hypotheses": [
     {
       "hypothesisId": "geology-clear-a",
       "physicalDescription": "Competent rock with no mapped utility",
       "supportStatus": "qualified",
       "actionsByContext": {
-        "civilian-route": ["build-corridor-a"],
-        "safety-envelope": ["build-corridor-a"]
+        "civil-nominal": [
+          "build-corridor-a"
+        ],
+        "civil-shift": [
+          "build-corridor-a"
+        ],
+        "safety-nominal": [
+          "build-corridor-a"
+        ],
+        "safety-shift": [
+          "build-corridor-a"
+        ]
       }
     },
     {
@@ -18,8 +73,18 @@
       "physicalDescription": "Different lithological boundary; same feasible corridor",
       "supportStatus": "qualified",
       "actionsByContext": {
-        "civilian-route": ["build-corridor-a"],
-        "safety-envelope": ["build-corridor-a"]
+        "civil-nominal": [
+          "build-corridor-a"
+        ],
+        "civil-shift": [
+          "build-corridor-a"
+        ],
+        "safety-nominal": [
+          "build-corridor-a"
+        ],
+        "safety-shift": [
+          "build-corridor-a"
+        ]
       }
     },
     {
@@ -27,8 +92,18 @@
       "physicalDescription": "Undocumented utility crosses a narrow high-consequence segment",
       "supportStatus": "qualified",
       "actionsByContext": {
-        "civilian-route": ["reroute-corridor-b"],
-        "safety-envelope": ["reroute-corridor-b"]
+        "civil-nominal": [
+          "reroute-corridor-b"
+        ],
+        "civil-shift": [
+          "build-corridor-a"
+        ],
+        "safety-nominal": [
+          "reroute-corridor-b"
+        ],
+        "safety-shift": [
+          "reroute-corridor-b"
+        ]
       }
     },
     {
@@ -36,8 +111,18 @@
       "physicalDescription": "Deep support unresolved",
       "supportStatus": "unknown",
       "actionsByContext": {
-        "civilian-route": ["build-corridor-a"],
-        "safety-envelope": ["build-corridor-a"]
+        "civil-nominal": [
+          "build-corridor-a"
+        ],
+        "civil-shift": [
+          "build-corridor-a"
+        ],
+        "safety-nominal": [
+          "build-corridor-a"
+        ],
+        "safety-shift": [
+          "build-corridor-a"
+        ]
       }
     }
   ],
@@ -46,8 +131,14 @@
       "observationId": "archive-no-decision-signal",
       "dependenceGroup": "archive-review",
       "costs": {
-        "acquisition": 1.0, "access": 0.0, "processing": 0.0, "delay": 0.0,
-        "calibration": 0.0, "fieldSafety": 0.0, "humanReview": 0.0, "disruption": 0.0
+        "acquisition": 1,
+        "access": 0,
+        "processing": 0,
+        "delay": 0,
+        "calibration": 0,
+        "fieldSafety": 0,
+        "humanReview": 0,
+        "disruption": 0
       },
       "outcomes": {
         "geology-clear-a": "same",
@@ -60,8 +151,14 @@
       "observationId": "lithology-core",
       "dependenceGroup": "borehole-campaign-1",
       "costs": {
-        "acquisition": 8.0, "access": 2.0, "processing": 3.0, "delay": 1.0,
-        "calibration": 1.0, "fieldSafety": 2.0, "humanReview": 1.0, "disruption": 1.0
+        "acquisition": 8,
+        "access": 2,
+        "processing": 3,
+        "delay": 1,
+        "calibration": 1,
+        "fieldSafety": 2,
+        "humanReview": 1,
+        "disruption": 1
       },
       "outcomes": {
         "geology-clear-a": "lithology-x",
@@ -74,8 +171,14 @@
       "observationId": "utility-radar",
       "dependenceGroup": "utility-survey-campaign",
       "costs": {
-        "acquisition": 2.0, "access": 1.0, "processing": 1.0, "delay": 0.5,
-        "calibration": 0.5, "fieldSafety": 1.0, "humanReview": 0.5, "disruption": 0.5
+        "acquisition": 2,
+        "access": 1,
+        "processing": 1,
+        "delay": 0.5,
+        "calibration": 0.5,
+        "fieldSafety": 1,
+        "humanReview": 0.5,
+        "disruption": 0.5
       },
       "outcomes": {
         "geology-clear-a": "no-crossing",
@@ -88,8 +191,14 @@
       "observationId": "repeat-radar",
       "dependenceGroup": "utility-survey-campaign",
       "costs": {
-        "acquisition": 1.0, "access": 0.5, "processing": 0.5, "delay": 0.25,
-        "calibration": 0.25, "fieldSafety": 0.5, "humanReview": 0.25, "disruption": 0.25
+        "acquisition": 1,
+        "access": 0.5,
+        "processing": 0.5,
+        "delay": 0.25,
+        "calibration": 0.25,
+        "fieldSafety": 0.5,
+        "humanReview": 0.25,
+        "disruption": 0.25
       },
       "outcomes": {
         "geology-clear-a": "no-crossing",
