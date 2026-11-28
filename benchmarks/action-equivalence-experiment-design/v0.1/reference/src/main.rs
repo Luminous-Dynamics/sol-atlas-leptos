@@ -677,6 +677,19 @@ mod tests {
     }
 
     #[test]
+    fn upstream_admission_precedes_discrimination_and_cost_ranking() {
+        let report = evaluate(&fixture()).unwrap();
+        let observations = report["observations"].as_array().unwrap();
+        let denied = observations.iter().find(|row| row["observationId"] == "denied-high-signal").unwrap();
+        let unresolved = observations.iter().find(|row| row["observationId"] == "unresolved-permission").unwrap();
+        assert_eq!(denied["observationStatus"], "REJECTED_BY_UPSTREAM_ADMISSION");
+        assert_eq!(unresolved["observationStatus"], "ABSTAINED_BY_UPSTREAM_ADMISSION");
+        assert!(denied["discriminationPerCost"].is_null());
+        assert!(unresolved["discriminationPerCost"].is_null());
+        assert_eq!(observations[0]["observationStatus"], "ELIGIBLE");
+    }
+
+    #[test]
     fn input_and_context_order_do_not_change_the_report() {
         let mut forward = fixture();
         let mut reversed = fixture();
