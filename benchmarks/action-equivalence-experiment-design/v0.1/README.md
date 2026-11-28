@@ -1,6 +1,7 @@
 # Action Equivalence and Experiment Design v0.1
 
 **Status:** finite synthetic Rust reference; CI qualification pending.  
+**Input contract:** Draft 2020-12 schema at `schemas/challenge.schema.json`.  
 **Research specification:** PR #1000; research programme: issue #999.
 
 ## Purpose
@@ -43,6 +44,6 @@ The reported finite sensitivity margin is:
 
 over enumerated contexts whose action set differs from the nominal action set. The output includes the nearest boundary witness, changed action set and coordinate-wise assumption delta. A `NO_SWITCH_IN_ENUMERATED_ENVELOPE` result reports the maximum tested perturbation distance but leaves the margin null; it is not a global robustness certificate. Missing action support yields `UNRESOLVED_CONTEXT_ACTIONS`; unqualified hypothesis support yields `UNRESOLVED_SUPPORT`.
 
-The metric is a finite weighted-L1 sensitivity measure, not a probability, confidence level, continuous-space minimum, or claim that the registered assumptions exhaust all plausible conditions. Weight units and scaling are part of the benchmark input and must be justified by domain owners before any real-world interpretation.
+The metric is a finite weighted-L1 sensitivity measure, not a probability, confidence level, continuous-space minimum, or claim that the registered assumptions exhaust all plausible conditions. Weight units and scaling are part of the benchmark input and must be justified by domain owners before any real-world interpretation. If any candidate context in a family has missing action support, the nearest-margin claim is unresolved; a known farther switch may be reported only as an upper bound, never as the exact margin.
 
-The frozen fixture includes a 0.25 weighted-distance action switch for the utility-crossing hypothesis, no switch for the clear-corridor hypotheses within the declared envelope, and an unresolved deep-support hypothesis. Input/context permutation must leave the full report identical.
+The frozen fixture includes a 0.25 weighted-distance action switch for the utility-crossing hypothesis, a 0.50 farther known switch, no switch for the clear-corridor hypotheses within the declared envelope, and an unresolved deep-support hypothesis. Negative controls verify that a missing nearer candidate blocks an exact margin and that unregistered context keys are rejected. Input/context permutation must leave the full report identical.
