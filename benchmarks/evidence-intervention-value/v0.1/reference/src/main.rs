@@ -487,7 +487,7 @@ mod tests {
     fn frozen_fixture_has_six_cases_and_finite_reference_ceiling() {
         let parsed = fixture();
         let report = run_fixture_value(&parsed).expect("frozen fixture evaluates");
-        assert_eq!(report["caseCount"], 6);
+        assert_eq!(report["caseCount"], 8);
         assert_eq!(report["fixtureStatus"], "synthetic");
         assert_eq!(
             report["claimCeiling"],
@@ -560,6 +560,22 @@ mod tests {
         assert_eq!(item["evaluationStatus"], "REJECTED_BY_UPSTREAM");
         assert!(item["repairCostVector"].is_null());
         assert!(item["contexts"].as_array().expect("contexts").is_empty());
+    }
+
+    #[test]
+    fn upstream_abstention_never_enters_repair_scoring() {
+        let report = run_fixture_value(&fixture()).expect("valid fixture");
+        let item = result(&report, "upstream-abstention-blocks-repair-credit");
+        assert_eq!(item["evaluationStatus"], "ABSTAINED_BY_UPSTREAM");
+        assert!(item["contexts"].as_array().expect("contexts").is_empty());
+    }
+
+    #[test]
+    fn permitted_but_unavailable_repair_is_not_scored() {
+        let report = run_fixture_value(&fixture()).expect("valid fixture");
+        let item = result(&report, "permitted-but-unavailable-repair-is-not-scored");
+        assert_eq!(item["evaluationStatus"], "OPERATION_UNAVAILABLE");
+        assert!(item["repairCostVector"].is_null());
     }
 
     #[test]
