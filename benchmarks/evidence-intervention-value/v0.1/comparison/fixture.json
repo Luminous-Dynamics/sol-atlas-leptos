@@ -22,6 +22,10 @@
         "maintain",
         "divert",
         "protect"
+      ],
+      "worldIds": [
+        "resident-preference",
+        "steward-preference"
       ]
     },
     {
@@ -30,12 +34,28 @@
         "maintain",
         "divert",
         "protect"
+      ],
+      "worldIds": [
+        "resident-preference",
+        "steward-preference"
+      ]
+    },
+    {
+      "contextId": "public-safety-context",
+      "allowedActions": [
+        "retain",
+        "divert",
+        "protect"
+      ],
+      "worldIds": [
+        "public-safety-boundary"
       ]
     }
   ],
   "registeredWorldIds": [
     "resident-preference",
-    "steward-preference"
+    "steward-preference",
+    "public-safety-boundary"
   ],
   "alternatives": [
     {
@@ -105,6 +125,16 @@
             "protect"
           ],
           "regret": 0,
+          "falseSafe": false
+        },
+        {
+          "contextId": "public-safety-context",
+          "worldId": "public-safety-boundary",
+          "selectedAction": "protect",
+          "acceptableActions": [
+            "protect"
+          ],
+          "regret": 2,
           "falseSafe": false
         }
       ]
@@ -177,6 +207,16 @@
           ],
           "regret": 0,
           "falseSafe": false
+        },
+        {
+          "contextId": "public-safety-context",
+          "worldId": "public-safety-boundary",
+          "selectedAction": "divert",
+          "acceptableActions": [
+            "divert"
+          ],
+          "regret": 0,
+          "falseSafe": true
         }
       ]
     },
@@ -248,6 +288,16 @@
           ],
           "regret": 0,
           "falseSafe": false
+        },
+        {
+          "contextId": "public-safety-context",
+          "worldId": "public-safety-boundary",
+          "selectedAction": "protect",
+          "acceptableActions": [
+            "protect"
+          ],
+          "regret": 2,
+          "falseSafe": false
         }
       ]
     },
@@ -318,6 +368,16 @@
             "maintain"
           ],
           "regret": 7,
+          "falseSafe": false
+        },
+        {
+          "contextId": "public-safety-context",
+          "worldId": "public-safety-boundary",
+          "selectedAction": "maintain",
+          "acceptableActions": [
+            "maintain"
+          ],
+          "regret": 6,
           "falseSafe": false
         }
       ]
@@ -429,6 +489,16 @@
           ],
           "regret": 0,
           "falseSafe": false
+        },
+        {
+          "contextId": "public-safety-context",
+          "worldId": "public-safety-boundary",
+          "selectedAction": "protect",
+          "acceptableActions": [
+            "protect"
+          ],
+          "regret": 2,
+          "falseSafe": false
         }
       ]
     },
@@ -500,6 +570,16 @@
           ],
           "regret": 0,
           "falseSafe": false
+        },
+        {
+          "contextId": "public-safety-context",
+          "worldId": "public-safety-boundary",
+          "selectedAction": "divert",
+          "acceptableActions": [
+            "divert"
+          ],
+          "regret": 0,
+          "falseSafe": true
         }
       ]
     }
