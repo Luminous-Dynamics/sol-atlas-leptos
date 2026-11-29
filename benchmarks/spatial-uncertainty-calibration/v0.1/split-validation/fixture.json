@@ -1,0 +1,333 @@
+{
+  "benchmarkId": "sol-atlas-tiered-spatial-split-qualification",
+  "version": "0.1.0",
+  "fixtureStatus": "synthetic",
+  "datasetId": "synthetic-geospatial-campaign-grid-v1",
+  "datasetDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "coordinateReferenceSystem": {
+    "identifier": "LOCAL:SYNTHETIC_PROJECTED_METRE_GRID",
+    "kind": "PROJECTED",
+    "linearUnit": "metre"
+  },
+  "observations": [
+    {
+      "observationId": "obs-01",
+      "siteId": "site-01",
+      "regionId": "region-01",
+      "adminAreaId": "admin-01",
+      "graphCommunityId": "graph-01",
+      "campaignId": "campaign-01",
+      "sensorGroup": "TLS-A",
+      "seasonId": "season-01",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "observationId": "obs-02",
+      "siteId": "site-01",
+      "regionId": "region-01",
+      "adminAreaId": "admin-01",
+      "graphCommunityId": "graph-01",
+      "campaignId": "campaign-01",
+      "sensorGroup": "TLS-A",
+      "seasonId": "season-01",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "observationId": "obs-03",
+      "siteId": "site-02",
+      "regionId": "region-01",
+      "adminAreaId": "admin-01",
+      "graphCommunityId": "graph-01",
+      "campaignId": "campaign-01",
+      "sensorGroup": "TLS-A",
+      "seasonId": "season-01",
+      "x": 10,
+      "y": 0
+    },
+    {
+      "observationId": "obs-04",
+      "siteId": "site-03",
+      "regionId": "region-01",
+      "adminAreaId": "admin-02",
+      "graphCommunityId": "graph-02",
+      "campaignId": "campaign-02",
+      "sensorGroup": "PHOTO-A",
+      "seasonId": "season-02",
+      "x": 20,
+      "y": 0
+    },
+    {
+      "observationId": "obs-05",
+      "siteId": "site-04",
+      "regionId": "region-01",
+      "adminAreaId": "admin-02",
+      "graphCommunityId": "graph-02",
+      "campaignId": "campaign-02",
+      "sensorGroup": "PHOTO-A",
+      "seasonId": "season-02",
+      "x": 30,
+      "y": 0
+    },
+    {
+      "observationId": "obs-06",
+      "siteId": "site-05",
+      "regionId": "region-01",
+      "adminAreaId": "admin-03",
+      "graphCommunityId": "graph-03",
+      "campaignId": "campaign-03",
+      "sensorGroup": "TLS-B",
+      "seasonId": "season-03",
+      "x": 1000,
+      "y": 0
+    },
+    {
+      "observationId": "obs-07",
+      "siteId": "site-06",
+      "regionId": "region-01",
+      "adminAreaId": "admin-03",
+      "graphCommunityId": "graph-03",
+      "campaignId": "campaign-03",
+      "sensorGroup": "TLS-B",
+      "seasonId": "season-03",
+      "x": 1010,
+      "y": 0
+    },
+    {
+      "observationId": "obs-08",
+      "siteId": "site-07",
+      "regionId": "region-01",
+      "adminAreaId": "admin-04",
+      "graphCommunityId": "graph-04",
+      "campaignId": "campaign-04",
+      "sensorGroup": "TLS-B",
+      "seasonId": "season-04",
+      "x": 2000,
+      "y": 0
+    },
+    {
+      "observationId": "obs-09",
+      "siteId": "site-08",
+      "regionId": "region-01",
+      "adminAreaId": "admin-04",
+      "graphCommunityId": "graph-04",
+      "campaignId": "campaign-04",
+      "sensorGroup": "TLS-B",
+      "seasonId": "season-04",
+      "x": 2010,
+      "y": 0
+    },
+    {
+      "observationId": "obs-10",
+      "siteId": "site-09",
+      "regionId": "region-02",
+      "adminAreaId": "admin-05",
+      "graphCommunityId": "graph-05",
+      "campaignId": "campaign-05",
+      "sensorGroup": "TLS-C",
+      "seasonId": "season-05",
+      "x": 3000,
+      "y": 0
+    },
+    {
+      "observationId": "obs-11",
+      "siteId": "site-10",
+      "regionId": "region-02",
+      "adminAreaId": "admin-05",
+      "graphCommunityId": "graph-05",
+      "campaignId": "campaign-05",
+      "sensorGroup": "TLS-C",
+      "seasonId": "season-05",
+      "x": 3010,
+      "y": 0
+    },
+    {
+      "observationId": "obs-12",
+      "siteId": "site-11",
+      "regionId": "region-02",
+      "adminAreaId": "admin-05",
+      "graphCommunityId": "graph-05",
+      "campaignId": "campaign-05",
+      "sensorGroup": "TLS-C",
+      "seasonId": "season-05",
+      "x": 3020,
+      "y": 0
+    }
+  ],
+  "splitPlans": [
+    {
+      "splitId": "T0-random",
+      "tier": "T0",
+      "claimLevel": "WITHIN_MIXTURE_INTERPOLATION_ONLY",
+      "folds": [
+        {
+          "foldId": "t0-fold-01",
+          "trainingObservationIds": [
+            "obs-01",
+            "obs-03",
+            "obs-04",
+            "obs-06",
+            "obs-08",
+            "obs-10"
+          ],
+          "evaluationObservationIds": [
+            "obs-02",
+            "obs-05",
+            "obs-07",
+            "obs-09",
+            "obs-11",
+            "obs-12"
+          ],
+          "excludedObservationIds": []
+        }
+      ]
+    },
+    {
+      "splitId": "T1-matched-random",
+      "tier": "T1",
+      "claimLevel": "SIZE_MATCHED_RANDOM_CONTROL_ONLY",
+      "matchedToSplitId": "T2-coordinate-cluster",
+      "folds": [
+        {
+          "foldId": "t1-fold-01",
+          "trainingObservationIds": [
+            "obs-01",
+            "obs-03",
+            "obs-06",
+            "obs-08"
+          ],
+          "evaluationObservationIds": [
+            "obs-02",
+            "obs-05"
+          ],
+          "excludedObservationIds": [
+            "obs-04",
+            "obs-07",
+            "obs-09",
+            "obs-10",
+            "obs-11",
+            "obs-12"
+          ]
+        }
+      ]
+    },
+    {
+      "splitId": "T2-coordinate-cluster",
+      "tier": "T2",
+      "claimLevel": "WITHIN_REGION_SPATIAL_SEPARATION",
+      "bufferDistanceMeters": 500,
+      "folds": [
+        {
+          "foldId": "t2-fold-01",
+          "trainingObservationIds": [
+            "obs-01",
+            "obs-03",
+            "obs-04",
+            "obs-06"
+          ],
+          "evaluationObservationIds": [
+            "obs-08",
+            "obs-09"
+          ],
+          "excludedObservationIds": [
+            "obs-02",
+            "obs-05",
+            "obs-07",
+            "obs-10",
+            "obs-11",
+            "obs-12"
+          ]
+        }
+      ]
+    },
+    {
+      "splitId": "T3-graph-community",
+      "tier": "T3",
+      "claimLevel": "GRAPH_COMMUNITY_TRANSFER",
+      "folds": [
+        {
+          "foldId": "t3-fold-01",
+          "trainingObservationIds": [
+            "obs-01",
+            "obs-03",
+            "obs-04",
+            "obs-05",
+            "obs-06",
+            "obs-07"
+          ],
+          "evaluationObservationIds": [
+            "obs-08",
+            "obs-09"
+          ],
+          "excludedObservationIds": [
+            "obs-02",
+            "obs-10",
+            "obs-11",
+            "obs-12"
+          ]
+        }
+      ]
+    },
+    {
+      "splitId": "T4-administrative",
+      "tier": "T4",
+      "claimLevel": "ADMINISTRATIVE_AREA_TRANSFER",
+      "folds": [
+        {
+          "foldId": "t4-fold-01",
+          "trainingObservationIds": [
+            "obs-01",
+            "obs-02",
+            "obs-03",
+            "obs-04",
+            "obs-05",
+            "obs-06",
+            "obs-07"
+          ],
+          "evaluationObservationIds": [
+            "obs-08",
+            "obs-09"
+          ],
+          "excludedObservationIds": [
+            "obs-10",
+            "obs-11",
+            "obs-12"
+          ]
+        }
+      ]
+    },
+    {
+      "splitId": "T5-external-region",
+      "tier": "T5",
+      "claimLevel": "EXTERNAL_REGION_ACQUISITION_REGIME_TRANSFER",
+      "holdoutDimensions": [
+        "regionId",
+        "campaignId",
+        "sensorGroup"
+      ],
+      "folds": [
+        {
+          "foldId": "t5-fold-01",
+          "trainingObservationIds": [
+            "obs-01",
+            "obs-02",
+            "obs-03",
+            "obs-04",
+            "obs-05",
+            "obs-06",
+            "obs-07",
+            "obs-08",
+            "obs-09"
+          ],
+          "evaluationObservationIds": [
+            "obs-10",
+            "obs-11",
+            "obs-12"
+          ],
+          "excludedObservationIds": []
+        }
+      ]
+    }
+  ]
+}
