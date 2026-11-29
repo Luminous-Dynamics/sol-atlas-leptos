@@ -20,6 +20,7 @@ Evidence-lifecycle composition is intentionally delegated: semantic transformati
 - `comparison/fixture.json`: synthetic decision-alternative envelope with repair, acquire, defer, reject, abstain, oracle-only and shifted-world candidates.
 - `comparison/schema.json`: strict Draft 2020-12 adapter schema.
 - `.github/workflows/evidence-intervention-value.yml`: schema, format, test, Clippy and executable fixture gates.
+- Reference test inventory: 15 scorer tests and 10 comparison-adapter tests (25 total); these are declared source tests until the exact-head workflow completes.
 
 The fixture includes:
 1. a component error reduction with unchanged selected action and zero regret improvement;
