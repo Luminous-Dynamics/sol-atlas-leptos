@@ -1,0 +1,9 @@
+[package]
+name = "sol-atlas-evidence-intervention-value"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Finite synthetic reference for matched evidence repair decision impact"
+
+[dependencies]
+serde_json = "1"
