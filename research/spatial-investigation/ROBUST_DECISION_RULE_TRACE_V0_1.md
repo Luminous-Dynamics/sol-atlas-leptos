@@ -48,6 +48,8 @@ This is a distinct diagnostic from gross/net EVSI. EVSI is the prior-weighted ex
 
 Every possible pattern is enumerated. If its marginal probability is at or below the implementation's declared numerical tolerance, preserve it as `ZERO_MASS` with null posterior, action and conditional utility. Do not drop it, normalize a zero vector, or fabricate an action. The threshold must be centralized, documented and tested against probability normalization.
 
+A zero-mass pattern can expose a model-support gap when a hypothesis has prior zero but assigns positive conditional probability to that pattern. The action rule has no posterior-defined action there. Mark the affected hypothesis `SUPPORT_GAP`, list the unsupported outcome indices, and set its policy utility/regret to null. Do not silently treat the missing action as zero utility or claim a complete policy-regret estimate for that latent world. In ordinary full-support cases, zero marginal mass implies zero conditional probability for every hypothesis and per-hypothesis policy evaluation remains `COMPLETE`.
+
 ## Output stability and invariants
 
 - The trace is explanatory output; selected survey portfolios and existing EVSI fields must not change.
