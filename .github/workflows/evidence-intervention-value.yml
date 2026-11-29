@@ -30,11 +30,15 @@ jobs:
           root = Path("benchmarks/evidence-intervention-value/v0.1")
           schema = json.loads((root / "schemas/challenge.schema.json").read_text())
           fixture = json.loads((root / "fixtures/challenge.json").read_text())
+          comparison_schema = json.loads((root / "comparison/schema.json").read_text())
+          comparison_fixture = json.loads((root / "comparison/fixture.json").read_text())
           Draft202012Validator.check_schema(schema)
+          Draft202012Validator.check_schema(comparison_schema)
           errors = list(Draft202012Validator(schema).iter_errors(fixture))
+          errors += list(Draft202012Validator(comparison_schema).iter_errors(comparison_fixture))
           if errors:
               raise SystemExit("; ".join(error.message for error in errors))
-          print("VALID: EIV schema and frozen synthetic challenge")
+          print("VALID: EIV and decision-alternative schemas / fixtures")
           PY
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -84,4 +88,27 @@ jobs:
           assert results["upstream-abstention-blocks-repair-credit"]["evaluationStatus"] == "ABSTAINED_BY_UPSTREAM"
           assert results["permitted-but-unavailable-repair-is-not-scored"]["evaluationStatus"] == "OPERATION_UNAVAILABLE"
           print("VALID: EIV synthetic paired-decision oracle")
+          PY
+      - name: Execute decision-alternative comparability adapter
+        run: |
+          cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_alternatives -- benchmarks/evidence-intervention-value/v0.1/comparison/fixture.json > /tmp/eiv-comparability.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/eiv-comparability.json").read_text())
+          assert report["claimCeiling"] == "SYNTHETIC_ENVELOPE_VALIDATION_ONLY"
+          assert report["rankingPerformed"] is False
+          results = {item["strategyId"]: item for item in report["results"]}
+          assert results["repair"]["status"] == "COMPARABLE"
+          assert results["acquire"]["status"] == "COMPARABLE"
+          assert results["acquire"]["resourceKnowledge"]["moneyMinorUnits"] == "CURRENCY_MISMATCH"
+          assert results["shifted-world-set"]["status"] == "NOT_COMPARABLE"
+          assert results["shifted-world-set"]["identityMismatches"] == ["worldSetDigest"]
+          assert results["pending-authority"]["status"] == "BLOCKED_ABSTAIN"
+          assert results["rights-denied"]["status"] == "BLOCKED_REJECT"
+          assert results["oracle-upper-bound"]["status"] == "ORACLE_UPPER_BOUND_ONLY"
+          assert "oracle-upper-bound" not in report["comparableOperationalStrategyIds"]
+          assert results["repair"]["resourceKnowledge"]["computeMillis"] == "KNOWN"
+          print("VALID: digest-bound decision alternative comparability")
           PY
