@@ -450,7 +450,7 @@ mod tests {
     }
 
     #[test]
-    fn frozen_fixture_has_six_cases_and_finite_reference_ceiling() {
+    fn frozen_fixture_has_eight_cases_and_finite_reference_ceiling() {
         let parsed = fixture();
         let report = run_fixture_value(&parsed).expect("frozen fixture evaluates");
         assert_eq!(report["caseCount"], 8);
