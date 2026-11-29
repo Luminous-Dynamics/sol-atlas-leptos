@@ -49,6 +49,7 @@ Repair costs remain a vector: currency minor units, operator seconds, elapsed se
 - An `ORACLE_SUBSTITUTION` must be evaluator-only, unavailable operationally, and carry no operational repair cost. Its result is `ORACLE_UPPER_BOUND_ONLY`.
 - The fixture's fixed scope is represented once per case, not repeated across baseline and intervention arms. Component digests are frozen synthetic fixture identifiers; this v0.1 program validates their presence and difference but does not re-hash upstream source payloads. Production source/receipt digest verification belongs to the existing provenance boundary.
 - The loss tables and intervention outputs are evaluator-side synthetic ground truth. They must never be mounted as candidate-visible inputs in a model tournament.
+- False-safe action sets are registered by the evaluator per context/world; the scorer never infers safety labels from regret magnitude. The flags are synthetic annotations in this fixture, not a physical safety standard or site-specific hazard model.
 
 ## Cross-workstream decision-alternative envelope
 
@@ -96,7 +97,7 @@ Its eight synthetic alternatives prove only that identical evidence/context/worl
 The frozen oracle is constructed to show:
 - Metric-only case: MAE changes from 1.0 m to 0.2 m; selected action does not change; per-world regret improvement is 0.0.
 - Boundary case: the selected action changes; regret falls from 12.0 to 0.0 in the declared synthetic world.
-- Stakeholder case: the resident context improves by 8.0 loss units while the steward context worsens by 7.0. Both remain separately reported.
+- Stakeholder case: the resident context improves by 8.0 loss units while the steward context worsens by 7.0. The steward context also introduces one evaluator-labelled false-safe event. Both remain separately reported; no cross-context averaging can hide it.
 - Oracle-only case: evaluator upper bound is reported without operational availability or cost.
 - Unidentifiable and rejected cases: no decision score is emitted.
 
