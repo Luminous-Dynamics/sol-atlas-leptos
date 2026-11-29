@@ -819,6 +819,103 @@ mod tests {
     }
 
     #[test]
+    fn partial_world_map_provenance_survives_incomplete_policy_status() {
+        let mut input = fixture();
+        let alternative = &mut input["alternatives"][1];
+        alternative["policyRows"] = json!([
+            {
+                "contextId": "asset-owner",
+                "worldId": "original-fabric",
+                "actionProbabilities": {
+                    "preserve_in_situ": 1.0,
+                    "intervene_and_repair": 0.0
+                }
+            },
+            {
+                "contextId": "asset-owner",
+                "worldId": "later-repair",
+                "actionProbabilities": {
+                    "preserve_in_situ": 0.0,
+                    "intervene_and_repair": 1.0
+                }
+            }
+        ]);
+        alternative["sourceRunId"] = json!("trace-run-explicit-map");
+        alternative["sourceMappingId"] = json!("mapping-fixture-001");
+        alternative["sourceMappingArtifactDigest"] = json!("8".repeat(64));
+        alternative["sourceTrace"] = json!({
+            "traceRunId": "trace-run-explicit-map",
+            "traceArtifactDigest": "6".repeat(64),
+            "traceId": "ordinary_conditions:nominal_multi_scan",
+            "scenarioId": "ordinary_conditions",
+            "portfolioId": "nominal_multi_scan"
+        });
+        alternative["sourceMappingEvidence"] = json!([
+            {
+                "hypothesisId": "original_fabric",
+                "contextId": "asset-owner",
+                "worldId": "original-fabric",
+                "mappingEvidenceRef": "evaluator-map-ref-1"
+            },
+            {
+                "hypothesisId": "later_repair",
+                "contextId": "asset-owner",
+                "worldId": "later-repair",
+                "mappingEvidenceRef": "evaluator-map-ref-2"
+            }
+        ]);
+        let report = compare(&input).expect("mapped partial policy is auditable");
+        let item = result(&report, "repair");
+        assert_eq!(item["status"], "INCOMPLETE_POLICY_SUPPORT");
+        assert_eq!(item["sourceMappingProvenance"]["mappingId"], "mapping-fixture-001");
+        assert_eq!(item["sourceMappingProvenance"]["hypothesisWorldEvidence"].as_array().unwrap().len(), 2);
+        assert_eq!(item["missingPolicyPairs"].as_array().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn mapping_provenance_must_match_policy_rows_and_source_run() {
+        let mut input = fixture();
+        let alternative = &mut input["alternatives"][1];
+        alternative["sourceRunId"] = json!("trace-run-map");
+        alternative["sourceMappingId"] = json!("mapping-fixture-002");
+        alternative["sourceMappingArtifactDigest"] = json!("8".repeat(64));
+        alternative["sourceTrace"] = json!({
+            "traceRunId": "different-run",
+            "traceArtifactDigest": "6".repeat(64),
+            "traceId": "trace-id",
+            "scenarioId": "scenario-id",
+            "portfolioId": "portfolio-id"
+        });
+        alternative["sourceMappingEvidence"] = json!([
+            {
+                "hypothesisId": "h1",
+                "contextId": "asset-owner",
+                "worldId": "original-fabric",
+                "mappingEvidenceRef": "evidence-ref"
+            },
+            {
+                "hypothesisId": "h2",
+                "contextId": "asset-owner",
+                "worldId": "later-repair",
+                "mappingEvidenceRef": "evidence-ref-2"
+            },
+            {
+                "hypothesisId": "h3",
+                "contextId": "public-safety",
+                "worldId": "hazard-absent",
+                "mappingEvidenceRef": "evidence-ref-3"
+            },
+            {
+                "hypothesisId": "h4",
+                "contextId": "public-safety",
+                "worldId": "hazard-present",
+                "mappingEvidenceRef": "evidence-ref-4"
+            }
+        ]);
+        assert!(compare(&input).is_err());
+    }
+
+    #[test]
     fn input_order_does_not_change_the_report() {
         let first = compare(&fixture()).expect("valid fixture");
         let mut reversed = fixture();
