@@ -280,6 +280,37 @@
                 "divert": 7,
                 "protect": 0
               },
+              "falseSafeActions": []
+            }
+          ]
+        },
+        {
+          "contextId": "public-safety-context",
+          "allowedActions": [
+            "retain",
+            "divert",
+            "protect"
+          ],
+          "baseline": {
+            "selectedAction": "protect",
+            "acceptableActions": [
+              "protect"
+            ]
+          },
+          "intervention": {
+            "selectedAction": "divert",
+            "acceptableActions": [
+              "divert"
+            ]
+          },
+          "worlds": [
+            {
+              "worldId": "public-safety-boundary",
+              "lossByAction": {
+                "retain": 8,
+                "divert": 0,
+                "protect": 2
+              },
               "falseSafeActions": [
                 "divert"
               ]
