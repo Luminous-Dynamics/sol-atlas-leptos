@@ -1,0 +1,123 @@
+{
+  "benchmarkId": "sol-atlas-robust-decision-rule-trace",
+  "fixtureStatus": "synthetic",
+  "traceArtifactDigest": "6666666666666666666666666666666666666666666666666666666666666666",
+  "traceRunId": "synthetic-run-ordinary-multispectral",
+  "trace": {
+    "traceId": "ordinary_conditions:nominal_multi_scan",
+    "scenarioId": "ordinary_conditions",
+    "scenarioWeight": 0.7,
+    "portfolioId": "nominal_multi_scan",
+    "portfolioSelectionRule": "NOMINAL_EXPECTED_NET_EVSI",
+    "selectedSurveyIds": [
+      "multispectral_material_scan"
+    ],
+    "likelihoodFactorization": "CONDITIONALLY_INDEPENDENT_PRODUCT",
+    "actionTieBreak": "LEXICOGRAPHIC_ASCENDING_FIRST",
+    "priorByHypothesis": {
+      "original_fabric": 0.7,
+      "later_repair": 0.3
+    },
+    "actionUtilitiesByHypothesis": {
+      "intervene_and_repair": {
+        "original_fabric": 0,
+        "later_repair": 100
+      },
+      "preserve_in_situ": {
+        "original_fabric": 100,
+        "later_repair": 0
+      }
+    },
+    "baselineAction": "preserve_in_situ",
+    "baselineExpectedUtility": 70,
+    "outcomePatternCount": 2,
+    "outcomeRows": [
+      {
+        "outcomeIndex": 0,
+        "outcomePattern": [
+          {
+            "surveyId": "multispectral_material_scan",
+            "positive": false
+          }
+        ],
+        "conditionalOutcomeProbabilityByHypothesis": {
+          "original_fabric": 0.050000000000000044,
+          "later_repair": 0.95
+        },
+        "jointHypothesisMassByHypothesis": {
+          "original_fabric": 0.03500000000000003,
+          "later_repair": 0.285
+        },
+        "jointOutcomeProbability": 0.32,
+        "status": "EVALUATED",
+        "posteriorByHypothesis": {
+          "original_fabric": 0.1093750000000001,
+          "later_repair": 0.8906249999999999
+        },
+        "selectedAction": "intervene_and_repair",
+        "conditionalExpectedUtility": 89.06249999999999
+      },
+      {
+        "outcomeIndex": 1,
+        "outcomePattern": [
+          {
+            "surveyId": "multispectral_material_scan",
+            "positive": true
+          }
+        ],
+        "conditionalOutcomeProbabilityByHypothesis": {
+          "original_fabric": 0.95,
+          "later_repair": 0.05
+        },
+        "jointHypothesisMassByHypothesis": {
+          "original_fabric": 0.6649999999999999,
+          "later_repair": 0.015
+        },
+        "jointOutcomeProbability": 0.6799999999999999,
+        "status": "EVALUATED",
+        "posteriorByHypothesis": {
+          "original_fabric": 0.9779411764705882,
+          "later_repair": 0.022058823529411766
+        },
+        "selectedAction": "preserve_in_situ",
+        "conditionalExpectedUtility": 97.79411764705883
+      }
+    ],
+    "postObservationExpectedUtility": 95,
+    "surveyCostUtility": 2,
+    "grossEvsi": 25,
+    "netEvsi": 23,
+    "policyEvaluationByHypothesis": {
+      "original_fabric": {
+        "status": "COMPLETE",
+        "expectedPolicyUtility": 95,
+        "policyRegret": 5,
+        "unsupportedOutcomeIndices": [],
+        "actionProbabilityByAction": {
+          "intervene_and_repair": 0.050000000000000044,
+          "preserve_in_situ": 0.95
+        }
+      },
+      "later_repair": {
+        "status": "COMPLETE",
+        "expectedPolicyUtility": 95,
+        "policyRegret": 5,
+        "unsupportedOutcomeIndices": [],
+        "actionProbabilityByAction": {
+          "intervene_and_repair": 0.95,
+          "preserve_in_situ": 0.05
+        }
+      }
+    },
+    "actionProbabilityByHypothesis": {
+      "original_fabric": {
+        "intervene_and_repair": 0.050000000000000044,
+        "preserve_in_situ": 0.95
+      },
+      "later_repair": {
+        "intervene_and_repair": 0.95,
+        "preserve_in_situ": 0.05
+      }
+    }
+  }
+}
