@@ -1056,14 +1056,14 @@
       "policyEvaluationByHypothesis": {
         "original_fabric": {
           "status": "COMPLETE",
-          "expectedPolicyUtility": 0.5,
-          "policyRegret": 0.5,
+          "expectedPolicyUtility": 1,
+          "policyRegret": 0,
           "unsupportedOutcomeIndices": []
         },
         "later_repair": {
           "status": "COMPLETE",
-          "expectedPolicyUtility": 0.5,
-          "policyRegret": 0.5,
+          "expectedPolicyUtility": 0,
+          "policyRegret": 1,
           "unsupportedOutcomeIndices": []
         }
       }
