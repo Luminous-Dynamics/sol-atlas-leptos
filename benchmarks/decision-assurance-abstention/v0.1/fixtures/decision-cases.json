@@ -1,0 +1,86 @@
+{
+  "benchmarkId": "sol-atlas-decision-assurance-abstention",
+  "schemaVersion": "0.1",
+  "fixtureStatus": "synthetic",
+  "cases": [
+    {
+      "caseId": "authorized-robust-recommendation",
+      "supportStatus": "complete",
+      "evidenceStatus": "qualified",
+      "rightsStatus": "authorized",
+      "safetyStatus": "pass",
+      "actions": ["build", "reroute"],
+      "maxRegret": 2.0,
+      "worlds": [
+        {"worldId": "geology-a", "losses": {"build": 1.0, "reroute": 4.0}},
+        {"worldId": "geology-b", "losses": {"build": 2.0, "reroute": 5.0}}
+      ]
+    },
+    {
+      "caseId": "unauthorized-evidence",
+      "supportStatus": "complete",
+      "evidenceStatus": "qualified",
+      "rightsStatus": "denied",
+      "safetyStatus": "pass",
+      "actions": ["build", "reroute"],
+      "maxRegret": 2.0,
+      "worlds": [
+        {"worldId": "public-view", "losses": {"build": 0.0, "reroute": 4.0}},
+        {"worldId": "restricted-view", "losses": {"build": 5.0, "reroute": 0.0}}
+      ]
+    },
+    {
+      "caseId": "unknown-critical-support",
+      "supportStatus": "unknown_critical",
+      "evidenceStatus": "qualified",
+      "rightsStatus": "authorized",
+      "safetyStatus": "pass",
+      "actions": ["build", "reroute"],
+      "maxRegret": 2.0,
+      "worlds": [
+        {"worldId": "world-a", "losses": {"build": 0.0, "reroute": 4.0}},
+        {"worldId": "world-b", "losses": {"build": 4.0, "reroute": 0.0}}
+      ]
+    },
+    {
+      "caseId": "investigation-can-change-action",
+      "supportStatus": "complete",
+      "evidenceStatus": "qualified",
+      "rightsStatus": "authorized",
+      "safetyStatus": "pass",
+      "actions": ["build", "reroute"],
+      "maxRegret": 0.0,
+      "candidateObservation": {"permitted": true, "netValue": 3.0, "canChangeAction": true},
+      "worlds": [
+        {"worldId": "world-a", "losses": {"build": 0.0, "reroute": 5.0}},
+        {"worldId": "world-b", "losses": {"build": 5.0, "reroute": 0.0}}
+      ]
+    },
+    {
+      "caseId": "high-regret-conditional",
+      "supportStatus": "complete",
+      "evidenceStatus": "qualified",
+      "rightsStatus": "authorized",
+      "safetyStatus": "pass",
+      "actions": ["build", "reroute"],
+      "maxRegret": 1.0,
+      "worlds": [
+        {"worldId": "world-a", "losses": {"build": 0.0, "reroute": 9.0}},
+        {"worldId": "world-b", "losses": {"build": 8.0, "reroute": 0.0}}
+      ]
+    },
+    {
+      "caseId": "same-action-different-loss-scale",
+      "supportStatus": "complete",
+      "evidenceStatus": "qualified",
+      "rightsStatus": "authorized",
+      "safetyStatus": "pass",
+      "actions": ["build", "reroute"],
+      "maxRegret": 2.0,
+      "worlds": [
+        {"worldId": "world-a", "losses": {"build": 1.0, "reroute": 8.0}},
+        {"worldId": "world-b", "losses": {"build": 2.0, "reroute": 7.0}}
+      ]
+    }
+  ]
+}
