@@ -52,6 +52,18 @@ Repair costs remain a vector: currency minor units, operator seconds, elapsed se
 - The loss tables and intervention outputs are evaluator-side synthetic ground truth. They must never be mounted as candidate-visible inputs in a model tournament.
 - False-safe action sets are registered by the evaluator per context/world; the scorer never infers safety labels from regret magnitude. The flags are synthetic annotations in this fixture, not a physical safety standard or site-specific hazard model.
 
+## Stochastic action-policy evaluation
+
+The deterministic scorer above is retained for single-action repair outcomes. Acquisition policies are stochastic because the selected action depends on future observation results. The separate [stochastic policy comparison reference](policy-comparison/README.md) accepts `P(action | evaluator context, world)` and computes expected loss, expected regret and false-safe probability against an evaluator-owned world loss table.
+
+It never averages different stakeholders or lets regret offset a safety-gate failure. The comparator emits no leaderboard ranking; it only establishes comparability and per-world outcomes.
+
+### Explicit bridge from robust EVSI
+
+The [#1007 decision-rule trace](../../../robust-spatial-decision-evsi/v0.1/README.md) exports action probabilities per latent hypothesis. The `map_trace_to_policy_rows` binary converts those into evaluator-world rows only through a separate digest- and run-bound hypothesis/world crosswalk. Mapping evidence is retained. A support gap in the source trace blocks conversion; a partial set of mapped worlds is reported as `INCOMPLETE_POLICY_SUPPORT`, not a complete score.
+
+The included fixture intentionally maps #987's two conservation hypotheses to two conservation worlds while leaving two public-safety worlds uncovered. This is a positive negative-control: the mapped acquisition policy must not be ranked or scored as complete until the missing context evidence is supplied.
+
 ## Cross-workstream decision-alternative envelope
 
 The separate `compare_alternatives` binary validates whether outputs from existing strategy owners can be compared under exactly the same benchmark contract. It is a **normalizer/comparability gate, not a planner, regret engine or leaderboard**.
