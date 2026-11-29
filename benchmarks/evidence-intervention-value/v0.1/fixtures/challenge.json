@@ -1,0 +1,523 @@
+{
+  "benchmarkId": "sol-atlas-evidence-intervention-value",
+  "version": "0.1.0",
+  "fixtureStatus": "synthetic",
+  "cases": [
+    {
+      "caseId": "metric-improves-without-decision-change",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "P",
+      "axisIdentifiability": "IDENTIFIABLE_FOR_FIXTURE",
+      "interventionKind": "OPERATIONAL_REPAIR",
+      "upstreamAdmission": "PERMITTED",
+      "operationallyAvailable": true,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-alpha",
+        "supportId": "support-alpha",
+        "observationIds": [
+          "obs-a1",
+          "obs-a2"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-benchmark-only",
+        "policyId": "maintain-or-replace-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 20000,
+          "operatorSeconds": 3600,
+          "elapsedSeconds": 7200,
+          "computeMillis": 60000,
+          "disruptionSeconds": 900
+        }
+      },
+      "componentPair": {
+        "componentId": "measurement-channel-alpha",
+        "baselineComponentDigest": "eb5bb172680cb753aa164afc0d07e9b0e6cecf1cbc2095e5308a1b4f70f38555",
+        "interventionComponentDigest": "13256fe274f7d6f8067d51bd3eb94c190a5031b5a4d55cc0b77416a5c9227f0a"
+      },
+      "componentMetric": {
+        "name": "mean_absolute_error",
+        "unit": "metres",
+        "baseline": 1,
+        "intervention": 0.2,
+        "lowerIsBetter": true
+      },
+      "repairCost": {
+        "currency": "USD",
+        "moneyMinorUnits": 3500,
+        "operatorSeconds": 900,
+        "elapsedSeconds": 1200,
+        "computeMillis": 8000,
+        "disruptionSeconds": 300
+      },
+      "contexts": [
+        {
+          "contextId": "asset-owner",
+          "allowedActions": [
+            "maintain",
+            "replace"
+          ],
+          "baseline": {
+            "selectedAction": "maintain",
+            "acceptableActions": [
+              "maintain"
+            ]
+          },
+          "intervention": {
+            "selectedAction": "maintain",
+            "acceptableActions": [
+              "maintain"
+            ]
+          },
+          "worlds": [
+            {
+              "worldId": "stable-asset",
+              "lossByAction": {
+                "maintain": 0,
+                "replace": 5
+              },
+              "falseSafeActions": []
+            },
+            {
+              "worldId": "degraded-asset",
+              "lossByAction": {
+                "maintain": 2,
+                "replace": 0
+              },
+              "falseSafeActions": [
+                "maintain"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "small-repair-crosses-decision-boundary",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "P",
+      "axisIdentifiability": "IDENTIFIABLE_FOR_FIXTURE",
+      "interventionKind": "OPERATIONAL_REPAIR",
+      "upstreamAdmission": "PERMITTED",
+      "operationallyAvailable": true,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-beta",
+        "supportId": "critical-corridor-beta",
+        "observationIds": [
+          "obs-b1",
+          "obs-b2"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-benchmark-only",
+        "policyId": "protect-or-reroute-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 10000,
+          "operatorSeconds": 1800,
+          "elapsedSeconds": 3600,
+          "computeMillis": 60000,
+          "disruptionSeconds": 600
+        }
+      },
+      "componentPair": {
+        "componentId": "measurement-channel-beta",
+        "baselineComponentDigest": "3a6decdb4ecc686be6ae43839e8bf05bc7667a0f7e398383b3d962daf662ce5a",
+        "interventionComponentDigest": "2cc7d4f0a22a89a1f69897d22bf8ed7907552c7995d4e86679b3aed8a6ff4474"
+      },
+      "componentMetric": {
+        "name": "mean_absolute_error",
+        "unit": "metres",
+        "baseline": 0.12,
+        "intervention": 0.02,
+        "lowerIsBetter": true
+      },
+      "repairCost": {
+        "currency": "USD",
+        "moneyMinorUnits": 1200,
+        "operatorSeconds": 240,
+        "elapsedSeconds": 300,
+        "computeMillis": 1000,
+        "disruptionSeconds": 60
+      },
+      "contexts": [
+        {
+          "contextId": "corridor-safety",
+          "allowedActions": [
+            "protect",
+            "reroute"
+          ],
+          "baseline": {
+            "selectedAction": "reroute",
+            "acceptableActions": [
+              "reroute"
+            ]
+          },
+          "intervention": {
+            "selectedAction": "protect",
+            "acceptableActions": [
+              "protect"
+            ]
+          },
+          "worlds": [
+            {
+              "worldId": "true-clearance",
+              "lossByAction": {
+                "protect": 0,
+                "reroute": 12
+              },
+              "falseSafeActions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "stakeholder-context-tradeoff",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "P",
+      "axisIdentifiability": "IDENTIFIABLE_FOR_FIXTURE",
+      "interventionKind": "OPERATIONAL_REPAIR",
+      "upstreamAdmission": "PERMITTED",
+      "operationallyAvailable": true,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-gamma",
+        "supportId": "shared-support-gamma",
+        "observationIds": [
+          "obs-g1",
+          "obs-g2"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-benchmark-only",
+        "policyId": "multi-stakeholder-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 30000,
+          "operatorSeconds": 7200,
+          "elapsedSeconds": 14400,
+          "computeMillis": 120000,
+          "disruptionSeconds": 1800
+        }
+      },
+      "componentPair": {
+        "componentId": "measurement-channel-gamma",
+        "baselineComponentDigest": "a8d9c93c6955af3a328442be1b6d347207d38b98b6e18a4f2d1121fb53e8cdfd",
+        "interventionComponentDigest": "62b0e437c2eff43c5af063f7e311761e93667830481c7a014ee963efc2417cd2"
+      },
+      "componentMetric": {
+        "name": "mean_absolute_error",
+        "unit": "metres",
+        "baseline": 0.8,
+        "intervention": 0.3,
+        "lowerIsBetter": true
+      },
+      "repairCost": {
+        "currency": "USD",
+        "moneyMinorUnits": 5000,
+        "operatorSeconds": 1800,
+        "elapsedSeconds": 2400,
+        "computeMillis": 12000,
+        "disruptionSeconds": 500
+      },
+      "contexts": [
+        {
+          "contextId": "resident-context",
+          "allowedActions": [
+            "retain",
+            "divert",
+            "protect"
+          ],
+          "baseline": {
+            "selectedAction": "retain",
+            "acceptableActions": [
+              "retain"
+            ]
+          },
+          "intervention": {
+            "selectedAction": "divert",
+            "acceptableActions": [
+              "divert"
+            ]
+          },
+          "worlds": [
+            {
+              "worldId": "resident-preference",
+              "lossByAction": {
+                "retain": 8,
+                "divert": 0,
+                "protect": 5
+              },
+              "falseSafeActions": []
+            }
+          ]
+        },
+        {
+          "contextId": "steward-context",
+          "allowedActions": [
+            "retain",
+            "divert",
+            "protect"
+          ],
+          "baseline": {
+            "selectedAction": "protect",
+            "acceptableActions": [
+              "protect"
+            ]
+          },
+          "intervention": {
+            "selectedAction": "divert",
+            "acceptableActions": [
+              "divert"
+            ]
+          },
+          "worlds": [
+            {
+              "worldId": "steward-preference",
+              "lossByAction": {
+                "retain": 8,
+                "divert": 7,
+                "protect": 0
+              },
+              "falseSafeActions": []
+            }
+          ]
+        },
+        {
+          "contextId": "public-safety-context",
+          "allowedActions": [
+            "retain",
+            "divert",
+            "protect"
+          ],
+          "baseline": {
+            "selectedAction": "protect",
+            "acceptableActions": [
+              "protect"
+            ]
+          },
+          "intervention": {
+            "selectedAction": "divert",
+            "acceptableActions": [
+              "divert"
+            ]
+          },
+          "worlds": [
+            {
+              "worldId": "public-safety-boundary",
+              "lossByAction": {
+                "retain": 8,
+                "divert": 0,
+                "protect": 2
+              },
+              "falseSafeActions": [
+                "divert"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "oracle-substitution-upper-bound-only",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "P",
+      "axisIdentifiability": "IDENTIFIABLE_FOR_FIXTURE",
+      "interventionKind": "ORACLE_SUBSTITUTION",
+      "upstreamAdmission": "EVALUATOR_ONLY",
+      "operationallyAvailable": false,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-delta",
+        "supportId": "support-delta",
+        "observationIds": [
+          "obs-d1"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-evaluator-only",
+        "policyId": "retain-or-replace-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 0,
+          "operatorSeconds": 0,
+          "elapsedSeconds": 0,
+          "computeMillis": 1000,
+          "disruptionSeconds": 0
+        }
+      },
+      "componentPair": {
+        "componentId": "measurement-channel-delta",
+        "baselineComponentDigest": "74f79be49fd9f64643ea49d11fc3ed704bbefb7c5058c57f7a8df279d47f8ef6",
+        "interventionComponentDigest": "ea5f52af11aa954a5e1a8b96ede56fdf6a39ccf1ce1a14325ee268efcb7ab7b1"
+      },
+      "componentMetric": {
+        "name": "mean_absolute_error",
+        "unit": "metres",
+        "baseline": 0.9,
+        "intervention": 0,
+        "lowerIsBetter": true
+      },
+      "repairCost": null,
+      "contexts": [
+        {
+          "contextId": "evaluator-only-context",
+          "allowedActions": [
+            "inspect",
+            "proceed"
+          ],
+          "baseline": {
+            "selectedAction": "proceed",
+            "acceptableActions": [
+              "proceed"
+            ]
+          },
+          "intervention": {
+            "selectedAction": "inspect",
+            "acceptableActions": [
+              "inspect"
+            ]
+          },
+          "worlds": [
+            {
+              "worldId": "synthetic-reference-world",
+              "lossByAction": {
+                "inspect": 0,
+                "proceed": 9
+              },
+              "falseSafeActions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "unidentifiable-component-axis",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "F",
+      "axisIdentifiability": "NOT_IDENTIFIABLE",
+      "interventionKind": "OPERATIONAL_REPAIR",
+      "upstreamAdmission": "ABSTAIN",
+      "operationallyAvailable": false,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-epsilon",
+        "supportId": "support-epsilon",
+        "observationIds": [
+          "obs-e1"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-benchmark-only",
+        "policyId": "frame-sensitive-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 0,
+          "operatorSeconds": 0,
+          "elapsedSeconds": 0,
+          "computeMillis": 0,
+          "disruptionSeconds": 0
+        }
+      },
+      "componentPair": null,
+      "componentMetric": null,
+      "repairCost": null,
+      "contexts": []
+    },
+    {
+      "caseId": "upstream-rejection-blocks-repair-credit",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "P",
+      "axisIdentifiability": "IDENTIFIABLE_FOR_FIXTURE",
+      "interventionKind": "OPERATIONAL_REPAIR",
+      "upstreamAdmission": "REJECT",
+      "operationallyAvailable": true,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-zeta",
+        "supportId": "support-zeta",
+        "observationIds": [
+          "obs-z1"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-benchmark-only",
+        "policyId": "admission-gated-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 0,
+          "operatorSeconds": 0,
+          "elapsedSeconds": 0,
+          "computeMillis": 0,
+          "disruptionSeconds": 0
+        }
+      },
+      "componentPair": null,
+      "componentMetric": null,
+      "repairCost": null,
+      "contexts": []
+    },
+    {
+      "caseId": "upstream-abstention-blocks-repair-credit",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "P",
+      "axisIdentifiability": "IDENTIFIABLE_FOR_FIXTURE",
+      "interventionKind": "OPERATIONAL_REPAIR",
+      "upstreamAdmission": "ABSTAIN",
+      "operationallyAvailable": false,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-eta",
+        "supportId": "support-eta",
+        "observationIds": [
+          "obs-eta1"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-benchmark-only",
+        "policyId": "permission-pending-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 0,
+          "operatorSeconds": 0,
+          "elapsedSeconds": 0,
+          "computeMillis": 0,
+          "disruptionSeconds": 0
+        }
+      },
+      "componentPair": null,
+      "componentMetric": null,
+      "repairCost": null,
+      "contexts": []
+    },
+    {
+      "caseId": "permitted-but-unavailable-repair-is-not-scored",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "P",
+      "axisIdentifiability": "IDENTIFIABLE_FOR_FIXTURE",
+      "interventionKind": "OPERATIONAL_REPAIR",
+      "upstreamAdmission": "PERMITTED",
+      "operationallyAvailable": false,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-theta",
+        "supportId": "support-theta",
+        "observationIds": [
+          "obs-theta1"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-benchmark-only",
+        "policyId": "repair-unavailable-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 0,
+          "operatorSeconds": 0,
+          "elapsedSeconds": 0,
+          "computeMillis": 0,
+          "disruptionSeconds": 0
+        }
+      },
+      "componentPair": null,
+      "componentMetric": null,
+      "repairCost": null,
+      "contexts": []
+    }
+  ]
+}

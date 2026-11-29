@@ -1,0 +1,124 @@
+name: Evidence Intervention Value Reference
+
+on:
+  pull_request:
+    paths:
+      - "benchmarks/evidence-intervention-value/**"
+      - ".github/workflows/evidence-intervention-value.yml"
+  push:
+    branches: [main]
+    paths:
+      - "benchmarks/evidence-intervention-value/**"
+      - ".github/workflows/evidence-intervention-value.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-intervention-value:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate frozen fixture against Draft 2020-12 schema
+        run: |
+          python -m pip install --disable-pip-version-check jsonschema==4.26.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          root = Path("benchmarks/evidence-intervention-value/v0.1")
+          schema = json.loads((root / "schemas/challenge.schema.json").read_text())
+          fixture = json.loads((root / "fixtures/challenge.json").read_text())
+          comparison_schema = json.loads((root / "comparison/schema.json").read_text())
+          comparison_fixture = json.loads((root / "comparison/fixture.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator.check_schema(comparison_schema)
+          errors = list(Draft202012Validator(schema).iter_errors(fixture))
+          errors += list(Draft202012Validator(comparison_schema).iter_errors(comparison_fixture))
+          if errors:
+              raise SystemExit("; ".join(error.message for error in errors))
+          print("VALID: EIV and decision-alternative schemas / fixtures")
+          PY
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting
+        run: cargo fmt --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml -- --check
+      - name: Run reference tests
+        run: cargo test --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml
+      - name: Enforce strict Clippy
+        run: cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --all-targets -- -D warnings
+      - name: Execute frozen decision oracle
+        run: |
+          cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml -- benchmarks/evidence-intervention-value/v0.1/fixtures/challenge.json > /tmp/eiv-report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/eiv-report.json").read_text())
+          assert report["fixtureStatus"] == "synthetic"
+          assert report["claimCeiling"] == "SYNTHETIC_FINITE_REFERENCE_ONLY"
+          assert report["caseCount"] == 8
+          results = {item["caseId"]: item for item in report["results"]}
+
+          metric = results["metric-improves-without-decision-change"]
+          metric_context = metric["contexts"][0]
+          assert metric["componentMetricImprovement"] == 0.8
+          assert metric_context["selectedActionChanged"] is False
+          assert metric_context["worstCaseRegretBefore"] == 2.0
+          assert metric_context["worstCaseRegretAfter"] == 2.0
+          assert metric_context["minimumWorldRegretImprovement"] == 0.0
+
+          boundary = results["small-repair-crosses-decision-boundary"]["contexts"][0]
+          assert boundary["selectedActionChanged"] is True
+          assert boundary["worstCaseRegretBefore"] == 12.0
+          assert boundary["worstCaseRegretAfter"] == 0.0
+
+          stakeholder = results["stakeholder-context-tradeoff"]["contexts"]
+          by_context = {item["contextId"]: item for item in stakeholder}
+          assert by_context["resident-context"]["minimumWorldRegretImprovement"] == 8.0
+          assert by_context["steward-context"]["minimumWorldRegretImprovement"] == -7.0
+          safety_context = by_context["public-safety-context"]
+          assert safety_context["minimumWorldRegretImprovement"] == 2.0
+          assert safety_context["falseSafeIntroducedCount"] == 1
+          safety_outcome = safety_context["interventionDecisionAlternativeOutcomes"][0]
+          assert safety_outcome["selectedAction"] == "divert"
+          assert safety_outcome["falseSafe"] is True
+
+          assert results["oracle-substitution-upper-bound-only"]["evaluationStatus"] == "ORACLE_UPPER_BOUND_ONLY"
+          assert results["oracle-substitution-upper-bound-only"]["repairCostVector"] is None
+          assert results["unidentifiable-component-axis"]["evaluationStatus"] == "NOT_IDENTIFIABLE"
+          assert results["upstream-rejection-blocks-repair-credit"]["evaluationStatus"] == "REJECTED_BY_UPSTREAM"
+          assert results["upstream-abstention-blocks-repair-credit"]["evaluationStatus"] == "ABSTAINED_BY_UPSTREAM"
+          assert results["permitted-but-unavailable-repair-is-not-scored"]["evaluationStatus"] == "OPERATION_UNAVAILABLE"
+          print("VALID: EIV synthetic paired-decision oracle")
+          PY
+      - name: Execute decision-alternative comparability adapter
+        run: |
+          cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_alternatives -- benchmarks/evidence-intervention-value/v0.1/comparison/fixture.json > /tmp/eiv-comparability.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/eiv-comparability.json").read_text())
+          assert report["claimCeiling"] == "SYNTHETIC_ENVELOPE_VALIDATION_ONLY"
+          assert report["rankingPerformed"] is False
+          results = {item["strategyId"]: item for item in report["results"]}
+          assert results["repair"]["status"] == "COMPARABLE"
+          assert results["acquire"]["status"] == "COMPARABLE"
+          assert len(results["repair"]["outcomes"]) == 5
+          public_safety = next(item for item in results["repair"]["outcomes"] if item["contextId"] == "public-safety-context")
+          assert public_safety["worldId"] == "public-safety-boundary"
+          assert public_safety["falseSafe"] is True
+          assert results["acquire"]["resourceKnowledge"]["moneyMinorUnits"] == "CURRENCY_MISMATCH"
+          assert results["shifted-world-set"]["status"] == "NOT_COMPARABLE"
+          assert results["shifted-world-set"]["identityMismatches"] == ["worldSetDigest"]
+          assert results["pending-authority"]["status"] == "BLOCKED_ABSTAIN"
+          assert results["rights-denied"]["status"] == "BLOCKED_REJECT"
+          assert results["oracle-upper-bound"]["status"] == "ORACLE_UPPER_BOUND_ONLY"
+          assert "oracle-upper-bound" not in report["comparableOperationalStrategyIds"]
+          assert results["repair"]["resourceKnowledge"]["computeMillis"] == "KNOWN"
+          print("VALID: digest-bound decision alternative comparability")
+          PY
