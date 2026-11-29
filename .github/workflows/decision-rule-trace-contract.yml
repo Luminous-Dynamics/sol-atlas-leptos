@@ -44,7 +44,7 @@ jobs:
           assert fixture["traceSemantics"]["decisionRule"] == "POSTERIOR_EXPECTED_UTILITY_MAX"
           assert fixture["traceSemantics"]["actionTieBreak"] == "LEXICOGRAPHIC_ASCENDING_FIRST"
           assert len(fixture["traceArtifacts"]) == 9
-          assert len(fixture["edgeCaseControls"]) == 1
+          assert len(fixture["edgeCaseControls"]) == 2
 
           def close(left, right, tol=1e-12):
               assert math.isclose(left, right, rel_tol=0.0, abs_tol=tol), (left, right)
@@ -54,6 +54,7 @@ jobs:
               assert len(trace["outcomeRows"]) == trace["outcomePatternCount"]
               assert trace["outcomePatternCount"] == 2 ** len(trace["selectedSurveyIds"])
               assert all(row["outcomeIndex"] == index for index, row in enumerate(trace["outcomeRows"]))
+              assert trace["selectedSurveyIds"] == sorted(trace["selectedSurveyIds"])
               assert math.isclose(sum(trace["priorByHypothesis"].values()), 1.0, abs_tol=1e-12)
               for hypothesis in hypotheses:
                   close(sum(row["conditionalOutcomeProbabilityByHypothesis"][hypothesis]
@@ -63,17 +64,34 @@ jobs:
               post_utility = 0.0
               for row in trace["outcomeRows"]:
                   assert [p["surveyId"] for p in row["outcomePattern"]] == trace["selectedSurveyIds"]
+                  assert all(item["positive"] == bool(row["outcomeIndex"] & (1 << bit))
+                             for bit, item in enumerate(row["outcomePattern"]))
+                  for hypothesis in hypotheses:
+                      probability = row["conditionalOutcomeProbabilityByHypothesis"][hypothesis]
+                      assert 0.0 <= probability <= 1.0
+                      close(row["jointHypothesisMassByHypothesis"][hypothesis],
+                            trace["priorByHypothesis"][hypothesis] * probability)
                   if row["status"] == "ZERO_MASS":
                       assert row["jointOutcomeProbability"] == 0.0
+                      assert all(value == 0.0 for value in row["jointHypothesisMassByHypothesis"].values())
                       assert row["posteriorByHypothesis"] is None
                       assert row["selectedAction"] is None
                       assert row["conditionalExpectedUtility"] is None
                       continue
                   close(sum(row["posteriorByHypothesis"].values()), 1.0)
-                  assert row["selectedAction"] in trace["actionUtilitiesByHypothesis"]
-                  utility = sum(row["posteriorByHypothesis"][h] *
-                                trace["actionUtilitiesByHypothesis"][row["selectedAction"]][h]
-                                for h in hypotheses)
+                  action_utilities = {
+                      action: sum(row["posteriorByHypothesis"][h] *
+                                  trace["actionUtilitiesByHypothesis"][action][h]
+                                  for h in hypotheses)
+                      for action in trace["actionUtilitiesByHypothesis"]
+                  }
+                  best_utility = max(action_utilities.values())
+                  expected_action = min(
+                      action for action, utility in action_utilities.items()
+                      if math.isclose(utility, best_utility, rel_tol=0.0, abs_tol=1e-12)
+                  )
+                  assert row["selectedAction"] == expected_action
+                  utility = action_utilities[row["selectedAction"]]
                   close(utility, row["conditionalExpectedUtility"])
                   post_utility += row["jointOutcomeProbability"] * row["conditionalExpectedUtility"]
               close(post_utility, trace["postObservationExpectedUtility"])
@@ -92,8 +110,13 @@ jobs:
                   close(trace["policyRegretByHypothesis"][hypothesis], best - expected)
                   assert trace["policyRegretByHypothesis"][hypothesis] >= -1e-12
 
-          zero = fixture["edgeCaseControls"][0]
+          controls = {item["portfolioSelectionRule"]: item for item in fixture["edgeCaseControls"]}
+          zero = controls["ADVERSARIAL_ZERO_MASS_FIXTURE"]
+          tie = controls["ADVERSARIAL_TIE_CONTROL"]
           assert sum(row["status"] == "ZERO_MASS" for row in zero["outcomeRows"]) == 2
           assert sum(row["status"] == "EVALUATED" for row in zero["outcomeRows"]) == 2
-          print("VALID: decision-rule trace schema, outcome enumeration, normalization, action values, policy utilities and zero-mass controls")
+          assert tie["baselineAction"] == "action_a"
+          assert all(row["selectedAction"] == "action_a" for row in tie["outcomeRows"])
+          assert tie["actionTieBreak"] == "LEXICOGRAPHIC_ASCENDING_FIRST"
+          print("VALID: decision-rule trace schema, outcome enumeration, normalization, independent argmax, tie and zero-mass controls")
           PY
