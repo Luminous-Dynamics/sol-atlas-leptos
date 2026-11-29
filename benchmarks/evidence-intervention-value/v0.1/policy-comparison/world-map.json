@@ -1,0 +1,56 @@
+{
+  "benchmarkId": "sol-atlas-decision-policy-world-map",
+  "version": "0.1.0",
+  "mappingId": "synthetic-ordinary-fabric-hypothesis-map",
+  "mappingArtifactDigest": "8888888888888888888888888888888888888888888888888888888888888888",
+  "sourceTraceArtifactDigest": "6666666666666666666666666666666666666666666666666666666666666666",
+  "sourceTraceRunId": "synthetic-run-ordinary-multispectral",
+  "sourceSelector": {
+    "traceId": "ordinary_conditions:nominal_multi_scan",
+    "scenarioId": "ordinary_conditions",
+    "portfolioId": "nominal_multi_scan"
+  },
+  "targetStrategy": {
+    "strategyId": "mapped-robust-evsi-acquisition",
+    "strategyClass": "ACQUIRE",
+    "sourceOwner": "robust-spatial-decision-evsi-#987",
+    "sourceRunId": "synthetic-run-ordinary-multispectral",
+    "sourceArtifactDigest": "7777777777777777777777777777777777777777777777777777777777777777",
+    "contractIdentity": {
+      "evidenceBundleDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "spatialSupportDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "temporalCutoffDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "contextFamilyDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "worldSetDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "policyDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "evaluatorBuildDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+      "rightsPurposeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "actionSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+      "actionLossDigest": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "admission": "PERMITTED",
+    "operationallyEligible": true,
+    "resourceUse": {
+      "currency": "USD",
+      "moneyMinorUnits": 200,
+      "operatorSeconds": 600,
+      "elapsedSeconds": 3600,
+      "computeMillis": 10000,
+      "disruptionSeconds": 100
+    }
+  },
+  "hypothesisWorldMap": [
+    {
+      "hypothesisId": "original_fabric",
+      "contextId": "asset-owner",
+      "worldId": "original-fabric",
+      "mappingEvidenceRef": "synthetic-evaluator-approved-equivalence-001"
+    },
+    {
+      "hypothesisId": "later_repair",
+      "contextId": "asset-owner",
+      "worldId": "later-repair",
+      "mappingEvidenceRef": "synthetic-evaluator-approved-equivalence-002"
+    }
+  ]
+}

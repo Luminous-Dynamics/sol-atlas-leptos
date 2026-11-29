@@ -52,6 +52,18 @@ Repair costs remain a vector: currency minor units, operator seconds, elapsed se
 - The loss tables and intervention outputs are evaluator-side synthetic ground truth. They must never be mounted as candidate-visible inputs in a model tournament.
 - False-safe action sets are registered by the evaluator per context/world; the scorer never infers safety labels from regret magnitude. The flags are synthetic annotations in this fixture, not a physical safety standard or site-specific hazard model.
 
+## Stochastic action-policy evaluation
+
+The deterministic scorer above is retained for single-action repair outcomes. Acquisition policies are stochastic because the selected action depends on future observation results. The separate [stochastic policy comparison reference](policy-comparison/README.md) accepts `P(action | evaluator context, world)` and computes expected loss, expected regret and false-safe probability against an evaluator-owned world loss table.
+
+It never averages different stakeholders or lets regret offset a safety-gate failure. The comparator emits no leaderboard ranking; it only establishes comparability and per-world outcomes.
+
+### Explicit bridge from robust EVSI
+
+The [#1007 decision-rule trace](../../../robust-spatial-decision-evsi/v0.1/README.md) exports action probabilities per latent hypothesis. The `map_trace_to_policy_rows` binary converts those into evaluator-world rows only through a separate digest- and run-bound hypothesis/world crosswalk. Mapping evidence is retained. A support gap in the source trace blocks conversion; a partial set of mapped worlds is reported as `INCOMPLETE_POLICY_SUPPORT`, not a complete score.
+
+The included fixture intentionally maps #987's two conservation hypotheses to two conservation worlds while leaving two public-safety worlds uncovered. This is a positive negative-control: the mapped acquisition policy must not be ranked or scored as complete until the missing context evidence is supplied.
+
 ## Cross-workstream decision-alternative envelope
 
 The separate `compare_alternatives` binary validates whether outputs from existing strategy owners can be compared under exactly the same benchmark contract. It is a **normalizer/comparability gate, not a planner, regret engine or leaderboard**.
@@ -124,7 +136,9 @@ These are **separate comparison tracks**, not one blended leaderboard.
 
 | Track | Current industry reference | What Sol-Atlas must compare | Prospective target |
 |---|---|---|---|
-| GIS / Earth-observation agent workflows | Axis Spatial Agent Index v2: leader 86/100 (Claude Opus 5.5 max / Claude Code), second 85, GPT-6.1 Sol xhigh / Codex 82; result snapshot 25 Nov 2026 | Re-run the same task versions, tool limits, required output files, map checks, trace policy and one-attempt protocol; publish coverage, failures, cost and latency | ≥90/100 on the same frozen task set, with full task coverage and no evidence-rights or trace-integrity violation |
+| GIS / Earth-observation agent workflows | Axis Spatial Spatial Agent Index v2: 48 models / 92 configurations; 25 Nov 2026 snapshot leader 86/100 (Claude Opus 5.5 max / Claude Code), GPT-6.1 Sol xhigh / Codex 82 | Re-run the same benchmark versions, task limits, tools and attempts; publish per-suite pass@1, failures, cost, time and uncertainty | ≥90/100 on the same frozen suite, with task-level bootstrap uncertainty and no output/trace integrity violation |
+| Environmental analysis through real APIs | GeoNatureAgent Benchmark (2026): 93 tasks, 18 categories, 16 tools over a self-hostable API; three temperature-1 seeds; best reported Claude Sonnet 4 at 60.8% ± 0.8%, DeepSeek V3.2 at 56.3% ± 3.1% | Reproduce API surface, tool set, tasks, seeds, budgets and answer validators; add failure recovery, close-value comparison and justified refusal | ≥70% overall and ≥50% on close-value comparison tasks at equal limits, while maintaining correct abstention and source traces |
+| Cross-geography generalization | Tiered spatial validation workflow (2026): random, matched-size random, coordinate clusters, graph communities, administrative holdouts, external region | Run T0–T5 using independent sites/campaigns; report scale sensitivity, residual autocorrelation, nearest-support distance, worst region and matched sample-size controls | No material random-to-external-region collapse hidden by pooled averages; calibrate or abstain on unsupported transfer tiers |
 | Geostatistical prediction | ArcGIS Pro 3.6 cross-validation: bias, RMSE, average standard error, mean/RMS standardized error, 90/95% interval coverage and CRPS | Same source cohort, support and spatially held-out sites/campaigns; report every statistic separately, with uncertainty intervals | No worse than the strongest matched baseline by more than one paired standard error on RMSE/CRPS, while maintaining calibrated intervals |
 | Geological conditional simulation | Seequent Leapfrog Geo 2026.2: Turning Bands conditional simulation; sample conditioning and histogram/variogram reproduction; domain/stationarity/declustering considerations | Compare only same geology, variable, domains, conditioning data and realizations; measure sample honoring, distribution and variogram reproduction | Exact honoring of conditioning samples; reproduce pre-registered domain histograms/variograms within domain-owner tolerances; no leakage across domains |
 | Digital-twin integration | Bentley iTwin APIs: synchronization, source-file/run history, spatial alignment, clash detection, reality data, exports and webhooks | Integrate the same source models and synchronization deltas; test identity, alignment, lineage and downstream evidence validity across vendor boundaries | 100% of source-to-derived decision inputs trace to source/run digests; every unsupported or stale dependency is explicit |
@@ -134,7 +148,10 @@ These are **separate comparison tracks**, not one blended leaderboard.
 
 ### Interpretation guardrails
 
-- The Axis index is an agent-workflow baseline, not a claim that the best model is a better geostatistical estimator or safer engineering decision system. Its published index uses one scored attempt per task and an equal average of Earth-Bench V2, GeoBenchX and GS-QA2; the Vision view adds Vision agents. A score of 90 is a prospective challenge target, not an achieved Sol-Atlas score.
+- Axis Spatial now publishes two different indexes: the **Spatial Agent Index** evaluates agent-task execution (Earth-Bench V2, GeoBenchX and GS-QA2); the broader **Spatial Intelligence Index** also includes guided workflows, vision and geospatial knowledge. Its 25 Nov 2026 text-only snapshot reports 89/100 for Claude Opus 5.5 xhigh and 86/100 for GPT-6.1 Sol medium. Do not mix its composite with the Agent Index leaderboard.
+- GeoNatureAgent is a useful real-API workflow complement: 93 tasks across 18 categories and 16 tools, with repeated seeds; its authors report comparison/close-value tasks remained unsolved in their evaluation. This reveals a concrete opportunity for evidence-aware comparison and justified abstention.
+- The 2026 tiered validation study is a stronger spatial-generalization comparator than random folds alone. Use its split ladder as in #986; it is a validation protocol, not another model architecture.
+-- The Axis index is an agent-workflow baseline, not a claim that the best model is a better geostatistical estimator or safer engineering decision system. Its published index uses one scored attempt per task and an equal average of Earth-Bench V2, GeoBenchX and GS-QA2; the Vision view adds Vision agents. A score of 90 is a prospective challenge target, not an achieved Sol-Atlas score.
 - ArcGIS's diagnostics are complementary. Do not collapse RMSE, CRPS, coverage, standardized error, decision regret and rights compliance into one scalar. ArcGIS Compare Geostatistical Layers itself supports single-criterion, weighted-rank and hierarchical-rank comparisons plus exclusions; Sol-Atlas should disclose weights and hard exclusions rather than hiding them inside a composite.
 - Leapfrog's conditional simulation is not an agent pass@1 test. Match the geostatistical task and conditioning assumptions, then compare realization statistics and sample honoring.
 - Bentley iTwin already provides broad vendor workflows for synchronization, source-file/run history, spatial alignment, reality capture, exports, clash validation and event webhooks. Sol-Atlas should connect to and independently qualify these systems rather than claim to replace a mature iTwin repository or engineering authoring tool.
@@ -146,6 +163,9 @@ These are **separate comparison tracks**, not one blended leaderboard.
 ### Primary external references
 
 - [Axis Spatial — Spatial Agent Index v2 methodology](https://www.axisspatial.com/arena/methodology/agent-index) and [leaderboard snapshot](https://www.axisspatial.com/arena/agent-index), results dated 25 Nov 2026.
+- [Axis Spatial — Spatial Agent Index v2](https://www.axisspatial.com/arena/agent-index), [Spatial Intelligence Index v2](https://www.axisspatial.com/arena/intelligence-index), and [methodology](https://www.axisspatial.com/arena/methodology).
+- [GeoNatureAgent Benchmark (2026)](https://arxiv.org/abs/2606.12821).
+- [Tiered spatial validation workflow (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13470112/).
 - [ArcGIS Pro 3.6 — Cross Validation](https://pro.arcgis.com/en/pro-app/3.6/tool-reference/geostatistical-analyst/cross-validation.htm) and [Compare Geostatistical Layers](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/geostatistical-analyst/compare-geostatistical-layers.html).
 - [Seequent Leapfrog Geo 2026.2 — Conditional Simulation](https://help.seequent.com/Geo/2026.2/en-GB/Content/consim/conditional-simulation.htm).
 - [Bentley iTwin APIs](https://developer.bentley.com/apis/), [Synchronization](https://developer.bentley.com/apis/synchronization/) and [Reality Conversion](https://developer.bentley.com/apis/reality-conversion/).

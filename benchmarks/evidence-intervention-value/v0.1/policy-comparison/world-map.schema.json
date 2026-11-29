@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/decision-policy-world-map-0.1.json",
+  "title": "Decision Policy Hypothesis-to-World Map v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmarkId",
+    "version",
+    "mappingId",
+    "mappingArtifactDigest",
+    "sourceTraceArtifactDigest",
+    "sourceTraceRunId",
+    "sourceSelector",
+    "targetStrategy",
+    "hypothesisWorldMap"
+  ],
+  "properties": {
+    "benchmarkId": {
+      "const": "sol-atlas-decision-policy-world-map"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "mappingId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mappingArtifactDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceTraceArtifactDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceTraceRunId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "traceId",
+        "scenarioId",
+        "portfolioId"
+      ],
+      "properties": {
+        "traceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenarioId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "portfolioId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "targetStrategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategyId",
+        "strategyClass",
+        "sourceOwner",
+        "sourceRunId",
+        "sourceArtifactDigest",
+        "contractIdentity",
+        "admission",
+        "operationallyEligible",
+        "resourceUse"
+      ],
+      "properties": {
+        "strategyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strategyClass": {
+          "enum": [
+            "INCUMBENT",
+            "REPAIR",
+            "ACQUIRE",
+            "DEFER",
+            "EXPERT",
+            "ABSTAIN",
+            "ORACLE_UPPER_BOUND"
+          ]
+        },
+        "sourceOwner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRunId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceArtifactDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "contractIdentity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evidenceBundleDigest",
+            "spatialSupportDigest",
+            "temporalCutoffDigest",
+            "contextFamilyDigest",
+            "worldSetDigest",
+            "policyDigest",
+            "evaluatorBuildDigest",
+            "rightsPurposeDigest",
+            "actionSetDigest",
+            "actionLossDigest"
+          ],
+          "properties": {
+            "evidenceBundleDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "spatialSupportDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "temporalCutoffDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "contextFamilyDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "worldSetDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "policyDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "evaluatorBuildDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "rightsPurposeDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "actionSetDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "actionLossDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "admission": {
+          "enum": [
+            "PERMITTED",
+            "REJECT",
+            "ABSTAIN",
+            "EVALUATOR_ONLY"
+          ]
+        },
+        "operationallyEligible": {
+          "type": "boolean"
+        },
+        "resourceUse": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "currency",
+                "moneyMinorUnits",
+                "operatorSeconds",
+                "elapsedSeconds",
+                "computeMillis",
+                "disruptionSeconds"
+              ],
+              "properties": {
+                "currency": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Z]{3}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "moneyMinorUnits": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "operatorSeconds": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "elapsedSeconds": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "computeMillis": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "disruptionSeconds": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "hypothesisWorldMap": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hypothesisId",
+          "contextId",
+          "worldId",
+          "mappingEvidenceRef"
+        ],
+        "properties": {
+          "hypothesisId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contextId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "worldId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mappingEvidenceRef": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
