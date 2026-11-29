@@ -75,6 +75,18 @@ Brier score is an overall proper forecast score, not a calibration-only measure:
 7. Pre-register target coverage and statistical confidence bounds before the evaluation. Small samples such as this fixture are only for implementation checks.
 8. Estimate uncertainty in the benchmark metrics by resampling whole sites/campaigns, not individual points. The small synthetic three-site bootstrap here only validates the implementation; three clusters are far too few for a strong empirical interval.
 
+## Agent-workflow benchmarks are an orthogonal outer layer
+
+The model/calibration benchmark above should remain separate from geospatial agent task completion. A model can complete GIS workflows while producing overconfident spatial intervals; a calibrated estimator can still be embedded in a poor agent workflow.
+
+Two current workflow comparators are useful:
+- **Axis Spatial Spatial Agent Index v2** evaluates agent task completion on Earth-Bench V2, GeoBenchX and GS-QA2, with one scored attempt per task. Its 25 November 2026 snapshot reports a leader at 86/100 and GPT-6.1 Sol xhigh/Codex at 82. The broader Spatial Intelligence Index adds guided workflows, vision and geospatial knowledge; do not mix its 89/100 text-only leader with the Agent Index score.
+- **GeoNatureAgent Benchmark (2026)** evaluates 93 tasks across 18 categories using 16 tools over a self-hostable environmental API. It runs three temperature-1 seeds and reports task-level cost as an orthogonal axis. The paper highlights close-value comparison tasks as a failure area.
+
+Use these as *outer agent-workflow baselines* around the same frozen spatial prediction/calibration components. When the agent returns results, score the produced distributions with this benchmark's calibration, interval-coverage, selective-risk and worst-site metrics. A high agent pass rate does not waive a calibration failure; a calibrated prediction does not automatically pass the end-to-end agent task.
+
+Primary references: [Axis Spatial Agent Index v2](https://www.axisspatial.com/arena/agent-index), [Spatial Intelligence Index v2 methodology](https://www.axisspatial.com/arena/methodology/intelligence-index), [GeoNatureAgent Benchmark](https://arxiv.org/abs/2606.12821).
+
 ## Initial qualification targets (proposed, not measured)
 
 - Empirical coverage statistically compatible with nominal coverage on independent sites, with confidence intervals and width reported.
