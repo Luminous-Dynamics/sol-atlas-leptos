@@ -14,7 +14,10 @@
       "fixedScope": {
         "sourceCohortId": "synthetic-cohort-alpha",
         "supportId": "support-alpha",
-        "observationIds": ["obs-a1", "obs-a2"],
+        "observationIds": [
+          "obs-a1",
+          "obs-a2"
+        ],
         "validTimeCutoff": "2030-01-01T00:00:00Z",
         "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
         "rightsPurpose": "synthetic-benchmark-only",
@@ -36,7 +39,7 @@
       "componentMetric": {
         "name": "mean_absolute_error",
         "unit": "metres",
-        "baseline": 1.0,
+        "baseline": 1,
         "intervention": 0.2,
         "lowerIsBetter": true
       },
@@ -51,23 +54,36 @@
       "contexts": [
         {
           "contextId": "asset-owner",
-          "allowedActions": ["maintain", "replace"],
+          "allowedActions": [
+            "maintain",
+            "replace"
+          ],
           "baseline": {
             "selectedAction": "maintain",
-            "acceptableActions": ["maintain"]
+            "acceptableActions": [
+              "maintain"
+            ]
           },
           "intervention": {
             "selectedAction": "maintain",
-            "acceptableActions": ["maintain"]
+            "acceptableActions": [
+              "maintain"
+            ]
           },
           "worlds": [
             {
               "worldId": "stable-asset",
-              "lossByAction": {"maintain": 0.0, "replace": 5.0}
+              "lossByAction": {
+                "maintain": 0,
+                "replace": 5
+              }
             },
             {
               "worldId": "degraded-asset",
-              "lossByAction": {"maintain": 2.0, "replace": 0.0}
+              "lossByAction": {
+                "maintain": 2,
+                "replace": 0
+              }
             }
           ]
         }
@@ -84,7 +100,10 @@
       "fixedScope": {
         "sourceCohortId": "synthetic-cohort-beta",
         "supportId": "critical-corridor-beta",
-        "observationIds": ["obs-b1", "obs-b2"],
+        "observationIds": [
+          "obs-b1",
+          "obs-b2"
+        ],
         "validTimeCutoff": "2030-01-01T00:00:00Z",
         "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
         "rightsPurpose": "synthetic-benchmark-only",
@@ -121,19 +140,29 @@
       "contexts": [
         {
           "contextId": "corridor-safety",
-          "allowedActions": ["protect", "reroute"],
+          "allowedActions": [
+            "protect",
+            "reroute"
+          ],
           "baseline": {
             "selectedAction": "reroute",
-            "acceptableActions": ["reroute"]
+            "acceptableActions": [
+              "reroute"
+            ]
           },
           "intervention": {
             "selectedAction": "protect",
-            "acceptableActions": ["protect"]
+            "acceptableActions": [
+              "protect"
+            ]
           },
           "worlds": [
             {
               "worldId": "true-clearance",
-              "lossByAction": {"protect": 0.0, "reroute": 12.0}
+              "lossByAction": {
+                "protect": 0,
+                "reroute": 12
+              }
             }
           ]
         }
@@ -150,7 +179,10 @@
       "fixedScope": {
         "sourceCohortId": "synthetic-cohort-gamma",
         "supportId": "shared-support-gamma",
-        "observationIds": ["obs-g1", "obs-g2"],
+        "observationIds": [
+          "obs-g1",
+          "obs-g2"
+        ],
         "validTimeCutoff": "2030-01-01T00:00:00Z",
         "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
         "rightsPurpose": "synthetic-benchmark-only",
@@ -187,37 +219,61 @@
       "contexts": [
         {
           "contextId": "resident-context",
-          "allowedActions": ["retain", "divert", "protect"],
+          "allowedActions": [
+            "retain",
+            "divert",
+            "protect"
+          ],
           "baseline": {
             "selectedAction": "retain",
-            "acceptableActions": ["retain"]
+            "acceptableActions": [
+              "retain"
+            ]
           },
           "intervention": {
             "selectedAction": "divert",
-            "acceptableActions": ["divert"]
+            "acceptableActions": [
+              "divert"
+            ]
           },
           "worlds": [
             {
               "worldId": "resident-preference",
-              "lossByAction": {"retain": 8.0, "divert": 0.0, "protect": 5.0}
+              "lossByAction": {
+                "retain": 8,
+                "divert": 0,
+                "protect": 5
+              }
             }
           ]
         },
         {
           "contextId": "steward-context",
-          "allowedActions": ["retain", "divert", "protect"],
+          "allowedActions": [
+            "retain",
+            "divert",
+            "protect"
+          ],
           "baseline": {
             "selectedAction": "protect",
-            "acceptableActions": ["protect"]
+            "acceptableActions": [
+              "protect"
+            ]
           },
           "intervention": {
             "selectedAction": "divert",
-            "acceptableActions": ["divert"]
+            "acceptableActions": [
+              "divert"
+            ]
           },
           "worlds": [
             {
               "worldId": "steward-preference",
-              "lossByAction": {"retain": 8.0, "divert": 7.0, "protect": 0.0}
+              "lossByAction": {
+                "retain": 8,
+                "divert": 7,
+                "protect": 0
+              }
             }
           ]
         }
@@ -234,7 +290,9 @@
       "fixedScope": {
         "sourceCohortId": "synthetic-cohort-delta",
         "supportId": "support-delta",
-        "observationIds": ["obs-d1"],
+        "observationIds": [
+          "obs-d1"
+        ],
         "validTimeCutoff": "2030-01-01T00:00:00Z",
         "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
         "rightsPurpose": "synthetic-evaluator-only",
@@ -257,26 +315,36 @@
         "name": "mean_absolute_error",
         "unit": "metres",
         "baseline": 0.9,
-        "intervention": 0.0,
+        "intervention": 0,
         "lowerIsBetter": true
       },
       "repairCost": null,
       "contexts": [
         {
           "contextId": "evaluator-only-context",
-          "allowedActions": ["inspect", "proceed"],
+          "allowedActions": [
+            "inspect",
+            "proceed"
+          ],
           "baseline": {
             "selectedAction": "proceed",
-            "acceptableActions": ["proceed"]
+            "acceptableActions": [
+              "proceed"
+            ]
           },
           "intervention": {
             "selectedAction": "inspect",
-            "acceptableActions": ["inspect"]
+            "acceptableActions": [
+              "inspect"
+            ]
           },
           "worlds": [
             {
               "worldId": "synthetic-reference-world",
-              "lossByAction": {"inspect": 0.0, "proceed": 9.0}
+              "lossByAction": {
+                "inspect": 0,
+                "proceed": 9
+              }
             }
           ]
         }
@@ -293,7 +361,9 @@
       "fixedScope": {
         "sourceCohortId": "synthetic-cohort-epsilon",
         "supportId": "support-epsilon",
-        "observationIds": ["obs-e1"],
+        "observationIds": [
+          "obs-e1"
+        ],
         "validTimeCutoff": "2030-01-01T00:00:00Z",
         "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
         "rightsPurpose": "synthetic-benchmark-only",
@@ -323,11 +393,77 @@
       "fixedScope": {
         "sourceCohortId": "synthetic-cohort-zeta",
         "supportId": "support-zeta",
-        "observationIds": ["obs-z1"],
+        "observationIds": [
+          "obs-z1"
+        ],
         "validTimeCutoff": "2030-01-01T00:00:00Z",
         "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
         "rightsPurpose": "synthetic-benchmark-only",
         "policyId": "admission-gated-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 0,
+          "operatorSeconds": 0,
+          "elapsedSeconds": 0,
+          "computeMillis": 0,
+          "disruptionSeconds": 0
+        }
+      },
+      "componentPair": null,
+      "componentMetric": null,
+      "repairCost": null,
+      "contexts": []
+    },
+    {
+      "caseId": "upstream-abstention-blocks-repair-credit",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "P",
+      "axisIdentifiability": "IDENTIFIABLE_FOR_FIXTURE",
+      "interventionKind": "OPERATIONAL_REPAIR",
+      "upstreamAdmission": "ABSTAIN",
+      "operationallyAvailable": false,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-eta",
+        "supportId": "support-eta",
+        "observationIds": [
+          "obs-eta1"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-benchmark-only",
+        "policyId": "permission-pending-v1",
+        "modelBuild": "candidate-build-frozen-001",
+        "resourceBudget": {
+          "moneyMinorUnits": 0,
+          "operatorSeconds": 0,
+          "elapsedSeconds": 0,
+          "computeMillis": 0,
+          "disruptionSeconds": 0
+        }
+      },
+      "componentPair": null,
+      "componentMetric": null,
+      "repairCost": null,
+      "contexts": []
+    },
+    {
+      "caseId": "permitted-but-unavailable-repair-is-not-scored",
+      "identificationClass": "SYNTHETIC_CONTROLLED",
+      "axis": "P",
+      "axisIdentifiability": "IDENTIFIABLE_FOR_FIXTURE",
+      "interventionKind": "OPERATIONAL_REPAIR",
+      "upstreamAdmission": "PERMITTED",
+      "operationallyAvailable": false,
+      "fixedScope": {
+        "sourceCohortId": "synthetic-cohort-theta",
+        "supportId": "support-theta",
+        "observationIds": [
+          "obs-theta1"
+        ],
+        "validTimeCutoff": "2030-01-01T00:00:00Z",
+        "knownAtTimeCutoff": "2030-01-02T00:00:00Z",
+        "rightsPurpose": "synthetic-benchmark-only",
+        "policyId": "repair-unavailable-v1",
         "modelBuild": "candidate-build-frozen-001",
         "resourceBudget": {
           "moneyMinorUnits": 0,
