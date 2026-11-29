@@ -1,0 +1,178 @@
+name: Robust Decision-Rule Trace Contract
+
+on:
+  pull_request:
+    paths:
+      - "research/spatial-investigation/ROBUST_DECISION_RULE_TRACE_V0_1.md"
+      - "benchmarks/robust-spatial-decision-evsi/v0.1/schemas/decision-rule-trace.schema.json"
+      - "benchmarks/robust-spatial-decision-evsi/v0.1/fixtures/decision-rule-trace.json"
+      - ".github/workflows/decision-rule-trace-contract.yml"
+  push:
+    branches: [main]
+    paths:
+      - "research/spatial-investigation/ROBUST_DECISION_RULE_TRACE_V0_1.md"
+      - "benchmarks/robust-spatial-decision-evsi/v0.1/schemas/decision-rule-trace.schema.json"
+      - "benchmarks/robust-spatial-decision-evsi/v0.1/fixtures/decision-rule-trace.json"
+      - ".github/workflows/decision-rule-trace-contract.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  decision-rule-trace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate strict schema and trace arithmetic
+        run: |
+          python -m pip install --disable-pip-version-check jsonschema==4.26.0
+          python - <<'PY'
+          import json
+          import math
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          root = Path("benchmarks/robust-spatial-decision-evsi/v0.1")
+          schema = json.loads((root / "schemas/decision-rule-trace.schema.json").read_text())
+          fixture = json.loads((root / "fixtures/decision-rule-trace.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          errors = list(Draft202012Validator(schema).iter_errors(fixture))
+          if errors:
+              raise SystemExit("; ".join(error.message for error in errors))
+
+          assert fixture["fixtureStatus"] == "synthetic"
+          assert fixture["traceSemantics"]["decisionRule"] == "POSTERIOR_EXPECTED_UTILITY_MAX"
+          assert fixture["traceSemantics"]["actionTieBreak"] == "LEXICOGRAPHIC_ASCENDING_FIRST"
+          assert len(fixture["traceArtifacts"]) == 9
+          assert len(fixture["edgeCaseControls"]) == 3
+
+          def close(left, right, tol=1e-12):
+              assert math.isclose(left, right, rel_tol=0.0, abs_tol=tol), (left, right)
+
+          for trace in fixture["traceArtifacts"] + fixture["edgeCaseControls"]:
+              hypotheses = list(trace["priorByHypothesis"])
+              assert len(trace["outcomeRows"]) == trace["outcomePatternCount"]
+              assert trace["outcomePatternCount"] == 2 ** len(trace["selectedSurveyIds"])
+              assert all(row["outcomeIndex"] == index for index, row in enumerate(trace["outcomeRows"]))
+              assert trace["selectedSurveyIds"] == sorted(trace["selectedSurveyIds"])
+              assert math.isclose(sum(trace["priorByHypothesis"].values()), 1.0, abs_tol=1e-12)
+              baseline_utilities = {
+                  action: sum(trace["priorByHypothesis"][h] *
+                              trace["actionUtilitiesByHypothesis"][action][h]
+                              for h in hypotheses)
+                  for action in trace["actionUtilitiesByHypothesis"]
+              }
+              best_baseline = max(baseline_utilities.values())
+              expected_baseline_action = min(
+                  action for action, utility in baseline_utilities.items()
+                  if math.isclose(utility, best_baseline, rel_tol=0.0, abs_tol=1e-12)
+              )
+              assert trace["baselineAction"] == expected_baseline_action
+              assert set(trace["policyEvaluationByHypothesis"]) == set(hypotheses)
+              for hypothesis in hypotheses:
+                  close(sum(row["conditionalOutcomeProbabilityByHypothesis"][hypothesis]
+                            for row in trace["outcomeRows"]), 1.0)
+              close(sum(row["jointOutcomeProbability"] for row in trace["outcomeRows"]), 1.0)
+
+              post_utility = 0.0
+              for row in trace["outcomeRows"]:
+                  assert [p["surveyId"] for p in row["outcomePattern"]] == trace["selectedSurveyIds"]
+                  assert all(item["positive"] == bool(row["outcomeIndex"] & (1 << bit))
+                             for bit, item in enumerate(row["outcomePattern"]))
+                  for hypothesis in hypotheses:
+                      probability = row["conditionalOutcomeProbabilityByHypothesis"][hypothesis]
+                      assert 0.0 <= probability <= 1.0
+                      close(row["jointHypothesisMassByHypothesis"][hypothesis],
+                            trace["priorByHypothesis"][hypothesis] * probability)
+                  if row["status"] == "ZERO_MASS":
+                      assert row["jointOutcomeProbability"] == 0.0
+                      assert all(value == 0.0 for value in row["jointHypothesisMassByHypothesis"].values())
+                      assert row["posteriorByHypothesis"] is None
+                      assert row["selectedAction"] is None
+                      assert row["conditionalExpectedUtility"] is None
+                      continue
+                  close(sum(row["posteriorByHypothesis"].values()), 1.0)
+                  action_utilities = {
+                      action: sum(row["posteriorByHypothesis"][h] *
+                                  trace["actionUtilitiesByHypothesis"][action][h]
+                                  for h in hypotheses)
+                      for action in trace["actionUtilitiesByHypothesis"]
+                  }
+                  best_utility = max(action_utilities.values())
+                  expected_action = min(
+                      action for action, utility in action_utilities.items()
+                      if math.isclose(utility, best_utility, rel_tol=0.0, abs_tol=1e-12)
+                  )
+                  assert row["selectedAction"] == expected_action
+                  utility = action_utilities[row["selectedAction"]]
+                  close(utility, row["conditionalExpectedUtility"])
+                  post_utility += row["jointOutcomeProbability"] * row["conditionalExpectedUtility"]
+              close(post_utility, trace["postObservationExpectedUtility"])
+              close(trace["postObservationExpectedUtility"],
+                    trace["baselineExpectedUtility"] + trace["grossEvsi"])
+              close(trace["netEvsi"], trace["grossEvsi"] - trace["surveyCostUtility"])
+
+              weighted_policy_utility = 0.0
+              for hypothesis in hypotheses:
+                  evaluation = trace["policyEvaluationByHypothesis"][hypothesis]
+                  unsupported = [
+                      row["outcomeIndex"] for row in trace["outcomeRows"]
+                      if row["status"] == "ZERO_MASS"
+                      and row["conditionalOutcomeProbabilityByHypothesis"][hypothesis] > 0.0
+                  ]
+                  if unsupported:
+                      assert trace["priorByHypothesis"][hypothesis] == 0.0
+                      assert evaluation["status"] == "SUPPORT_GAP"
+                      assert evaluation["unsupportedOutcomeIndices"] == unsupported
+                      assert evaluation["expectedPolicyUtility"] is None
+                      assert evaluation["policyRegret"] is None
+                      assert evaluation["actionProbabilityByAction"] is None
+                      assert trace["actionProbabilityByHypothesis"][hypothesis] is None
+                      continue
+                  assert evaluation["status"] == "COMPLETE"
+                  assert evaluation["unsupportedOutcomeIndices"] == []
+                  expected = sum(
+                      row["conditionalOutcomeProbabilityByHypothesis"][hypothesis] *
+                      trace["actionUtilitiesByHypothesis"][row["selectedAction"]][hypothesis]
+                      for row in trace["outcomeRows"] if row["status"] == "EVALUATED"
+                  )
+                  close(expected, evaluation["expectedPolicyUtility"])
+                  best = max(values[hypothesis] for values in trace["actionUtilitiesByHypothesis"].values())
+                  close(evaluation["policyRegret"], best - expected)
+                  assert evaluation["policyRegret"] >= -1e-12
+                  distribution = trace["actionProbabilityByHypothesis"][hypothesis]
+                  assert distribution == evaluation["actionProbabilityByAction"]
+                  close(sum(distribution.values()), 1.0)
+                  for action, probability in distribution.items():
+                      assert 0.0 <= probability <= 1.0
+                      derived = sum(
+                          row["conditionalOutcomeProbabilityByHypothesis"][hypothesis]
+                          for row in trace["outcomeRows"]
+                          if row["status"] == "EVALUATED" and row["selectedAction"] == action
+                      )
+                      close(probability, derived)
+                  distribution_value = sum(
+                      distribution[action] * trace["actionUtilitiesByHypothesis"][action][hypothesis]
+                      for action in distribution
+                  )
+                  close(distribution_value, expected)
+                  weighted_policy_utility += trace["priorByHypothesis"][hypothesis] * expected
+              close(weighted_policy_utility, trace["postObservationExpectedUtility"])
+
+          controls = {item["portfolioSelectionRule"]: item for item in fixture["edgeCaseControls"]}
+          zero = controls["ADVERSARIAL_ZERO_MASS_FIXTURE"]
+          tie = controls["ADVERSARIAL_TIE_CONTROL"]
+          support_gap = next(
+              item for item in fixture["edgeCaseControls"]
+              if item["traceId"] == "zero-prior-world-support-gap-control"
+          )
+          assert sum(row["status"] == "ZERO_MASS" for row in zero["outcomeRows"]) == 2
+          assert sum(row["status"] == "EVALUATED" for row in zero["outcomeRows"]) == 2
+          assert tie["baselineAction"] == "action_a"
+          assert all(row["selectedAction"] == "action_a" for row in tie["outcomeRows"])
+          assert tie["actionTieBreak"] == "LEXICOGRAPHIC_ASCENDING_FIRST"
+          assert support_gap["policyEvaluationByHypothesis"]["later_repair"]["status"] == "SUPPORT_GAP"
+          assert support_gap["policyEvaluationByHypothesis"]["later_repair"]["unsupportedOutcomeIndices"] == [1]
+          assert support_gap["policyEvaluationByHypothesis"]["later_repair"]["policyRegret"] is None
+          print("VALID: decision-rule trace schema, outcome enumeration, normalization, independent argmax, tie and zero-mass controls")
+          PY

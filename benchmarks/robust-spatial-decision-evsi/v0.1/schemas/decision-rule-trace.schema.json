@@ -1,0 +1,541 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/robust-decision-rule-trace-0.1.json",
+  "title": "Robust Spatial Decision EVSI Rule Trace v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmarkId",
+    "version",
+    "fixtureStatus",
+    "sourceBenchmarkId",
+    "sourceVersion",
+    "sourceFixtureBlobSha",
+    "traceSemantics",
+    "traceArtifacts",
+    "edgeCaseControls"
+  ],
+  "properties": {
+    "benchmarkId": {
+      "const": "sol-atlas-robust-decision-rule-trace"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "fixtureStatus": {
+      "const": "synthetic"
+    },
+    "sourceBenchmarkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceFixtureBlobSha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "traceSemantics": {
+      "$ref": "#/$defs/semantics"
+    },
+    "traceArtifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/trace"
+      }
+    },
+    "edgeCaseControls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trace"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmpty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "finite": {
+      "type": "number"
+    },
+    "numberMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "nullableNumber": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableString": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decisionRule",
+        "actionTieBreak",
+        "observationLikelihoodFactorization",
+        "zeroMassHandling"
+      ],
+      "properties": {
+        "decisionRule": {
+          "const": "POSTERIOR_EXPECTED_UTILITY_MAX"
+        },
+        "actionTieBreak": {
+          "const": "LEXICOGRAPHIC_ASCENDING_FIRST"
+        },
+        "observationLikelihoodFactorization": {
+          "enum": [
+            "CONDITIONALLY_INDEPENDENT_PRODUCT",
+            "JOINT_LIKELIHOOD_PROVIDER"
+          ]
+        },
+        "zeroMassHandling": {
+          "const": "EXPLICIT_ZERO_MASS_NULL_DECISION"
+        }
+      }
+    },
+    "patternEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surveyId",
+        "positive"
+      ],
+      "properties": {
+        "surveyId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "positive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcomeIndex",
+        "outcomePattern",
+        "conditionalOutcomeProbabilityByHypothesis",
+        "jointHypothesisMassByHypothesis",
+        "jointOutcomeProbability",
+        "status",
+        "posteriorByHypothesis",
+        "selectedAction",
+        "conditionalExpectedUtility"
+      ],
+      "properties": {
+        "outcomeIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outcomePattern": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/patternEntry"
+          }
+        },
+        "conditionalOutcomeProbabilityByHypothesis": {
+          "$ref": "#/$defs/probabilityMap"
+        },
+        "jointHypothesisMassByHypothesis": {
+          "$ref": "#/$defs/massMap"
+        },
+        "jointOutcomeProbability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "status": {
+          "enum": [
+            "EVALUATED",
+            "ZERO_MASS"
+          ]
+        },
+        "posteriorByHypothesis": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/probabilityMap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selectedAction": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "conditionalExpectedUtility": {
+          "$ref": "#/$defs/nullableNumber"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ZERO_MASS"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "jointOutcomeProbability": {
+                "const": 0
+              },
+              "posteriorByHypothesis": {
+                "type": "null"
+              },
+              "selectedAction": {
+                "type": "null"
+              },
+              "conditionalExpectedUtility": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "EVALUATED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "jointOutcomeProbability": {
+                "exclusiveMinimum": 0
+              },
+              "posteriorByHypothesis": {
+                "$ref": "#/$defs/numberMap"
+              },
+              "selectedAction": {
+                "$ref": "#/$defs/nonEmpty"
+              },
+              "conditionalExpectedUtility": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "traceId",
+        "scenarioId",
+        "scenarioWeight",
+        "portfolioId",
+        "portfolioSelectionRule",
+        "selectedSurveyIds",
+        "likelihoodFactorization",
+        "actionTieBreak",
+        "priorByHypothesis",
+        "actionUtilitiesByHypothesis",
+        "baselineAction",
+        "baselineExpectedUtility",
+        "outcomePatternCount",
+        "outcomeRows",
+        "postObservationExpectedUtility",
+        "surveyCostUtility",
+        "grossEvsi",
+        "netEvsi",
+        "policyEvaluationByHypothesis",
+        "actionProbabilityByHypothesis"
+      ],
+      "properties": {
+        "traceId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "scenarioId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "scenarioWeight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "portfolioId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "portfolioSelectionRule": {
+          "enum": [
+            "BASELINE_NO_ACQUISITION",
+            "NOMINAL_EXPECTED_NET_EVSI",
+            "MAXIMIN_NET_EVSI",
+            "MINIMAX_REGRET",
+            "TV_DRO",
+            "LOWER_TAIL_CVAR",
+            "ADVERSARIAL_ZERO_MASS_FIXTURE",
+            "ADVERSARIAL_TIE_CONTROL"
+          ]
+        },
+        "selectedSurveyIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmpty"
+          }
+        },
+        "likelihoodFactorization": {
+          "enum": [
+            "CONDITIONALLY_INDEPENDENT_PRODUCT",
+            "JOINT_LIKELIHOOD_PROVIDER"
+          ]
+        },
+        "actionTieBreak": {
+          "const": "LEXICOGRAPHIC_ASCENDING_FIRST"
+        },
+        "priorByHypothesis": {
+          "$ref": "#/$defs/probabilityMap"
+        },
+        "actionUtilitiesByHypothesis": {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "$ref": "#/$defs/numberMap"
+          }
+        },
+        "baselineAction": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "baselineExpectedUtility": {
+          "type": "number"
+        },
+        "outcomePatternCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outcomeRows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/outcome"
+          }
+        },
+        "postObservationExpectedUtility": {
+          "type": "number"
+        },
+        "surveyCostUtility": {
+          "type": "number",
+          "minimum": 0
+        },
+        "grossEvsi": {
+          "type": "number"
+        },
+        "netEvsi": {
+          "type": "number"
+        },
+        "policyEvaluationByHypothesis": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/policyEvaluation"
+          }
+        },
+        "actionProbabilityByHypothesis": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "object",
+                "minProperties": 2,
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "probabilityMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "massMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "nonnegativeMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "policyEvaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "expectedPolicyUtility",
+        "policyRegret",
+        "unsupportedOutcomeIndices",
+        "actionProbabilityByAction"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "COMPLETE",
+            "SUPPORT_GAP"
+          ]
+        },
+        "expectedPolicyUtility": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policyRegret": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unsupportedOutcomeIndices": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "actionProbabilityByAction": {
+          "oneOf": [
+            {
+              "type": "object",
+              "minProperties": 2,
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "COMPLETE"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expectedPolicyUtility": {
+                "type": "number"
+              },
+              "policyRegret": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unsupportedOutcomeIndices": {
+                "maxItems": 0
+              },
+              "actionProbabilityByAction": {
+                "type": "object",
+                "minProperties": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "SUPPORT_GAP"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expectedPolicyUtility": {
+                "type": "null"
+              },
+              "policyRegret": {
+                "type": "null"
+              },
+              "unsupportedOutcomeIndices": {
+                "minItems": 1
+              },
+              "actionProbabilityByAction": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
