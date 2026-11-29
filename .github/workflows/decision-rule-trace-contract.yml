@@ -56,6 +56,19 @@ jobs:
               assert all(row["outcomeIndex"] == index for index, row in enumerate(trace["outcomeRows"]))
               assert trace["selectedSurveyIds"] == sorted(trace["selectedSurveyIds"])
               assert math.isclose(sum(trace["priorByHypothesis"].values()), 1.0, abs_tol=1e-12)
+              baseline_utilities = {
+                  action: sum(trace["priorByHypothesis"][h] *
+                              trace["actionUtilitiesByHypothesis"][action][h]
+                              for h in hypotheses)
+                  for action in trace["actionUtilitiesByHypothesis"]
+              }
+              best_baseline = max(baseline_utilities.values())
+              expected_baseline_action = min(
+                  action for action, utility in baseline_utilities.items()
+                  if math.isclose(utility, best_baseline, rel_tol=0.0, abs_tol=1e-12)
+              )
+              assert trace["baselineAction"] == expected_baseline_action
+              assert set(trace["policyEvaluationByHypothesis"]) == set(hypotheses)
               for hypothesis in hypotheses:
                   close(sum(row["conditionalOutcomeProbabilityByHypothesis"][hypothesis]
                             for row in trace["outcomeRows"]), 1.0)
