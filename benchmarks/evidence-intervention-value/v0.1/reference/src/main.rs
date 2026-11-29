@@ -640,6 +640,27 @@ mod tests {
     }
 
     #[test]
+    fn scorer_exports_decision_alternative_rows_for_each_world() {
+        let report = run_fixture_value(&fixture()).expect("valid fixture");
+        let context = &result(&report, "stakeholder-context-tradeoff")["contexts"][1];
+        let baseline = context["baselineDecisionAlternativeOutcomes"]
+            .as_array()
+            .expect("baseline adapter rows");
+        let intervention = context["interventionDecisionAlternativeOutcomes"]
+            .as_array()
+            .expect("intervention adapter rows");
+        assert_eq!(baseline.len(), 1);
+        assert_eq!(intervention.len(), 1);
+        assert_eq!(baseline[0]["contextId"], "steward-context");
+        assert_eq!(baseline[0]["worldId"], "steward-preference");
+        assert_eq!(baseline[0]["selectedAction"], "protect");
+        assert_eq!(baseline[0]["falseSafe"], false);
+        assert_eq!(intervention[0]["selectedAction"], "divert");
+        assert_eq!(intervention[0]["falseSafe"], true);
+        assert_eq!(intervention[0]["regret"], 7.0);
+    }
+
+    #[test]
     fn oracle_substitution_is_never_reported_as_an_operational_repair() {
         let report = run_fixture_value(&fixture()).expect("valid fixture");
         let item = result(&report, "oracle-substitution-upper-bound-only");
