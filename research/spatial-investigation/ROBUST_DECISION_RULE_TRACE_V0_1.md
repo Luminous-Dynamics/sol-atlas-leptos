@@ -35,6 +35,8 @@ action(y) = argmax_a Σ_h posterior(h | y, s) × utility(a, h)
 
 The current implementation stores actions in a `BTreeMap` and visits the lexicographically sorted action IDs. It replaces the incumbent action only on a strict utility improvement. Therefore exact ties resolve to the lexicographically first action. This is made explicit as `LEXICOGRAPHIC_ASCENDING_FIRST`; do not change it silently while adding a trace.
 
+The trace also emits `actionProbabilityByHypothesis[h][a]`, calculated by summing the conditional outcome probabilities for hypothesis h over every evaluated outcome row that selects action a. Its entries form a probability distribution when the policy has complete support. If a hypothesis has a `SUPPORT_GAP`, the distribution is null; no action distribution is inferred for the missing outcome.
+
 The trace's per-hypothesis stochastic policy value is:
 
 ```text
@@ -72,9 +74,7 @@ The current #987 implementation factorizes joint survey likelihoods as a product
 
 EIV v0.1 intentionally accepts deterministic action outcomes. An acquisition policy is stochastic because the action depends on future observation patterns. Do not coerce that policy into one action per scenario or treat aggregate EVSI as action regret.
 
-A later EIV v0.2 envelope should support either:
-- an action distribution per context/world with explicit probabilities and expected loss; or
-- a complete decision-rule trace plus the evaluator mapping from latent hypotheses to independently verified world outcomes.
+The EIV stochastic policy comparator in [policy-comparison v0.1](../../benchmarks/evidence-intervention-value/v0.1/policy-comparison/README.md) now accepts an action distribution per registered context/world and computes expected loss, regret and false-safe probability against evaluator-owned truth. To join #987 output to that comparator, a separate digest-bound mapping from latent hypothesis IDs to registered context/world IDs is mandatory. No implicit naming or semantic equivalence is allowed. A `SUPPORT_GAP` trace cannot be joined as a complete distribution.
 
 The v0.1 deterministic repair adapter remains unchanged. The new trace is a prerequisite to a principled repair-versus-acquire tournament, not evidence that such a tournament is already wired.
 
