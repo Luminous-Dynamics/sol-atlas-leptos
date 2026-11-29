@@ -158,10 +158,10 @@
           }
         },
         "conditionalOutcomeProbabilityByHypothesis": {
-          "$ref": "#/$defs/numberMap"
+          "$ref": "#/$defs/probabilityMap"
         },
         "jointHypothesisMassByHypothesis": {
-          "$ref": "#/$defs/numberMap"
+          "$ref": "#/$defs/massMap"
         },
         "jointOutcomeProbability": {
           "type": "number",
@@ -177,7 +177,7 @@
         "posteriorByHypothesis": {
           "oneOf": [
             {
-              "$ref": "#/$defs/numberMap"
+              "$ref": "#/$defs/probabilityMap"
             },
             {
               "type": "null"
@@ -298,7 +298,8 @@
             "MINIMAX_REGRET",
             "TV_DRO",
             "LOWER_TAIL_CVAR",
-            "ADVERSARIAL_ZERO_MASS_FIXTURE"
+            "ADVERSARIAL_ZERO_MASS_FIXTURE",
+            "ADVERSARIAL_TIE_CONTROL"
           ]
         },
         "selectedSurveyIds": {
@@ -318,7 +319,7 @@
           "const": "LEXICOGRAPHIC_ASCENDING_FIRST"
         },
         "priorByHypothesis": {
-          "$ref": "#/$defs/numberMap"
+          "$ref": "#/$defs/probabilityMap"
         },
         "actionUtilitiesByHypothesis": {
           "type": "object",
@@ -361,8 +362,34 @@
           "$ref": "#/$defs/numberMap"
         },
         "policyRegretByHypothesis": {
-          "$ref": "#/$defs/numberMap"
+          "$ref": "#/$defs/nonnegativeMap"
         }
+      }
+    },
+    "probabilityMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "massMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "nonnegativeMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
       }
     }
   }
