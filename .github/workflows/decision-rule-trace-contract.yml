@@ -126,6 +126,8 @@ jobs:
                       assert evaluation["unsupportedOutcomeIndices"] == unsupported
                       assert evaluation["expectedPolicyUtility"] is None
                       assert evaluation["policyRegret"] is None
+                      assert evaluation["actionProbabilityByAction"] is None
+                      assert trace["actionProbabilityByHypothesis"][hypothesis] is None
                       continue
                   assert evaluation["status"] == "COMPLETE"
                   assert evaluation["unsupportedOutcomeIndices"] == []
@@ -138,6 +140,22 @@ jobs:
                   best = max(values[hypothesis] for values in trace["actionUtilitiesByHypothesis"].values())
                   close(evaluation["policyRegret"], best - expected)
                   assert evaluation["policyRegret"] >= -1e-12
+                  distribution = trace["actionProbabilityByHypothesis"][hypothesis]
+                  assert distribution == evaluation["actionProbabilityByAction"]
+                  close(sum(distribution.values()), 1.0)
+                  for action, probability in distribution.items():
+                      assert 0.0 <= probability <= 1.0
+                      derived = sum(
+                          row["conditionalOutcomeProbabilityByHypothesis"][hypothesis]
+                          for row in trace["outcomeRows"]
+                          if row["status"] == "EVALUATED" and row["selectedAction"] == action
+                      )
+                      close(probability, derived)
+                  distribution_value = sum(
+                      distribution[action] * trace["actionUtilitiesByHypothesis"][action][hypothesis]
+                      for action in distribution
+                  )
+                  close(distribution_value, expected)
                   weighted_policy_utility += trace["priorByHypothesis"][hypothesis] * expected
               close(weighted_policy_utility, trace["postObservationExpectedUtility"])
 
