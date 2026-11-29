@@ -220,9 +220,6 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
                 "world {world_id} falseSafeActions contains an unavailable action"
             ));
         }
-        let false_safe_set: BTreeSet<&str> =
-            false_safe_actions.iter().map(String::as_str).collect();
-
         let losses = world
             .get("lossByAction")
             .and_then(Value::as_object)
@@ -273,8 +270,8 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
             .copied()
             .fold(f64::NEG_INFINITY, f64::max);
 
-        let baseline_false_safe = false_safe_set.contains(baseline_action.as_str());
-        let intervention_false_safe = false_safe_set.contains(intervention_action.as_str());
+        let baseline_false_safe = false_safe_actions.contains(&baseline_action);
+        let intervention_false_safe = false_safe_actions.contains(&intervention_action);
         if baseline_false_safe {
             baseline_false_safe_count += 1;
         }
@@ -297,20 +294,20 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
 
         world_results.push(json!({
             "contextId": context_id,
-            "worldId": world_id,
+            "worldId": world_id.clone(),
             "baselineOutcome": {
                 "contextId": context_id,
-                "worldId": world_id,
-                "selectedAction": baseline_action,
-                "acceptableActions": baseline_set,
+                "worldId": world_id.clone(),
+                "selectedAction": baseline_action.clone(),
+                "acceptableActions": baseline_set.clone(),
                 "regret": baseline_regret,
                 "falseSafe": baseline_false_safe
             },
             "interventionOutcome": {
                 "contextId": context_id,
-                "worldId": world_id,
-                "selectedAction": intervention_action,
-                "acceptableActions": intervention_set,
+                "worldId": world_id.clone(),
+                "selectedAction": intervention_action.clone(),
+                "acceptableActions": intervention_set.clone(),
                 "regret": intervention_regret,
                 "falseSafe": intervention_false_safe
             },
