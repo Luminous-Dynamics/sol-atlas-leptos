@@ -331,7 +331,7 @@ mod tests {
     use super::*;
 
     fn manifest() -> Value {
-        serde_json::from_str(include_str!("../../comparison/fixture.json"))
+        serde_json::from_str(include_str!("../../../comparison/fixture.json"))
             .expect("comparison fixture is valid JSON")
     }
 
