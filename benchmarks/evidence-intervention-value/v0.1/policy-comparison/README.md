@@ -67,6 +67,8 @@ The acquisition example has:
 - asset-owner / original-fabric: expected loss 2.0, regret 2.0, false-safe probability 0.2;
 - public-safety / hazard-present: expected loss 2.4, regret 2.4, false-safe probability 0.1 against a 0.05 limit.
 
+The included #987 trace-mapping example covers only the two asset-owner worlds. The comparison adapter returns `INCOMPLETE_POLICY_SUPPORT` and names the two uncovered public-safety worlds. The output is therefore useful for audit but not eligible for a full decision score.
+
 It therefore fails the registered safety gates, notwithstanding its non-zero decision value. The deterministic repair is a point-mass distribution and passes the declared safety gates. These are fixture assertions, not real-world safety thresholds or measured outcomes.
 
 ## Run
@@ -74,11 +76,15 @@ It therefore fails the registered safety gates, notwithstanding its non-zero dec
 ```sh
 cargo fmt --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml -- --check
 cargo test --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies
-cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies -- -D warnings
+cargo test --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin map_trace_to_policy_rows
+cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies --bin map_trace_to_policy_rows -- -D warnings
 cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/fixture.json
+cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin map_trace_to_policy_rows -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/trace-envelope.json benchmarks/evidence-intervention-value/v0.1/policy-comparison/world-map.json
 cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin map_trace_to_policy_rows -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/trace-envelope.json benchmarks/evidence-intervention-value/v0.1/policy-comparison/world-map.json
 ```
 
 ## Claim ceiling
+
+The two binaries declare 12 policy-scoring tests and 7 trace-mapping tests (19 source tests total); they are not represented as executed until exact-head CI finishes.
 
 A passing synthetic reference validates only action-probability normalization, finite-world loss/regret calculation, explicit false-safe probability, identity gates, digest-matched explicit crosswalk conversion, partial-support rejection and deterministic output. It does not establish calibrated likelihoods, operational sensor performance, physical safety, field repair efficacy, cost-effectiveness, or SOTA superiority.
