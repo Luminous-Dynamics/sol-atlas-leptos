@@ -485,12 +485,14 @@ mod tests {
 
     #[test]
     fn frozen_fixture_has_six_cases_and_finite_reference_ceiling() {
-        let report = run("../../fixtures/challenge.json");
-        // Path is environment-dependent; exercise the in-memory reference below.
         let parsed = fixture();
-        assert_eq!(parsed["cases"].as_array().expect("cases").len(), 6);
-        assert_eq!(parsed["fixtureStatus"], "synthetic");
-        assert_eq!(report.is_err(), true);
+        let report = run_fixture_value(&parsed).expect("frozen fixture evaluates");
+        assert_eq!(report["caseCount"], 6);
+        assert_eq!(report["fixtureStatus"], "synthetic");
+        assert_eq!(
+            report["claimCeiling"],
+            "SYNTHETIC_FINITE_REFERENCE_ONLY"
+        );
     }
 
     #[test]
@@ -563,8 +565,9 @@ mod tests {
     #[test]
     fn equal_component_digests_are_rejected() {
         let mut input = fixture();
-        input["cases"][0]["componentPair"]["interventionComponentDigest"] =
+        let baseline_digest =
             input["cases"][0]["componentPair"]["baselineComponentDigest"].clone();
+        input["cases"][0]["componentPair"]["interventionComponentDigest"] = baseline_digest;
         assert!(run_fixture_value(&input).is_err());
     }
 
