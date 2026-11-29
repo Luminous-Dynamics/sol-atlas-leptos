@@ -108,6 +108,10 @@ jobs:
           results = {item["strategyId"]: item for item in report["results"]}
           assert results["repair"]["status"] == "COMPARABLE"
           assert results["acquire"]["status"] == "COMPARABLE"
+          assert len(results["repair"]["outcomes"]) == 5
+          public_safety = next(item for item in results["repair"]["outcomes"] if item["contextId"] == "public-safety-context")
+          assert public_safety["worldId"] == "public-safety-boundary"
+          assert public_safety["falseSafe"] is True
           assert results["acquire"]["resourceKnowledge"]["moneyMinorUnits"] == "CURRENCY_MISMATCH"
           assert results["shifted-world-set"]["status"] == "NOT_COMPARABLE"
           assert results["shifted-world-set"]["identityMismatches"] == ["worldSetDigest"]
