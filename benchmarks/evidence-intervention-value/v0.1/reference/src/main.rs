@@ -617,7 +617,7 @@ mod tests {
         let report = run_fixture_value(&fixture()).expect("valid fixture");
         let item = result(&report, "stakeholder-context-tradeoff");
         let contexts = item["contexts"].as_array().expect("contexts");
-        assert_eq!(contexts.len(), 2);
+        assert_eq!(contexts.len(), 3);
         let resident = contexts
             .iter()
             .find(|context| context["contextId"] == "resident-context")
@@ -629,8 +629,21 @@ mod tests {
         assert_eq!(resident["minimumWorldRegretImprovement"], 8.0);
         assert_eq!(steward["minimumWorldRegretImprovement"], -7.0);
         assert_eq!(steward["baselineFalseSafeCount"], 0);
-        assert_eq!(steward["interventionFalseSafeCount"], 1);
-        assert_eq!(steward["falseSafeIntroducedCount"], 1);
+        assert_eq!(steward["interventionFalseSafeCount"], 0);
+        assert_eq!(steward["falseSafeIntroducedCount"], 0);
+        let safety_context = contexts
+            .iter()
+            .find(|context| context["contextId"] == "public-safety-context")
+            .expect("public safety context");
+        assert_eq!(safety_context["minimumWorldRegretImprovement"], 2.0);
+        assert_eq!(safety_context["falseSafeIntroducedCount"], 1);
+        let safety_world = safety_context["worldResults"]
+            .as_array()
+            .expect("safety worlds")
+            .first()
+            .expect("safety world");
+        assert_eq!(safety_world["baselineOutcome"]["falseSafe"], false);
+        assert_eq!(safety_world["interventionOutcome"]["falseSafe"], true);
         let steward_world = steward["worldResults"]
             .as_array()
             .expect("steward worlds")
@@ -663,7 +676,13 @@ mod tests {
     #[test]
     fn scorer_exports_decision_alternative_rows_for_each_world() {
         let report = run_fixture_value(&fixture()).expect("valid fixture");
-        let context = &result(&report, "stakeholder-context-tradeoff")["contexts"][1];
+        let contexts = result(&report, "stakeholder-context-tradeoff")["contexts"]
+            .as_array()
+            .expect("contexts");
+        let context = contexts
+            .iter()
+            .find(|item| item["contextId"] == "steward-context")
+            .expect("steward context");
         let baseline = context["baselineDecisionAlternativeOutcomes"]
             .as_array()
             .expect("baseline adapter rows");
