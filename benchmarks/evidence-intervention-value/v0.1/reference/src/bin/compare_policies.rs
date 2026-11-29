@@ -672,7 +672,7 @@ mod tests {
     #[test]
     fn action_probabilities_must_sum_to_one() {
         let mut input = fixture();
-        input["alternatives"][2]["policyRows"][0]["actionProbabilities"]["maintain"] = json!(0.5);
+        input["alternatives"][2]["policyRows"][0]["actionProbabilities"]["preserve_in_situ"] = json!(0.5);
         assert!(compare(&input).is_err());
     }
 
