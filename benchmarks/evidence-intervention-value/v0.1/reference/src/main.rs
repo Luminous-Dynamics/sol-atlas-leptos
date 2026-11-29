@@ -275,12 +275,18 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
 
         let baseline_false_safe = false_safe_set.contains(baseline_action.as_str());
         let intervention_false_safe = false_safe_set.contains(intervention_action.as_str());
-        baseline_false_safe_count += usize::from(baseline_false_safe);
-        intervention_false_safe_count += usize::from(intervention_false_safe);
-        false_safe_introduced_count +=
-            usize::from(intervention_false_safe && !baseline_false_safe);
-        false_safe_removed_count +=
-            usize::from(baseline_false_safe && !intervention_false_safe);
+        if baseline_false_safe {
+            baseline_false_safe_count += 1;
+        }
+        if intervention_false_safe {
+            intervention_false_safe_count += 1;
+        }
+        if intervention_false_safe && !baseline_false_safe {
+            false_safe_introduced_count += 1;
+        }
+        if baseline_false_safe && !intervention_false_safe {
+            false_safe_removed_count += 1;
+        }
 
         let improvement = baseline_regret - intervention_regret;
         baseline_regrets.push(baseline_regret);
@@ -594,6 +600,36 @@ mod tests {
             .expect("steward context");
         assert_eq!(resident["minimumWorldRegretImprovement"], 8.0);
         assert_eq!(steward["minimumWorldRegretImprovement"], -7.0);
+        assert_eq!(steward["baselineFalseSafeCount"], 0);
+        assert_eq!(steward["interventionFalseSafeCount"], 1);
+        assert_eq!(steward["falseSafeIntroducedCount"], 1);
+        let steward_world = steward["worldResults"]
+            .as_array()
+            .expect("steward worlds")
+            .first()
+            .expect("steward world");
+        assert_eq!(steward_world["baselineOutcome"]["falseSafe"], false);
+        assert_eq!(steward_world["interventionOutcome"]["falseSafe"], true);
+    }
+
+    #[test]
+    fn metric_case_reports_false_safe_without_converting_it_to_regret() {
+        let report = run_fixture_value(&fixture()).expect("valid fixture");
+        let context = &result(&report, "metric-improves-without-decision-change")["contexts"][0];
+        assert_eq!(context["baselineFalseSafeCount"], 1);
+        assert_eq!(context["interventionFalseSafeCount"], 1);
+        assert_eq!(context["falseSafeIntroducedCount"], 0);
+        assert_eq!(context["falseSafeRemovedCount"], 0);
+        let degraded = context["worldResults"]
+            .as_array()
+            .expect("world results")
+            .iter()
+            .find(|world| world["worldId"] == "degraded-asset")
+            .expect("degraded asset world");
+        assert_eq!(degraded["baselineOutcome"]["selectedAction"], "maintain");
+        assert_eq!(degraded["interventionOutcome"]["selectedAction"], "maintain");
+        assert_eq!(degraded["baselineOutcome"]["falseSafe"], true);
+        assert_eq!(degraded["interventionOutcome"]["falseSafe"], true);
     }
 
     #[test]
