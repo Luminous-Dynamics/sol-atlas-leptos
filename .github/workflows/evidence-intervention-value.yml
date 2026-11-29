@@ -1,0 +1,85 @@
+name: Evidence Intervention Value Reference
+
+on:
+  pull_request:
+    paths:
+      - "benchmarks/evidence-intervention-value/**"
+      - ".github/workflows/evidence-intervention-value.yml"
+  push:
+    branches: [main]
+    paths:
+      - "benchmarks/evidence-intervention-value/**"
+      - ".github/workflows/evidence-intervention-value.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-intervention-value:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate frozen fixture against Draft 2020-12 schema
+        run: |
+          python -m pip install --disable-pip-version-check jsonschema==4.26.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          root = Path("benchmarks/evidence-intervention-value/v0.1")
+          schema = json.loads((root / "schemas/challenge.schema.json").read_text())
+          fixture = json.loads((root / "fixtures/challenge.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          errors = list(Draft202012Validator(schema).iter_errors(fixture))
+          if errors:
+              raise SystemExit("; ".join(error.message for error in errors))
+          print("VALID: EIV schema and frozen synthetic challenge")
+          PY
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting
+        run: cargo fmt --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml -- --check
+      - name: Run reference tests
+        run: cargo test --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml
+      - name: Enforce strict Clippy
+        run: cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --all-targets -- -D warnings
+      - name: Execute frozen decision oracle
+        run: |
+          cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml -- benchmarks/evidence-intervention-value/v0.1/fixtures/challenge.json > /tmp/eiv-report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/eiv-report.json").read_text())
+          assert report["fixtureStatus"] == "synthetic"
+          assert report["claimCeiling"] == "SYNTHETIC_FINITE_REFERENCE_ONLY"
+          assert report["caseCount"] == 6
+          results = {item["caseId"]: item for item in report["results"]}
+
+          metric = results["metric-improves-without-decision-change"]
+          metric_context = metric["contexts"][0]
+          assert metric["componentMetricImprovement"] == 0.8
+          assert metric_context["selectedActionChanged"] is False
+          assert metric_context["worstCaseRegretBefore"] == 2.0
+          assert metric_context["worstCaseRegretAfter"] == 2.0
+          assert metric_context["minimumWorldRegretImprovement"] == 0.0
+
+          boundary = results["small-repair-crosses-decision-boundary"]["contexts"][0]
+          assert boundary["selectedActionChanged"] is True
+          assert boundary["worstCaseRegretBefore"] == 12.0
+          assert boundary["worstCaseRegretAfter"] == 0.0
+
+          stakeholder = results["stakeholder-context-tradeoff"]["contexts"]
+          by_context = {item["contextId"]: item for item in stakeholder}
+          assert by_context["resident-context"]["minimumWorldRegretImprovement"] == 8.0
+          assert by_context["steward-context"]["minimumWorldRegretImprovement"] == -7.0
+
+          assert results["oracle-substitution-upper-bound-only"]["evaluationStatus"] == "ORACLE_UPPER_BOUND_ONLY"
+          assert results["oracle-substitution-upper-bound-only"]["repairCostVector"] is None
+          assert results["unidentifiable-component-axis"]["evaluationStatus"] == "NOT_IDENTIFIABLE"
+          assert results["unupstream-rejection-blocks-repair-credit"]["evaluationStatus"] == "REJECTED_BY_UPSTREAM"
+          print("VALID: EIV synthetic paired-decision oracle")
+          PY
