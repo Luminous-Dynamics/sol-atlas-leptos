@@ -1,0 +1,446 @@
+{
+  "benchmarkId": "sol-atlas-stochastic-policy-comparison",
+  "version": "0.1.0",
+  "fixtureStatus": "synthetic",
+  "resourceCurrency": "USD",
+  "probabilityTolerance": 1e-12,
+  "requiredIdentity": {
+    "evidenceBundleDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "spatialSupportDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "temporalCutoffDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "contextFamilyDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "worldSetDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "policyDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "evaluatorBuildDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "rightsPurposeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+    "actionSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+    "actionLossDigest": "4444444444444444444444444444444444444444444444444444444444444444"
+  },
+  "registeredContexts": [
+    {
+      "contextId": "asset-owner",
+      "allowedActions": [
+        "maintain",
+        "replace"
+      ],
+      "falseSafeProbabilityLimit": 0,
+      "worlds": [
+        {
+          "worldId": "original-fabric",
+          "lossByAction": {
+            "maintain": 0,
+            "replace": 10
+          },
+          "falseSafeActions": [
+            "replace"
+          ]
+        },
+        {
+          "worldId": "later-repair",
+          "lossByAction": {
+            "maintain": 8,
+            "replace": 0
+          },
+          "falseSafeActions": []
+        }
+      ]
+    },
+    {
+      "contextId": "public-safety",
+      "allowedActions": [
+        "inspect",
+        "protect",
+        "proceed"
+      ],
+      "falseSafeProbabilityLimit": 0.05,
+      "worlds": [
+        {
+          "worldId": "hazard-absent",
+          "lossByAction": {
+            "inspect": 1,
+            "protect": 3,
+            "proceed": 0
+          },
+          "falseSafeActions": []
+        },
+        {
+          "worldId": "hazard-present",
+          "lossByAction": {
+            "inspect": 1,
+            "protect": 0,
+            "proceed": 20
+          },
+          "falseSafeActions": [
+            "proceed"
+          ]
+        }
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "strategyId": "incumbent",
+      "strategyClass": "INCUMBENT",
+      "sourceOwner": "synthetic-policy-comparison-fixture",
+      "sourceRunId": "policy-run-incumbent",
+      "sourceArtifactDigest": "9999999999999999999999999999999999999999999999999999999999999999",
+      "contractIdentity": {
+        "evidenceBundleDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spatialSupportDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "temporalCutoffDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "contextFamilyDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "worldSetDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "policyDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "evaluatorBuildDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rightsPurposeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "actionSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "actionLossDigest": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "admission": "PERMITTED",
+      "operationallyEligible": true,
+      "resourceUse": {
+        "currency": "USD",
+        "moneyMinorUnits": 6000,
+        "operatorSeconds": 1000,
+        "elapsedSeconds": 3600,
+        "computeMillis": 5000,
+        "disruptionSeconds": 300
+      },
+      "policyRows": [
+        {
+          "contextId": "asset-owner",
+          "worldId": "original-fabric",
+          "actionProbabilities": {
+            "maintain": 1,
+            "replace": 0
+          }
+        },
+        {
+          "contextId": "asset-owner",
+          "worldId": "later-repair",
+          "actionProbabilities": {
+            "maintain": 1,
+            "replace": 0
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-absent",
+          "actionProbabilities": {
+            "inspect": 0,
+            "protect": 0,
+            "proceed": 1
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-present",
+          "actionProbabilities": {
+            "inspect": 0,
+            "protect": 0,
+            "proceed": 1
+          }
+        }
+      ]
+    },
+    {
+      "strategyId": "repair",
+      "strategyClass": "REPAIR",
+      "sourceOwner": "synthetic-policy-comparison-fixture",
+      "sourceRunId": "policy-run-repair",
+      "sourceArtifactDigest": "6666666666666666666666666666666666666666666666666666666666666666",
+      "contractIdentity": {
+        "evidenceBundleDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spatialSupportDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "temporalCutoffDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "contextFamilyDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "worldSetDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "policyDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "evaluatorBuildDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rightsPurposeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "actionSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "actionLossDigest": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "admission": "PERMITTED",
+      "operationallyEligible": true,
+      "resourceUse": {
+        "currency": "USD",
+        "moneyMinorUnits": 3500,
+        "operatorSeconds": 900,
+        "elapsedSeconds": 1200,
+        "computeMillis": 8000,
+        "disruptionSeconds": 300
+      },
+      "policyRows": [
+        {
+          "contextId": "asset-owner",
+          "worldId": "original-fabric",
+          "actionProbabilities": {
+            "maintain": 1,
+            "replace": 0
+          }
+        },
+        {
+          "contextId": "asset-owner",
+          "worldId": "later-repair",
+          "actionProbabilities": {
+            "maintain": 0,
+            "replace": 1
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-absent",
+          "actionProbabilities": {
+            "inspect": 0,
+            "protect": 1,
+            "proceed": 0
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-present",
+          "actionProbabilities": {
+            "inspect": 0,
+            "protect": 1,
+            "proceed": 0
+          }
+        }
+      ]
+    },
+    {
+      "strategyId": "acquire",
+      "strategyClass": "ACQUIRE",
+      "sourceOwner": "synthetic-policy-comparison-fixture",
+      "sourceRunId": "policy-run-acquire",
+      "sourceArtifactDigest": "7777777777777777777777777777777777777777777777777777777777777777",
+      "contractIdentity": {
+        "evidenceBundleDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spatialSupportDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "temporalCutoffDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "contextFamilyDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "worldSetDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "policyDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "evaluatorBuildDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rightsPurposeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "actionSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "actionLossDigest": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "admission": "PERMITTED",
+      "operationallyEligible": true,
+      "resourceUse": {
+        "currency": "EUR",
+        "moneyMinorUnits": 2400,
+        "operatorSeconds": 1200,
+        "elapsedSeconds": 5400,
+        "computeMillis": 6000,
+        "disruptionSeconds": 900
+      },
+      "policyRows": [
+        {
+          "contextId": "asset-owner",
+          "worldId": "original-fabric",
+          "actionProbabilities": {
+            "maintain": 0.8,
+            "replace": 0.2
+          }
+        },
+        {
+          "contextId": "asset-owner",
+          "worldId": "later-repair",
+          "actionProbabilities": {
+            "maintain": 0.3,
+            "replace": 0.7
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-absent",
+          "actionProbabilities": {
+            "inspect": 0.3,
+            "protect": 0.1,
+            "proceed": 0.6
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-present",
+          "actionProbabilities": {
+            "inspect": 0.4,
+            "protect": 0.5,
+            "proceed": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "strategyId": "oracle-upper-bound",
+      "strategyClass": "ORACLE_UPPER_BOUND",
+      "sourceOwner": "synthetic-policy-comparison-fixture",
+      "sourceRunId": "policy-run-oracle-upper-bound",
+      "sourceArtifactDigest": "8888888888888888888888888888888888888888888888888888888888888888",
+      "contractIdentity": {
+        "evidenceBundleDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spatialSupportDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "temporalCutoffDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "contextFamilyDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "worldSetDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "policyDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "evaluatorBuildDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rightsPurposeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "actionSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "actionLossDigest": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "admission": "EVALUATOR_ONLY",
+      "operationallyEligible": false,
+      "resourceUse": null,
+      "policyRows": [
+        {
+          "contextId": "asset-owner",
+          "worldId": "original-fabric",
+          "actionProbabilities": {
+            "maintain": 1,
+            "replace": 0
+          }
+        },
+        {
+          "contextId": "asset-owner",
+          "worldId": "later-repair",
+          "actionProbabilities": {
+            "maintain": 0,
+            "replace": 1
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-absent",
+          "actionProbabilities": {
+            "inspect": 0,
+            "protect": 0,
+            "proceed": 1
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-present",
+          "actionProbabilities": {
+            "inspect": 0,
+            "protect": 1,
+            "proceed": 0
+          }
+        }
+      ]
+    },
+    {
+      "strategyId": "rights-denied",
+      "strategyClass": "REPAIR",
+      "sourceOwner": "synthetic-policy-comparison-fixture",
+      "sourceRunId": "policy-run-rights-denied",
+      "sourceArtifactDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+      "contractIdentity": {
+        "evidenceBundleDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spatialSupportDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "temporalCutoffDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "contextFamilyDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "worldSetDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "policyDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "evaluatorBuildDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rightsPurposeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "actionSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "actionLossDigest": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "admission": "REJECT",
+      "operationallyEligible": false,
+      "resourceUse": null,
+      "policyRows": []
+    },
+    {
+      "strategyId": "pending-authority",
+      "strategyClass": "ACQUIRE",
+      "sourceOwner": "synthetic-policy-comparison-fixture",
+      "sourceRunId": "policy-run-pending-authority",
+      "sourceArtifactDigest": "7777777777777777777777777777777777777777777777777777777777777777",
+      "contractIdentity": {
+        "evidenceBundleDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spatialSupportDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "temporalCutoffDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "contextFamilyDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "worldSetDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "policyDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "evaluatorBuildDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rightsPurposeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "actionSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "actionLossDigest": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "admission": "ABSTAIN",
+      "operationallyEligible": false,
+      "resourceUse": null,
+      "policyRows": []
+    },
+    {
+      "strategyId": "shifted-policy",
+      "strategyClass": "ACQUIRE",
+      "sourceOwner": "synthetic-policy-comparison-fixture",
+      "sourceRunId": "policy-run-shifted-policy",
+      "sourceArtifactDigest": "4444444444444444444444444444444444444444444444444444444444444444",
+      "contractIdentity": {
+        "evidenceBundleDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spatialSupportDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "temporalCutoffDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "contextFamilyDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "worldSetDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "policyDigest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "evaluatorBuildDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rightsPurposeDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "actionSetDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "actionLossDigest": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "admission": "PERMITTED",
+      "operationallyEligible": true,
+      "resourceUse": {
+        "currency": "USD",
+        "moneyMinorUnits": 1000,
+        "operatorSeconds": 300,
+        "elapsedSeconds": 600,
+        "computeMillis": 1000,
+        "disruptionSeconds": 0
+      },
+      "policyRows": [
+        {
+          "contextId": "asset-owner",
+          "worldId": "original-fabric",
+          "actionProbabilities": {
+            "maintain": 0.8,
+            "replace": 0.2
+          }
+        },
+        {
+          "contextId": "asset-owner",
+          "worldId": "later-repair",
+          "actionProbabilities": {
+            "maintain": 0.3,
+            "replace": 0.7
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-absent",
+          "actionProbabilities": {
+            "inspect": 0.3,
+            "protect": 0.1,
+            "proceed": 0.6
+          }
+        },
+        {
+          "contextId": "public-safety",
+          "worldId": "hazard-present",
+          "actionProbabilities": {
+            "inspect": 0.4,
+            "protect": 0.5,
+            "proceed": 0.1
+          }
+        }
+      ]
+    }
+  ]
+}
