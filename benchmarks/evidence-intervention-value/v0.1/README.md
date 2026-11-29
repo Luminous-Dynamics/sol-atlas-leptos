@@ -97,7 +97,8 @@ Its eight synthetic alternatives prove only that identical evidence/context/worl
 The frozen oracle is constructed to show:
 - Metric-only case: MAE changes from 1.0 m to 0.2 m; selected action does not change; per-world regret improvement is 0.0.
 - Boundary case: the selected action changes; regret falls from 12.0 to 0.0 in the declared synthetic world.
-- Stakeholder case: the resident context improves by 8.0 loss units while the steward context worsens by 7.0. The steward context also introduces one evaluator-labelled false-safe event. Both remain separately reported; no cross-context averaging can hide it.
+- Stakeholder case: the resident context improves by 8.0 loss units while the steward context worsens by 7.0.
+- Separate safety counterexample: the public-safety context improves regret by 2.0 loss units, yet the selected action introduces one evaluator-labelled false-safe event. The safety failure remains a separate hard outcome and cannot be offset by regret improvement.
 - Oracle-only case: evaluator upper bound is reported without operational availability or cost.
 - Unidentifiable and rejected cases: no decision score is emitted.
 
