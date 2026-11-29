@@ -45,7 +45,11 @@ The evaluator-owned loss table and false-safe action sets are benchmark truth. T
 
 #1007 now exports `actionProbabilityByHypothesis` for every trace with complete model support. Those distributions are derived by summing `P(outcome | hypothesis)` across the trace rows that select each action.
 
-The EIV policy comparator consumes distributions keyed by **registered evaluator context/world IDs**. Mapping a latent hypothesis ID from #987 to an engineering world ID must be explicit, purpose-qualified, digest-bound and independently approved. The adapter must not infer that `original_fabric` is interchangeable with `original_fabric_world`, or silently equate an acquisition scenario with a decision context.
+The `map_trace_to_policy_rows` binary now provides that explicit translation boundary. It consumes a trace envelope plus a separate `world-map.json` crosswalk. The crosswalk binds the exact trace digest, run ID, trace/scenario/portfolio selector, target strategy identity and each hypothesis-to-context/world mapping with an evidence reference. The output preserves those mapping references beside the normalized alternative.
+
+The comparator consumes distributions keyed by **registered evaluator context/world IDs**. Mapping a latent hypothesis ID from #987 to an engineering world ID must be explicit, purpose-qualified, digest-bound and independently approved. The adapter must not infer that `original_fabric` is interchangeable with `original_fabric_world`, or silently equate an acquisition scenario with a decision context.
+
+The included synthetic mapping covers the two conservation worlds but not the public-safety worlds. When fed to the comparator, it must return `INCOMPLETE_POLICY_SUPPORT` and list both missing public-safety world rows; it cannot receive a complete decision score. A `SUPPORT_GAP` source hypothesis is rejected by the mapper rather than coerced into a distribution.
 
 For a `SUPPORT_GAP` in #1007, no action distribution is emitted and the corresponding policy comparison cannot be scored. This avoids converting zero-prior model holes into arbitrary zero regret.
 
@@ -72,8 +76,9 @@ cargo fmt --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/
 cargo test --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies
 cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies -- -D warnings
 cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/fixture.json
+cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin map_trace_to_policy_rows -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/trace-envelope.json benchmarks/evidence-intervention-value/v0.1/policy-comparison/world-map.json
 ```
 
 ## Claim ceiling
 
-A passing synthetic reference validates only action-probability normalization, finite-world loss/regret calculation, explicit false-safe probability, identity gates and deterministic output. It does not establish calibrated likelihoods, operational sensor performance, physical safety, field repair efficacy, cost-effectiveness, or SOTA superiority.
+A passing synthetic reference validates only action-probability normalization, finite-world loss/regret calculation, explicit false-safe probability, identity gates, digest-matched explicit crosswalk conversion, partial-support rejection and deterministic output. It does not establish calibrated likelihoods, operational sensor performance, physical safety, field repair efficacy, cost-effectiveness, or SOTA superiority.
