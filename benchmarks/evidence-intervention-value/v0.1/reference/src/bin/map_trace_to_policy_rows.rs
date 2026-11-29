@@ -206,7 +206,17 @@ fn map_trace(trace_envelope: &Value, mapping: &Value) -> Result<Value, String> {
             "admission": admission,
             "operationallyEligible": operational,
             "resourceUse": resource_use,
-            "policyRows": policy_rows
+            "policyRows": policy_rows,
+            "sourceMappingId": text_field(mapping, "mappingId")?,
+            "sourceMappingArtifactDigest": mapping_digest,
+            "sourceTrace": {
+                "traceRunId": run_id,
+                "traceArtifactDigest": trace_digest,
+                "traceId": text_field(source_trace, "traceId")?,
+                "scenarioId": text_field(source_trace, "scenarioId")?,
+                "portfolioId": text_field(source_trace, "portfolioId")?
+            },
+            "sourceMappingEvidence": mapping_evidence
         },
         "claimCeiling": "SYNTHETIC_EXPLICIT_MAPPING_ONLY"
     }))
