@@ -908,6 +908,99 @@
         "original_fabric": 0,
         "later_repair": 0
       }
+    },
+    {
+      "traceId": "exact-action-tie-control",
+      "scenarioId": "equal-posterior-action-tie",
+      "scenarioWeight": 1,
+      "portfolioId": "uninformative-survey",
+      "portfolioSelectionRule": "ADVERSARIAL_TIE_CONTROL",
+      "selectedSurveyIds": [
+        "uninformative"
+      ],
+      "likelihoodFactorization": "CONDITIONALLY_INDEPENDENT_PRODUCT",
+      "actionTieBreak": "LEXICOGRAPHIC_ASCENDING_FIRST",
+      "priorByHypothesis": {
+        "original_fabric": 0.5,
+        "later_repair": 0.5
+      },
+      "actionUtilitiesByHypothesis": {
+        "action_a": {
+          "original_fabric": 1,
+          "later_repair": 0
+        },
+        "action_b": {
+          "original_fabric": 0,
+          "later_repair": 1
+        }
+      },
+      "baselineAction": "action_a",
+      "baselineExpectedUtility": 0.5,
+      "outcomePatternCount": 2,
+      "outcomeRows": [
+        {
+          "outcomeIndex": 0,
+          "outcomePattern": [
+            {
+              "surveyId": "uninformative",
+              "positive": false
+            }
+          ],
+          "conditionalOutcomeProbabilityByHypothesis": {
+            "original_fabric": 0.5,
+            "later_repair": 0.5
+          },
+          "jointHypothesisMassByHypothesis": {
+            "original_fabric": 0.25,
+            "later_repair": 0.25
+          },
+          "jointOutcomeProbability": 0.5,
+          "status": "EVALUATED",
+          "posteriorByHypothesis": {
+            "original_fabric": 0.5,
+            "later_repair": 0.5
+          },
+          "selectedAction": "action_a",
+          "conditionalExpectedUtility": 0.5
+        },
+        {
+          "outcomeIndex": 1,
+          "outcomePattern": [
+            {
+              "surveyId": "uninformative",
+              "positive": true
+            }
+          ],
+          "conditionalOutcomeProbabilityByHypothesis": {
+            "original_fabric": 0.5,
+            "later_repair": 0.5
+          },
+          "jointHypothesisMassByHypothesis": {
+            "original_fabric": 0.25,
+            "later_repair": 0.25
+          },
+          "jointOutcomeProbability": 0.5,
+          "status": "EVALUATED",
+          "posteriorByHypothesis": {
+            "original_fabric": 0.5,
+            "later_repair": 0.5
+          },
+          "selectedAction": "action_a",
+          "conditionalExpectedUtility": 0.5
+        }
+      ],
+      "postObservationExpectedUtility": 0.5,
+      "surveyCostUtility": 0,
+      "grossEvsi": 0,
+      "netEvsi": 0,
+      "expectedPolicyUtilityByHypothesis": {
+        "original_fabric": 0.5,
+        "later_repair": 0.5
+      },
+      "policyRegretByHypothesis": {
+        "original_fabric": 0.5,
+        "later_repair": 0.5
+      }
     }
   ]
 }
