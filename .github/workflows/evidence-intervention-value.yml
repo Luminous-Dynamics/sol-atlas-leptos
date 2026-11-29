@@ -80,6 +80,7 @@ jobs:
           by_context = {item["contextId"]: item for item in stakeholder}
           assert by_context["resident-context"]["minimumWorldRegretImprovement"] == 8.0
           assert by_context["steward-context"]["minimumWorldRegretImprovement"] == -7.0
+          assert by_context["steward-context"]["falseSafeIntroducedCount"] == 1
 
           assert results["oracle-substitution-upper-bound-only"]["evaluationStatus"] == "ORACLE_UPPER_BOUND_ONLY"
           assert results["oracle-substitution-upper-bound-only"]["repairCostVector"] is None
