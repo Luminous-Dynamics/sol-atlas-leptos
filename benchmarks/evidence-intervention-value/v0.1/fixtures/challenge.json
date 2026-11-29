@@ -76,14 +76,18 @@
               "lossByAction": {
                 "maintain": 0,
                 "replace": 5
-              }
+              },
+              "falseSafeActions": []
             },
             {
               "worldId": "degraded-asset",
               "lossByAction": {
                 "maintain": 2,
                 "replace": 0
-              }
+              },
+              "falseSafeActions": [
+                "maintain"
+              ]
             }
           ]
         }
@@ -162,7 +166,8 @@
               "lossByAction": {
                 "protect": 0,
                 "reroute": 12
-              }
+              },
+              "falseSafeActions": []
             }
           ]
         }
@@ -243,7 +248,8 @@
                 "retain": 8,
                 "divert": 0,
                 "protect": 5
-              }
+              },
+              "falseSafeActions": []
             }
           ]
         },
@@ -273,7 +279,10 @@
                 "retain": 8,
                 "divert": 7,
                 "protect": 0
-              }
+              },
+              "falseSafeActions": [
+                "divert"
+              ]
             }
           ]
         }
@@ -344,7 +353,8 @@
               "lossByAction": {
                 "inspect": 0,
                 "proceed": 9
-              }
+              },
+              "falseSafeActions": []
             }
           ]
         }
