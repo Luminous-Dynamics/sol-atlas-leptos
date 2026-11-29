@@ -134,10 +134,10 @@ fn validate_outcome_grid(
             seen.len()
         ));
     }
-    normalized.sort_by(|left, right| {
-        left["contextId"].as_str().cmp(&right["contextId"].as_str())
-            .then_with(|| left["worldId"].as_str().cmp(&right["worldId"].as_str()))
-    });
+    normalized.sort_by_key(|item| (
+        item["contextId"].as_str().unwrap_or_default().to_owned(),
+        item["worldId"].as_str().unwrap_or_default().to_owned(),
+    ));
     Ok(normalized)
 }
 
@@ -285,7 +285,7 @@ fn compare(value: &Value) -> Result<Value, String> {
             "resourceKnowledge": resource_knowledge
         }));
     }
-    results.sort_by(|left, right| left["strategyId"].as_str().cmp(&right["strategyId"].as_str()));
+    results.sort_by_key(|item| item["strategyId"].as_str().unwrap_or_default().to_owned());
     comparable.sort();
     oracle_only.sort();
     rejected.sort();
