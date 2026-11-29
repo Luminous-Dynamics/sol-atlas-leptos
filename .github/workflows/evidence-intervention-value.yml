@@ -56,7 +56,7 @@ jobs:
           report = json.loads(Path("/tmp/eiv-report.json").read_text())
           assert report["fixtureStatus"] == "synthetic"
           assert report["claimCeiling"] == "SYNTHETIC_FINITE_REFERENCE_ONLY"
-          assert report["caseCount"] == 6
+          assert report["caseCount"] == 8
           results = {item["caseId"]: item for item in report["results"]}
 
           metric = results["metric-improves-without-decision-change"]
@@ -80,6 +80,8 @@ jobs:
           assert results["oracle-substitution-upper-bound-only"]["evaluationStatus"] == "ORACLE_UPPER_BOUND_ONLY"
           assert results["oracle-substitution-upper-bound-only"]["repairCostVector"] is None
           assert results["unidentifiable-component-axis"]["evaluationStatus"] == "NOT_IDENTIFIABLE"
-          assert results["unupstream-rejection-blocks-repair-credit"]["evaluationStatus"] == "REJECTED_BY_UPSTREAM"
+          assert results["upstream-rejection-blocks-repair-credit"]["evaluationStatus"] == "REJECTED_BY_UPSTREAM"
+          assert results["upstream-abstention-blocks-repair-credit"]["evaluationStatus"] == "ABSTAINED_BY_UPSTREAM"
+          assert results["permitted-but-unavailable-repair-is-not-scored"]["evaluationStatus"] == "OPERATION_UNAVAILABLE"
           print("VALID: EIV synthetic paired-decision oracle")
           PY
