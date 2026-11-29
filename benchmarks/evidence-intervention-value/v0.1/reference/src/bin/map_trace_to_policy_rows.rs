@@ -9,31 +9,12 @@ fn text_field<'a>(value: &'a Value, key: &str) -> Result<&'a str, String> {
         .ok_or_else(|| format!("{key} must be a non-empty string"))
 }
 
-fn validate_digest(value: &Value, key: &str) -> Result<&str, String> {
+fn validate_digest<'a>(value: &'a Value, key: &str) -> Result<&'a str, String> {
     let digest = text_field(value, key)?;
     if digest.len() != 64 || !digest.bytes().all(|byte| byte.is_ascii_hexdigit()) {
         return Err(format!("{key} must be a 64-character hexadecimal digest"));
     }
     Ok(digest)
-}
-
-fn unique_mapping_strings(value: &Value, key: &str) -> Result<BTreeSet<String>, String> {
-    let items = value
-        .as_array()
-        .ok_or_else(|| format!("{key} must be an array"))?
-        .iter()
-        .map(|item| {
-            item.as_str()
-                .filter(|text| !text.is_empty())
-                .map(str::to_owned)
-                .ok_or_else(|| format!("{key} must contain non-empty strings"))
-        })
-        .collect::<Result<Vec<_>, _>>()?;
-    let unique: BTreeSet<String> = items.iter().cloned().collect();
-    if items.len() != unique.len() {
-        return Err(format!("{key} contains duplicate IDs"));
-    }
-    Ok(unique)
 }
 
 fn map_trace(trace_envelope: &Value, mapping: &Value) -> Result<Value, String> {
