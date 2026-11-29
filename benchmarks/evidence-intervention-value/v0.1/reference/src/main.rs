@@ -581,6 +581,27 @@ mod tests {
     }
 
     #[test]
+    fn acceptable_action_set_regret_preserves_tie_risk() {
+        let mut input = fixture();
+        input["cases"][0]["contexts"][0]["baseline"]["acceptableActions"] =
+            json!(["maintain", "replace"]);
+        let report = run_fixture_value(&input).expect("valid tied-action fixture");
+        let context = &result(&report, "metric-improves-without-decision-change")["contexts"][0];
+        assert_eq!(context["selectedActionChanged"], false);
+        assert_eq!(context["acceptableActionSetChanged"], true);
+        assert_eq!(context["worstCaseAcceptableSetRegretBefore"], 5.0);
+        assert_eq!(context["worstCaseAcceptableSetRegretAfter"], 2.0);
+        let stable = context["worldResults"]
+            .as_array()
+            .expect("world results")
+            .iter()
+            .find(|world| world["worldId"] == "stable-asset")
+            .expect("stable asset world");
+        assert_eq!(stable["baselineAcceptableSetMinRegret"], 0.0);
+        assert_eq!(stable["baselineAcceptableSetMaxRegret"], 5.0);
+    }
+
+    #[test]
     fn small_component_repair_can_cross_a_decision_boundary() {
         let report = run_fixture_value(&fixture()).expect("valid fixture");
         let context = &result(&report, "small-repair-crosses-decision-boundary")["contexts"][0];
