@@ -12,7 +12,7 @@ This is the repair-side adapter in the larger repair / acquire / defer / abstain
 
 ## Included
 
-- `fixtures/challenge.json`: six deterministic synthetic cases.
+- `fixtures/challenge.json`: eight deterministic synthetic cases.
 - `schemas/challenge.schema.json`: strict Draft 2020-12 input schema.
 - `reference/`: Rust finite reference evaluator with negative controls.
 - `.github/workflows/evidence-intervention-value.yml`: schema, format, test, Clippy and executable fixture gates.
@@ -23,7 +23,9 @@ The fixture includes:
 3. two stakeholder contexts whose outcomes move in opposite directions, without averaging them;
 4. an evaluator-only oracle substitution, explicitly not an operational repair;
 5. an unidentifiable component axis that receives no score;
-6. an upstream rejection that receives no repair credit.
+6. an upstream rejection that receives no repair credit;
+7. an upstream abstention that receives no repair credit;
+8. a permitted but operationally unavailable repair that receives no score.
 
 ## Reference semantics
 
