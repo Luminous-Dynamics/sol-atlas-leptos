@@ -144,7 +144,9 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
     let context_id = string(context, "contextId")?;
     let allowed_actions = strings(context, "allowedActions")?;
     if allowed_actions.len() < 2 {
-        return Err(format!("context {context_id} needs at least two allowed actions"));
+        return Err(format!(
+            "context {context_id} needs at least two allowed actions"
+        ));
     }
     let allowed: BTreeSet<&str> = allowed_actions.iter().map(String::as_str).collect();
 
@@ -163,7 +165,10 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
     ) -> Result<(String, Vec<String>), String> {
         let selected = string(outcome, "selectedAction")?.to_owned();
         let mut acceptable = strings(outcome, "acceptableActions")?;
-        if acceptable.iter().any(|action| !allowed.contains(action.as_str())) {
+        if acceptable
+            .iter()
+            .any(|action| !allowed.contains(action.as_str()))
+        {
             return Err(format!(
                 "context {context_id} {label} acceptableActions contains an unavailable action"
             ));
@@ -191,13 +196,33 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
     let mut world_results = Vec::new();
     let mut baseline_regrets = Vec::new();
     let mut intervention_regrets = Vec::new();
+    let mut baseline_set_worst_regrets = Vec::new();
+    let mut intervention_set_worst_regrets = Vec::new();
     let mut improvements = Vec::new();
+    let mut baseline_false_safe_count = 0usize;
+    let mut intervention_false_safe_count = 0usize;
+    let mut false_safe_introduced_count = 0usize;
+    let mut false_safe_removed_count = 0usize;
 
     for world in worlds {
         let world_id = string(world, "worldId")?;
         if !world_ids.insert(world_id.to_owned()) {
-            return Err(format!("context {context_id} has duplicate worldId {world_id}"));
+            return Err(format!(
+                "context {context_id} has duplicate worldId {world_id}"
+            ));
         }
+        let false_safe_actions = strings(world, "falseSafeActions")?;
+        if false_safe_actions
+            .iter()
+            .any(|action| !allowed.contains(action.as_str()))
+        {
+            return Err(format!(
+                "world {world_id} falseSafeActions contains an unavailable action"
+            ));
+        }
+        let false_safe_set: BTreeSet<&str> =
+            false_safe_actions.iter().map(String::as_str).collect();
+
         let losses = world
             .get("lossByAction")
             .and_then(Value::as_object)
@@ -209,40 +234,102 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
                 "world {world_id} must provide exactly one loss for every allowed action"
             ));
         }
-        let mut parsed_losses = BTreeMap::new();
+        let mut parsed_losses = BTreeMap::<String, f64>::new();
         for (action, raw_loss) in losses {
             let loss = raw_loss
                 .as_f64()
                 .filter(|value| value.is_finite())
                 .ok_or_else(|| format!("world {world_id} has an invalid loss for {action}"))?;
-            parsed_losses.insert(action.as_str(), loss);
+            parsed_losses.insert(action.clone(), loss);
         }
         let best_loss = parsed_losses
             .values()
             .copied()
             .fold(f64::INFINITY, f64::min);
-        let baseline_regret = parsed_losses[baseline_action.as_str()] - best_loss;
-        let intervention_regret = parsed_losses[intervention_action.as_str()] - best_loss;
+        let baseline_regret = parsed_losses[&baseline_action] - best_loss;
+        let intervention_regret = parsed_losses[&intervention_action] - best_loss;
+        let baseline_set_regrets: Vec<f64> = baseline_set
+            .iter()
+            .map(|action| parsed_losses[action] - best_loss)
+            .collect();
+        let intervention_set_regrets: Vec<f64> = intervention_set
+            .iter()
+            .map(|action| parsed_losses[action] - best_loss)
+            .collect();
+        let baseline_set_min_regret = baseline_set_regrets
+            .iter()
+            .copied()
+            .fold(f64::INFINITY, f64::min);
+        let baseline_set_max_regret = baseline_set_regrets
+            .iter()
+            .copied()
+            .fold(f64::NEG_INFINITY, f64::max);
+        let intervention_set_min_regret = intervention_set_regrets
+            .iter()
+            .copied()
+            .fold(f64::INFINITY, f64::min);
+        let intervention_set_max_regret = intervention_set_regrets
+            .iter()
+            .copied()
+            .fold(f64::NEG_INFINITY, f64::max);
+
+        let baseline_false_safe = false_safe_set.contains(baseline_action.as_str());
+        let intervention_false_safe = false_safe_set.contains(intervention_action.as_str());
+        baseline_false_safe_count += usize::from(baseline_false_safe);
+        intervention_false_safe_count += usize::from(intervention_false_safe);
+        false_safe_introduced_count +=
+            usize::from(intervention_false_safe && !baseline_false_safe);
+        false_safe_removed_count +=
+            usize::from(baseline_false_safe && !intervention_false_safe);
+
         let improvement = baseline_regret - intervention_regret;
         baseline_regrets.push(baseline_regret);
         intervention_regrets.push(intervention_regret);
+        baseline_set_worst_regrets.push(baseline_set_max_regret);
+        intervention_set_worst_regrets.push(intervention_set_max_regret);
         improvements.push(improvement);
+
         world_results.push(json!({
+            "contextId": context_id,
             "worldId": world_id,
-            "baselineRegret": baseline_regret,
-            "interventionRegret": intervention_regret,
+            "baselineOutcome": {
+                "contextId": context_id,
+                "worldId": world_id,
+                "selectedAction": baseline_action,
+                "acceptableActions": baseline_set,
+                "regret": baseline_regret,
+                "falseSafe": baseline_false_safe
+            },
+            "interventionOutcome": {
+                "contextId": context_id,
+                "worldId": world_id,
+                "selectedAction": intervention_action,
+                "acceptableActions": intervention_set,
+                "regret": intervention_regret,
+                "falseSafe": intervention_false_safe
+            },
+            "baselineAcceptableSetMinRegret": baseline_set_min_regret,
+            "baselineAcceptableSetMaxRegret": baseline_set_max_regret,
+            "interventionAcceptableSetMinRegret": intervention_set_min_regret,
+            "interventionAcceptableSetMaxRegret": intervention_set_max_regret,
             "regretImprovement": improvement
         }));
     }
 
-    world_results.sort_by(|left, right| {
-        left["worldId"]
-            .as_str()
-            .cmp(&right["worldId"].as_str())
+    world_results.sort_by_key(|item| {
+        item["worldId"].as_str().unwrap_or_default().to_owned()
     });
 
     let worst_baseline = baseline_regrets.iter().copied().fold(0.0_f64, f64::max);
     let worst_intervention = intervention_regrets
+        .iter()
+        .copied()
+        .fold(0.0_f64, f64::max);
+    let worst_baseline_set_regret = baseline_set_worst_regrets
+        .iter()
+        .copied()
+        .fold(0.0_f64, f64::max);
+    let worst_intervention_set_regret = intervention_set_worst_regrets
         .iter()
         .copied()
         .fold(0.0_f64, f64::max);
@@ -266,6 +353,12 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
         "worstCaseRegretBefore": worst_baseline,
         "worstCaseRegretAfter": worst_intervention,
         "worstCaseRegretChange": worst_intervention - worst_baseline,
+        "worstCaseAcceptableSetRegretBefore": worst_baseline_set_regret,
+        "worstCaseAcceptableSetRegretAfter": worst_intervention_set_regret,
+        "baselineFalseSafeCount": baseline_false_safe_count,
+        "interventionFalseSafeCount": intervention_false_safe_count,
+        "falseSafeIntroducedCount": false_safe_introduced_count,
+        "falseSafeRemovedCount": false_safe_removed_count,
         "minimumWorldRegretImprovement": minimum_improvement,
         "maximumWorldRegretImprovement": maximum_improvement,
         "worldResults": world_results
