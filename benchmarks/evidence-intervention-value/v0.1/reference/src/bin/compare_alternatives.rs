@@ -411,6 +411,14 @@ mod tests {
     }
 
     #[test]
+    fn outcomes_must_belong_to_the_registered_worlds_for_their_context() {
+        let mut value = manifest();
+        value["alternatives"][0]["outcomes"][0]["worldId"] =
+            json!("public-safety-boundary");
+        assert!(compare(&value).is_err());
+    }
+
+    #[test]
     fn duplicate_alternative_ids_are_rejected() {
         let mut value = manifest();
         value["alternatives"][1]["strategyId"] = json!("incumbent");
