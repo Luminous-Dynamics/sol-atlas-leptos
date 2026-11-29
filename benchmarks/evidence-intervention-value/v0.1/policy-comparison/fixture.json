@@ -20,26 +20,26 @@
     {
       "contextId": "asset-owner",
       "allowedActions": [
-        "maintain",
-        "replace"
+        "preserve_in_situ",
+        "intervene_and_repair"
       ],
       "falseSafeProbabilityLimit": 0,
       "worlds": [
         {
           "worldId": "original-fabric",
           "lossByAction": {
-            "maintain": 0,
-            "replace": 10
+            "preserve_in_situ": 0,
+            "intervene_and_repair": 10
           },
           "falseSafeActions": [
-            "replace"
+            "intervene_and_repair"
           ]
         },
         {
           "worldId": "later-repair",
           "lossByAction": {
-            "maintain": 8,
-            "replace": 0
+            "preserve_in_situ": 8,
+            "intervene_and_repair": 0
           },
           "falseSafeActions": []
         }
@@ -111,16 +111,16 @@
           "contextId": "asset-owner",
           "worldId": "original-fabric",
           "actionProbabilities": {
-            "maintain": 1,
-            "replace": 0
+            "preserve_in_situ": 1,
+            "intervene_and_repair": 0
           }
         },
         {
           "contextId": "asset-owner",
           "worldId": "later-repair",
           "actionProbabilities": {
-            "maintain": 1,
-            "replace": 0
+            "preserve_in_situ": 1,
+            "intervene_and_repair": 0
           }
         },
         {
@@ -176,16 +176,16 @@
           "contextId": "asset-owner",
           "worldId": "original-fabric",
           "actionProbabilities": {
-            "maintain": 1,
-            "replace": 0
+            "preserve_in_situ": 1,
+            "intervene_and_repair": 0
           }
         },
         {
           "contextId": "asset-owner",
           "worldId": "later-repair",
           "actionProbabilities": {
-            "maintain": 0,
-            "replace": 1
+            "preserve_in_situ": 0,
+            "intervene_and_repair": 1
           }
         },
         {
@@ -241,16 +241,16 @@
           "contextId": "asset-owner",
           "worldId": "original-fabric",
           "actionProbabilities": {
-            "maintain": 0.8,
-            "replace": 0.2
+            "preserve_in_situ": 0.8,
+            "intervene_and_repair": 0.2
           }
         },
         {
           "contextId": "asset-owner",
           "worldId": "later-repair",
           "actionProbabilities": {
-            "maintain": 0.3,
-            "replace": 0.7
+            "preserve_in_situ": 0.3,
+            "intervene_and_repair": 0.7
           }
         },
         {
@@ -299,16 +299,16 @@
           "contextId": "asset-owner",
           "worldId": "original-fabric",
           "actionProbabilities": {
-            "maintain": 1,
-            "replace": 0
+            "preserve_in_situ": 1,
+            "intervene_and_repair": 0
           }
         },
         {
           "contextId": "asset-owner",
           "worldId": "later-repair",
           "actionProbabilities": {
-            "maintain": 0,
-            "replace": 1
+            "preserve_in_situ": 0,
+            "intervene_and_repair": 1
           }
         },
         {
@@ -410,16 +410,16 @@
           "contextId": "asset-owner",
           "worldId": "original-fabric",
           "actionProbabilities": {
-            "maintain": 0.8,
-            "replace": 0.2
+            "preserve_in_situ": 0.8,
+            "intervene_and_repair": 0.2
           }
         },
         {
           "contextId": "asset-owner",
           "worldId": "later-repair",
           "actionProbabilities": {
-            "maintain": 0.3,
-            "replace": 0.7
+            "preserve_in_situ": 0.3,
+            "intervene_and_repair": 0.7
           }
         },
         {
