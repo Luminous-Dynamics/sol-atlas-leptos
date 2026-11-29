@@ -58,12 +58,12 @@ The separate `compare_alternatives` binary validates whether outputs from existi
 The required identity binds:
 - evidence bundle and source cohort;
 - spatial support and temporal cutoff;
-- decision-context family and registered worlds;
+- decision-context family and a context-specific world-set mapping (contexts need not share identical world IDs);
 - decision policy and evaluator build;
 - rights purpose;
 - action set and action-loss table.
 
-Each strategy carries its own run ID, source artifact digest, strategy class, admission state, operational eligibility, resource vector and per-context/per-world selected-action outcomes. A candidate with a changed world set is explicitly `NOT_COMPARABLE`; a candidate with matching digests but an incomplete context×world grid is invalid.
+Each strategy carries its own run ID, source artifact digest, strategy class, admission state, operational eligibility, resource vector and per-context/per-world selected-action outcomes. A candidate with a changed world-set digest is explicitly `NOT_COMPARABLE`; a candidate with an outcome in a world not registered for that specific context, or an incomplete per-context outcome grid, is invalid.
 
 Hard statuses remain distinct:
 - `BLOCKED_REJECT`: upstream hard rejection.
@@ -90,7 +90,7 @@ The repair scorer now emits per-world alternative outcome arrays directly. The e
 cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_alternatives -- benchmarks/evidence-intervention-value/v0.1/comparison/fixture.json
 ```
 
-Its eight synthetic alternatives prove only that identical evidence/context/world/policy/evaluator identities are admitted to comparison, a changed world-set digest is blocked, rejection and abstention remain blocked, unknown costs are not zero, currency mismatch is isolated to the money axis, and the oracle stays outside the operational candidate set. It performs no ranking and makes no claims about actual #987 or #998 production runs.
+Its eight synthetic alternatives prove only that identical evidence/context/context-specific-world/policy/evaluator identities are admitted to comparison, a changed world-set digest is blocked, context/world cross-wiring is rejected, rejection and abstention remain blocked, unknown costs are not zero, currency mismatch is isolated to the money axis, and the oracle stays outside the operational candidate set. It performs no ranking and makes no claims about actual #987 or #998 production runs.
 
 ## Synthetic fixture result
 
