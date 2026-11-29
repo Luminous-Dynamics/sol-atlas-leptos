@@ -322,6 +322,14 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
     world_results.sort_by_key(|item| {
         item["worldId"].as_str().unwrap_or_default().to_owned()
     });
+    let baseline_decision_alternative_outcomes: Vec<Value> = world_results
+        .iter()
+        .map(|item| item["baselineOutcome"].clone())
+        .collect();
+    let intervention_decision_alternative_outcomes: Vec<Value> = world_results
+        .iter()
+        .map(|item| item["interventionOutcome"].clone())
+        .collect();
 
     let worst_baseline = baseline_regrets.iter().copied().fold(0.0_f64, f64::max);
     let worst_intervention = intervention_regrets
@@ -362,6 +370,8 @@ fn evaluate_context(context: &Value) -> Result<Value, String> {
         "interventionFalseSafeCount": intervention_false_safe_count,
         "falseSafeIntroducedCount": false_safe_introduced_count,
         "falseSafeRemovedCount": false_safe_removed_count,
+        "baselineDecisionAlternativeOutcomes": baseline_decision_alternative_outcomes,
+        "interventionDecisionAlternativeOutcomes": intervention_decision_alternative_outcomes,
         "minimumWorldRegretImprovement": minimum_improvement,
         "maximumWorldRegretImprovement": maximum_improvement,
         "worldResults": world_results
