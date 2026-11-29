@@ -82,7 +82,7 @@ This envelope is the intended integration boundary for:
 - #214 pilot/scale/defer choices;
 - the EIV repair-side scorer.
 
-The adapter does not re-run any owner's inference, EVSI, authority, trust or portfolio logic. Source artifact signature verification and run-manifest verification remain owned by #347 and #338.
+The repair scorer now emits per-world alternative outcome arrays directly. The envelope adapter validates the shared comparison identity, but the actual #987/#998 source-run export, adapter population, source artifact signature verification and run-manifest verification remain integration work owned by the respective upstream owners and #347/#338.
 
 ### Run the adapter
 
