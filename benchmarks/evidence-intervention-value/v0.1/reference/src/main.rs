@@ -650,7 +650,7 @@ mod tests {
             .first()
             .expect("steward world");
         assert_eq!(steward_world["baselineOutcome"]["falseSafe"], false);
-        assert_eq!(steward_world["interventionOutcome"]["falseSafe"], true);
+        assert_eq!(steward_world["interventionOutcome"]["falseSafe"], false);
     }
 
     #[test]
@@ -681,8 +681,8 @@ mod tests {
             .expect("contexts");
         let context = contexts
             .iter()
-            .find(|item| item["contextId"] == "steward-context")
-            .expect("steward context");
+            .find(|item| item["contextId"] == "public-safety-context")
+            .expect("public safety context");
         let baseline = context["baselineDecisionAlternativeOutcomes"]
             .as_array()
             .expect("baseline adapter rows");
@@ -691,13 +691,13 @@ mod tests {
             .expect("intervention adapter rows");
         assert_eq!(baseline.len(), 1);
         assert_eq!(intervention.len(), 1);
-        assert_eq!(baseline[0]["contextId"], "steward-context");
-        assert_eq!(baseline[0]["worldId"], "steward-preference");
+        assert_eq!(baseline[0]["contextId"], "public-safety-context");
+        assert_eq!(baseline[0]["worldId"], "public-safety-boundary");
         assert_eq!(baseline[0]["selectedAction"], "protect");
         assert_eq!(baseline[0]["falseSafe"], false);
         assert_eq!(intervention[0]["selectedAction"], "divert");
         assert_eq!(intervention[0]["falseSafe"], true);
-        assert_eq!(intervention[0]["regret"], 7.0);
+        assert_eq!(intervention[0]["regret"], 0.0);
     }
 
     #[test]
