@@ -10,6 +10,8 @@ EIV tests a narrow proposition: **a component-level metric gain is not necessari
 
 This is the repair-side adapter in the larger repair / acquire / defer / abstain comparison. New-observation acquisition remains owned by #984/#985/#987. Decision equivalence and boundary semantics reuse #999/#1001. This reference does not add a new EVSI planner, rights engine, dependency graph, receipt format, transform engine, uncertainty model or physical model.
 
+Evidence-lifecycle composition is intentionally delegated: semantic transformation preservation to #518; immutable dependency/impact frontiers to #475/#484; trust roots and signatures to #347; preregistered benchmark-run identity to #338; temporal decision reliance to #513; sequential investigation to #727; and staged pilot/scale/defer portfolio choices to #214. EIV consumes their qualified outputs and does not create parallel versions of these systems.
+
 ## Included
 
 - `fixtures/challenge.json`: eight deterministic synthetic cases.
