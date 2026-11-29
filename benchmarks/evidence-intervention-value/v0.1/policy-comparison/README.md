@@ -80,11 +80,10 @@ cargo test --manifest-path benchmarks/evidence-intervention-value/v0.1/reference
 cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies --bin map_trace_to_policy_rows -- -D warnings
 cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/fixture.json
 cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin map_trace_to_policy_rows -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/trace-envelope.json benchmarks/evidence-intervention-value/v0.1/policy-comparison/world-map.json
-cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin map_trace_to_policy_rows -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/trace-envelope.json benchmarks/evidence-intervention-value/v0.1/policy-comparison/world-map.json
 ```
 
 ## Claim ceiling
 
-The two binaries declare 12 policy-scoring tests and 7 trace-mapping tests (19 source tests total); they are not represented as executed until exact-head CI finishes.
+The two binaries declare 14 policy-scoring tests and 7 trace-mapping tests (21 source tests total); they are not represented as executed until exact-head CI finishes.
 
 A passing synthetic reference validates only action-probability normalization, finite-world loss/regret calculation, explicit false-safe probability, identity gates, digest-matched explicit crosswalk conversion, partial-support rejection and deterministic output. It does not establish calibrated likelihoods, operational sensor performance, physical safety, field repair efficacy, cost-effectiveness, or SOTA superiority.
