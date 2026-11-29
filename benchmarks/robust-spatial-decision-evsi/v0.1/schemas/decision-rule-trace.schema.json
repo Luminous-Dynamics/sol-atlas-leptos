@@ -272,7 +272,8 @@
         "surveyCostUtility",
         "grossEvsi",
         "netEvsi",
-        "policyEvaluationByHypothesis"
+        "policyEvaluationByHypothesis",
+        "actionProbabilityByHypothesis"
       ],
       "properties": {
         "traceId": {
@@ -363,6 +364,26 @@
           "additionalProperties": {
             "$ref": "#/$defs/policyEvaluation"
           }
+        },
+        "actionProbabilityByHypothesis": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "object",
+                "minProperties": 2,
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
         }
       }
     },
@@ -399,7 +420,8 @@
         "status",
         "expectedPolicyUtility",
         "policyRegret",
-        "unsupportedOutcomeIndices"
+        "unsupportedOutcomeIndices",
+        "actionProbabilityByAction"
       ],
       "properties": {
         "status": {
@@ -436,6 +458,22 @@
             "type": "integer",
             "minimum": 0
           }
+        },
+        "actionProbabilityByAction": {
+          "oneOf": [
+            {
+              "type": "object",
+              "minProperties": 2,
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "allOf": [
@@ -461,6 +499,10 @@
               },
               "unsupportedOutcomeIndices": {
                 "maxItems": 0
+              },
+              "actionProbabilityByAction": {
+                "type": "object",
+                "minProperties": 2
               }
             }
           }
@@ -486,6 +528,9 @@
               },
               "unsupportedOutcomeIndices": {
                 "minItems": 1
+              },
+              "actionProbabilityByAction": {
+                "type": "null"
               }
             }
           }
