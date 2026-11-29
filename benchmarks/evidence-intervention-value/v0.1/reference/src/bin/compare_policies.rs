@@ -323,6 +323,113 @@ fn validate_policy_rows(
     Ok((reports, missing_pairs))
 }
 
+fn validate_mapping_provenance(
+    alternative: &Value,
+    strategy_id: &str,
+) -> Result<Value, String> {
+    let Some(mapping_id) = alternative.get("sourceMappingId") else {
+        if alternative.get("sourceMappingArtifactDigest").is_some()
+            || alternative.get("sourceTrace").is_some()
+            || alternative.get("sourceMappingEvidence").is_some()
+        {
+            return Err(format!(
+                "strategy {strategy_id} has incomplete source-mapping provenance fields"
+            ));
+        }
+        return Ok(Value::Null);
+    };
+    let mapping_id = mapping_id
+        .as_str()
+        .filter(|value| !value.is_empty())
+        .ok_or("sourceMappingId must be a non-empty string")?;
+    let mapping_digest = alternative
+        .get("sourceMappingArtifactDigest")
+        .and_then(Value::as_str)
+        .filter(|digest| {
+            digest.len() == 64 && digest.bytes().all(|byte| byte.is_ascii_hexdigit())
+        })
+        .ok_or("sourceMappingArtifactDigest must be a 64-character hex digest")?;
+    let trace = alternative
+        .get("sourceTrace")
+        .ok_or("sourceTrace is required with sourceMappingId")?;
+    let trace_run_id = text_field(trace, "traceRunId")?;
+    let trace_digest = trace
+        .get("traceArtifactDigest")
+        .and_then(Value::as_str)
+        .filter(|digest| {
+            digest.len() == 64 && digest.bytes().all(|byte| byte.is_ascii_hexdigit())
+        })
+        .ok_or("sourceTrace.traceArtifactDigest must be a 64-character hex digest")?;
+    let source_run_id = text_field(alternative, "sourceRunId")?;
+    if trace_run_id != source_run_id {
+        return Err(format!(
+            "strategy {strategy_id} sourceRunId does not match sourceTrace.traceRunId"
+        ));
+    }
+    for field in ["traceId", "scenarioId", "portfolioId"] {
+        text_field(trace, field)?;
+    }
+    let evidence = alternative
+        .get("sourceMappingEvidence")
+        .and_then(Value::as_array)
+        .filter(|rows| !rows.is_empty())
+        .ok_or("sourceMappingEvidence must be a non-empty array")?;
+    let policy_rows = alternative
+        .get("policyRows")
+        .and_then(Value::as_array)
+        .ok_or("policyRows is required for source mapping evidence validation")?;
+    if evidence.len() != policy_rows.len() {
+        return Err(format!(
+            "strategy {strategy_id} sourceMappingEvidence does not match the number of mapped policy rows"
+        ));
+    }
+    let mut evidence_pairs = BTreeSet::new();
+    let mut hypotheses = BTreeSet::new();
+    for row in evidence {
+        let hypothesis = text_field(row, "hypothesisId")?.to_owned();
+        let context_id = text_field(row, "contextId")?.to_owned();
+        let world_id = text_field(row, "worldId")?.to_owned();
+        text_field(row, "mappingEvidenceRef")?;
+        if !hypotheses.insert(hypothesis) {
+            return Err(format!(
+                "strategy {strategy_id} sourceMappingEvidence repeats a hypothesis"
+            ));
+        }
+        if !evidence_pairs.insert((context_id, world_id)) {
+            return Err(format!(
+                "strategy {strategy_id} sourceMappingEvidence repeats a context/world pair"
+            ));
+        }
+    }
+    let policy_pairs: BTreeSet<(String, String)> = policy_rows
+        .iter()
+        .map(|row| {
+            Ok((
+                text_field(row, "contextId")?.to_owned(),
+                text_field(row, "worldId")?.to_owned(),
+            ))
+        })
+        .collect::<Result<_, String>>()?;
+    if evidence_pairs != policy_pairs {
+        return Err(format!(
+            "strategy {strategy_id} sourceMappingEvidence does not align with policyRows"
+        ));
+    }
+
+    Ok(json!({
+        "mappingId": mapping_id,
+        "mappingArtifactDigest": mapping_digest,
+        "sourceTrace": {
+            "traceRunId": trace_run_id,
+            "traceArtifactDigest": trace_digest,
+            "traceId": text_field(trace, "traceId")?,
+            "scenarioId": text_field(trace, "scenarioId")?,
+            "portfolioId": text_field(trace, "portfolioId")?
+        },
+        "hypothesisWorldEvidence": evidence
+    }))
+}
+
 fn compare(value: &Value) -> Result<Value, String> {
     if text_field(value, "benchmarkId")? != "sol-atlas-stochastic-policy-comparison" {
         return Err("unexpected benchmarkId".into());
@@ -379,6 +486,8 @@ fn compare(value: &Value) -> Result<Value, String> {
         let resource = alternative
             .get("resourceUse")
             .ok_or_else(|| format!("strategy {strategy_id} resourceUse is required"))?;
+
+        let mapping_provenance = validate_mapping_provenance(alternative, &strategy_id)?;
 
         if admission == "REJECT" || admission == "ABSTAIN" {
             if operational || !policy_rows.is_empty() || !resource.is_null() {
@@ -482,6 +591,7 @@ fn compare(value: &Value) -> Result<Value, String> {
                 "status": "INCOMPLETE_POLICY_SUPPORT",
                 "identityMismatches": [],
                 "missingPolicyPairs": missing_pairs,
+                "sourceMappingProvenance": mapping_provenance,
                 "policyRows": policy_reports,
                 "resourceKnowledge": resource_knowledge
             }));
@@ -508,6 +618,7 @@ fn compare(value: &Value) -> Result<Value, String> {
             "status": status,
             "identityMismatches": [],
             "failedSafetyContexts": failed_contexts,
+            "sourceMappingProvenance": mapping_provenance,
             "policyRows": policy_reports,
             "resourceKnowledge": resource_knowledge
         }));
