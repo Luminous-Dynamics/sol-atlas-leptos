@@ -69,13 +69,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 100,
           "policyRegret": 0,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0,
+            "preserve_in_situ": 1
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 0,
           "policyRegret": 100,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0,
+            "preserve_in_situ": 1
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "intervene_and_repair": 0,
+          "preserve_in_situ": 1
+        },
+        "later_repair": {
+          "intervene_and_repair": 0,
+          "preserve_in_situ": 1
         }
       }
     },
@@ -168,13 +186,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 95,
           "policyRegret": 5,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.050000000000000044,
+            "preserve_in_situ": 0.95
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 95,
           "policyRegret": 5,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.95,
+            "preserve_in_situ": 0.05
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "intervene_and_repair": 0.050000000000000044,
+          "preserve_in_situ": 0.95
+        },
+        "later_repair": {
+          "intervene_and_repair": 0.95,
+          "preserve_in_situ": 0.05
         }
       }
     },
@@ -267,13 +303,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 80,
           "policyRegret": 20,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.19999999999999996,
+            "preserve_in_situ": 0.8
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 80,
           "policyRegret": 20,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.8,
+            "preserve_in_situ": 0.2
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "intervene_and_repair": 0.19999999999999996,
+          "preserve_in_situ": 0.8
+        },
+        "later_repair": {
+          "intervene_and_repair": 0.8,
+          "preserve_in_situ": 0.2
         }
       }
     },
@@ -334,13 +388,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 0,
           "policyRegret": 100,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 1,
+            "preserve_in_situ": 0
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 100,
           "policyRegret": 0,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 1,
+            "preserve_in_situ": 0
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "intervene_and_repair": 1,
+          "preserve_in_situ": 0
+        },
+        "later_repair": {
+          "intervene_and_repair": 1,
+          "preserve_in_situ": 0
         }
       }
     },
@@ -433,13 +505,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 51,
           "policyRegret": 49,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.49,
+            "preserve_in_situ": 0.51
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 51,
           "policyRegret": 49,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.51,
+            "preserve_in_situ": 0.49
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "intervene_and_repair": 0.49,
+          "preserve_in_situ": 0.51
+        },
+        "later_repair": {
+          "intervene_and_repair": 0.51,
+          "preserve_in_situ": 0.49
         }
       }
     },
@@ -532,13 +622,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 80,
           "policyRegret": 20,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.19999999999999996,
+            "preserve_in_situ": 0.8
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 80,
           "policyRegret": 20,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.8,
+            "preserve_in_situ": 0.2
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "intervene_and_repair": 0.19999999999999996,
+          "preserve_in_situ": 0.8
+        },
+        "later_repair": {
+          "intervene_and_repair": 0.8,
+          "preserve_in_situ": 0.2
         }
       }
     },
@@ -599,13 +707,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 0,
           "policyRegret": 100,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 1,
+            "preserve_in_situ": 0
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 100,
           "policyRegret": 0,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 1,
+            "preserve_in_situ": 0
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "intervene_and_repair": 1,
+          "preserve_in_situ": 0
+        },
+        "later_repair": {
+          "intervene_and_repair": 1,
+          "preserve_in_situ": 0
         }
       }
     },
@@ -698,13 +824,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 95,
           "policyRegret": 5,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.050000000000000044,
+            "preserve_in_situ": 0.95
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 95,
           "policyRegret": 5,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.95,
+            "preserve_in_situ": 0.05
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "intervene_and_repair": 0.050000000000000044,
+          "preserve_in_situ": 0.95
+        },
+        "later_repair": {
+          "intervene_and_repair": 0.95,
+          "preserve_in_situ": 0.05
         }
       }
     },
@@ -797,13 +941,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 80,
           "policyRegret": 20,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.19999999999999996,
+            "preserve_in_situ": 0.8
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 80,
           "policyRegret": 20,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "intervene_and_repair": 0.8,
+            "preserve_in_situ": 0.2
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "intervene_and_repair": 0.19999999999999996,
+          "preserve_in_situ": 0.8
+        },
+        "later_repair": {
+          "intervene_and_repair": 0.8,
+          "preserve_in_situ": 0.2
         }
       }
     }
@@ -959,13 +1121,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 1,
           "policyRegret": 0,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "preserve": 1,
+            "repair": 0
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 1,
           "policyRegret": 0,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "preserve": 0,
+            "repair": 1
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "preserve": 1,
+          "repair": 0
+        },
+        "later_repair": {
+          "preserve": 0,
+          "repair": 1
         }
       }
     },
@@ -1058,13 +1238,31 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 1,
           "policyRegret": 0,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "action_a": 1,
+            "action_b": 0
+          }
         },
         "later_repair": {
           "status": "COMPLETE",
           "expectedPolicyUtility": 0,
           "policyRegret": 1,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "action_a": 1,
+            "action_b": 0
+          }
+        }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "action_a": 1,
+          "action_b": 0
+        },
+        "later_repair": {
+          "action_a": 1,
+          "action_b": 0
         }
       }
     },
@@ -1154,7 +1352,11 @@
           "status": "COMPLETE",
           "expectedPolicyUtility": 1,
           "policyRegret": 0,
-          "unsupportedOutcomeIndices": []
+          "unsupportedOutcomeIndices": [],
+          "actionProbabilityByAction": {
+            "action_a": 1,
+            "action_b": 0
+          }
         },
         "later_repair": {
           "status": "SUPPORT_GAP",
@@ -1162,8 +1364,16 @@
           "policyRegret": null,
           "unsupportedOutcomeIndices": [
             1
-          ]
+          ],
+          "actionProbabilityByAction": null
         }
+      },
+      "actionProbabilityByHypothesis": {
+        "original_fabric": {
+          "action_a": 1,
+          "action_b": 0
+        },
+        "later_repair": null
       }
     }
   ]
