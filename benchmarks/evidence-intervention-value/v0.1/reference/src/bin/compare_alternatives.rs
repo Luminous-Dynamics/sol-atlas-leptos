@@ -83,7 +83,7 @@ fn cost_knowledge(value: &Value, currency: &str) -> Result<Value, String> {
 fn validate_outcome_grid(
     outcomes: &Value,
     contexts: &BTreeMap<String, BTreeSet<String>>,
-    worlds: &BTreeSet<String>,
+    context_worlds: &BTreeMap<String, BTreeSet<String>>,
     strategy_id: &str,
 ) -> Result<Vec<Value>, String> {
     let rows = outcomes.as_array()
@@ -99,8 +99,12 @@ fn validate_outcome_grid(
         }
         let allowed = contexts.get(&context_id)
             .ok_or_else(|| format!("strategy {strategy_id} references unregistered context {context_id}"))?;
-        if !worlds.contains(&world_id) {
-            return Err(format!("strategy {strategy_id} references unregistered world {world_id}"));
+        let allowed_worlds = context_worlds.get(&context_id)
+            .ok_or_else(|| format!("strategy {strategy_id} context has no registered world set"))?;
+        if !allowed_worlds.contains(&world_id) {
+            return Err(format!(
+                "strategy {strategy_id} references world {world_id} outside context {context_id}"
+            ));
         }
         let selected = text_field(row, "selectedAction")?;
         if !allowed.contains(selected) {
@@ -127,7 +131,7 @@ fn validate_outcome_grid(
             "falseSafe": false_safe
         }));
     }
-    let expected_count = contexts.len() * worlds.len();
+    let expected_count: usize = context_worlds.values().map(BTreeSet::len).sum();
     if seen.len() != expected_count {
         return Err(format!(
             "strategy {strategy_id} has {} context/world outcomes; expected {expected_count}",
@@ -159,16 +163,28 @@ fn compare(value: &Value) -> Result<Value, String> {
     let context_rows = value.get("registeredContexts").and_then(Value::as_array)
         .filter(|items| !items.is_empty()).ok_or("registeredContexts must be non-empty")?;
     let mut contexts = BTreeMap::new();
-    for context in context_rows {
-        let id = text_field(context, "contextId")?.to_owned();
-        let actions: BTreeSet<String> = list_strings(context, "allowedActions")?.into_iter().collect();
-        if actions.is_empty() || contexts.insert(id.clone(), actions).is_some() {
-            return Err(format!("duplicate or empty registered context {id}"));
-        }
-    }
+    let mut context_worlds = BTreeMap::new();
     let worlds: BTreeSet<String> = list_strings(value, "registeredWorldIds")?.into_iter().collect();
     if worlds.is_empty() {
         return Err("registeredWorldIds must be non-empty".into());
+    }
+    for context in context_rows {
+        let id = text_field(context, "contextId")?.to_owned();
+        let actions: BTreeSet<String> = list_strings(context, "allowedActions")?.into_iter().collect();
+        let registered: BTreeSet<String> = list_strings(context, "worldIds")?.into_iter().collect();
+        if actions.is_empty() || registered.is_empty()
+            || registered.iter().any(|world| !worlds.contains(world))
+            || contexts.insert(id.clone(), actions).is_some()
+            || context_worlds.insert(id.clone(), registered).is_some()
+        {
+            return Err(format!("duplicate, empty, or invalid registered context {id}"));
+        }
+    }
+    let world_union: BTreeSet<String> = context_worlds.values()
+        .flat_map(|ids| ids.iter().cloned())
+        .collect();
+    if world_union != worlds {
+        return Err("registeredWorldIds must equal the union of context-specific worldIds".into());
     }
     let alternatives = value.get("alternatives").and_then(Value::as_array)
         .filter(|items| items.len() >= 2).ok_or("at least two alternatives are required")?;
@@ -229,7 +245,7 @@ fn compare(value: &Value) -> Result<Value, String> {
             }
             oracle_only.push(id.clone());
             let normalized = if mismatches.is_empty() {
-                validate_outcome_grid(outcomes, &contexts, &worlds, &id)?
+                validate_outcome_grid(outcomes, &contexts, &context_worlds, &id)?
             } else {
                 Vec::new()
             };
