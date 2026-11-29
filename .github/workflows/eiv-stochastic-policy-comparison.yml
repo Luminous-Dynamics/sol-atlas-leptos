@@ -13,6 +13,8 @@ on:
     paths:
       - "benchmarks/evidence-intervention-value/v0.1/policy-comparison/**"
       - "benchmarks/evidence-intervention-value/v0.1/reference/src/bin/compare_policies.rs"
+      - "benchmarks/evidence-intervention-value/v0.1/reference/src/bin/map_trace_to_policy_rows.rs"
+      - "benchmarks/robust-spatial-decision-evsi/v0.1/schemas/decision-rule-trace.schema.json"
       - ".github/workflows/eiv-stochastic-policy-comparison.yml"
 
 permissions:
