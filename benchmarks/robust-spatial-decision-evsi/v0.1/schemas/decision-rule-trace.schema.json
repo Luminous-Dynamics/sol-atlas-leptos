@@ -272,8 +272,7 @@
         "surveyCostUtility",
         "grossEvsi",
         "netEvsi",
-        "expectedPolicyUtilityByHypothesis",
-        "policyRegretByHypothesis"
+        "policyEvaluationByHypothesis"
       ],
       "properties": {
         "traceId": {
@@ -358,11 +357,12 @@
         "netEvsi": {
           "type": "number"
         },
-        "expectedPolicyUtilityByHypothesis": {
-          "$ref": "#/$defs/numberMap"
-        },
-        "policyRegretByHypothesis": {
-          "$ref": "#/$defs/nonnegativeMap"
+        "policyEvaluationByHypothesis": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/policyEvaluation"
+          }
         }
       }
     },
@@ -391,6 +391,106 @@
         "type": "number",
         "minimum": 0
       }
+    },
+    "policyEvaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "expectedPolicyUtility",
+        "policyRegret",
+        "unsupportedOutcomeIndices"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "COMPLETE",
+            "SUPPORT_GAP"
+          ]
+        },
+        "expectedPolicyUtility": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policyRegret": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unsupportedOutcomeIndices": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "COMPLETE"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expectedPolicyUtility": {
+                "type": "number"
+              },
+              "policyRegret": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unsupportedOutcomeIndices": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "SUPPORT_GAP"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expectedPolicyUtility": {
+                "type": "null"
+              },
+              "policyRegret": {
+                "type": "null"
+              },
+              "unsupportedOutcomeIndices": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
