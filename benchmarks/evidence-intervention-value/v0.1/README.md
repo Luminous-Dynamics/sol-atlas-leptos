@@ -68,6 +68,35 @@ cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/referen
 cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml -- benchmarks/evidence-intervention-value/v0.1/fixtures/challenge.json
 ```
 
+
+## Competitive baseline and target ladder (snapshot: 2026-11-29)
+
+These are **separate comparison tracks**, not one blended leaderboard.
+
+| Track | Current industry reference | What Sol-Atlas must compare | Prospective target |
+|---|---|---|---|
+| GIS / Earth-observation agent workflows | Axis Spatial Agent Index v2: leader 86/100 (Claude Opus 5.5 max / Claude Code), second 85, GPT-6.1 Sol xhigh / Codex 82; result snapshot 25 Nov 2026 | Re-run the same task versions, tool limits, required output files, map checks, trace policy and one-attempt protocol; publish coverage, failures, cost and latency | ≥90/100 on the same frozen task set, with full task coverage and no evidence-rights or trace-integrity violation |
+| Geostatistical prediction | ArcGIS Pro 3.6 cross-validation: bias, RMSE, average standard error, mean/RMS standardized error, 90/95% interval coverage and CRPS | Same source cohort, support and spatially held-out sites/campaigns; report every statistic separately, with uncertainty intervals | No worse than the strongest matched baseline by more than one paired standard error on RMSE/CRPS, while maintaining calibrated intervals |
+| Geological conditional simulation | Seequent Leapfrog Geo 2026.2: Turning Bands conditional simulation; sample conditioning and histogram/variogram reproduction; domain/stationarity/declustering considerations | Compare only same geology, variable, domains, conditioning data and realizations; measure sample honoring, distribution and variogram reproduction | Exact honoring of conditioning samples; reproduce pre-registered domain histograms/variograms within domain-owner tolerances; no leakage across domains |
+| Sensor / feature interoperability | OGC SensorThings API 2.0; OGC API Features 1.0.1 Parts 1/2; GeoSPARQL 1.1 | Conformance tests for discovery, observation lineage, CRS-by-reference, feature identity and semantic queries | 100% of declared conformance tests pass for supported profiles; unsupported extensions are explicit, never silently coerced |
+| Decision assurance | No single vendor metric captures evidence rights, context-indexed actions, intervention identification and regret | Compare no-repair, expert repair, uncertainty-driven repair, decision-boundary repair, existing EVSI acquisition, repair→acquire, acquire→repair and abstention at matched total budgets | At least 20% lower regret at equal all-in budget as a **prospective stretch target**, with the site/campaign-clustered 95% interval excluding zero improvement; no increase in false-safe events |
+
+### Interpretation guardrails
+
+- The Axis index is an agent-workflow baseline, not a claim that the best model is a better geostatistical estimator or safer engineering decision system. Its published index uses one scored attempt per task and an equal average of Earth-Bench V2, GeoBenchX and GS-QA2; the Vision view adds Vision agents. A score of 90 is a prospective challenge target, not an achieved Sol-Atlas score.
+- ArcGIS's diagnostics are complementary. Do not collapse RMSE, CRPS, coverage, standardized error, decision regret and rights compliance into one scalar. ArcGIS Compare Geostatistical Layers itself supports single-criterion, weighted-rank and hierarchical-rank comparisons plus exclusions; Sol-Atlas should disclose weights and hard exclusions rather than hiding them inside a composite.
+- Leapfrog's conditional simulation is not an agent pass@1 test. Match the geostatistical task and conditioning assumptions, then compare realization statistics and sample honoring.
+- OGC SensorThings API 2.0 was published on 4 November 2026. Its standard defines a core sensor-data model, REST API and HTTP/MQTT bindings. OGC API Features Part 1 defaults to WGS 84 longitude/latitude; Part 2 supports other CRSs by reference. These are interoperability/conformance targets, not model-accuracy scores.
+- A 20% regret reduction is meaningful only with the same decision contexts, action set, source cohort and total budget, measured across independent sites/campaigns. Do not count pixels or repeated samples as independent trials. Report absolute regret units, per-context outcomes and confidence intervals.
+- The zero-false-safe and zero-unauthorized-evidence gates are hard constraints. No aggregate score may compensate for violating them.
+
+### Primary external references
+
+- [Axis Spatial — Spatial Agent Index v2 methodology](https://www.axisspatial.com/arena/methodology/agent-index) and [leaderboard snapshot](https://www.axisspatial.com/arena/agent-index), results dated 25 Nov 2026.
+- [ArcGIS Pro 3.6 — Cross Validation](https://pro.arcgis.com/en/pro-app/3.6/tool-reference/geostatistical-analyst/cross-validation.htm) and [Compare Geostatistical Layers](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/geostatistical-analyst/compare-geostatistical-layers.html).
+- [Seequent Leapfrog Geo 2026.2 — Conditional Simulation](https://help.seequent.com/Geo/2026.2/en-GB/Content/consim/conditional-simulation.htm).
+- [OGC SensorThings API 2.0](https://docs.ogc.org/is/23-019/23-019.html), [OGC API Features](https://www.ogc.org/standards/ogcapi-features/) and [GeoSPARQL 1.1](https://www.ogc.org/standards/geosparql/).
+
 ## Claim ceiling
 
 A passing reference validates only finite synthetic pair-scoring semantics, disposition gates, cost-vector budget checks and deterministic replay. It does not demonstrate an operational repair process, independent field identification, calibrated sensor performance, a causal field effect, cost-effectiveness, safety, legal authority, deployed model capability or SOTA superiority.
