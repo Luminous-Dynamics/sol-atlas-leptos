@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/eiv-stochastic-policy-comparison-0.1.json",
+  "title": "EIV Stochastic Policy Comparison v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmarkId",
+    "version",
+    "fixtureStatus",
+    "resourceCurrency",
+    "probabilityTolerance",
+    "requiredIdentity",
+    "registeredContexts",
+    "alternatives"
+  ],
+  "properties": {
+    "benchmarkId": {
+      "const": "sol-atlas-stochastic-policy-comparison"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "fixtureStatus": {
+      "const": "synthetic"
+    },
+    "resourceCurrency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "probabilityTolerance": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.000001
+    },
+    "requiredIdentity": {
+      "$ref": "#/$defs/identity"
+    },
+    "registeredContexts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/context"
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/alternative"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmpty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceBundleDigest",
+        "spatialSupportDigest",
+        "temporalCutoffDigest",
+        "contextFamilyDigest",
+        "worldSetDigest",
+        "policyDigest",
+        "evaluatorBuildDigest",
+        "rightsPurposeDigest",
+        "actionSetDigest",
+        "actionLossDigest"
+      ],
+      "properties": {
+        "evidenceBundleDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "spatialSupportDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "temporalCutoffDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "contextFamilyDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "worldSetDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "policyDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "evaluatorBuildDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "rightsPurposeDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "actionSetDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "actionLossDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "lossTable": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worldId",
+        "lossByAction",
+        "falseSafeActions"
+      ],
+      "properties": {
+        "worldId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "lossByAction": {
+          "$ref": "#/$defs/lossTable"
+        },
+        "falseSafeActions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmpty"
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contextId",
+        "allowedActions",
+        "falseSafeProbabilityLimit",
+        "worlds"
+      ],
+      "properties": {
+        "contextId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "allowedActions": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmpty"
+          }
+        },
+        "falseSafeProbabilityLimit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "worlds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/world"
+          }
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "moneyMinorUnits",
+        "operatorSeconds",
+        "elapsedSeconds",
+        "computeMillis",
+        "disruptionSeconds"
+      ],
+      "properties": {
+        "currency": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "moneyMinorUnits": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operatorSeconds": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "elapsedSeconds": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "computeMillis": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disruptionSeconds": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contextId",
+        "worldId",
+        "actionProbabilities"
+      ],
+      "properties": {
+        "contextId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "worldId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "actionProbabilities": {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "alternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategyId",
+        "strategyClass",
+        "sourceOwner",
+        "sourceRunId",
+        "sourceArtifactDigest",
+        "contractIdentity",
+        "admission",
+        "operationallyEligible",
+        "resourceUse",
+        "policyRows"
+      ],
+      "properties": {
+        "strategyId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "strategyClass": {
+          "enum": [
+            "INCUMBENT",
+            "REPAIR",
+            "ACQUIRE",
+            "DEFER",
+            "EXPERT",
+            "ABSTAIN",
+            "ORACLE_UPPER_BOUND"
+          ]
+        },
+        "sourceOwner": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "sourceRunId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "sourceArtifactDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "contractIdentity": {
+          "$ref": "#/$defs/identity"
+        },
+        "admission": {
+          "enum": [
+            "PERMITTED",
+            "REJECT",
+            "ABSTAIN",
+            "EVALUATOR_ONLY"
+          ]
+        },
+        "operationallyEligible": {
+          "type": "boolean"
+        },
+        "resourceUse": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/cost"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policyRows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        }
+      }
+    }
+  }
+}
