@@ -121,6 +121,11 @@ jobs:
 
           manifest = json.loads(Path("benchmarks/evidence-intervention-value/v0.1/policy-comparison/fixture.json").read_text())
           manifest["alternatives"].append(mapped["alternative"])
+          schema = json.loads(Path("benchmarks/evidence-intervention-value/v0.1/policy-comparison/schema.json").read_text())
+          from jsonschema import Draft202012Validator
+          errors = list(Draft202012Validator(schema).iter_errors(manifest))
+          if errors:
+              raise SystemExit("; ".join(error.message for error in errors))
           Path("/tmp/eiv-policy-extended.json").write_text(json.dumps(manifest))
           PY
       - name: Refuse full comparison when trace covers only one context
@@ -138,6 +143,10 @@ jobs:
               "public-safety/hazard-absent",
               "public-safety/hazard-present",
           ]
+          provenance = mapped["sourceMappingProvenance"]
+          assert provenance["mappingId"] == "synthetic-ordinary-fabric-hypothesis-map"
+          assert provenance["sourceTrace"]["traceId"] == "ordinary_conditions:nominal_multi_scan"
+          assert len(provenance["hypothesisWorldEvidence"]) == 2
           assert "mapped-robust-evsi-acquisition" not in report["comparableSafetyPassingStrategyIds"]
           print("VALID: explicit mapping preserves partial source support and blocks a full decision score")
           PY
