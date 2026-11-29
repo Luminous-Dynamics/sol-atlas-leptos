@@ -16,7 +16,9 @@ Evidence-lifecycle composition is intentionally delegated: semantic transformati
 
 - `fixtures/challenge.json`: eight deterministic synthetic cases.
 - `schemas/challenge.schema.json`: strict Draft 2020-12 input schema.
-- `reference/`: Rust finite reference evaluator with negative controls.
+- `reference/`: Rust finite reference evaluator and decision-alternative comparability adapter.
+- `comparison/fixture.json`: synthetic decision-alternative envelope with repair, acquire, defer, reject, abstain, oracle-only and shifted-world candidates.
+- `comparison/schema.json`: strict Draft 2020-12 adapter schema.
 - `.github/workflows/evidence-intervention-value.yml`: schema, format, test, Clippy and executable fixture gates.
 
 The fixture includes:
@@ -48,6 +50,47 @@ Repair costs remain a vector: currency minor units, operator seconds, elapsed se
 - The fixture's fixed scope is represented once per case, not repeated across baseline and intervention arms. Component digests are frozen synthetic fixture identifiers; this v0.1 program validates their presence and difference but does not re-hash upstream source payloads. Production source/receipt digest verification belongs to the existing provenance boundary.
 - The loss tables and intervention outputs are evaluator-side synthetic ground truth. They must never be mounted as candidate-visible inputs in a model tournament.
 
+## Cross-workstream decision-alternative envelope
+
+The separate `compare_alternatives` binary validates whether outputs from existing strategy owners can be compared under exactly the same benchmark contract. It is a **normalizer/comparability gate, not a planner, regret engine or leaderboard**.
+
+The required identity binds:
+- evidence bundle and source cohort;
+- spatial support and temporal cutoff;
+- decision-context family and registered worlds;
+- decision policy and evaluator build;
+- rights purpose;
+- action set and action-loss table.
+
+Each strategy carries its own run ID, source artifact digest, strategy class, admission state, operational eligibility, resource vector and per-context/per-world selected-action outcomes. A candidate with a changed world set is explicitly `NOT_COMPARABLE`; a candidate with matching digests but an incomplete context×world grid is invalid.
+
+Hard statuses remain distinct:
+- `BLOCKED_REJECT`: upstream hard rejection.
+- `BLOCKED_ABSTAIN`: unresolved authority/support/evidence.
+- `NOT_OPERATIONALLY_AVAILABLE`: no feasible operational intervention.
+- `ORACLE_UPPER_BOUND_ONLY`: evaluator-only reference, never operationally ranked.
+- `NOT_COMPARABLE`: one or more required identity digests differ.
+- `COMPARABLE`: outcome grid matches the registered contexts and worlds.
+
+Resource knowledge is separate from decision comparability. Unknown cost fields remain `UNKNOWN`, not zero; incompatible currencies make only the money dimension `CURRENCY_MISMATCH`, without invalidating decision-outcome comparability. The adapter emits `rankingPerformed: false`; a downstream decision-maker may inspect the matched outcomes and Pareto vectors but cannot infer a universal scalar score.
+
+This envelope is the intended integration boundary for:
+- #984/#985/#987 acquisition plans;
+- #998 decision assurance and abstention;
+- #727 sequential observation policies;
+- #214 pilot/scale/defer choices;
+- the EIV repair-side scorer.
+
+The adapter does not re-run any owner's inference, EVSI, authority, trust or portfolio logic. Source artifact signature verification and run-manifest verification remain owned by #347 and #338.
+
+### Run the adapter
+
+```sh
+cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_alternatives -- benchmarks/evidence-intervention-value/v0.1/comparison/fixture.json
+```
+
+Its eight synthetic alternatives prove only that identical evidence/context/world/policy/evaluator identities are admitted to comparison, a changed world-set digest is blocked, rejection and abstention remain blocked, unknown costs are not zero, currency mismatch is isolated to the money axis, and the oracle stays outside the operational candidate set. It performs no ranking and makes no claims about actual #987 or #998 production runs.
+
 ## Synthetic fixture result
 
 The frozen oracle is constructed to show:
@@ -68,6 +111,7 @@ cargo fmt --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/
 cargo test --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml
 cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --all-targets -- -D warnings
 cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml -- benchmarks/evidence-intervention-value/v0.1/fixtures/challenge.json
+cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_alternatives -- benchmarks/evidence-intervention-value/v0.1/comparison/fixture.json
 ```
 
 
