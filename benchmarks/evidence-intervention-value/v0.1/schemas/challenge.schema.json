@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/evidence-intervention-value-0.1.json",
+  "title": "Evidence Intervention Value v0.1 challenge",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["benchmarkId", "version", "fixtureStatus", "cases"],
+  "properties": {
+    "benchmarkId": {"const": "sol-atlas-evidence-intervention-value"},
+    "version": {"const": "0.1.0"},
+    "fixtureStatus": {"const": "synthetic"},
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/case"}
+    }
+  },
+  "$defs": {
+    "nonEmpty": {"type": "string", "minLength": 1},
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["moneyMinorUnits", "operatorSeconds", "elapsedSeconds", "computeMillis", "disruptionSeconds"],
+      "properties": {
+        "moneyMinorUnits": {"type": "integer", "minimum": 0},
+        "operatorSeconds": {"type": "integer", "minimum": 0},
+        "elapsedSeconds": {"type": "integer", "minimum": 0},
+        "computeMillis": {"type": "integer", "minimum": 0},
+        "disruptionSeconds": {"type": "integer", "minimum": 0}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceCohortId", "supportId", "observationIds", "validTimeCutoff", "knownAtTimeCutoff", "rightsPurpose", "policyId", "modelBuild", "resourceBudget"],
+      "properties": {
+        "sourceCohortId": {"$ref": "#/$defs/nonEmpty"},
+        "supportId": {"$ref": "#/$defs/nonEmpty"},
+        "observationIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/nonEmpty"}},
+        "validTimeCutoff": {"$ref": "#/$defs/nonEmpty"},
+        "knownAtTimeCutoff": {"$ref": "#/$defs/nonEmpty"},
+        "rightsPurpose": {"$ref": "#/$defs/nonEmpty"},
+        "policyId": {"$ref": "#/$defs/nonEmpty"},
+        "modelBuild": {"$ref": "#/$defs/nonEmpty"},
+        "resourceBudget": {"$ref": "#/$defs/budget"}
+      }
+    },
+    "componentPair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["componentId", "baselineComponentDigest", "interventionComponentDigest"],
+      "properties": {
+        "componentId": {"$ref": "#/$defs/nonEmpty"},
+        "baselineComponentDigest": {"$ref": "#/$defs/digest"},
+        "interventionComponentDigest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "unit", "baseline", "intervention", "lowerIsBetter"],
+      "properties": {
+        "name": {"$ref": "#/$defs/nonEmpty"},
+        "unit": {"$ref": "#/$defs/nonEmpty"},
+        "baseline": {"type": "number"},
+        "intervention": {"type": "number"},
+        "lowerIsBetter": {"type": "boolean"}
+      }
+    },
+    "repairCost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "moneyMinorUnits", "operatorSeconds", "elapsedSeconds", "computeMillis", "disruptionSeconds"],
+      "properties": {
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "moneyMinorUnits": {"type": "integer", "minimum": 0},
+        "operatorSeconds": {"type": "integer", "minimum": 0},
+        "elapsedSeconds": {"type": "integer", "minimum": 0},
+        "computeMillis": {"type": "integer", "minimum": 0},
+        "disruptionSeconds": {"type": "integer", "minimum": 0}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selectedAction", "acceptableActions"],
+      "properties": {
+        "selectedAction": {"$ref": "#/$defs/nonEmpty"},
+        "acceptableActions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/nonEmpty"}}
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["worldId", "lossByAction"],
+      "properties": {
+        "worldId": {"$ref": "#/$defs/nonEmpty"},
+        "lossByAction": {"type": "object", "minProperties": 2, "additionalProperties": {"type": "number"}}
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contextId", "allowedActions", "baseline", "intervention", "worlds"],
+      "properties": {
+        "contextId": {"$ref": "#/$defs/nonEmpty"},
+        "allowedActions": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/nonEmpty"}},
+        "baseline": {"$ref": "#/$defs/outcome"},
+        "intervention": {"$ref": "#/$defs/outcome"},
+        "worlds": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/world"}}
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caseId", "identificationClass", "axis", "axisIdentifiability", "interventionKind", "upstreamAdmission", "operationallyAvailable", "fixedScope", "componentPair", "componentMetric", "repairCost", "contexts"],
+      "properties": {
+        "caseId": {"$ref": "#/$defs/nonEmpty"},
+        "identificationClass": {"const": "SYNTHETIC_CONTROLLED"},
+        "axis": {"enum": ["P", "F", "A", "M"]},
+        "axisIdentifiability": {"enum": ["IDENTIFIABLE_FOR_FIXTURE", "NOT_IDENTIFIABLE"]},
+        "interventionKind": {"enum": ["OPERATIONAL_REPAIR", "ORACLE_SUBSTITUTION"]},
+        "upstreamAdmission": {"enum": ["PERMITTED", "REJECT", "ABSTAIN", "EVALUATOR_ONLY"]},
+        "operationallyAvailable": {"type": "boolean"},
+        "fixedScope": {"$ref": "#/$defs/scope"},
+        "componentPair": {"oneOf": [{"$ref": "#/$defs/componentPair"}, {"type": "null"}]},
+        "componentMetric": {"oneOf": [{"$ref": "#/$defs/metric"}, {"type": "null"}]},
+        "repairCost": {"oneOf": [{"$ref": "#/$defs/repairCost"}, {"type": "null"}]},
+        "contexts": {"type": "array", "items": {"$ref": "#/$defs/context"}}
+      }
+    }
+  }
+}
