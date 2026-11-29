@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/tiered-spatial-split-qualification-0.1.json",
+  "title": "Tiered Spatial Split Qualification v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmarkId",
+    "version",
+    "fixtureStatus",
+    "datasetId",
+    "datasetDigest",
+    "coordinateReferenceSystem",
+    "observations",
+    "splitPlans"
+  ],
+  "properties": {
+    "benchmarkId": {
+      "const": "sol-atlas-tiered-spatial-split-qualification"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "fixtureStatus": {
+      "const": "synthetic"
+    },
+    "datasetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "datasetDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "coordinateReferenceSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifier",
+        "kind",
+        "linearUnit"
+      ],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "PROJECTED",
+            "GEOGRAPHIC",
+            "UNKNOWN"
+          ]
+        },
+        "linearUnit": {
+          "enum": [
+            "metre",
+            "degree",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "splitPlans": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "$ref": "#/$defs/plan"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observationId",
+        "siteId",
+        "regionId",
+        "adminAreaId",
+        "graphCommunityId",
+        "campaignId",
+        "sensorGroup",
+        "seasonId",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "observationId": {
+          "$ref": "#/$defs/id"
+        },
+        "siteId": {
+          "$ref": "#/$defs/id"
+        },
+        "regionId": {
+          "$ref": "#/$defs/id"
+        },
+        "adminAreaId": {
+          "$ref": "#/$defs/id"
+        },
+        "graphCommunityId": {
+          "$ref": "#/$defs/id"
+        },
+        "campaignId": {
+          "$ref": "#/$defs/id"
+        },
+        "sensorGroup": {
+          "$ref": "#/$defs/id"
+        },
+        "seasonId": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "fold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "foldId",
+        "trainingObservationIds",
+        "evaluationObservationIds",
+        "excludedObservationIds"
+      ],
+      "properties": {
+        "foldId": {
+          "$ref": "#/$defs/id"
+        },
+        "trainingObservationIds": {
+          "$ref": "#/$defs/idList"
+        },
+        "evaluationObservationIds": {
+          "$ref": "#/$defs/idList"
+        },
+        "excludedObservationIds": {
+          "$ref": "#/$defs/idList"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "splitId",
+        "tier",
+        "claimLevel",
+        "folds"
+      ],
+      "properties": {
+        "splitId": {
+          "$ref": "#/$defs/id"
+        },
+        "tier": {
+          "enum": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4",
+            "T5"
+          ]
+        },
+        "claimLevel": {
+          "enum": [
+            "WITHIN_MIXTURE_INTERPOLATION_ONLY",
+            "SIZE_MATCHED_RANDOM_CONTROL_ONLY",
+            "WITHIN_REGION_SPATIAL_SEPARATION",
+            "GRAPH_COMMUNITY_TRANSFER",
+            "ADMINISTRATIVE_AREA_TRANSFER",
+            "EXTERNAL_REGION_ACQUISITION_REGIME_TRANSFER"
+          ]
+        },
+        "matchedToSplitId": {
+          "$ref": "#/$defs/id"
+        },
+        "bufferDistanceMeters": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "holdoutDimensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "regionId",
+              "campaignId",
+              "sensorGroup",
+              "seasonId",
+              "adminAreaId"
+            ]
+          }
+        },
+        "folds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/fold"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "T1"
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "required": [
+              "matchedToSplitId"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "T2"
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "required": [
+              "bufferDistanceMeters"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "T5"
+              }
+            },
+            "required": [
+              "tier"
+            ]
+          },
+          "then": {
+            "required": [
+              "holdoutDimensions"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
