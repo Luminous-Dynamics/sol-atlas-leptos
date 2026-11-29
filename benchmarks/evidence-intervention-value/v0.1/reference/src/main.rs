@@ -410,41 +410,7 @@ fn evaluate_case(case: &Value) -> Result<Value, String> {
 fn run(path: &str) -> Result<Value, String> {
     let input = fs::read_to_string(path).map_err(|error| error.to_string())?;
     let fixture: Value = serde_json::from_str(&input).map_err(|error| error.to_string())?;
-    if string(&fixture, "benchmarkId")? != "sol-atlas-evidence-intervention-value" {
-        return Err("unexpected benchmarkId".into());
-    }
-    if string(&fixture, "version")? != "0.1.0" {
-        return Err("unexpected benchmark version".into());
-    }
-    if string(&fixture, "fixtureStatus")? != "synthetic" {
-        return Err("fixtureStatus must be synthetic".into());
-    }
-    let cases = fixture
-        .get("cases")
-        .and_then(Value::as_array)
-        .filter(|items| !items.is_empty())
-        .ok_or("cases must be a non-empty array")?;
-    let mut case_ids = BTreeSet::new();
-    let mut results = Vec::new();
-    for case in cases {
-        let case_id = string(case, "caseId")?;
-        if !case_ids.insert(case_id.to_owned()) {
-            return Err(format!("duplicate caseId {case_id}"));
-        }
-        results.push(evaluate_case(case)?);
-    }
-    results.sort_by(|left, right| {
-        left["caseId"]
-            .as_str()
-            .cmp(&right["caseId"].as_str())
-    });
-    Ok(json!({
-        "benchmarkId": "sol-atlas-evidence-intervention-value",
-        "fixtureStatus": "synthetic",
-        "claimCeiling": "SYNTHETIC_FINITE_REFERENCE_ONLY",
-        "caseCount": results.len(),
-        "results": results
-    }))
+    run_fixture_value(&fixture)
 }
 
 fn main() -> ExitCode {
