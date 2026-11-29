@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/decision-alternative-comparability-0.1.json",
+  "title": "Decision Alternative Comparability Envelope v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["benchmarkId", "version", "fixtureStatus", "resourceCurrency", "requiredIdentity", "registeredContexts", "registeredWorldIds", "alternatives"],
+  "properties": {
+    "benchmarkId": {"const": "sol-atlas-decision-alternative-comparability"},
+    "version": {"const": "0.1.0"},
+    "fixtureStatus": {"const": "synthetic"},
+    "resourceCurrency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "requiredIdentity": {"$ref": "#/$defs/identity"},
+    "registeredContexts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/context"}},
+    "registeredWorldIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/nonEmpty"}},
+    "alternatives": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/alternative"}}
+  },
+  "$defs": {
+    "nonEmpty": {"type": "string", "minLength": 1},
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidenceBundleDigest", "spatialSupportDigest", "temporalCutoffDigest", "contextFamilyDigest", "worldSetDigest", "policyDigest", "evaluatorBuildDigest", "rightsPurposeDigest", "actionSetDigest", "actionLossDigest"],
+      "properties": {
+        "evidenceBundleDigest": {"$ref": "#/$defs/digest"},
+        "spatialSupportDigest": {"$ref": "#/$defs/digest"},
+        "temporalCutoffDigest": {"$ref": "#/$defs/digest"},
+        "contextFamilyDigest": {"$ref": "#/$defs/digest"},
+        "worldSetDigest": {"$ref": "#/$defs/digest"},
+        "policyDigest": {"$ref": "#/$defs/digest"},
+        "evaluatorBuildDigest": {"$ref": "#/$defs/digest"},
+        "rightsPurposeDigest": {"$ref": "#/$defs/digest"},
+        "actionSetDigest": {"$ref": "#/$defs/digest"},
+        "actionLossDigest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contextId", "allowedActions"],
+      "properties": {
+        "contextId": {"$ref": "#/$defs/nonEmpty"},
+        "allowedActions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/nonEmpty"}}
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "moneyMinorUnits", "operatorSeconds", "elapsedSeconds", "computeMillis", "disruptionSeconds"],
+      "properties": {
+        "currency": {"oneOf": [{"type": "string", "pattern": "^[A-Z]{3}$"}, {"type": "null"}]},
+        "moneyMinorUnits": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "operatorSeconds": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "elapsedSeconds": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "computeMillis": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "disruptionSeconds": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contextId", "worldId", "selectedAction", "acceptableActions", "regret", "falseSafe"],
+      "properties": {
+        "contextId": {"$ref": "#/$defs/nonEmpty"},
+        "worldId": {"$ref": "#/$defs/nonEmpty"},
+        "selectedAction": {"$ref": "#/$defs/nonEmpty"},
+        "acceptableActions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/nonEmpty"}},
+        "regret": {"type": "number", "minimum": 0},
+        "falseSafe": {"type": "boolean"}
+      }
+    },
+    "alternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategyId", "strategyClass", "sourceOwner", "sourceRunId", "sourceArtifactDigest", "contractIdentity", "admission", "operationallyEligible", "resourceUse", "outcomes"],
+      "properties": {
+        "strategyId": {"$ref": "#/$defs/nonEmpty"},
+        "strategyClass": {"enum": ["INCUMBENT", "REPAIR", "ACQUIRE", "DEFER", "ABSTAIN", "EXPERT", "ORACLE_UPPER_BOUND"]},
+        "sourceOwner": {"$ref": "#/$defs/nonEmpty"},
+        "sourceRunId": {"$ref": "#/$defs/nonEmpty"},
+        "sourceArtifactDigest": {"$ref": "#/$defs/digest"},
+        "contractIdentity": {"$ref": "#/$defs/identity"},
+        "admission": {"enum": ["PERMITTED", "REJECT", "ABSTAIN", "EVALUATOR_ONLY"]},
+        "operationallyEligible": {"type": "boolean"},
+        "resourceUse": {"oneOf": [{"$ref": "#/$defs/cost"}, {"type": "null"}]},
+        "outcomes": {"type": "array", "items": {"$ref": "#/$defs/outcome"}}
+      }
+    }
+  }
+}
