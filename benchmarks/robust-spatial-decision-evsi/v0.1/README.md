@@ -2,7 +2,7 @@
 
 **Status:** synthetic trace contract and mathematical fixture; not yet emitted by #987 production reference code.  
 **Parent:** [Issue #1006](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1006).  
-**Specification:** [ROBUST_DECISION_RULE_TRACE_V0_1.md](../../../../research/spatial-investigation/ROBUST_DECISION_RULE_TRACE_V0_1.md).
+**Specification:** [ROBUST_DECISION_RULE_TRACE_V0_1.md](../../../research/spatial-investigation/ROBUST_DECISION_RULE_TRACE_V0_1.md).
 
 ## Files
 
