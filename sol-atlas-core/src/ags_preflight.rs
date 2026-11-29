@@ -289,8 +289,8 @@ fn parse_quoted_row(line: &[u8]) -> Result<Vec<String>, AgsPreflightError> {
     if descriptor_bytes.is_empty() {
         return Err(AgsPreflightError::EmptyLine);
     }
-    let descriptor = String::from_utf8(descriptor_bytes)
-        .map_err(|_| AgsPreflightError::NonAsciiByte)?;
+    let descriptor =
+        String::from_utf8(descriptor_bytes).map_err(|_| AgsPreflightError::NonAsciiByte)?;
 
     if index >= line.len() || line[index] != b',' {
         return Err(AgsPreflightError::MalformedQuotedField);
@@ -692,7 +692,8 @@ mod tests {
 
     #[test]
     fn missing_group_row_is_rejected() {
-        let bytes = b"\"HEADING\",\"PROJ_ID\"\r\n\"UNIT\",\"\"\r\n\"TYPE\",\"X\"\r\n\"DATA\",\"P-1\"\r\n";
+        let bytes =
+            b"\"HEADING\",\"PROJ_ID\"\r\n\"UNIT\",\"\"\r\n\"TYPE\",\"X\"\r\n\"DATA\",\"P-1\"\r\n";
         assert_eq!(
             parse_ags4_preflight(bytes),
             Err(AgsPreflightError::MissingGroupRow)
