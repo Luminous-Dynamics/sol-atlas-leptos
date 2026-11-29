@@ -211,7 +211,7 @@ fn validate_policy_rows(
     contexts: &BTreeMap<String, RegisteredContext>,
     tolerance: f64,
     strategy_id: &str,
-) -> Result<Vec<Value>, String> {
+) -> Result<(Vec<Value>, Vec<String>), String> {
     let rows = rows
         .as_array()
         .ok_or_else(|| format!("strategy {strategy_id} policyRows must be an array"))?;
@@ -300,10 +300,18 @@ fn validate_policy_rows(
         }));
     }
 
-    if seen.len() != expected_count {
+    let mut missing_pairs = Vec::new();
+    for (context_id, context) in contexts {
+        for world_id in context.worlds.keys() {
+            if !seen.contains(&(context_id.clone(), world_id.clone())) {
+                missing_pairs.push(format!("{context_id}/{world_id}"));
+            }
+        }
+    }
+    missing_pairs.sort();
+    if seen.len() > expected_count {
         return Err(format!(
-            "strategy {strategy_id} has {} policy rows; expected {expected_count}",
-            seen.len()
+            "strategy {strategy_id} has more policy rows than the registered context/world grid"
         ));
     }
     reports.sort_by_key(|report| {
@@ -312,7 +320,7 @@ fn validate_policy_rows(
             report["worldId"].as_str().unwrap_or_default().to_owned(),
         )
     });
-    Ok(reports)
+    Ok((reports, missing_pairs))
 }
 
 fn compare(value: &Value) -> Result<Value, String> {
@@ -461,12 +469,24 @@ fn compare(value: &Value) -> Result<Value, String> {
             continue;
         }
 
-        let policy_reports = validate_policy_rows(
+        let (policy_reports, missing_pairs) = validate_policy_rows(
             alternative.get("policyRows").ok_or("policyRows is required")?,
             &contexts,
             tolerance,
             &strategy_id,
         )?;
+        if !missing_pairs.is_empty() {
+            reports.push(json!({
+                "strategyId": strategy_id,
+                "strategyClass": strategy_class,
+                "status": "INCOMPLETE_POLICY_SUPPORT",
+                "identityMismatches": [],
+                "missingPolicyPairs": missing_pairs,
+                "policyRows": policy_reports,
+                "resourceKnowledge": resource_knowledge
+            }));
+            continue;
+        }
         let failed_contexts: BTreeSet<String> = policy_reports
             .iter()
             .filter(|row| row["safetyGatePassed"] == false)
@@ -657,10 +677,19 @@ mod tests {
     }
 
     #[test]
-    fn policy_rows_must_cover_each_registered_context_world_pair() {
+    fn partial_policy_rows_are_explicitly_incomplete_not_scored() {
         let mut input = fixture();
         input["alternatives"][1]["policyRows"].as_array_mut().expect("rows").pop();
-        assert!(compare(&input).is_err());
+        let report = compare(&input).expect("partial policy is a reportable support gap");
+        let repair = result(&report, "repair");
+        assert_eq!(repair["status"], "INCOMPLETE_POLICY_SUPPORT");
+        assert_eq!(
+            repair["missingPolicyPairs"],
+            json!(["public-safety/hazard-present"])
+        );
+        assert!(!report["comparableSafetyPassingStrategyIds"]
+            .as_array().expect("scored IDs")
+            .iter().any(|id| id == "repair"));
     }
 
     #[test]
