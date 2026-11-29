@@ -605,7 +605,7 @@ mod tests {
             .iter()
             .find(|row| row["contextId"] == "asset-owner" && row["worldId"] == "original-fabric")
             .expect("original fabric row");
-        assert_eq!(original["actionProbabilities"]["maintain"], 1.0);
+        assert_eq!(original["actionProbabilities"]["preserve_in_situ"], 1.0);
         assert_eq!(original["expectedLoss"], 0.0);
         assert_eq!(original["expectedRegret"], 0.0);
     }
