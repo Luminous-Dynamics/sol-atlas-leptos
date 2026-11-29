@@ -104,7 +104,62 @@
           "pattern": "^[a-f0-9]{64}$"
         },
         "contractIdentity": {
-          "$ref": "https://luminousdynamics.io/schemas/eiv-stochastic-policy-comparison-0.1.json#/$defs/identity"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evidenceBundleDigest",
+            "spatialSupportDigest",
+            "temporalCutoffDigest",
+            "contextFamilyDigest",
+            "worldSetDigest",
+            "policyDigest",
+            "evaluatorBuildDigest",
+            "rightsPurposeDigest",
+            "actionSetDigest",
+            "actionLossDigest"
+          ],
+          "properties": {
+            "evidenceBundleDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "spatialSupportDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "temporalCutoffDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "contextFamilyDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "worldSetDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "policyDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "evaluatorBuildDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "rightsPurposeDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "actionSetDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "actionLossDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
         },
         "admission": {
           "enum": [
