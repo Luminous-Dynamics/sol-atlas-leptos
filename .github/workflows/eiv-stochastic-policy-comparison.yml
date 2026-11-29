@@ -5,6 +5,8 @@ on:
     paths:
       - "benchmarks/evidence-intervention-value/v0.1/policy-comparison/**"
       - "benchmarks/evidence-intervention-value/v0.1/reference/src/bin/compare_policies.rs"
+      - "benchmarks/evidence-intervention-value/v0.1/reference/src/bin/map_trace_to_policy_rows.rs"
+      - "benchmarks/robust-spatial-decision-evsi/v0.1/schemas/decision-rule-trace.schema.json"
       - ".github/workflows/eiv-stochastic-policy-comparison.yml"
   push:
     branches: [main]
@@ -32,11 +34,21 @@ jobs:
           root = Path("benchmarks/evidence-intervention-value/v0.1/policy-comparison")
           schema = json.loads((root / "schema.json").read_text())
           fixture = json.loads((root / "fixture.json").read_text())
+          map_schema = json.loads((root / "world-map.schema.json").read_text())
+          map_fixture = json.loads((root / "world-map.json").read_text())
+          trace_schema = json.loads(Path("benchmarks/robust-spatial-decision-evsi/v0.1/schemas/decision-rule-trace.schema.json").read_text())
+          trace_envelope = json.loads((root / "trace-envelope.json").read_text())
           Draft202012Validator.check_schema(schema)
+          Draft202012Validator.check_schema(map_schema)
+          Draft202012Validator.check_schema(trace_schema)
           errors = list(Draft202012Validator(schema).iter_errors(fixture))
+          errors += list(Draft202012Validator(map_schema).iter_errors(map_fixture))
+          errors += list(Draft202012Validator(trace_schema).iter_errors(trace_envelope["trace"]))
           if errors:
               raise SystemExit("; ".join(error.message for error in errors))
-          print("VALID: stochastic-policy comparison schema and fixture")
+          if map_fixture["sourceTraceArtifactDigest"] != trace_envelope["traceArtifactDigest"]:
+              raise SystemExit("world map trace digest does not match trace envelope")
+          print("VALID: policy, world-map and source-trace schemas / fixtures")
           PY
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -46,8 +58,10 @@ jobs:
         run: cargo fmt --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml -- --check
       - name: Run policy comparison tests
         run: cargo test --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies
+      - name: Run explicit trace mapping tests
+        run: cargo test --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin map_trace_to_policy_rows
       - name: Enforce strict Clippy
-        run: cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies -- -D warnings
+        run: cargo clippy --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies --bin map_trace_to_policy_rows -- -D warnings
       - name: Execute frozen stochastic policy comparison
         run: |
           cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/fixture.json > /tmp/eiv-policy-report.json
@@ -86,4 +100,42 @@ jobs:
           assert results["oracle-upper-bound"]["status"] == "ORACLE_UPPER_BOUND_ONLY"
           assert "oracle-upper-bound" not in report["comparableSafetyPassingStrategyIds"]
           print("VALID: stochastic expected loss/regret, false-safe gates and fail-closed comparability")
+          PY
+      - name: Map a trace through an explicit evaluator crosswalk
+        run: |
+          cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin map_trace_to_policy_rows -- benchmarks/evidence-intervention-value/v0.1/policy-comparison/trace-envelope.json benchmarks/evidence-intervention-value/v0.1/policy-comparison/world-map.json > /tmp/eiv-mapped-policy.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          mapped = json.loads(Path("/tmp/eiv-mapped-policy.json").read_text())
+          assert mapped["claimCeiling"] == "SYNTHETIC_EXPLICIT_MAPPING_ONLY"
+          assert mapped["sourceTrace"]["traceId"] == "ordinary_conditions:nominal_multi_scan"
+          assert len(mapped["alternative"]["policyRows"]) == 2
+          rows = {row["worldId"]: row for row in mapped["alternative"]["policyRows"]}
+          assert rows["original-fabric"]["actionProbabilities"]["preserve_in_situ"] == 0.95
+          assert rows["later-repair"]["actionProbabilities"]["preserve_in_situ"] == 0.05
+          assert len(mapped["sourceMappingEvidence"]) == 2
+
+          manifest = json.loads(Path("benchmarks/evidence-intervention-value/v0.1/policy-comparison/fixture.json").read_text())
+          manifest["alternatives"].append(mapped["alternative"])
+          Path("/tmp/eiv-policy-extended.json").write_text(json.dumps(manifest))
+          PY
+      - name: Refuse full comparison when trace covers only one context
+        run: |
+          cargo run --manifest-path benchmarks/evidence-intervention-value/v0.1/reference/Cargo.toml --bin compare_policies -- /tmp/eiv-policy-extended.json > /tmp/eiv-policy-extended-report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/eiv-policy-extended-report.json").read_text())
+          mapped = next(item for item in report["results"]
+                        if item["strategyId"] == "mapped-robust-evsi-acquisition")
+          assert mapped["status"] == "INCOMPLETE_POLICY_SUPPORT"
+          assert mapped["missingPolicyPairs"] == [
+              "public-safety/hazard-absent",
+              "public-safety/hazard-present",
+          ]
+          assert "mapped-robust-evsi-acquisition" not in report["comparableSafetyPassingStrategyIds"]
+          print("VALID: explicit mapping preserves partial source support and blocks a full decision score")
           PY
