@@ -18,8 +18,6 @@ const IDENTITY_FIELDS: [&str; 10] = [
     "actionLossDigest",
 ];
 
-const DEFAULT_TOLERANCE: f64 = 1e-12;
-
 fn text_field<'a>(value: &'a Value, key: &str) -> Result<&'a str, String> {
     value
         .get(key)
