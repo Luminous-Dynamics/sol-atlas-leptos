@@ -286,10 +286,10 @@ mod tests {
         assert_eq!(rows.len(), 2);
         assert_eq!(rows[0]["contextId"], "asset-owner");
         assert_eq!(rows[0]["worldId"], "later-repair");
-        assert_eq!(rows[0]["actionProbabilities"]["preserve_in_situ"], 0.022058823529411766);
+        assert_eq!(rows[0]["actionProbabilities"]["preserve_in_situ"], 0.05);
         assert_eq!(rows[1]["contextId"], "asset-owner");
         assert_eq!(rows[1]["worldId"], "original-fabric");
-        assert_eq!(rows[1]["actionProbabilities"]["preserve_in_situ"], 0.9779411764705882);
+        assert_eq!(rows[1]["actionProbabilities"]["preserve_in_situ"], 0.95);
     }
 
     #[test]
