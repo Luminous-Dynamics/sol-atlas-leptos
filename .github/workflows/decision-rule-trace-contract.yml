@@ -44,7 +44,7 @@ jobs:
           assert fixture["traceSemantics"]["decisionRule"] == "POSTERIOR_EXPECTED_UTILITY_MAX"
           assert fixture["traceSemantics"]["actionTieBreak"] == "LEXICOGRAPHIC_ASCENDING_FIRST"
           assert len(fixture["traceArtifacts"]) == 9
-          assert len(fixture["edgeCaseControls"]) == 2
+          assert len(fixture["edgeCaseControls"]) == 3
 
           def close(left, right, tol=1e-12):
               assert math.isclose(left, right, rel_tol=0.0, abs_tol=tol), (left, right)
@@ -99,24 +99,49 @@ jobs:
                     trace["baselineExpectedUtility"] + trace["grossEvsi"])
               close(trace["netEvsi"], trace["grossEvsi"] - trace["surveyCostUtility"])
 
+              weighted_policy_utility = 0.0
               for hypothesis in hypotheses:
+                  evaluation = trace["policyEvaluationByHypothesis"][hypothesis]
+                  unsupported = [
+                      row["outcomeIndex"] for row in trace["outcomeRows"]
+                      if row["status"] == "ZERO_MASS"
+                      and row["conditionalOutcomeProbabilityByHypothesis"][hypothesis] > 0.0
+                  ]
+                  if unsupported:
+                      assert trace["priorByHypothesis"][hypothesis] == 0.0
+                      assert evaluation["status"] == "SUPPORT_GAP"
+                      assert evaluation["unsupportedOutcomeIndices"] == unsupported
+                      assert evaluation["expectedPolicyUtility"] is None
+                      assert evaluation["policyRegret"] is None
+                      continue
+                  assert evaluation["status"] == "COMPLETE"
+                  assert evaluation["unsupportedOutcomeIndices"] == []
                   expected = sum(
                       row["conditionalOutcomeProbabilityByHypothesis"][hypothesis] *
                       trace["actionUtilitiesByHypothesis"][row["selectedAction"]][hypothesis]
                       for row in trace["outcomeRows"] if row["status"] == "EVALUATED"
                   )
-                  close(expected, trace["expectedPolicyUtilityByHypothesis"][hypothesis])
+                  close(expected, evaluation["expectedPolicyUtility"])
                   best = max(values[hypothesis] for values in trace["actionUtilitiesByHypothesis"].values())
-                  close(trace["policyRegretByHypothesis"][hypothesis], best - expected)
-                  assert trace["policyRegretByHypothesis"][hypothesis] >= -1e-12
+                  close(evaluation["policyRegret"], best - expected)
+                  assert evaluation["policyRegret"] >= -1e-12
+                  weighted_policy_utility += trace["priorByHypothesis"][hypothesis] * expected
+              close(weighted_policy_utility, trace["postObservationExpectedUtility"])
 
           controls = {item["portfolioSelectionRule"]: item for item in fixture["edgeCaseControls"]}
           zero = controls["ADVERSARIAL_ZERO_MASS_FIXTURE"]
           tie = controls["ADVERSARIAL_TIE_CONTROL"]
+          support_gap = next(
+              item for item in fixture["edgeCaseControls"]
+              if item["traceId"] == "zero-prior-world-support-gap-control"
+          )
           assert sum(row["status"] == "ZERO_MASS" for row in zero["outcomeRows"]) == 2
           assert sum(row["status"] == "EVALUATED" for row in zero["outcomeRows"]) == 2
           assert tie["baselineAction"] == "action_a"
           assert all(row["selectedAction"] == "action_a" for row in tie["outcomeRows"])
           assert tie["actionTieBreak"] == "LEXICOGRAPHIC_ASCENDING_FIRST"
+          assert support_gap["policyEvaluationByHypothesis"]["later_repair"]["status"] == "SUPPORT_GAP"
+          assert support_gap["policyEvaluationByHypothesis"]["later_repair"]["unsupportedOutcomeIndices"] == [1]
+          assert support_gap["policyEvaluationByHypothesis"]["later_repair"]["policyRegret"] is None
           print("VALID: decision-rule trace schema, outcome enumeration, normalization, independent argmax, tie and zero-mass controls")
           PY
