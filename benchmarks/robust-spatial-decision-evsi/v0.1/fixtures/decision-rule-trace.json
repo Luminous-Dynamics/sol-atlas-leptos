@@ -64,13 +64,19 @@
       "surveyCostUtility": 0,
       "grossEvsi": 0,
       "netEvsi": 0,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 100,
-        "later_repair": 0
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 0,
-        "later_repair": 100
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 100,
+          "policyRegret": 0,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 0,
+          "policyRegret": 100,
+          "unsupportedOutcomeIndices": []
+        }
       }
     },
     {
@@ -157,13 +163,19 @@
       "surveyCostUtility": 2,
       "grossEvsi": 25,
       "netEvsi": 23,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 95,
-        "later_repair": 95
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 5,
-        "later_repair": 5
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 95,
+          "policyRegret": 5,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 95,
+          "policyRegret": 5,
+          "unsupportedOutcomeIndices": []
+        }
       }
     },
     {
@@ -250,13 +262,19 @@
       "surveyCostUtility": 2,
       "grossEvsi": 10,
       "netEvsi": 8,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 80,
-        "later_repair": 80
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 20,
-        "later_repair": 20
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 80,
+          "policyRegret": 20,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 80,
+          "policyRegret": 20,
+          "unsupportedOutcomeIndices": []
+        }
       }
     },
     {
@@ -311,13 +329,19 @@
       "surveyCostUtility": 0,
       "grossEvsi": 0,
       "netEvsi": 0,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 0,
-        "later_repair": 100
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 100,
-        "later_repair": 0
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 0,
+          "policyRegret": 100,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 100,
+          "policyRegret": 0,
+          "unsupportedOutcomeIndices": []
+        }
       }
     },
     {
@@ -404,13 +428,19 @@
       "surveyCostUtility": 2,
       "grossEvsi": 1,
       "netEvsi": -1,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 51,
-        "later_repair": 51
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 49,
-        "later_repair": 49
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 51,
+          "policyRegret": 49,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 51,
+          "policyRegret": 49,
+          "unsupportedOutcomeIndices": []
+        }
       }
     },
     {
@@ -497,13 +527,19 @@
       "surveyCostUtility": 2,
       "grossEvsi": 30,
       "netEvsi": 28,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 80,
-        "later_repair": 80
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 20,
-        "later_repair": 20
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 80,
+          "policyRegret": 20,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 80,
+          "policyRegret": 20,
+          "unsupportedOutcomeIndices": []
+        }
       }
     },
     {
@@ -558,13 +594,19 @@
       "surveyCostUtility": 0,
       "grossEvsi": 0,
       "netEvsi": 0,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 0,
-        "later_repair": 100
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 100,
-        "later_repair": 0
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 0,
+          "policyRegret": 100,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 100,
+          "policyRegret": 0,
+          "unsupportedOutcomeIndices": []
+        }
       }
     },
     {
@@ -651,13 +693,19 @@
       "surveyCostUtility": 2,
       "grossEvsi": 19.999999999999986,
       "netEvsi": 17.999999999999986,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 95,
-        "later_repair": 95
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 5,
-        "later_repair": 5
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 95,
+          "policyRegret": 5,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 95,
+          "policyRegret": 5,
+          "unsupportedOutcomeIndices": []
+        }
       }
     },
     {
@@ -744,13 +792,19 @@
       "surveyCostUtility": 2,
       "grossEvsi": 5.000000000000014,
       "netEvsi": 3.000000000000014,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 80,
-        "later_repair": 80
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 20,
-        "later_repair": 20
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 80,
+          "policyRegret": 20,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 80,
+          "policyRegret": 20,
+          "unsupportedOutcomeIndices": []
+        }
       }
     }
   ],
@@ -900,13 +954,19 @@
       "surveyCostUtility": 0,
       "grossEvsi": 0.5,
       "netEvsi": 0.5,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 1,
-        "later_repair": 1
-      },
-      "policyRegretByHypothesis": {
-        "original_fabric": 0,
-        "later_repair": 0
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 1,
+          "policyRegret": 0,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 1,
+          "policyRegret": 0,
+          "unsupportedOutcomeIndices": []
+        }
       }
     },
     {
@@ -993,13 +1053,117 @@
       "surveyCostUtility": 0,
       "grossEvsi": 0,
       "netEvsi": 0,
-      "expectedPolicyUtilityByHypothesis": {
-        "original_fabric": 0.5,
-        "later_repair": 0.5
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 0.5,
+          "policyRegret": 0.5,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 0.5,
+          "policyRegret": 0.5,
+          "unsupportedOutcomeIndices": []
+        }
+      }
+    },
+    {
+      "traceId": "zero-prior-world-support-gap-control",
+      "scenarioId": "zero-prior-world-support-gap",
+      "scenarioWeight": 1,
+      "portfolioId": "support-gate-survey",
+      "portfolioSelectionRule": "ADVERSARIAL_ZERO_MASS_FIXTURE",
+      "selectedSurveyIds": [
+        "survey_support_gate"
+      ],
+      "likelihoodFactorization": "CONDITIONALLY_INDEPENDENT_PRODUCT",
+      "actionTieBreak": "LEXICOGRAPHIC_ASCENDING_FIRST",
+      "priorByHypothesis": {
+        "original_fabric": 1,
+        "later_repair": 0
       },
-      "policyRegretByHypothesis": {
-        "original_fabric": 0.5,
-        "later_repair": 0.5
+      "actionUtilitiesByHypothesis": {
+        "action_a": {
+          "original_fabric": 1,
+          "later_repair": 0
+        },
+        "action_b": {
+          "original_fabric": 0,
+          "later_repair": 1
+        }
+      },
+      "baselineAction": "action_a",
+      "baselineExpectedUtility": 1,
+      "outcomePatternCount": 2,
+      "outcomeRows": [
+        {
+          "outcomeIndex": 0,
+          "outcomePattern": [
+            {
+              "surveyId": "survey_support_gate",
+              "positive": false
+            }
+          ],
+          "conditionalOutcomeProbabilityByHypothesis": {
+            "original_fabric": 1,
+            "later_repair": 0
+          },
+          "jointHypothesisMassByHypothesis": {
+            "original_fabric": 1,
+            "later_repair": 0
+          },
+          "jointOutcomeProbability": 1,
+          "status": "EVALUATED",
+          "posteriorByHypothesis": {
+            "original_fabric": 1,
+            "later_repair": 0
+          },
+          "selectedAction": "action_a",
+          "conditionalExpectedUtility": 1
+        },
+        {
+          "outcomeIndex": 1,
+          "outcomePattern": [
+            {
+              "surveyId": "survey_support_gate",
+              "positive": true
+            }
+          ],
+          "conditionalOutcomeProbabilityByHypothesis": {
+            "original_fabric": 0,
+            "later_repair": 1
+          },
+          "jointHypothesisMassByHypothesis": {
+            "original_fabric": 0,
+            "later_repair": 0
+          },
+          "jointOutcomeProbability": 0,
+          "status": "ZERO_MASS",
+          "posteriorByHypothesis": null,
+          "selectedAction": null,
+          "conditionalExpectedUtility": null
+        }
+      ],
+      "postObservationExpectedUtility": 1,
+      "surveyCostUtility": 0,
+      "grossEvsi": 0,
+      "netEvsi": 0,
+      "policyEvaluationByHypothesis": {
+        "original_fabric": {
+          "status": "COMPLETE",
+          "expectedPolicyUtility": 1,
+          "policyRegret": 0,
+          "unsupportedOutcomeIndices": []
+        },
+        "later_repair": {
+          "status": "SUPPORT_GAP",
+          "expectedPolicyUtility": null,
+          "policyRegret": null,
+          "unsupportedOutcomeIndices": [
+            1
+          ]
+        }
       }
     }
   ]
