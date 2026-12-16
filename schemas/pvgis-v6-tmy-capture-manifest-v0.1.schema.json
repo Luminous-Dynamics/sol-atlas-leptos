@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/schemas/pvgis-v6-tmy-capture-manifest-v0.1.schema.json",
+  "title": "PVGIS v6 TMY Capture Manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "api_version", "canonical_endpoint", "response_origin", "location", "request", "source_capture", "claim_ceiling"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "api_version": {"const": "6"},
+    "api_portal_version_observed": {"type": ["string", "null"]},
+    "canonical_endpoint": {"const": "/meteorological/typical-meteorological-year"},
+    "response_origin": {"enum": ["official_openapi_example", "api_capture"]},
+    "retrieved_at_utc": {"type": ["string", "null"]},
+    "location": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "latitude", "longitude", "coordinate_reference_system"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+        "longitude": {"type": "number", "minimum": -180, "maximum": 180},
+        "coordinate_reference_system": {"const": "EPSG:4326"}
+      }
+    },
+    "request": {
+      "type": "object", "additionalProperties": false,
+      "required": ["timezone", "irradiance_source", "weighting_scheme", "finkelstein_schafer_method", "verbose", "metadata"],
+      "properties": {
+        "timezone": {"type": "string", "minLength": 1},
+        "irradiance_source": {"enum": ["SARAH-3", "ERA5", "CLEAR-SKY [Hofierka et al. (2002)]"]},
+        "weighting_scheme": {"type": "string", "minLength": 1},
+        "finkelstein_schafer_method": {"type": "string", "minLength": 1},
+        "verbose": {"type": "integer", "minimum": 0},
+        "metadata": {"type": "boolean"}
+      }
+    },
+    "source_capture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["raw_snapshot_ingested", "raw_response_sha256", "openapi_snapshot_ingested", "openapi_sha256"],
+      "properties": {
+        "raw_snapshot_ingested": {"type": "boolean"},
+        "raw_response_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "openapi_snapshot_ingested": {"type": "boolean"},
+        "openapi_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "claim_ceiling": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"response_origin": {"const": "api_capture"}}},
+      "then": {
+        "required": ["retrieved_at_utc"],
+        "properties": {
+          "retrieved_at_utc": {"type": "string", "minLength": 1},
+          "source_capture": {
+            "properties": {
+              "raw_snapshot_ingested": {"const": true},
+              "raw_response_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"response_origin": {"const": "official_openapi_example"}}},
+      "then": {
+        "properties": {
+          "source_capture": {
+            "properties": {
+              "raw_snapshot_ingested": {"const": false},
+              "raw_response_sha256": {"const": null}
+            }
+          }
+        }
+      }
+    }
+  ]
+}
