@@ -30,8 +30,31 @@ IRRADIANCE_FIELDS = {
     "diffuse_horizontal_irradiance",
     "direct_normal_irradiance",
 }
-NONNEGATIVE_FIELDS = IRRADIANCE_FIELDS | {"wind_velocity", "surface_pressure"}
-REQUIRED_SERIES = {"global_horizontal_irradiance"}
+NONNEGATIVE_FIELDS = IRRADIANCE_FIELDS | {"wind_velocity", "surface_pressure", "surface_thermal_radiation_downwards"}
+REQUIRED_SERIES = {
+    "global_horizontal_irradiance",
+    "direct_horizontal_irradiance",
+    "diffuse_horizontal_irradiance",
+    "direct_normal_irradiance",
+    "dry_bulb_temperature",
+    "wind_velocity",
+    "wind_direction",
+    "surface_pressure",
+    "surface_thermal_radiation_downwards",
+}
+CSV_REQUIRED_COLUMNS = {
+    "datetime",
+    "time offset",
+    "global horizontal irradiance",
+    "direct horizontal irradiance",
+    "diffuse horizontal irradiance",
+    "direct normal irradiance",
+    "dry bulb temperature",
+    "wind velocity",
+    "wind direction",
+    "surface pressure",
+    "surface thermal radiation downwards",
+}
 
 
 class AuditError(ValueError):
@@ -234,8 +257,9 @@ def audit_tmy_csv(csv_text: str, manifest: dict[str, Any], source: str, raw_byte
     time_col = normalized.get("datetime")
     offset_col = normalized.get("time offset")
     ghi_col = normalized.get("global horizontal irradiance")
-    if time_col is None or offset_col is None or ghi_col is None:
-        raise AuditError("PVGIS v6 TMY CSV requires Datetime, Time Offset and Global Horizontal Irradiance columns")
+    missing_columns = sorted(CSV_REQUIRED_COLUMNS - set(normalized))
+    if missing_columns:
+        raise AuditError("PVGIS v6 TMY CSV is missing fixed required columns: " + ", ".join(missing_columns))
     rows = list(reader)
     if not rows:
         raise AuditError("CSV must contain at least one data row")
