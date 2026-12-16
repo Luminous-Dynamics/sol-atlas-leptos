@@ -136,6 +136,14 @@ class CsvAuditTests(unittest.TestCase):
     ROW = "2015-01-01 00:00:00,10:37.6,0,0,0,0,2.1,1.6,214,101325,280.4"
     ROW2 = "2015-01-01 01:00:00,10:37.6,0,0,0,0,1.8,1.5,218,101318,279.1"
 
+    def test_official_openapi_csv_fixture_passes(self):
+        fixture = HERE / "fixtures" / "official_openapi_tmy_example_trimmed.csv"
+        raw = fixture.read_bytes()
+        report = audit_tmy_csv(raw.decode("utf-8"), MAN, "SARAH-3", raw)
+        self.assertEqual(report["status"], "PASS_STRUCTURAL_TEMPORAL_AUDIT")
+        self.assertEqual(report["samples"], 2)
+        self.assertEqual(report["time_offset_raw"], "10:37.6")
+
     def test_csv_pass(self):
         text = self.HEADER + "\n" + self.ROW + "\n" + self.ROW2 + "\n"
         self.assertEqual(audit_tmy_csv(text, MAN, "SARAH-3", text.encode())["samples"], 2)
