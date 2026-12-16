@@ -386,8 +386,7 @@ pub fn GlobeCanvas() -> impl IntoView {
                         workload,
                         preference: crate::vitality::RenderPreference::Adaptive,
                     });
-                if decision.frame_divisor > 1 && tick % u64::from(decision.frame_divisor) == 1
-                {
+                if decision.frame_divisor > 1 && tick % u64::from(decision.frame_divisor) == 1 {
                     // Only idle ambient work on reported low, explicitly non-charging
                     // battery status may skip this frame. Critical and
                     // interactive work always retain full cadence.
