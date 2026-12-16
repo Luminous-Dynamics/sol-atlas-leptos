@@ -9,19 +9,23 @@
 //! and rewards stillness (homeostasis). Low energy means torpor (dimmed
 //! glow, slower frames), never error popups.
 //!
-//! Vendored/adapted from `mycelix-workspace/crates/mycelix-leptos-core`
-//! (`thermodynamic.rs`, `util.rs`) and `mycelix-hearth`'s `circadian.rs`
-//! rather than depended upon: the standalone GitHub Pages repo
-//! (terra-atlas-leptos) cannot reach monorepo path dependencies, and these
-//! systems are deliberately zero-transport (no Holochain, no network).
+//! Vendored/adapted from mycelix-workspace crates rather than depended upon:
+//! the standalone GitHub Pages repo cannot reach monorepo path dependencies,
+//! and these systems are deliberately zero-transport (no Holochain, no network).
 //! Homeostasis is reinterpreted for an atlas: stillness = no interaction,
 //! not an empty work queue.
 
 mod circadian;
+mod display_budget;
 mod homeostasis;
 mod thermodynamic;
 
 pub use circadian::{CircadianPhase, CircadianState, provide_circadian_context};
+pub use display_budget::{
+    AMBIENT_LOW_BATTERY_THRESHOLD, BatteryTelemetry, BudgetReason, DisplayBudgetDecision,
+    DisplayBudgetInput, EnergyClaimStatus, RenderPreference, RenderWorkload,
+    decide_display_budget,
+};
 pub use homeostasis::{HomeostasisState, provide_homeostasis_context};
 pub use thermodynamic::{ThermodynamicState, provide_thermodynamic_context};
 
