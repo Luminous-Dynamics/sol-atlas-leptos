@@ -61,7 +61,7 @@ The GlobeCanvas adapter derives workload conservatively:
 | Charging is true | 1 | Do not throttle (true may also mean status unavailable) |
 | Charging state is not available | 1 | Do not throttle |
 | Reported battery above 7.5% | 1 | Normal cadence |
-| Idle ambient, reported battery at or below 7.5%, charging explicitly false | 2 | Render every other requested frame |
+| Idle ambient, reported battery below 7.5%, charging explicitly false | 2 | Render every other requested frame |
 
 The 7.5% threshold preserves the former deep-torpor boundary implied by the existing 15% torpor scale and its 0.5 threshold. It is a UI policy parameter, not a battery-health or remaining-runtime estimate.
 
