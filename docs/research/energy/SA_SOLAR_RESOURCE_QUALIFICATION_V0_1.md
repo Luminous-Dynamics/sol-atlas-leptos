@@ -115,3 +115,8 @@ No South African API dataset has been downloaded or validated in this package. N
 ## v0.1 implementation hardening (2026-12-16)
 
 The local auditor now compares an acquired response manifest's declared lowercase SHA-256 against the exact raw bytes supplied to the CLI, requires an explicit UTC offset on `retrieved_at_utc`, refuses a documentation fixture that attempts to claim acquisition, and validates CSV numeric columns as well as source-hour continuity. CSV checks reject non-finite values, invalid negative irradiance/wind/surface-radiation, non-positive pressure and wind directions outside [0, 360]. These are structural/data-contract checks, not instrument calibration or irradiance-accuracy claims.
+
+
+## Official CSV example confirmation (2026-12-16)
+
+The live PVGIS v6 OpenAPI TMY response examples include CSV headers exactly as `Datetime,Time Offset,Global Horizontal Irradiance,Direct Horizontal Irradiance,Diffuse Horizontal Irradiance,Direct Normal Irradiance,Dry Bulb Temperature,Wind Velocity,Wind Direction,Surface Pressure,Surface Thermal Radiation Downwards`. A two-row trimmed example is now frozen at `tools/pvgis-v6-audit/fixtures/official_openapi_tmy_example_trimmed.csv`, and a dedicated regression test exercises it. This confirms the required GHI header against the live OpenAPI, rather than relying on the older PVGIS 5 TMY manual. The fixture is still only official documentation content, not a fetched South African API response or measurement. Source: https://photovoltaic-geographic-information-system.ec.europa.eu/api/v6/openapi.json (TMY CSV 200 examples; inspected 2026-12-16).
