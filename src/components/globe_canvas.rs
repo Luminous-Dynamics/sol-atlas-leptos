@@ -380,18 +380,16 @@ pub fn GlobeCanvas() -> impl IntoView {
                 } else {
                     crate::vitality::BatteryTelemetry::Unavailable
                 };
-                let decision = crate::vitality::decide_display_budget(
-                    crate::vitality::DisplayBudgetInput {
+                let decision =
+                    crate::vitality::decide_display_budget(crate::vitality::DisplayBudgetInput {
                         battery,
                         workload,
                         preference: crate::vitality::RenderPreference::Adaptive,
-                    },
-                );
-                if decision.frame_divisor > 1
-                    && tick % u64::from(decision.frame_divisor) == 1
+                    });
+                if decision.frame_divisor > 1 && tick % u64::from(decision.frame_divisor) == 1
                 {
-                    // Only idle ambient work on measured, low, non-charging
-                    // battery telemetry may skip this frame. Critical and
+                    // Only idle ambient work on reported low, explicitly non-charging
+                    // battery status may skip this frame. Critical and
                     // interactive work always retain full cadence.
                     let window = web_sys::window().unwrap();
                     let _ = window.request_animation_frame(
