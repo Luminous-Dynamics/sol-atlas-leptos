@@ -25,3 +25,8 @@ PVGIS public materials observed on 2026-12-16 are not perfectly aligned on time 
 - Official OpenAPI example copied only as a trimmed structural fixture.
 - No SAWS/CSIR station time series acquired.
 - No Global Solar Atlas raster acquired.
+
+
+## CSV wire-format confirmation (2026-12-16)
+
+The live OpenAPI `GET /api/v6/meteorological/typical-meteorological-year` examples include both JSON and CSV successful responses. The official CSV header begins `Datetime,Time Offset,Global Horizontal Irradiance,...`; the `Time Offset` column is reported separately and the timestamps are source-hour labels. This confirms the v6 CSV parser's expected field names and that the older PVGIS 5 manual is not being used as the v6 wire-format authority. OpenAPI: https://photovoltaic-geographic-information-system.ec.europa.eu/api/v6/openapi.json. The exact two-row sample is frozen locally and in the branch as a trimmed documentation fixture only.
