@@ -114,6 +114,22 @@ class JsonAuditTests(unittest.TestCase):
         p = copy.deepcopy(PAYLOAD); p["typical_meteorological_year"].pop("global_horizontal_irradiance")
         with self.assertRaises(AuditError): audit_tmy_json(p, MAN, "SARAH-3", RAW)
 
+    def test_reject_missing_direct_normal_irradiance(self):
+        p = copy.deepcopy(PAYLOAD); p["typical_meteorological_year"].pop("direct_normal_irradiance")
+        with self.assertRaises(AuditError): audit_tmy_json(p, MAN, "SARAH-3", RAW)
+
+    def test_reject_missing_wind_velocity(self):
+        p = copy.deepcopy(PAYLOAD); p["typical_meteorological_year"].pop("wind_velocity")
+        with self.assertRaises(AuditError): audit_tmy_json(p, MAN, "SARAH-3", RAW)
+
+    def test_reject_wind_direction_out_of_range(self):
+        p = copy.deepcopy(PAYLOAD); p["typical_meteorological_year"]["wind_direction"]["values"][0] = 361
+        with self.assertRaises(AuditError): audit_tmy_json(p, MAN, "SARAH-3", RAW)
+
+    def test_reject_negative_surface_thermal_radiation(self):
+        p = copy.deepcopy(PAYLOAD); p["typical_meteorological_year"]["surface_thermal_radiation_downwards"]["values"][0] = -1
+        with self.assertRaises(AuditError): audit_tmy_json(p, MAN, "SARAH-3", RAW)
+
     def test_sarah_offset_outside_one_hour_rejected(self):
         p = copy.deepcopy(PAYLOAD); p["time_offset"] = "60:00.1"
         with self.assertRaises(AuditError): audit_tmy_json(p, MAN, "SARAH-3", RAW)
@@ -154,6 +170,18 @@ class CsvAuditTests(unittest.TestCase):
 
     def test_csv_requires_real_ghi_column(self):
         text = "Datetime,Time Offset,G(h)\n2015-01-01 00:00:00,10:37.6,0\n"
+        with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
+
+    def test_csv_requires_fixed_core_columns(self):
+        text = self.HEADER.replace(",Direct Normal Irradiance", "") + chr(10) + self.ROW + chr(10)
+        with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
+
+    def test_csv_rejects_wind_direction_out_of_range(self):
+        text = self.HEADER + chr(10) + self.ROW.replace(",214,", ",361,") + chr(10)
+        with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
+
+    def test_csv_rejects_negative_surface_thermal_radiation(self):
+        text = self.HEADER + chr(10) + self.ROW.replace(",280.4", ",-0.1") + chr(10)
         with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
 
     def test_csv_rejects_mixed_offsets(self):
