@@ -343,10 +343,10 @@ pub fn GlobeCanvas() -> impl IntoView {
         let ds = data_state.clone();
         let gs2 = globe_state.clone();
         let picks_frame = pickables.clone();
-        // Thermodynamic coupling: device energy dims the heartbeat, deep
-        // torpor halves the frame rate. Optional so the canvas still works
-        // if vitality isn't provided (e.g. isolated component tests).
+        // Display Fabric integration: battery telemetry is only one input.
+        // Unknown telemetry, interaction, and critical content retain full cadence.
         let thermo = use_context::<crate::vitality::ThermodynamicState>();
+        let homeostasis = use_context::<crate::vitality::HomeostasisState>();
 
         let f: Rc<RefCell<Option<Closure<dyn FnMut(f64)>>>> = Rc::new(RefCell::new(None));
         let g = f.clone();
@@ -361,18 +361,52 @@ pub fn GlobeCanvas() -> impl IntoView {
         *g.borrow_mut() = Some(Closure::wrap(Box::new(move |time: f64| {
             tick += 1;
             if let Some(th) = thermo {
-                let torpor = th.torpor_level.get_untracked();
-                if torpor > 0.5 && tick % 2 == 1 {
-                    // Deep torpor: render every other frame to halve GPU cost
+                let critical_visible = gs2.active_layers.read().contains(&Layer::Emergency);
+                let viewer_is_idle = homeostasis
+                    .map(|state| state.in_homeostasis.get_untracked())
+                    .unwrap_or(false);
+                let workload = if critical_visible {
+                    crate::vitality::RenderWorkload::Critical
+                } else if viewer_is_idle {
+                    crate::vitality::RenderWorkload::Ambient
+                } else {
+                    crate::vitality::RenderWorkload::Interactive
+                };
+                let battery = if th.battery_available.get_untracked() {
+                    crate::vitality::BatteryTelemetry::Available {
+                        level: th.device_energy.get_untracked(),
+                        charging: th.battery_charging.get_untracked(),
+                    }
+                } else {
+                    crate::vitality::BatteryTelemetry::Unavailable
+                };
+                let decision = crate::vitality::decide_display_budget(
+                    crate::vitality::DisplayBudgetInput {
+                        battery,
+                        workload,
+                        preference: crate::vitality::RenderPreference::Adaptive,
+                    },
+                );
+                if decision.frame_divisor > 1
+                    && tick % u64::from(decision.frame_divisor) == 1
+                {
+                    // Only idle ambient work on measured, low, non-charging
+                    // battery telemetry may skip this frame. Critical and
+                    // interactive work always retain full cadence.
                     let window = web_sys::window().unwrap();
                     let _ = window.request_animation_frame(
                         f.borrow().as_ref().unwrap().as_ref().unchecked_ref(),
                     );
                     return;
                 }
-                r_frame
-                    .borrow_mut()
-                    .set_vitality(th.device_energy.get_untracked() as f32);
+                // When the Battery API is absent, 1.0 is a neutral visual
+                // fallback, not a measured claim that device energy is full.
+                let render_vitality = if th.battery_available.get_untracked() {
+                    th.device_energy.get_untracked()
+                } else {
+                    1.0
+                };
+                r_frame.borrow_mut().set_vitality(render_vitality as f32);
             }
             let layer_hash = {
                 let layers = gs2.active_layers.read();
