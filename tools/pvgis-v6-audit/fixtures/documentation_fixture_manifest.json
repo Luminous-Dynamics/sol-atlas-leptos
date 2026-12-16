@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.1.0",
+  "api_version": "6",
+  "api_portal_version_observed": "6.0.3",
+  "canonical_endpoint": "/meteorological/typical-meteorological-year",
+  "response_origin": "official_openapi_example",
+  "retrieved_at_utc": null,
+  "location": {
+    "id": "pvgis-openapi-default-example",
+    "name": "PVGIS documentation example location; not South Africa",
+    "latitude": 45.812,
+    "longitude": 8.628,
+    "coordinate_reference_system": "EPSG:4326"
+  },
+  "request": {
+    "timezone": "UTC",
+    "irradiance_source": "SARAH-3",
+    "weighting_scheme": "ISO-TMY",
+    "finkelstein_schafer_method": "ISO-15927-4-ECDF",
+    "verbose": 0,
+    "metadata": true
+  },
+  "source_capture": {
+    "raw_snapshot_ingested": false,
+    "raw_response_sha256": null,
+    "openapi_snapshot_ingested": false,
+    "openapi_sha256": null
+  },
+  "claim_ceiling": "Trimmed official OpenAPI documentation example used only to test the structural/time-offset auditor. Not a retrieved API response, South African resource observation, TMY for South Africa, PV yield estimate or project evidence."
+}
