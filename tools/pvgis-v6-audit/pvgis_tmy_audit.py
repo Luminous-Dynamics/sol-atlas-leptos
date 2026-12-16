@@ -92,7 +92,7 @@ def validate_timezone(name: Any) -> str:
     return name
 
 
-def _validate_manifest(manifest: dict[str, Any], source: str) -> str:
+def _validate_manifest(manifest: dict[str, Any], source: str, raw_bytes: bytes) -> str:
     if manifest.get("schema_version") != "0.1.0":
         raise AuditError("unsupported capture manifest schema_version")
     if manifest.get("api_version") != "6":
@@ -115,9 +115,34 @@ def _validate_manifest(manifest: dict[str, Any], source: str) -> str:
         raise AuditError("location latitude/longitude are out of range")
     if manifest.get("response_origin") not in {"official_openapi_example", "api_capture"}:
         raise AuditError("response_origin must be official_openapi_example or api_capture")
+    capture = manifest.get("source_capture")
+    if not isinstance(capture, dict):
+        raise AuditError("source_capture object is required")
     if manifest.get("response_origin") == "api_capture":
-        if not isinstance(manifest.get("retrieved_at_utc"), str) or not manifest.get("retrieved_at_utc"):
+        retrieved = manifest.get("retrieved_at_utc")
+        if not isinstance(retrieved, str) or not retrieved:
             raise AuditError("api_capture requires retrieved_at_utc")
+        try:
+            retrieved_dt = dt.datetime.fromisoformat(retrieved.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise AuditError("retrieved_at_utc must be an ISO-8601 timestamp") from exc
+        if retrieved_dt.tzinfo is None or retrieved_dt.utcoffset() != dt.timedelta(0):
+            raise AuditError("retrieved_at_utc must carry an explicit UTC offset")
+        expected_digest = capture.get("raw_response_sha256")
+        if capture.get("raw_snapshot_ingested") is not True:
+            raise AuditError("api_capture requires raw_snapshot_ingested=true")
+        if not isinstance(expected_digest, str) or not re.fullmatch(r"[a-f0-9]{64}", expected_digest):
+            raise AuditError("api_capture requires a lowercase 64-character raw_response_sha256")
+        if expected_digest != sha256_bytes(raw_bytes):
+            raise AuditError("raw_response_sha256 does not match the exact input response bytes")
+    else:
+        if capture.get("raw_snapshot_ingested") is not False or capture.get("raw_response_sha256") is not None:
+            raise AuditError("documentation fixtures cannot claim raw response acquisition or a response digest")
+    if capture.get("openapi_snapshot_ingested") is True:
+        if not isinstance(capture.get("openapi_sha256"), str) or not re.fullmatch(r"[a-f0-9]{64}", capture["openapi_sha256"]):
+            raise AuditError("ingested OpenAPI snapshot requires a lowercase 64-character digest")
+    elif capture.get("openapi_sha256") is not None:
+        raise AuditError("OpenAPI digest cannot be supplied when openapi_snapshot_ingested is not true")
     if manifest.get("claim_ceiling") is None:
         raise AuditError("claim_ceiling is required")
     return timezone
@@ -148,7 +173,7 @@ def _validate_series(name: str, series: Any) -> tuple[list[str], int]:
 
 
 def audit_tmy_json(payload: dict[str, Any], manifest: dict[str, Any], source: str, raw_bytes: bytes) -> dict[str, Any]:
-    timezone = _validate_manifest(manifest, source)
+    timezone = _validate_manifest(manifest, source, raw_bytes)
     if not isinstance(payload, dict):
         raise AuditError("PVGIS TMY JSON root must be an object")
     offset_raw = payload.get("time_offset")
@@ -202,14 +227,39 @@ def audit_tmy_csv(csv_text: str, manifest: dict[str, Any], source: str, raw_byte
     reader = csv.DictReader(csv_text.splitlines())
     if reader.fieldnames is None:
         raise AuditError("CSV header is required")
+    normalized_names = [name.strip().lower() for name in reader.fieldnames if name is not None]
+    if len(normalized_names) != len(set(normalized_names)):
+        raise AuditError("CSV contains duplicate column names after normalization")
     normalized = {name.strip().lower(): name for name in reader.fieldnames if name is not None}
     time_col = normalized.get("datetime")
     offset_col = normalized.get("time offset")
-    if time_col is None or offset_col is None:
-        raise AuditError("PVGIS v6 TMY CSV requires Datetime and Time Offset columns")
+    ghi_col = normalized.get("global horizontal irradiance")
+    if time_col is None or offset_col is None or ghi_col is None:
+        raise AuditError("PVGIS v6 TMY CSV requires Datetime, Time Offset and Global Horizontal Irradiance columns")
     rows = list(reader)
     if not rows:
         raise AuditError("CSV must contain at least one data row")
+    numeric_columns = [column for key, column in normalized.items() if key not in {"datetime", "time offset"}]
+    for row_index, row in enumerate(rows):
+        if None in row:
+            raise AuditError(f"CSV row {row_index} contains more values than declared columns")
+        for column in numeric_columns:
+            raw_value = row.get(column)
+            if raw_value is None or not raw_value.strip():
+                raise AuditError(f"CSV column {column!r} has a missing value at row {row_index}")
+            try:
+                numeric_value = float(raw_value)
+            except ValueError as exc:
+                raise AuditError(f"CSV column {column!r} has a non-numeric value at row {row_index}") from exc
+            if not math.isfinite(numeric_value):
+                raise AuditError(f"CSV column {column!r} has a non-finite value at row {row_index}")
+            normalized_key = column.strip().lower()
+            if normalized_key in {"global horizontal irradiance", "direct horizontal irradiance", "diffuse horizontal irradiance", "direct normal irradiance", "wind velocity", "surface thermal radiation downwards"} and numeric_value < 0:
+                raise AuditError(f"CSV column {column!r} has a negative value at row {row_index}")
+            if normalized_key == "surface pressure" and numeric_value <= 0:
+                raise AuditError(f"CSV column {column!r} must be positive at row {row_index}")
+            if normalized_key == "wind direction" and not (0.0 <= numeric_value <= 360.0):
+                raise AuditError(f"CSV column {column!r} is outside [0, 360] at row {row_index}")
     offsets = {row.get(offset_col, "").strip() for row in rows}
     if len(offsets) != 1 or "" in offsets:
         raise AuditError("CSV Time Offset must be present and constant across the response")
