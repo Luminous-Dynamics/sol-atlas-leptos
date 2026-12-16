@@ -192,6 +192,8 @@ def _validate_series(name: str, series: Any) -> tuple[list[str], int]:
             raise AuditError(f"series {name!r} has a negative value at index {index}")
     if name == "surface_pressure" and any(float(v) <= 0 for v in values):
         raise AuditError("surface_pressure must be strictly positive")
+    if name == "wind_direction" and any(not (0.0 <= float(v) <= 360.0) for v in values):
+        raise AuditError("wind_direction must be within [0, 360]")
     return times, len(values)
 
 
