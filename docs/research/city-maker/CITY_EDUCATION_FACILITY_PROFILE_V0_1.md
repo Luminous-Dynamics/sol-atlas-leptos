@@ -178,3 +178,11 @@ For energy calibration, ASHRAE Guideline 14 thresholds may be used as a declared
 7. Educational outcomes are pre-registered, adequately powered and independently analyzed.
 
 The current Python tools are reference oracles/test harnesses, not production engineering software. Rust implementation and exact-head CI remain outstanding. No survey, construction, statutory approval, water-quality certification or learning evaluation is claimed.
+
+## 14. South African school WASH source crosswalk (v0.5 addendum)
+
+See the separately versioned [CITY-EDUCATION-FACILITY-WASH-REGULATORY-SOURCE-REGISTER-V0_5.md](CITY_EDUCATION_FACILITY_WASH_REGULATORY_SOURCE_REGISTER_V0_5.md). The current planning evidence base distinguishes DWS GN 982 (2017) school-specific educational-facility norms; DWS GN 6292 (2025) general WSA service and interruption provisions; DoH GN 7779 (2026) school-premises requirements; DBE 2024 infrastructure schedules; and DBE WinS 2026 implementation guidance.
+
+For a synthetic 300-learner day school, the GN 982 learner-only band is 4.5–6.0 m³/day, with three hygienic water terminals under the one-per-130 ratio and 100 m location condition. DoH GN 7779 separately yields 12 learner toilet facilities and 12 handwash basins, plus three urinals only for an explicitly declared aggregate of 150 boys. These are separate categories and arithmetic illustrations, not a combined procurement schedule or complete whole-site demand.
+
+GN 6292 clause 29 expressly names GN 509 of 2001 as repealed and does not name GN 982 of 2017. That textual observation does not settle all legal overlap or applicability. In particular, the applicability of GN 6292 clauses 2, 4 and 9 to the school's institutional connection and the allocation of WSA/WSI versus school/operator duties remain PENDING until written competent interpretation. All supplied local fixtures retain those applicability fields as PENDING by default. A 72-hour scenario is a stress test, not an instruction or authorization to continue operating a school during an unsafe outage.
