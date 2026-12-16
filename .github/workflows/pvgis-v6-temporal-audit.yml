@@ -30,7 +30,7 @@ jobs:
       - name: Check out exact event revision
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -40,20 +40,20 @@ jobs:
       - name: Compile source and tests
         run: python -m compileall -q tools/pvgis-v6-audit
       - name: Run temporal and hostile-input tests
-        run: python -m unittest discover -s tools/pvgis-v6-audit -p 'test_*.py' -v
+        run: python -m unittest discover -s tools/pvgis-v6-audit -p "test_*.py" -v
       - name: Audit the official documentation fixture
         run: |
-          python tools/pvgis-v6-audit/pvgis_tmy_audit.py \\
-            --format json \\
-            --response tools/pvgis-v6-audit/fixtures/official_openapi_tmy_example_trimmed.json \\
-            --manifest tools/pvgis-v6-audit/fixtures/documentation_fixture_manifest.json \\
-            --source SARAH-3 \\
+          python tools/pvgis-v6-audit/pvgis_tmy_audit.py \
+            --format json \
+            --response tools/pvgis-v6-audit/fixtures/official_openapi_tmy_example_trimmed.json \
+            --manifest tools/pvgis-v6-audit/fixtures/documentation_fixture_manifest.json \
+            --source SARAH-3 \
             --output /tmp/pvgis-tmy-fixture-audit.json
           python - <<'PY'
           import json
           from pathlib import Path
-          receipt = json.loads(Path('/tmp/pvgis-tmy-fixture-audit.json').read_text())
-          assert receipt['status'] == 'PASS_STRUCTURAL_TEMPORAL_AUDIT'
-          assert receipt['time_offset_application'].startswith('NOT_APPLIED')
-          print('documentation fixture structural audit: PASS')
+          receipt = json.loads(Path("/tmp/pvgis-tmy-fixture-audit.json").read_text())
+          assert receipt["status"] == "PASS_STRUCTURAL_TEMPORAL_AUDIT"
+          assert receipt["time_offset_application"].startswith("NOT_APPLIED")
+          print("documentation fixture structural audit: PASS")
           PY
