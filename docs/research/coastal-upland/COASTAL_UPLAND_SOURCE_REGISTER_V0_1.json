@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.1.0",
+  "status": "discovery_metadata_only_not_ingested",
+  "candidates": [
+    {
+      "candidate_id": "parawa-fleurieu-sa",
+      "region": "Parawa Plateau / Fleurieu Peninsula",
+      "country": "Australia",
+      "sources": [
+        {
+          "source_id": "SA-PAR-LAND-SYSTEM",
+          "publisher": "Government of South Australia",
+          "product": "Parawa Land System Report",
+          "uri": "https://data.environment.sa.gov.au/Content/Land-System-reports/PAR.pdf",
+          "role": "regional terrain and soils context",
+          "rights_state": "unknown_until_checked",
+          "spatial_coverage": "land-system report; not parcel cadastral"
+        },
+        {
+          "source_id": "TAPANAPPA-FOGGY-HILL",
+          "publisher": "Tapanappa",
+          "product": "Foggy Hill vineyard site information",
+          "uri": "https://tapanappa.com.au/distinguished-sites/foggy-hill-vineyard/",
+          "role": "point-site elevation/coast-distance context",
+          "rights_state": "unknown_until_checked",
+          "spatial_coverage": "individual vineyard site; not plateau-wide"
+        },
+        {
+          "source_id": "SA-WATER-SECURITY-2026",
+          "publisher": "Government of South Australia",
+          "product": "Annual Water Security Update 2026",
+          "uri": "https://cdn.environment.sa.gov.au/environment/docs/Annual-Water-Security-Update-2026-DEW-D0034562.pdf",
+          "role": "regional water-management context",
+          "rights_state": "public_document_check_reuse_terms",
+          "spatial_coverage": "regional; not parcel yield or entitlement"
+        },
+        {
+          "source_id": "HFL-WAP-UPDATE",
+          "publisher": "Hills & Fleurieu Landscape Board",
+          "product": "Water allocation plan update project",
+          "uri": "https://hf.landscape.sa.gov.au/current-projects/updating-the-water-allocation-plans",
+          "role": "current water-plan process",
+          "rights_state": "public_page_check_reuse_terms",
+          "spatial_coverage": "plan area"
+        }
+      ]
+    },
+    {
+      "candidate_id": "central-coast-tasmania",
+      "region": "Central Coast hinterland / Penguin-Ulverstone",
+      "country": "Australia",
+      "sources": [
+        {
+          "source_id": "TAS-LIST-LIDAR-INDEX",
+          "publisher": "LIST / Government of Tasmania",
+          "product": "LiDAR Index - Latest (MapServer layer 98)",
+          "uri": "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/Indexes/MapServer/98",
+          "role": "discover exact project/tile footprints and metadata",
+          "rights_state": "service-specific_terms_to_verify",
+          "spatial_coverage": "index layer; actual AOI query required"
+        },
+        {
+          "source_id": "TAS-ELEVATION-DATA",
+          "publisher": "Department of Natural Resources and Environment Tasmania",
+          "product": "Elevation data",
+          "uri": "https://nre.tas.gov.au/land-tasmania/aerial-photography/elevation-data",
+          "role": "product and access guidance",
+          "rights_state": "product-specific_terms_to_verify",
+          "spatial_coverage": "statewide page; not proof of AOI coverage"
+        }
+      ]
+    },
+    {
+      "candidate_id": "maldonado-uy",
+      "region": "Sierra de las Ánimas / Maldonado",
+      "country": "Uruguay",
+      "sources": [
+        {
+          "source_id": "MALDONADO-SIG",
+          "publisher": "Intendencia de Maldonado",
+          "product": "Sistema de Información Geográfica",
+          "uri": "https://www.maldonado.gub.uy/sistema-informacion-geografica",
+          "role": "planning, land-use and local spatial data discovery",
+          "rights_state": "service_and_layer_terms_to_verify",
+          "spatial_coverage": "specific local layers not yet inventoried"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oncol-los-rios-cl",
+      "region": "Oncol / Los Ríos",
+      "country": "Chile",
+      "sources": [
+        {
+          "source_id": "ONCOL-REFERENCE",
+          "publisher": "Multiple public conservation and geographic sources",
+          "product": "Regional ecological reference",
+          "uri": "https://www.conaf.cl/",
+          "role": "ecological exclusion/control research",
+          "rights_state": "layer_specific_terms_to_verify",
+          "spatial_coverage": "not yet inventoried"
+        }
+      ]
+    }
+  ],
+  "common_sources": [
+    {
+      "source_id": "ELVIS",
+      "publisher": "Geoscience Australia",
+      "product": "Elevation Information System",
+      "uri": "https://elevation.fsdf.org.au/",
+      "role": "national elevation product discovery; query exact product, DTM/DSM, resolution, datum and tile coverage",
+      "rights_state": "product_specific_terms_to_verify"
+    },
+    {
+      "source_id": "DEA-COASTLINES",
+      "publisher": "Geoscience Australia",
+      "product": "Digital Earth Australia Coastlines",
+      "uri": "https://www.ga.gov.au/scientific-topics/dea/dea-data-and-products/dea-coastlines",
+      "role": "shoreline change/time series; not a legal cadastral boundary",
+      "rights_state": "product_specific_terms_to_verify"
+    },
+    {
+      "source_id": "OGC-API-FEATURES",
+      "publisher": "Open Geospatial Consortium",
+      "product": "OGC API - Features",
+      "uri": "https://www.ogc.org/standards/ogcapi-features/",
+      "role": "interoperable feature access standard; does not certify source quality or rights",
+      "rights_state": "standard_publication"
+    }
+  ],
+  "admission_rule": "Do not ingest or redistribute until exact source identity, query scope, terms, coverage, coordinate/datum and temporal metadata are captured. Public reachability is not permission."
+}
