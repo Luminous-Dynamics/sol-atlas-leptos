@@ -223,7 +223,7 @@ def audit_tmy_json(payload: dict[str, Any], manifest: dict[str, Any], source: st
 
 
 def audit_tmy_csv(csv_text: str, manifest: dict[str, Any], source: str, raw_bytes: bytes) -> dict[str, Any]:
-    timezone = _validate_manifest(manifest, source)
+    timezone = _validate_manifest(manifest, source, raw_bytes)
     reader = csv.DictReader(csv_text.splitlines())
     if reader.fieldnames is None:
         raise AuditError("CSV header is required")
