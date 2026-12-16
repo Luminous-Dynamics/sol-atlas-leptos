@@ -1,3 +1,5 @@
+> **Version note (16 December 2026):** this v0.1 inventory/source note is superseded for regulatory interpretation by [CITY-EDUCATION-FACILITY-WASH-REGULATORY-SOURCE-REGISTER-V0_5.md](CITY_EDUCATION_FACILITY_WASH_REGULATORY_SOURCE_REGISTER_V0_5.md). The v0.5 register adds DWS GN 982 (2017) school-specific quantities, DWS GN 6292 (2025) interruption-response provisions and an explicit pending-applicability boundary, plus the current DoH GN 7779 (2026) school-premises norms. Retain this file as the earlier dated evidence snapshot; do not use it alone as the current WASH requirements crosswalk.
+
 # CITY-EDUCATION-FACILITY-WASH-EVIDENCE-REGISTER-001
 
 **Snapshot:** 16 December 2026  
