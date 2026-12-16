@@ -143,7 +143,7 @@ pub fn decide_display_budget(input: DisplayBudgetInput) -> DisplayBudgetDecision
         Some(false) => {}
     }
 
-    if level > AMBIENT_LOW_BATTERY_THRESHOLD {
+    if level >= AMBIENT_LOW_BATTERY_THRESHOLD {
         return DisplayBudgetDecision::full_cadence(BudgetReason::BatteryAboveThreshold);
     }
 
@@ -308,7 +308,7 @@ mod tests {
     }
 
     #[test]
-    fn threshold_boundary_is_inclusive() {
+    fn threshold_boundary_retains_full_cadence() {
         let result = decide(
             BatteryTelemetry::Available {
                 level: AMBIENT_LOW_BATTERY_THRESHOLD,
@@ -317,7 +317,8 @@ mod tests {
             RenderWorkload::Ambient,
             RenderPreference::Adaptive,
         );
-        assert_eq!(result.frame_divisor, 2);
+        assert_eq!(result.frame_divisor, 1);
+        assert_eq!(result.reason, BudgetReason::BatteryAboveThreshold);
     }
 
     #[test]
