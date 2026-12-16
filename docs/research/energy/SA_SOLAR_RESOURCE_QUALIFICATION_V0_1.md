@@ -111,3 +111,7 @@ A comparison must pin data source, time range, timestamps/offset, timezone, coor
 ## Non-goals and claim ceiling
 
 No South African API dataset has been downloaded or validated in this package. No location is certified as suitable, bankable, permitted or connected. No PV yield or forecast superiority claim is made. No metering data are assumed available. No API timestamp transform is automatically applied. The package qualifies only schema structure and time-axis semantics on a public documentation fixture.
+
+## v0.1 implementation hardening (2026-12-16)
+
+The local auditor now compares an acquired response manifest's declared lowercase SHA-256 against the exact raw bytes supplied to the CLI, requires an explicit UTC offset on `retrieved_at_utc`, refuses a documentation fixture that attempts to claim acquisition, and validates CSV numeric columns as well as source-hour continuity. CSV checks reject non-finite values, invalid negative irradiance/wind/surface-radiation, non-positive pressure and wind directions outside [0, 360]. These are structural/data-contract checks, not instrument calibration or irradiance-accuracy claims.
