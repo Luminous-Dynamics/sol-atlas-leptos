@@ -32,3 +32,7 @@ Only after a lawful, independent dataset exists, test whether a candidate calibr
 ## Claim ceilings
 
 Structural API conformance does not establish irradiance accuracy. Irradiance accuracy does not establish PV power accuracy. PV model accuracy does not establish plant reliability or grid deliverability. Meter digests do not establish calibration. A passing synthetic fixture is not a field result.
+
+## Additional ingestion gates
+
+Before a PVGIS response is admitted, compare its manifest's `raw_response_sha256` to the exact bytes consumed by the auditor and require an explicit UTC-offset retrieval timestamp. CSV admission requires the declared GHI field and finite numeric weather values; no missing/non-finite value is filled with zero. These checks qualify file structure and provenance only, not calibration or measurement accuracy.
