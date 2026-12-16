@@ -51,8 +51,8 @@ pub enum BudgetReason {
     InteractiveWorkload,
     BatteryTelemetryUnavailable,
     BatteryTelemetryInvalid,
-    Charging,
-    ChargingStateUnknown,
+    ChargingOrStatusUnknown,
+    ChargingStateUnavailable,
     BatteryAboveThreshold,
     LowBatteryAmbient,
 }
@@ -135,10 +135,10 @@ pub fn decide_display_budget(input: DisplayBudgetInput) -> DisplayBudgetDecision
 
     match charging {
         Some(true) => {
-            return DisplayBudgetDecision::full_cadence(BudgetReason::Charging);
+            return DisplayBudgetDecision::full_cadence(BudgetReason::ChargingOrStatusUnknown);
         }
         None => {
-            return DisplayBudgetDecision::full_cadence(BudgetReason::ChargingStateUnknown);
+            return DisplayBudgetDecision::full_cadence(BudgetReason::ChargingStateUnavailable);
         }
         Some(false) => {}
     }
@@ -243,7 +243,7 @@ mod tests {
             RenderPreference::Adaptive,
         );
         assert_eq!(result.frame_divisor, 1);
-        assert_eq!(result.reason, BudgetReason::Charging);
+        assert_eq!(result.reason, BudgetReason::ChargingOrStatusUnknown);
     }
 
     #[test]
@@ -257,7 +257,7 @@ mod tests {
             RenderPreference::Adaptive,
         );
         assert_eq!(result.frame_divisor, 1);
-        assert_eq!(result.reason, BudgetReason::ChargingStateUnknown);
+        assert_eq!(result.reason, BudgetReason::ChargingStateUnavailable);
     }
 
     #[test]
