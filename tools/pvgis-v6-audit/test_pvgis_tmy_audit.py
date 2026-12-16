@@ -132,34 +132,53 @@ class JsonAuditTests(unittest.TestCase):
 
 
 class CsvAuditTests(unittest.TestCase):
+    HEADER = "Datetime,Time Offset,Global Horizontal Irradiance,Direct Horizontal Irradiance,Diffuse Horizontal Irradiance,Direct Normal Irradiance,Dry Bulb Temperature,Wind Velocity,Wind Direction,Surface Pressure,Surface Thermal Radiation Downwards"
+    ROW = "2015-01-01 00:00:00,10:37.6,0,0,0,0,2.1,1.6,214,101325,280.4"
+    ROW2 = "2015-01-01 01:00:00,10:37.6,0,0,0,0,1.8,1.5,218,101318,279.1"
+
     def test_csv_pass(self):
-        text = "Datetime,Time Offset,G(h)\n2015-01-01 00:00:00,10:37.6,0\n2015-01-01 01:00:00,10:37.6,0\n"
+        text = self.HEADER + "\n" + self.ROW + "\n" + self.ROW2 + "\n"
         self.assertEqual(audit_tmy_csv(text, MAN, "SARAH-3", text.encode())["samples"], 2)
 
     def test_csv_requires_offset(self):
-        text = "Datetime,G(h)\n2015-01-01 00:00:00,0\n"
+        text = "Datetime,Global Horizontal Irradiance\n2015-01-01 00:00:00,0\n"
+        with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
+
+    def test_csv_requires_real_ghi_column(self):
+        text = "Datetime,Time Offset,G(h)\n2015-01-01 00:00:00,10:37.6,0\n"
         with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
 
     def test_csv_rejects_mixed_offsets(self):
-        text = "Datetime,Time Offset,G(h)\n2015-01-01 00:00:00,10:37.6,0\n2015-01-01 01:00:00,11:00.0,0\n"
+        text = self.HEADER + "\n" + self.ROW + "\n" + self.ROW2.replace("10:37.6", "11:00.0") + "\n"
         with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
 
     def test_csv_rejects_gap(self):
-        text = "Datetime,Time Offset,G(h)\n2015-01-01 00:00:00,10:37.6,0\n2015-01-01 02:00:00,10:37.6,0\n"
+        text = self.HEADER + "\n" + self.ROW + "\n" + self.ROW2.replace("01:00:00", "02:00:00") + "\n"
         with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
 
     def test_csv_rejects_mixed_source_manifest(self):
-        text = "Datetime,Time Offset\n2015-01-01 00:00:00,10:37.6\n"
-        with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "ERA5", b"")
+        text = self.HEADER + "\n" + self.ROW + "\n"
+        with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "ERA5", text.encode())
 
     def test_csv_rejects_duplicate_timestamps(self):
-        text = "Datetime,Time Offset,G(h)\n2015-01-01 00:00:00,10:37.6,0\n2015-01-01 00:00:00,10:37.6,0\n"
+        text = self.HEADER + "\n" + self.ROW + "\n" + self.ROW + "\n"
         with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
 
     def test_csv_rejects_empty_offset(self):
-        text = "Datetime,Time Offset,G(h)\n2015-01-01 00:00:00,,0\n"
+        text = self.HEADER + "\n" + self.ROW.replace("10:37.6", "") + "\n"
         with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
 
+    def test_csv_rejects_non_numeric_value(self):
+        text = self.HEADER + "\n" + self.ROW.replace(",1.6,", ",unknown,") + "\n"
+        with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
+
+    def test_csv_rejects_infinite_value(self):
+        text = self.HEADER + "\n" + self.ROW.replace(",1.6,", ",inf,") + "\n"
+        with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
+
+    def test_csv_rejects_negative_ghi(self):
+        text = self.HEADER + "\n" + self.ROW.replace("00:00:00,10:37.6,0,", "00:00:00,10:37.6,-0.1,") + "\n"
+        with self.assertRaises(AuditError): audit_tmy_csv(text, MAN, "SARAH-3", text.encode())
 
 class ManifestSchemaTests(unittest.TestCase):
     def test_fixture_manifest_matches_draft_2020_12_schema(self):
@@ -188,6 +207,43 @@ class ManifestSchemaTests(unittest.TestCase):
         manifest["source_capture"]["raw_snapshot_ingested"] = True
         with self.assertRaises(jsonschema.ValidationError):
             jsonschema.Draft202012Validator(SCHEMA).validate(manifest)
+
+
+    def test_api_capture_cli_semantics_require_exact_digest(self):
+        import hashlib
+        manifest = copy.deepcopy(MAN)
+        manifest["response_origin"] = "api_capture"
+        manifest["retrieved_at_utc"] = "2026-12-16T18:00:00Z"
+        manifest["source_capture"]["raw_snapshot_ingested"] = True
+        manifest["source_capture"]["raw_response_sha256"] = hashlib.sha256(RAW).hexdigest()
+        report = audit_tmy_json(PAYLOAD, manifest, "SARAH-3", RAW)
+        self.assertEqual(report["status"], "PASS_STRUCTURAL_TEMPORAL_AUDIT")
+
+    def test_api_capture_rejects_wrong_raw_digest(self):
+        manifest = copy.deepcopy(MAN)
+        manifest["response_origin"] = "api_capture"
+        manifest["retrieved_at_utc"] = "2026-12-16T18:00:00Z"
+        manifest["source_capture"]["raw_snapshot_ingested"] = True
+        manifest["source_capture"]["raw_response_sha256"] = "a" * 64
+        with self.assertRaises(AuditError):
+            audit_tmy_json(PAYLOAD, manifest, "SARAH-3", RAW)
+
+    def test_api_capture_rejects_naive_retrieval_time(self):
+        import hashlib
+        manifest = copy.deepcopy(MAN)
+        manifest["response_origin"] = "api_capture"
+        manifest["retrieved_at_utc"] = "2026-12-16T18:00:00"
+        manifest["source_capture"]["raw_snapshot_ingested"] = True
+        manifest["source_capture"]["raw_response_sha256"] = hashlib.sha256(RAW).hexdigest()
+        with self.assertRaises(AuditError):
+            audit_tmy_json(PAYLOAD, manifest, "SARAH-3", RAW)
+
+    def test_documentation_fixture_cannot_claim_acquisition_in_runtime(self):
+        manifest = copy.deepcopy(MAN)
+        manifest["source_capture"]["raw_snapshot_ingested"] = True
+        manifest["source_capture"]["raw_response_sha256"] = "a" * 64
+        with self.assertRaises(AuditError):
+            audit_tmy_json(PAYLOAD, manifest, "SARAH-3", RAW)
 
 
 if __name__ == "__main__":
