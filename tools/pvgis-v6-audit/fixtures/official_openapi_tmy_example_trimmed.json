@@ -1,0 +1,54 @@
+{
+  "weighting_scheme": "ISO-TMY",
+  "finkelstein_schafer_method": "ISO-15927-4-ECDF",
+  "time_offset": "10:37.6",
+  "source_years": {
+    "January": 2016, "February": 2018, "March": 2017, "April": 2019,
+    "May": 2015, "June": 2020, "July": 2016, "August": 2018,
+    "September": 2017, "October": 2019, "November": 2015, "December": 2020
+  },
+  "typical_meteorological_year": {
+    "global_horizontal_irradiance": {
+      "time": ["2015-01-01 00:00:00", "2015-01-01 01:00:00"],
+      "values": [0.0, 0.0]
+    },
+    "direct_horizontal_irradiance": {
+      "time": ["2015-01-01 00:00:00", "2015-01-01 01:00:00"],
+      "values": [0.0, 0.0]
+    },
+    "diffuse_horizontal_irradiance": {
+      "time": ["2015-01-01 00:00:00", "2015-01-01 01:00:00"],
+      "values": [0.0, 0.0]
+    },
+    "direct_normal_irradiance": {
+      "time": ["2015-01-01 00:00:00", "2015-01-01 01:00:00"],
+      "values": [0.0, 0.0]
+    },
+    "dry_bulb_temperature": {
+      "time": ["2015-01-01 00:00:00", "2015-01-01 01:00:00"],
+      "values": [2.1, 1.8]
+    },
+    "wind_velocity": {
+      "time": ["2015-01-01 00:00:00", "2015-01-01 01:00:00"],
+      "values": [1.6, 1.5]
+    },
+    "wind_direction": {
+      "time": ["2015-01-01 00:00:00", "2015-01-01 01:00:00"],
+      "values": [214.0, 218.0]
+    },
+    "surface_pressure": {
+      "time": ["2015-01-01 00:00:00", "2015-01-01 01:00:00"],
+      "values": [101325.0, 101318.0]
+    },
+    "surface_thermal_radiation_downwards": {
+      "time": ["2015-01-01 00:00:00", "2015-01-01 01:00:00"],
+      "values": [280.4, 279.1]
+    }
+  },
+  "_fixture_metadata": {
+    "origin": "official PVGIS v6 OpenAPI example at https://photovoltaic-geographic-information-system.ec.europa.eu/api/v6/openapi.json",
+    "source_line_reference": "TMY 200 response and time_offset description; inspected 2026-12-16",
+    "status": "trimmed_documentation_fixture_not_acquired_api_response",
+    "not_south_african_data": true
+  }
+}
