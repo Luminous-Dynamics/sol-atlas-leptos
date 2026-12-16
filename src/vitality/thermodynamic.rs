@@ -82,8 +82,8 @@ pub fn provide_thermodynamic_context() -> ThermodynamicState {
     provide_context(state);
 
     Effect::new(move |_| {
-        set_css_var("device-energy", &format!("{:.3}", device_energy.get()));
-        set_css_var("torpor-level", &format!("{:.3}", torpor_level.get()));
+        set_css_var("--device-energy", &format!("{:.3}", device_energy.get()));
+        set_css_var("--torpor-level", &format!("{:.3}", torpor_level.get()));
     });
 
     state
