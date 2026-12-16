@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/coastal-upland-site-evidence-v0.1.json",
+  "title": "Coastal Upland Site Evidence Record v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "jurisdiction",
+    "geometry",
+    "elevation",
+    "coast_distance",
+    "sources",
+    "hard_gates",
+    "decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "administrative_area"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "minLength": 2
+        },
+        "administrative_area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locality": {
+          "type": "string"
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "geometry_ref",
+        "geometry_sha256",
+        "horizontal_crs",
+        "axis_order",
+        "area_ha",
+        "topology_policy"
+      ],
+      "properties": {
+        "geometry_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometry_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "horizontal_crs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "axis_order": {
+          "enum": [
+            "longitude_latitude",
+            "latitude_longitude",
+            "easting_northing",
+            "northing_easting"
+          ]
+        },
+        "coordinate_epoch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "area_ha": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "topology_policy": {
+          "enum": [
+            "4-neighbour",
+            "8-neighbour",
+            "vector-contiguity",
+            "owner-defined"
+          ]
+        }
+      }
+    },
+    "elevation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_type",
+        "vertical_datum",
+        "unit",
+        "resolution_m",
+        "p05_m",
+        "p50_m",
+        "p95_m",
+        "coverage_fraction",
+        "source_id",
+        "evidence_state"
+      ],
+      "properties": {
+        "surface_type": {
+          "enum": [
+            "DTM",
+            "DSM",
+            "point_cloud",
+            "contour",
+            "unknown"
+          ]
+        },
+        "vertical_datum": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "const": "m"
+        },
+        "resolution_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "p05_m": {
+          "type": "number"
+        },
+        "p50_m": {
+          "type": "number"
+        },
+        "p95_m": {
+          "type": "number"
+        },
+        "coverage_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_state": {
+          "enum": [
+            "verified",
+            "modelled",
+            "estimated",
+            "unknown",
+            "disputed",
+            "stale",
+            "restricted",
+            "unsupported"
+          ]
+        }
+      }
+    },
+    "coast_distance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shoreline_type",
+        "shoreline_epoch",
+        "distance_km",
+        "uncertainty_km",
+        "source_id",
+        "evidence_state"
+      ],
+      "properties": {
+        "shoreline_type": {
+          "enum": [
+            "open_ocean",
+            "estuary",
+            "lagoon",
+            "tidal_river",
+            "harbour",
+            "island",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "shoreline_epoch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distance_km": {
+          "type": "number",
+          "minimum": 0
+        },
+        "uncertainty_km": {
+          "type": "number",
+          "minimum": 0
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_state": {
+          "enum": [
+            "verified",
+            "modelled",
+            "estimated",
+            "unknown",
+            "disputed",
+            "stale",
+            "restricted",
+            "unsupported"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "uri",
+          "publisher",
+          "product_id",
+          "retrieved_at",
+          "rights_state",
+          "coverage_state"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "product_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "observed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "rights_state": {
+            "enum": [
+              "cleared",
+              "restricted",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "coverage_state": {
+            "enum": [
+              "complete_for_scope",
+              "partial",
+              "unknown",
+              "not_assessed"
+            ]
+          },
+          "horizontal_crs": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vertical_datum": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolution_m": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "hard_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "land_tenure",
+        "ecology",
+        "cultural_stewardship",
+        "hazards",
+        "water_rights",
+        "water_balance"
+      ],
+      "properties": {
+        "land_tenure": {
+          "$ref": "#/$defs/gate"
+        },
+        "ecology": {
+          "$ref": "#/$defs/gate"
+        },
+        "cultural_stewardship": {
+          "$ref": "#/$defs/gate"
+        },
+        "hazards": {
+          "$ref": "#/$defs/gate"
+        },
+        "water_rights": {
+          "$ref": "#/$defs/gate"
+        },
+        "water_balance": {
+          "$ref": "#/$defs/gate"
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "REJECT",
+        "ABSTAIN",
+        "INVESTIGATE",
+        "CONDITIONAL",
+        "RECOMMEND"
+      ]
+    }
+  },
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "evidence_ids",
+        "reason"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "conditional",
+            "not_assessed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
