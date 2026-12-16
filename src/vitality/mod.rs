@@ -23,8 +23,7 @@ mod thermodynamic;
 pub use circadian::{CircadianPhase, CircadianState, provide_circadian_context};
 pub use display_budget::{
     AMBIENT_LOW_BATTERY_THRESHOLD, BatteryTelemetry, BudgetReason, DisplayBudgetDecision,
-    DisplayBudgetInput, EnergyClaimStatus, RenderPreference, RenderWorkload,
-    decide_display_budget,
+    DisplayBudgetInput, EnergyClaimStatus, RenderPreference, RenderWorkload, decide_display_budget,
 };
 pub use homeostasis::{HomeostasisState, provide_homeostasis_context};
 pub use thermodynamic::{ThermodynamicState, provide_thermodynamic_context};
