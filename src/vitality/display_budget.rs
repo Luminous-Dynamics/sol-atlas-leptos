@@ -122,9 +122,7 @@ pub fn decide_display_budget(input: DisplayBudgetInput) -> DisplayBudgetDecision
 
     let (level, charging) = match input.battery {
         BatteryTelemetry::Unavailable => {
-            return DisplayBudgetDecision::full_cadence(
-                BudgetReason::BatteryTelemetryUnavailable,
-            );
+            return DisplayBudgetDecision::full_cadence(BudgetReason::BatteryTelemetryUnavailable);
         }
         BatteryTelemetry::Available { level, charging } => (level, charging),
     };
