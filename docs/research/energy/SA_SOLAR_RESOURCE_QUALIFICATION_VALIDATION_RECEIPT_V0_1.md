@@ -27,3 +27,14 @@ Only the parser's structural and temporal rules passed against the trimmed offic
 - No PVGIS vs SAM/pvlib differential run was performed.
 - No local measurement accuracy, annual-energy, bankability, site-suitability or grid-deliverability claim is supported.
 - GitHub Actions has not yet been inspected for this PR; queued/skipped is not a pass.
+
+## Follow-up hardening run — 2026-12-16
+
+- Python unit tests: **44 passed / 0 failed**.
+- Exact response-byte digest matching: wrong digest rejected; matching digest admitted under the API-capture test fixture.
+- Retrieval timestamp: timezone-naive value rejected.
+- Documentation fixture: runtime rejects any attempt to claim a raw acquisition or response digest.
+- CSV: required named GHI field, numeric/finite values, row shape and basic physical range controls tested.
+- Local `compileall`: passed.
+- Draft 2020-12 schema self-check and fixture validation: passed.
+- The fixture remains a trimmed official PVGIS OpenAPI example, not an acquired South African API response or a ground observation.
