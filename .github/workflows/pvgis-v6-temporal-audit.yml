@@ -13,6 +13,9 @@ on:
     branches:
       - research/sa-solar-resource-qual-v0.1
     paths:
+      - "README.md"
+      - "docs/research/energy/**"
+      - "tools/pvgis-v6-audit/README.md"
       - "tools/pvgis-v6-audit/**"
       - "schemas/pvgis-v6-tmy-capture-manifest-v0.1.schema.json"
       - "tools/pvgis-v6-audit/requirements-test.txt"
