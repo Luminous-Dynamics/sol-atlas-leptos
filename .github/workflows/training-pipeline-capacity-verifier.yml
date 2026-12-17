@@ -1,0 +1,43 @@
+name: Training pipeline capacity verifier
+
+on:
+  pull_request:
+    paths:
+      - "docs/research/SA-TRAINING-PIPELINE-CAPACITY-001.md"
+      - "docs/research/schemas/training_pipeline_capacity_v0_1.schema.json"
+      - "docs/research/fixtures/training_pipeline_capacity_v0_1.json"
+      - "tools/training-pipeline-capacity-verifier/**"
+      - ".github/workflows/training-pipeline-capacity-verifier.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: training-pipeline-capacity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-training-pipeline-cargo-${{ hashFiles('tools/training-pipeline-capacity-verifier/Cargo.toml') }}
+      - name: Format
+        run: cargo fmt --manifest-path tools/training-pipeline-capacity-verifier/Cargo.toml -- --check
+      - name: Unit and negative-control tests
+        run: cargo test --manifest-path tools/training-pipeline-capacity-verifier/Cargo.toml --locked
+      - name: Emit deterministic synthetic receipt
+        run: cargo run --manifest-path tools/training-pipeline-capacity-verifier/Cargo.toml --locked --release
