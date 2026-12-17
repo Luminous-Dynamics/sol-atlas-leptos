@@ -65,3 +65,37 @@ jobs:
       # (renderer::hex, sol-atlas-core). Must target the bin explicitly:
       # `cargo test --lib` fails with "no library targets found".
       - run: cargo test --bin sol-atlas-leptos
+
+  mars-region-triage-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned JSON Schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate Mars regional triage fixture
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          schema = json.loads(Path("docs/research/schemas/mars_district_region_triage_v0_1.schema.json").read_text())
+          fixture = json.loads(Path("docs/research/fixtures/mars_district_region_triage_v0_1.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          errors = sorted(
+              Draft202012Validator(schema).iter_errors(fixture),
+              key=lambda error: list(map(str, error.absolute_path)),
+          )
+          if errors:
+              for error in errors:
+                  print(f"{list(error.absolute_path)}: {error.message}")
+              raise SystemExit(1)
+          assert fixture["status"] == "regional_triage_only"
+          assert len(fixture["regions"]) == 3
+          assert all(region["unknowns"] for region in fixture["regions"])
+          assert all(source["does_not_support"] for region in fixture["regions"] for source in region["source_evidence"])
+          print("VALID: 3 source-bound regions; no site ranking or candidate polygons.")
+          PY
