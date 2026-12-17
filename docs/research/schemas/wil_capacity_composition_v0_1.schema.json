@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/docs/research/schemas/wil_capacity_composition_v0_1.schema.json",
+  "title": "Synthetic WIL demand/supply comparability fixture v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_id",
+    "evidence_class",
+    "periods",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "fixture_id": {
+      "const": "sa-wil-capacity-composition-v0.1"
+    },
+    "evidence_class": {
+      "const": "SYNTHETIC_TEST_ONLY"
+    },
+    "periods": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^20[0-9]{2}-Q[1-4]$"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "lane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_scope_id",
+        "qualification_route_id",
+        "region",
+        "period",
+        "minimum_duration_weeks",
+        "weekly_hours",
+        "denominator_id",
+        "population_definition",
+        "evidence_status"
+      ],
+      "properties": {
+        "task_scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualification_route_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "period": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-Q[1-4]$"
+        },
+        "minimum_duration_weeks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "weekly_hours": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "denominator_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "population_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_status": {
+          "enum": [
+            "current",
+            "unknown",
+            "stale",
+            "not_comparable"
+          ]
+        }
+      }
+    },
+    "demand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "demand_id",
+        "readiness_status",
+        "funding_status",
+        "required_slots",
+        "lane"
+      ],
+      "properties": {
+        "demand_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "readiness_status": {
+          "enum": [
+            "placement_ready",
+            "not_ready",
+            "unknown"
+          ]
+        },
+        "funding_status": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "absent"
+          ]
+        },
+        "required_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lane": {
+          "$ref": "#/$defs/lane"
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offer_id",
+        "issuer_status",
+        "source_status",
+        "source_lineage_id",
+        "offer_state",
+        "scope_id",
+        "qualification_route_id",
+        "region",
+        "start_period",
+        "end_period",
+        "valid_until",
+        "duration_weeks",
+        "learner_slots",
+        "supervisor_hours",
+        "supervisor_hours_per_learner",
+        "equipment_slots",
+        "weekly_hours",
+        "denominator_id",
+        "population_definition",
+        "safety_status",
+        "support_status",
+        "payment_status",
+        "shared_resource_claims"
+      ],
+      "properties": {
+        "offer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuer_status": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "revoked"
+          ]
+        },
+        "source_status": {
+          "enum": [
+            "current",
+            "unknown",
+            "stale",
+            "revoked"
+          ]
+        },
+        "source_lineage_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offer_state": {
+          "enum": [
+            "expression_of_interest",
+            "submitted_offer",
+            "qualified_offer",
+            "committed_capacity",
+            "reserved",
+            "accepted",
+            "started",
+            "completed",
+            "withdrawn",
+            "expired"
+          ]
+        },
+        "scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualification_route_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_period": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-Q[1-4]$"
+        },
+        "end_period": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-Q[1-4]$"
+        },
+        "valid_until": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-Q[1-4]$"
+        },
+        "duration_weeks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "learner_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supervisor_hours": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supervisor_hours_per_learner": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "equipment_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "weekly_hours": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "denominator_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "population_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "safety_status": {
+          "enum": [
+            "passed",
+            "pending",
+            "failed",
+            "unknown"
+          ]
+        },
+        "support_status": {
+          "enum": [
+            "confirmed",
+            "pending",
+            "absent",
+            "unknown",
+            "not_required"
+          ]
+        },
+        "payment_status": {
+          "enum": [
+            "paid",
+            "pending",
+            "absent",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "shared_resource_claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "resource_id",
+              "amount",
+              "unit",
+              "period"
+            ],
+            "properties": {
+              "resource_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "amount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "period": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}-Q[1-4]$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "shared": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_id",
+        "capacity",
+        "unit",
+        "period",
+        "status"
+      ],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "period": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-Q[1-4]$"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "revoked"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disposition",
+        "demand",
+        "eligible_supply_lower",
+        "eligible_supply_upper",
+        "gap_lower",
+        "gap_upper",
+        "surplus_lower",
+        "surplus_upper",
+        "duplicates_removed",
+        "reason"
+      ],
+      "properties": {
+        "disposition": {
+          "enum": [
+            "comparable_surplus",
+            "comparable_deficit",
+            "not_comparable",
+            "indeterminate",
+            "requires_portfolio_allocation",
+            "hold_not_ready",
+            "hold_offer_compliance"
+          ]
+        },
+        "demand": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "eligible_supply_lower": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "eligible_supply_upper": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "gap_lower": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "gap_upper": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "surplus_lower": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "surplus_upper": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "duplicates_removed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "description",
+        "demand",
+        "offers",
+        "shared_resources",
+        "expected"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^WC-[0-9]{2}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "demand": {
+          "$ref": "#/$defs/demand"
+        },
+        "offers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/offer"
+          }
+        },
+        "shared_resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shared"
+          }
+        },
+        "expected": {
+          "$ref": "#/$defs/expected"
+        }
+      }
+    }
+  }
+}
