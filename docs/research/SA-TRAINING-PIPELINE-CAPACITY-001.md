@@ -11,14 +11,16 @@ A registration, course completion, workplace placement, qualification, practical
 
 ### Why this matters in South Africa
 
-DHET's 2026 National Education Summit remarks estimate annual artisan need at about 30,000 against output around 20,000, and state targets of 37,000 registrations in 2026, 29,000 annual qualifiers within two years, and over 200,000 work-based-learning opportunities. These are estimates and targets, not achieved outcomes.
+DHET Minister's keynote at the Inside Education Summit on 20 April 2026 estimate annual artisan need at about 30,000 against output around 20,000, and state targets of 37,000 registrations in 2026, 29,000 annual qualifiers within two years, and over 200,000 work-based-learning opportunities. These are estimates and targets, not achieved outcomes.
 
 DHET/GTAC's *Statistics on Post-School Education and Training in South Africa: 2024* reports 22,094 artisanal programme registrations in 2024/25. A National Planning Commission draft monitoring report reports 16,273 artisanal programme completions in 2024/25 against a 26,500 target. These are different measures/cohort boundaries; do not subtract them to infer conversion.
 
 DHET reported about 21,000 TVET students placed in workplaces annually for WIL. The World Bank's August 2026 skills-pipeline review identifies programme alignment, fragmented accountability, insufficient workplace learning and delayed stipends as issues. OECD's 2026 South Africa review also identifies TVET admission, throughput, certification, trainer and internship bottlenecks.
 
 Sources:
-- [DHET National Education Summit 2026 remarks](https://www.dhet.gov.za/SiteAssets/Media%20Advisory%20and%20Statement%202026/Ministers%20remarks%20at%20the%20National%20Education%20Summit%202026%20%28002%29.pdf)
+- [DHET Minister's Inside Education Summit keynote, 20 Apr 2026](https://www.dhet.gov.za/SiteAssets/Media%20Advisory%20and%20Statement%202026/Ministers%20remarks%20at%20the%20National%20Education%20Summit%202026%20%28002%29.pdf)
+- [DHET closing-2026 / planning-2027 statement, 14 Dec 2026](https://www.dhet.gov.za/SiteAssets/Media%20Advisory%20and%20Statement%202026/CLOSING%20THE%202026%20ACADEMIC%20YEAR%20AND%20PLANS%20FOR%20THE%202027%20ACADEMIC%20YEAR.pdf)
+- [DHET Revised Annual Performance Plan 2026/27](https://www.dhet.gov.za/Strategic%20Plans/Annual%20Perfomance%20Plans/DEPARTMENT%20OF%20HIGHER%20EDUCATION%20AND%20TRAINING%20REVISED%20APP%202026-27.pdf)
 - [DHET/GTAC Statistics on PSET 2024](https://gtac.gov.za/wp-content/uploads/2026/05/Statistics-on-Post-School-Education-and-Training-in-South-Africa-2024.pdf)
 - [National Planning Commission NDP Monitoring Draft, Feb 2026](https://www.nationalplanningcommission.org.za/assets/Documents/NDP%20Monitoring%20Final%20Draft%20Report%2017%20February%202026%20Final.pdf)
 - [World Bank, From Demand to Delivery, 14 Aug 2026](https://www.worldbank.org/en/news/feature/2026/08/14/from-demand-to-delivery-strengthening-south-africas-digital-skills)
@@ -93,3 +95,12 @@ Empirical measures, only after authorized data access: stage throughput and queu
 ## Claim ceiling
 
 This is a synthetic planning/evidence contract. It does not estimate an actual South African artisan shortage, predict an individual's future, certify qualifications, authorize regulated work, guarantee employment, or establish causal impact. Real use requires authorized representative aggregate data, worker/student participation, privacy protection and independent follow-up.
+
+
+## Current WIL placement bottleneck — 14 December 2026
+
+The Minister has stated that about 29,000 N6 / NC(V) Level 4 completers still need workplace placement to graduate or progress. This aggregate is not a verified order book: the public statement does not provide a case-level readiness, occupation, geography, funding or availability breakdown. It is, however, a strong signal that the next high-value bottleneck to qualify may be employer-side placement capacity and supervision—not simply more training seats.
+
+The proposed response is to qualify *placement offers* as capacity claims: task/occupation scope, locality, number of learners, availability dates, mentor/supervisor hours, worksite and equipment access, payment/stipend funding, safety, transport/accommodation conditions and actual start/completion outcomes. An employer expression of interest is not a committed slot; a committed slot is not an accepted placement; an accepted placement is not proof that the learner started; a start is not a qualification or paid job.
+
+The government has announced a March 2027 national WIL engagement and work on "One Learner, One Record". This project should provide interoperable, evidence-bound contracts and independent capacity/outcome evaluation, not create a duplicate learner record or national placement marketplace.

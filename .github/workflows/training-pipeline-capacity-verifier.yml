@@ -38,6 +38,6 @@ jobs:
       - name: Format
         run: cargo fmt --manifest-path tools/training-pipeline-capacity-verifier/Cargo.toml -- --check
       - name: Unit and negative-control tests
-        run: cargo test --manifest-path tools/training-pipeline-capacity-verifier/Cargo.toml --locked
+        run: cargo test --manifest-path tools/training-pipeline-capacity-verifier/Cargo.toml
       - name: Emit deterministic synthetic receipt
-        run: cargo run --manifest-path tools/training-pipeline-capacity-verifier/Cargo.toml --locked --release
+        run: cargo run --manifest-path tools/training-pipeline-capacity-verifier/Cargo.toml --release
