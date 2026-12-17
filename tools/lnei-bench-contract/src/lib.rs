@@ -645,18 +645,17 @@ fn validate_run(
             unknown.insert(format!("{}:resident_consent_evidence_missing", run.run_id));
         }
     }
-    if phase == Phase::Replication {
-        if !run.independent_reviewer_id.as_deref().is_some_and(nonempty)
+    if phase == Phase::Replication
+        && (!run.independent_reviewer_id.as_deref().is_some_and(nonempty)
             || !run
                 .independent_review_sha256
                 .as_deref()
-                .is_some_and(valid_sha256)
-        {
-            unknown.insert(format!(
-                "{}:independent_review_evidence_missing",
-                run.run_id
-            ));
-        }
+                .is_some_and(valid_sha256))
+    {
+        unknown.insert(format!(
+            "{}:independent_review_evidence_missing",
+            run.run_id
+        ));
     }
 }
 
@@ -700,10 +699,10 @@ pub fn validate(manifest: &CampaignManifest) -> Validation {
                     blocked.insert("empty_or_duplicate_tr398_clause".to_string());
                 }
             }
-            if let Some(digest) = &manifest.tr398.deviation_record_sha256 {
-                if !valid_sha256(digest) {
-                    blocked.insert("tr398_deviation_record_digest_invalid".to_string());
-                }
+            if let Some(digest) = &manifest.tr398.deviation_record_sha256
+                && !valid_sha256(digest)
+            {
+                blocked.insert("tr398_deviation_record_digest_invalid".to_string());
             }
         }
     }
