@@ -82,7 +82,7 @@ Every event remains version-pinned and attributed to its legitimate source owner
 
 ## 6. Compose existing owners
 
-- Sol-Atlas [#1027](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1027) — time-dependent training pipeline and aggregate capacity.
+- Sol-Atlas [#1026](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1026) — time-dependent training pipeline and aggregate capacity.
 - Sol-Atlas [#214](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/214) — portfolio-wide resource allocation, staging and optimisation.
 - Sol-Atlas workforce evidence and chain work — provenance, source quality and claim ceilings.
 - Mycelix [#5015](https://github.com/Luminous-Dynamics/mycelix/issues/5015) — civic-service / paid-work evidence and worker protections.
@@ -126,5 +126,5 @@ A source audit located the canonical employer WIL offer and agreement domain in 
 - Canonical offer / capacity commitment / one-learner agreement: [Mycelix Craft #7032](https://github.com/Luminous-Dynamics/mycelix/issues/7032) / [draft PR #7033](https://github.com/Luminous-Dynamics/mycelix/pull/7033).
 - Read-only aggregate projection for Sol Atlas: [SA-WIL-INTEROP-001 #1034](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1034) / [draft PR #1035](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1035).
 
-This document and its fixture are a **synthetic analytical/qualification reference**, not a canonical offer registry or write authority. Any live offer facts must be source-revision-bound projections from Craft. #1027 owns demand, #1032 owns comparability, #214 alone owns shared-resource allocation, and Craft #6694 owns individual advisory matching.
+This document and its fixture are a **synthetic analytical/qualification reference**, not a canonical offer registry or write authority. Any live offer facts must be source-revision-bound projections from Craft. #1026 owns demand, #1032 owns comparability, #214 alone owns shared-resource allocation, and Craft #6694 owns individual advisory matching.
 
