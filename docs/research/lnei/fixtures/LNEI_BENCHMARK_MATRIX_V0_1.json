@@ -1,0 +1,343 @@
+{
+  "benchmark_id": "LNEI-BENCH-V0.1",
+  "status": "proposed_not_executed",
+  "scope": "resident-controlled residential network and energy interface",
+  "initial_context": {
+    "region": "Johannesburg-Gauteng-South-Africa",
+    "building_profile": "reference dwelling",
+    "evidence_class": "design_only"
+  },
+  "comparator_profiles": [
+    {
+      "id": "B0",
+      "label": "ISP gateway only",
+      "requirements": [
+        "document model/firmware",
+        "document WAN service",
+        "record client mix"
+      ]
+    },
+    {
+      "id": "B1",
+      "label": "Commercial residential Wi-Fi 7 with wired backhaul",
+      "requirements": [
+        "freeze exact SKU and firmware",
+        "same AP count and placement budget",
+        "same structured cabling"
+      ]
+    },
+    {
+      "id": "B2",
+      "label": "Enterprise WLAN candidate",
+      "requirements": [
+        "freeze vendor/SKU/license/controller",
+        "record antenna and radio configuration",
+        "same channel plan and test clients"
+      ]
+    },
+    {
+      "id": "B3",
+      "label": "LNEI reference architecture",
+      "requirements": [
+        "open physical service spine",
+        "resident-separated trust zones",
+        "local-first service controls",
+        "same AP count and placement budget"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "normal daytime occupancy",
+      "factors": [
+        "declared client population",
+        "declared application mix",
+        "typical internal wall materials"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "peak concurrent use",
+      "factors": [
+        "concurrent clients",
+        "video/interactive/IoT mix",
+        "airtime utilization"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "roaming",
+      "factors": [
+        "predeclared walking path",
+        "fixed client set",
+        "AP transition events"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "WAN outage",
+      "factors": [
+        "WAN disconnected",
+        "local DNS/service state",
+        "resident control availability"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "cloud outage",
+      "factors": [
+        "vendor cloud unreachable",
+        "local automation and access tested"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "gateway/AP failure",
+      "factors": [
+        "single component failure",
+        "recovery and service restoration"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "power interruption",
+      "factors": [
+        "mains interruption",
+        "backup power boundary",
+        "safe shutdown and recovery"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "RF contention",
+      "factors": [
+        "neighbouring networks",
+        "co-channel interference",
+        "channel plan"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "security negative controls",
+      "factors": [
+        "unauthorized cross-zone requests",
+        "replayed credentials",
+        "revoked identity",
+        "rogue AP",
+        "unsigned firmware"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "community backhaul",
+      "factors": [
+        "line of sight",
+        "weather margin",
+        "backhaul outage",
+        "capacity and service equity"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "id": "coverage",
+      "unit": "fraction_of_declared_occupied_points",
+      "statistic": "pass_fraction",
+      "proposed_target": 0.95,
+      "gate": "all_points_reported; no averaging away gaps"
+    },
+    {
+      "id": "application_goodput",
+      "unit": "Mbit/s",
+      "statistics": [
+        "p50",
+        "p95",
+        "p99",
+        "aggregate"
+      ],
+      "gate": "compare matched applications and client set"
+    },
+    {
+      "id": "local_latency",
+      "unit": "ms",
+      "statistics": [
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "proposed_target_p95": 30,
+      "gate": "LAN-only; internet latency reported separately"
+    },
+    {
+      "id": "roaming_interruption",
+      "unit": "ms",
+      "statistics": [
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "proposed_target_p95": 150,
+      "gate": "only supported client classes; preregister path"
+    },
+    {
+      "id": "packet_loss",
+      "unit": "fraction",
+      "statistics": [
+        "mean",
+        "p95",
+        "worst_window"
+      ],
+      "gate": "report by application and direction"
+    },
+    {
+      "id": "jitter",
+      "unit": "ms",
+      "statistics": [
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "gate": "report by application"
+    },
+    {
+      "id": "service_availability",
+      "unit": "fraction_of_test_interval",
+      "gate": "separate local, WAN, cloud and safety-relevant services"
+    },
+    {
+      "id": "recovery_time",
+      "unit": "seconds",
+      "statistics": [
+        "median",
+        "p95",
+        "maximum"
+      ],
+      "gate": "record exact fault injection and recovery endpoint"
+    },
+    {
+      "id": "network_energy",
+      "unit": "Wh_per_day_per_dwelling",
+      "statistics": [
+        "mean",
+        "p95",
+        "idle_watts"
+      ],
+      "gate": "include APs, switches, gateway, PoE and backhaul"
+    },
+    {
+      "id": "installation_effort",
+      "unit": "labour_minutes",
+      "gate": "include survey, cabling, commissioning and remediation"
+    },
+    {
+      "id": "lifecycle_cost",
+      "unit": "ZAR_per_dwelling_over_declared_life",
+      "gate": "include license, support, replacement and energy assumptions"
+    },
+    {
+      "id": "security_negative_control",
+      "unit": "unauthorized_flows",
+      "proposed_target": 0,
+      "gate": "zero unauthorized cross-zone flows"
+    },
+    {
+      "id": "inventory_completeness",
+      "unit": "fraction_of_installed_devices_with_owner_firmware_support_update_and_recovery",
+      "proposed_target": 1,
+      "gate": "unknowns block handover"
+    },
+    {
+      "id": "regulatory_evidence",
+      "unit": "configuration_bound_compliance_records",
+      "gate": "ICASA/type-approval/spectrum/EMC/RF exposure as applicable"
+    }
+  ],
+  "wireless_power_tracks": [
+    {
+      "id": "WPT-NF-01",
+      "technology": "near_field_inductive_or_resonant",
+      "status": "research_prototype",
+      "use_case": "defined charging dock or surface",
+      "measure": [
+        "dc_input_w",
+        "dc_load_output_w",
+        "end_to_end_efficiency",
+        "gap_mm",
+        "alignment_offset_mm",
+        "standby_w",
+        "thermal_rise_c",
+        "foreign_object_response",
+        "exposure_evidence"
+      ]
+    },
+    {
+      "id": "WPT-RF-01",
+      "technology": "ambient_rf_energy_harvesting",
+      "status": "research_only",
+      "use_case": "ultra_low_power_sensor only",
+      "measure": [
+        "harvested_power_distribution_uw",
+        "storage_charge_rate",
+        "duty_cycle",
+        "sensor_service_availability",
+        "distance_m",
+        "orientation",
+        "rf_environment",
+        "exposure_evidence"
+      ]
+    },
+    {
+      "id": "WPT-FF-01",
+      "technology": "intentional_far_field_rf_power",
+      "status": "not_for_residential_deployment",
+      "use_case": "research only after independently reviewed safety and legal case",
+      "measure": [
+        "radiated_power",
+        "received_dc_power",
+        "end_to_end_efficiency",
+        "exposure_map",
+        "interference",
+        "thermal_response",
+        "safe_shutdown"
+      ]
+    }
+  ],
+  "hard_gates": [
+    "No essential access, egress, cooling or safe-shutdown function may require WAN/cloud or WLAN alone.",
+    "No successful unauthorized cross-zone flow in the frozen negative-control suite.",
+    "No deployment with unknown ICASA equipment approval or spectrum conditions.",
+    "No unqualified antenna structural attachment, bonding, lightning or surge installation.",
+    "No routine indoor RF power-beaming or whole-home wireless power claim.",
+    "Resident sharing and telemetry remain opt-in and revocable.",
+    "Unknown, missing, stale or scope-mismatched evidence cannot PASS."
+  ],
+  "evidence_levels": {
+    "E0": "design hypothesis or unverified requirement",
+    "E1": "synthetic fixture/schema/oracle agreement",
+    "E2": "simulation with declared model scope",
+    "E3": "bench/laboratory measurement",
+    "E4": "installed field measurement in declared site and period",
+    "E5": "independent replication or accredited/conformity evidence where applicable"
+  },
+  "protocol_rules": [
+    "Freeze hardware SKU, firmware, antenna, cable, controller/license and client set before testing.",
+    "Use matched placement, floorplan, wall composition, WAN service and AP count for comparisons.",
+    "Report p50/p95/p99 and per-room/per-client distributions; do not publish only average RSSI or PHY rate.",
+    "Separate measured outcomes, vendor claims, simulation, synthetic results and engineering assumptions.",
+    "Record raw captures, calibration, timestamps, test geometry, software version and evidence digests.",
+    "No benchmark result is claimed until actual runs are executed and independently reviewed."
+  ],
+  "references": [
+    "https://www.icasa.org.za/legislation-and-regulations/national-radio-frequency-plan-2026",
+    "https://www.icasa.org.za/pages/type-approval",
+    "https://www.icasa.org.za/pages/services-licencing",
+    "https://www.ieee802.org/11/index.shtml",
+    "https://standards.ieee.org/ieee/802.11bp/11592/",
+    "https://csa-iot.org/newsroom/matter-1-6-enables-more-intuitive-setup-multi-ecosystem-experiences-and-context-driven-control/",
+    "https://www.threadgroup.org/newsroom/blog/thread-14-paves-the-path-for-smart-devices-to-work-together-regardless-of-their-ecosystem-or-manufacturer",
+    "https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf",
+    "https://zenzeleni.net/our-model/",
+    "https://ui.com/wifi/enterprise"
+  ]
+}
