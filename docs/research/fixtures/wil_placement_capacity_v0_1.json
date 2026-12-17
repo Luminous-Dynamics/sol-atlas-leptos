@@ -1,0 +1,1732 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_id": "sa-wil-placement-capacity-v0.1",
+  "evidence_class": "SYNTHETIC_TEST_ONLY",
+  "periods": [
+    "2026-Q4",
+    "2027-Q1",
+    "2027-Q2",
+    "2027-Q3",
+    "2027-Q4"
+  ],
+  "cases": [
+    {
+      "case_id": "WIL-01",
+      "description": "Fully qualified and committed six-slot placement",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-01",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-01",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-01",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 6,
+            "accepted_slots": 6,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "qualified_capacity",
+        "counted_committed_slots": 6,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "Issuer, scope, time, supervision, equipment, safety and support are evidenced."
+      }
+    },
+    {
+      "case_id": "WIL-02",
+      "description": "Expression of interest without a commitment",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-02",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-02",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-02",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "expression_of_interest",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "expression_only",
+        "counted_committed_slots": 0,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "An expression of interest is not committed capacity."
+      }
+    },
+    {
+      "case_id": "WIL-03",
+      "description": "Supervisor hours cap an eight-slot offer",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-03",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-03",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-03",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 8,
+            "supervisor_hours_per_week": 8,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 8,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "qualified_partial_capacity",
+        "counted_committed_slots": 2,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "Only two learner slots fit the available supervisor hours at the declared ratio."
+      }
+    },
+    {
+      "case_id": "WIL-04",
+      "description": "Safety review remains pending",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-04",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-04",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-04",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "pending",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "hold_safety",
+        "counted_committed_slots": 0,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "A pending worksite risk review prevents qualification of the offer."
+      }
+    },
+    {
+      "case_id": "WIL-05",
+      "description": "Funding support is unknown while required",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-05",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-05",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-05",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "unknown",
+            "support_model": "seta_stipend",
+            "payment_status": "unknown",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "hold_support",
+        "counted_committed_slots": 0,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "The declared required support has no confirmed funding/payment basis."
+      }
+    },
+    {
+      "case_id": "WIL-06",
+      "description": "Offer expires before the requested start",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-06",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-06",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-06",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2026-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "expired_or_stale",
+        "counted_committed_slots": 0,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "The source validity window does not cover the planned start."
+      }
+    },
+    {
+      "case_id": "WIL-07",
+      "description": "Task scope does not satisfy the requested qualification route",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-07",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-07",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-07",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "general-labour-support-v1",
+            "qualification_route_id": "general-operations-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "scope_mismatch",
+        "counted_committed_slots": 0,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "A placement offer for another task/qualification route is not interchangeable."
+      }
+    },
+    {
+      "case_id": "WIL-08",
+      "description": "Two intermediary records refer to one employer offer lineage",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-08A",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-08A",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-SINGLE-EMPLOYER-OFFER",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        },
+        {
+          "offer_id": "WIL-OFFER-08B",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-08B",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-SINGLE-EMPLOYER-OFFER",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "duplicate_lineage",
+        "counted_committed_slots": 6,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 1,
+        "reason": "Two records share one source lineage; count capacity once, not twice."
+      }
+    },
+    {
+      "case_id": "WIL-09",
+      "description": "Issuer authority has been revoked",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-09",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "revoked"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-09",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-09",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "unauthorised_issuer",
+        "counted_committed_slots": 0,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "Revoked issuer authority cannot support a committed-capacity claim."
+      }
+    },
+    {
+      "case_id": "WIL-10",
+      "description": "Remote site requires transport support that is not evidenced",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-10",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-10",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-10",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Remote synthetic district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": true,
+            "transport_status": "unknown",
+            "accommodation_status": "unknown"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "needs_access_support",
+        "counted_committed_slots": 0,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "Required access support is unknown and must be resolved before counting capacity."
+      }
+    },
+    {
+      "case_id": "WIL-11",
+      "description": "Two individually plausible offers overclaim one supervisor pool",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [
+        {
+          "resource_id": "SUPERVISOR-POOL-1",
+          "capacity": 8,
+          "unit": "learner-slots",
+          "period": "2027-Q1",
+          "status": "confirmed"
+        }
+      ],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-11A",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-11A",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-11A",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [
+            {
+              "resource_id": "SUPERVISOR-POOL-1",
+              "amount": 6,
+              "unit": "learner-slots",
+              "period": "2027-Q1"
+            }
+          ],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        },
+        {
+          "offer_id": "WIL-OFFER-11B",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-11B",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-11B",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [
+            {
+              "resource_id": "SUPERVISOR-POOL-1",
+              "amount": 6,
+              "unit": "learner-slots",
+              "period": "2027-Q1"
+            }
+          ],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "shared_resource_conflict",
+        "counted_committed_slots": 0,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "Combined claims exceed the evidenced shared pool; allocation owner must resolve before counting."
+      }
+    },
+    {
+      "case_id": "WIL-12",
+      "description": "Accepted placement has not yet started",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-12",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-12",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-12",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "accepted",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 4,
+            "supervisor_hours_per_week": 16,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 4,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 4,
+            "accepted_slots": 4,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "accepted_not_started",
+        "counted_committed_slots": 4,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "Accepted/reserved capacity is not a verified placement start."
+      }
+    },
+    {
+      "case_id": "WIL-13",
+      "description": "Placement started while scheduled payment remains pending",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-13",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-13",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-13",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "started",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 4,
+            "supervisor_hours_per_week": 16,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 4,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "pending",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 4,
+            "accepted_slots": 4,
+            "started_slots": 4,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "worker_protection_risk",
+        "counted_committed_slots": 4,
+        "counted_started_slots": 4,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "The start is observed but a payment delay is a worker-protection risk; it is not paid work."
+      }
+    },
+    {
+      "case_id": "WIL-14",
+      "description": "WIL completed but no qualification decision is recorded",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-14",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-14",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-14",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "completed",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 4,
+            "supervisor_hours_per_week": 16,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 4,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 4,
+            "accepted_slots": 4,
+            "started_slots": 4,
+            "completed_slots": 4,
+            "assessed_slots": 4,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "completed_wil_not_qualified",
+        "counted_committed_slots": 4,
+        "counted_started_slots": 4,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "Completed WIL and assessment do not imply a competent-authority qualification decision."
+      }
+    },
+    {
+      "case_id": "WIL-15",
+      "description": "Part-time offer has fewer equivalent full-schedule slots",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-15",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-001",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-15",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-15",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 10
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": true,
+            "funding_status": "confirmed",
+            "support_model": "seta_stipend",
+            "payment_status": "paid",
+            "unpaid_wil_review": "not_applicable"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "qualified_partial_capacity",
+        "counted_committed_slots": 3,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "Six part-time learner places equal three slots at the requested weekly-hours basis."
+      }
+    },
+    {
+      "case_id": "WIL-16",
+      "description": "Unpaid WIL arrangement lacks the required programme/authority review",
+      "request": {
+        "task_scope_id": "water-maintenance-artisan-v1",
+        "qualification_route_id": "artisan-water-maintenance-v1",
+        "region": "Gauteng",
+        "earliest_start": "2027-Q1",
+        "latest_start": "2027-Q2",
+        "minimum_duration_weeks": 40,
+        "required_hours_per_learner_week": 20
+      },
+      "shared_resources": [],
+      "offers": [
+        {
+          "offer_id": "WIL-OFFER-16",
+          "issuer": {
+            "issuer_id": "EMP-SYNTH-016",
+            "authority_status": "confirmed"
+          },
+          "source": {
+            "source_record_id": "SRC-WIL-OFFER-16",
+            "source_revision": "rev-1",
+            "lineage_id": "LIN-WIL-OFFER-16",
+            "status": "current",
+            "captured_period": "2026-Q4"
+          },
+          "offer_state": "committed_capacity",
+          "valid_from": "2026-Q4",
+          "valid_until": "2027-Q4",
+          "site": {
+            "site_id": "SITE-GP-01",
+            "region": "Gauteng",
+            "locality": "Synthetic industrial district"
+          },
+          "scope": {
+            "task_scope_id": "water-maintenance-artisan-v1",
+            "qualification_route_id": "artisan-water-maintenance-v1",
+            "taxonomy_reference": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "reference_only"
+            }
+          },
+          "time": {
+            "start_period": "2027-Q1",
+            "end_period": "2027-Q4",
+            "duration_weeks": 52
+          },
+          "capacity": {
+            "learner_slots": 6,
+            "supervisor_hours_per_week": 24,
+            "required_supervisor_hours_per_learner_week": 4,
+            "equipment_slots": 6,
+            "hours_per_learner_per_week": 20
+          },
+          "resource_claims": [],
+          "support": {
+            "support_required": false,
+            "funding_status": "not_required",
+            "support_model": "unpaid_wil_authorised",
+            "payment_status": "not_applicable",
+            "unpaid_wil_review": "pending"
+          },
+          "safety": {
+            "risk_review_status": "passed",
+            "induction_status": "passed",
+            "ppe_status": "passed",
+            "insurance_status": "passed"
+          },
+          "access": {
+            "support_required": false,
+            "transport_status": "not_required",
+            "accommodation_status": "not_required"
+          },
+          "events": {
+            "reserved_slots": 0,
+            "accepted_slots": 0,
+            "started_slots": 0,
+            "completed_slots": 0,
+            "assessed_slots": 0,
+            "qualified_slots": 0,
+            "paid_work_slots": 0
+          }
+        }
+      ],
+      "expected": {
+        "disposition": "hold_support",
+        "counted_committed_slots": 0,
+        "counted_started_slots": 0,
+        "counted_qualified_slots": 0,
+        "counted_paid_work_slots": 0,
+        "duplicate_lineage_count": 0,
+        "reason": "An unpaid WIL arrangement is not counted until the applicable programme/legal review is explicitly approved; it is not promoted to paid work."
+      }
+    }
+  ]
+}
