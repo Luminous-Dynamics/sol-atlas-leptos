@@ -2,11 +2,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Commercial licensing: see COMMERCIAL_LICENSE.md at repository root
 
-//! Thermodynamic UI coupling: device energy -> CSS variables + renderer.
+//! Thermodynamic UI coupling: browser battery telemetry -> CSS variables + renderer.
 //!
-//! The Battery Status API is a fingerprinting vector: available on
-//! Chrome/Android, disabled in Safari and Firefox. Its absence is handled
-//! gracefully — full energy, no torpor.
+//! The Battery Status API is not universally available and is a privacy-sensitive
+//! browser capability. Its absence is represented explicitly by battery_available
+//! and battery_charging=None. The device_energy value remains a neutral visual
+//! fallback only; it must not be interpreted as measured full battery energy.
 
 use super::set_css_var;
 use gloo_timers::callback::Interval;
@@ -23,20 +24,24 @@ const BATTERY_POLL_MS: u32 = 10_000;
 /// Reactive state for thermodynamic coupling.
 #[derive(Clone, Copy)]
 pub struct ThermodynamicState {
-    /// Device battery level 0.0-1.0 (1.0 if the API is unavailable).
+    /// Battery level in [0, 1]. Check battery_available before interpreting it.
+    /// When unavailable this remains 1.0 as a neutral visual fallback only.
     pub device_energy: ReadSignal<f64>,
     /// Torpor level 0.0-1.0 (0.0 = fully active, 1.0 = deep torpor).
     pub torpor_level: ReadSignal<f64>,
     /// Whether the Battery API is available.
     pub battery_available: ReadSignal<bool>,
+    /// Charging state; None means the API is unavailable or has not initialized.
+    pub battery_charging: ReadSignal<Option<bool>>,
 }
 
 /// Initialize thermodynamic coupling, provide it as context, and mirror it
-/// into `--device-energy` / `--torpor-level` CSS variables.
+/// into device-energy / torpor CSS variables.
 pub fn provide_thermodynamic_context() -> ThermodynamicState {
     let (device_energy, set_device_energy) = signal(1.0_f64);
     let (torpor_level, set_torpor_level) = signal(0.0_f64);
     let (battery_available, set_battery_available) = signal(false);
+    let (battery_charging, set_battery_charging) = signal(None::<bool>);
 
     spawn_local(async move {
         match try_get_battery().await {
@@ -44,19 +49,25 @@ pub fn provide_thermodynamic_context() -> ThermodynamicState {
                 set_battery_available.set(true);
                 let level = battery.level();
                 set_device_energy.set(level);
+                set_battery_charging.set(Some(battery.charging()));
                 update_torpor(level, &set_torpor_level);
 
                 let battery_clone = battery.clone();
+                let set_charging = set_battery_charging;
                 let interval = Interval::new(BATTERY_POLL_MS, move || {
                     let level = battery_clone.level();
                     set_device_energy.set(level);
+                    set_charging.set(Some(battery_clone.charging()));
                     update_torpor(level, &set_torpor_level);
                 });
                 interval.forget(); // lives for app lifetime
             }
             None => {
-                log::info!("vitality: Battery API unavailable — defaulting to full energy");
+                log::info!(
+                    "vitality: Battery API unavailable — telemetry unknown; keeping neutral render defaults"
+                );
                 set_battery_available.set(false);
+                set_battery_charging.set(None);
             }
         }
     });
@@ -65,6 +76,7 @@ pub fn provide_thermodynamic_context() -> ThermodynamicState {
         device_energy,
         torpor_level,
         battery_available,
+        battery_charging,
     };
 
     provide_context(state);
