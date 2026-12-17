@@ -63,10 +63,10 @@
       "ap_placement_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
       "channel_plan_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
       "wired_backhaul": true,
-      "radio_approval": "verified",
-      "radio_approval_record_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
-      "support_lifecycle": "verified",
-      "support_record_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+      "radio_approval": "unknown",
+      "radio_approval_record_sha256": null,
+      "support_lifecycle": "unknown",
+      "support_record_sha256": null
     },
     {
       "id": "B2",
@@ -83,10 +83,10 @@
       "ap_placement_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
       "channel_plan_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
       "wired_backhaul": true,
-      "radio_approval": "verified",
-      "radio_approval_record_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
-      "support_lifecycle": "verified",
-      "support_record_sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+      "radio_approval": "unknown",
+      "radio_approval_record_sha256": null,
+      "support_lifecycle": "unknown",
+      "support_record_sha256": null
     },
     {
       "id": "B3",
