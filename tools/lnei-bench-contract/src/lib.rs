@@ -10,34 +10,69 @@ use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum Phase { Design, Lab, Field, Replication }
+pub enum Phase {
+    Design,
+    Lab,
+    Field,
+    Replication,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum ComparatorRole { AsDeployedBaseline, MatchedCandidate }
+pub enum ComparatorRole {
+    AsDeployedBaseline,
+    MatchedCandidate,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum EvidenceState { Verified, Unknown, Missing, Stale, Invalid, Revoked }
+pub enum EvidenceState {
+    Verified,
+    Unknown,
+    Missing,
+    Stale,
+    Invalid,
+    Revoked,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum RunStatus { Completed, Aborted }
+pub enum RunStatus {
+    Completed,
+    Aborted,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum EvidenceTier { E3, E4, E5 }
+pub enum EvidenceTier {
+    E3,
+    E4,
+    E5,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, PartialOrd, Ord)]
 #[serde(rename_all = "snake_case")]
-pub enum EnergyComponentRole { Gateway, Switching, AccessPoints, Backhaul }
+pub enum EnergyComponentRole {
+    Gateway,
+    Switching,
+    AccessPoints,
+    Backhaul,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum Tr398Mode { NotApplicable, Informed, AuthorizedFullPlan }
+pub enum Tr398Mode {
+    NotApplicable,
+    Informed,
+    AuthorizedFullPlan,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Disposition { Blocked, Unknown, EligibleForProfessionalReview }
+pub enum Disposition {
+    Blocked,
+    Unknown,
+    EligibleForProfessionalReview,
+}
 
 impl Disposition {
     pub const fn as_str(self) -> &'static str {
@@ -65,7 +100,10 @@ impl Validation {
             Disposition::EligibleForProfessionalReview
         };
         let reason_codes = blocked.into_iter().chain(unknown).collect();
-        Self { disposition, reason_codes }
+        Self {
+            disposition,
+            reason_codes,
+        }
     }
 }
 
@@ -232,35 +270,59 @@ fn valid_sha256(value: &str) -> bool {
     value.len() == 64 && value.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
-fn nonempty(value: &str) -> bool { !value.trim().is_empty() }
+fn nonempty(value: &str) -> bool {
+    !value.trim().is_empty()
+}
 
 fn is_placeholder(value: &str) -> bool {
     let normalized = value.trim().to_ascii_lowercase();
     [
-        "to-be-frozen", "not-fabricated", "not-applicable",
-        "site-selected", "design-only", "tbd", "placeholder", "unknown",
-    ].iter().any(|token| normalized == *token)
+        "to-be-frozen",
+        "not-fabricated",
+        "not-applicable",
+        "site-selected",
+        "design-only",
+        "tbd",
+        "placeholder",
+        "unknown",
+    ]
+    .iter()
+    .any(|token| normalized == *token)
 }
 
 fn valid_utc_timestamp(value: &str) -> bool {
     // Deliberately narrow RFC3339-Z form: YYYY-MM-DDTHH:MM:SSZ.
     let bytes = value.as_bytes();
     bytes.len() == 20
-        && bytes[4] == b'-' && bytes[7] == b'-'
-        && bytes[10] == b'T' && bytes[13] == b':'
-        && bytes[16] == b':' && bytes[19] == b'Z'
+        && bytes[4] == b'-'
+        && bytes[7] == b'-'
+        && bytes[10] == b'T'
+        && bytes[13] == b':'
+        && bytes[16] == b':'
+        && bytes[19] == b'Z'
         && [0..4, 5..7, 8..10, 11..13, 14..16, 17..19]
-            .iter().all(|range| bytes[range.clone()].iter().all(u8::is_ascii_digit))
+            .iter()
+            .all(|range| bytes[range.clone()].iter().all(u8::is_ascii_digit))
 }
 
-fn validate_reference(reference: &ReferenceProfile, blocked: &mut BTreeSet<String>, unknown: &mut BTreeSet<String>) {
+fn validate_reference(
+    reference: &ReferenceProfile,
+    blocked: &mut BTreeSet<String>,
+    unknown: &mut BTreeSet<String>,
+) {
     for (name, digest) in [
         ("floorplan_sha256", reference.floorplan_sha256.as_str()),
         ("workload_sha256", reference.workload_sha256.as_str()),
         ("client_set_sha256", reference.client_set_sha256.as_str()),
         ("wan_profile_sha256", reference.wan_profile_sha256.as_str()),
-        ("channel_plan_sha256", reference.channel_plan_sha256.as_str()),
-        ("matched_ap_placement_sha256", reference.matched_ap_placement_sha256.as_str()),
+        (
+            "channel_plan_sha256",
+            reference.channel_plan_sha256.as_str(),
+        ),
+        (
+            "matched_ap_placement_sha256",
+            reference.matched_ap_placement_sha256.as_str(),
+        ),
     ] {
         if !valid_sha256(digest) {
             unknown.insert(format!("invalid_or_missing_{name}"));
@@ -335,7 +397,10 @@ fn validate_comparators<'a>(
             || !valid_sha256(&comparator.ap_placement_sha256)
             || !valid_sha256(&comparator.channel_plan_sha256)
         {
-            unknown.insert(format!("{}:configuration_digest_missing_or_invalid", comparator.id));
+            unknown.insert(format!(
+                "{}:configuration_digest_missing_or_invalid",
+                comparator.id
+            ));
         }
         if comparator.ap_count == 0 {
             blocked.insert(format!("{}:ap_count_zero", comparator.id));
@@ -362,8 +427,11 @@ fn validate_comparators<'a>(
     // B1/B2/B3 are matched candidates. B0 is the separately labelled
     // as-deployed ISP baseline and is not allowed to contaminate the matched
     // candidate comparison if its AP count/backhaul differs.
-    let candidates: Vec<&Comparator> = manifest.comparators.iter()
-        .filter(|c| c.role == ComparatorRole::MatchedCandidate).collect();
+    let candidates: Vec<&Comparator> = manifest
+        .comparators
+        .iter()
+        .filter(|c| c.role == ComparatorRole::MatchedCandidate)
+        .collect();
     if candidates.len() != 3 {
         unknown.insert("matched_candidate_set_incomplete".to_string());
     }
@@ -387,8 +455,14 @@ fn validate_comparators<'a>(
 
 struct ValidationComparatorMatch;
 impl ValidationComparatorMatch {
-    fn check(candidates: Vec<&Comparator>, blocked: &mut BTreeSet<String>, unknown: &mut BTreeSet<String>) {
-        if candidates.len() != 3 { return; }
+    fn check(
+        candidates: Vec<&Comparator>,
+        blocked: &mut BTreeSet<String>,
+        unknown: &mut BTreeSet<String>,
+    ) {
+        if candidates.len() != 3 {
+            return;
+        }
         let first = candidates[0];
         for c in candidates.iter().skip(1) {
             if c.ap_count != first.ap_count
@@ -396,7 +470,10 @@ impl ValidationComparatorMatch {
                 || c.channel_plan_sha256 != first.channel_plan_sha256
                 || c.wired_backhaul != first.wired_backhaul
             {
-                blocked.insert(format!("{}:matched_candidate_configuration_not_equivalent", c.id));
+                blocked.insert(format!(
+                    "{}:matched_candidate_configuration_not_equivalent",
+                    c.id
+                ));
             }
         }
         if first.ap_count == 0 {
@@ -433,7 +510,10 @@ fn validate_run(
     }
     for (name, digest) in [
         ("raw_capture", run.raw_capture_sha256.as_deref()),
-        ("measurement_record", run.measurement_record_sha256.as_deref()),
+        (
+            "measurement_record",
+            run.measurement_record_sha256.as_deref(),
+        ),
     ] {
         if !digest.is_some_and(valid_sha256) {
             unknown.insert(format!("{}:{name}_evidence_missing", run.run_id));
@@ -445,30 +525,45 @@ fn validate_run(
     }
     let mut instruments = BTreeSet::new();
     for calibration in &run.instrument_calibrations {
-        if !nonempty(&calibration.instrument_id) || !instruments.insert(&calibration.instrument_id) {
+        if !nonempty(&calibration.instrument_id) || !instruments.insert(&calibration.instrument_id)
+        {
             blocked.insert(format!("{}:empty_or_duplicate_instrument", run.run_id));
         }
         if !valid_sha256(&calibration.calibration_record_sha256) {
             unknown.insert(format!("{}:calibration_record_missing", run.run_id));
         }
         if !calibration.valid_for_run {
-            blocked.insert(format!("{}:instrument_calibration_not_valid_for_run", run.run_id));
+            blocked.insert(format!(
+                "{}:instrument_calibration_not_valid_for_run",
+                run.run_id
+            ));
         }
     }
 
-    let declared: BTreeSet<&str> = reference.declared_zones.iter().map(String::as_str).collect();
+    let declared: BTreeSet<&str> = reference
+        .declared_zones
+        .iter()
+        .map(String::as_str)
+        .collect();
     let mut measured = BTreeSet::new();
     for zone in &run.zones {
         if !nonempty(&zone.zone_id) || !measured.insert(zone.zone_id.as_str()) {
-            blocked.insert(format!("{}:empty_or_duplicate_zone_measurement", run.run_id));
+            blocked.insert(format!(
+                "{}:empty_or_duplicate_zone_measurement",
+                run.run_id
+            ));
         }
         if !declared.contains(zone.zone_id.as_str()) {
             blocked.insert(format!("{}:undeclared_zone_measurement", run.run_id));
         }
-        if zone.tested_points == 0 || zone.passing_points > zone.tested_points
-            || !zone.p95_goodput_mbps.is_finite() || zone.p95_goodput_mbps < 0.0
-            || !zone.p95_latency_ms.is_finite() || zone.p95_latency_ms < 0.0
-            || !zone.p95_jitter_ms.is_finite() || zone.p95_jitter_ms < 0.0
+        if zone.tested_points == 0
+            || zone.passing_points > zone.tested_points
+            || !zone.p95_goodput_mbps.is_finite()
+            || zone.p95_goodput_mbps < 0.0
+            || !zone.p95_latency_ms.is_finite()
+            || zone.p95_latency_ms < 0.0
+            || !zone.p95_jitter_ms.is_finite()
+            || zone.p95_jitter_ms < 0.0
             || !zone.packet_loss_fraction.is_finite()
             || !(0.0..=1.0).contains(&zone.packet_loss_fraction)
         {
@@ -476,7 +571,10 @@ fn validate_run(
         }
     }
     if measured != declared {
-        unknown.insert(format!("{}:zone_measurement_coverage_incomplete", run.run_id));
+        unknown.insert(format!(
+            "{}:zone_measurement_coverage_incomplete",
+            run.run_id
+        ));
     }
 
     match &run.energy {
@@ -484,12 +582,15 @@ fn validate_run(
             unknown.insert(format!("{}:network_energy_measurement_missing", run.run_id));
         }
         Some(energy) => {
-            if !nonempty(&energy.meter_id) || !valid_sha256(&energy.meter_calibration_sha256)
-                || !energy.total_wh.is_finite() || energy.total_wh < 0.0
+            if !nonempty(&energy.meter_id)
+                || !valid_sha256(&energy.meter_calibration_sha256)
+                || !energy.total_wh.is_finite()
+                || energy.total_wh < 0.0
             {
                 blocked.insert(format!("{}:invalid_network_energy_measurement", run.run_id));
             }
-            let roles: BTreeSet<EnergyComponentRole> = energy.included_component_roles.iter().copied().collect();
+            let roles: BTreeSet<EnergyComponentRole> =
+                energy.included_component_roles.iter().copied().collect();
             if roles.len() != energy.included_component_roles.len() {
                 blocked.insert(format!("{}:duplicate_energy_boundary_role", run.run_id));
             }
@@ -519,25 +620,42 @@ fn validate_run(
                     blocked.insert(format!("{}:invalid_security_observation", run.run_id));
                 }
                 if security.unauthorized_successes > 0 {
-                    blocked.insert(format!("{}:unauthorized_cross_zone_flow_observed", run.run_id));
+                    blocked.insert(format!(
+                        "{}:unauthorized_cross_zone_flow_observed",
+                        run.run_id
+                    ));
                 }
             }
         }
     }
 
     if phase == Phase::Field || phase == Phase::Replication {
-        if !run.site_evidence_sha256.as_deref().is_some_and(valid_sha256) {
+        if !run
+            .site_evidence_sha256
+            .as_deref()
+            .is_some_and(valid_sha256)
+        {
             unknown.insert(format!("{}:field_site_evidence_missing", run.run_id));
         }
-        if !run.resident_consent_sha256.as_deref().is_some_and(valid_sha256) {
+        if !run
+            .resident_consent_sha256
+            .as_deref()
+            .is_some_and(valid_sha256)
+        {
             unknown.insert(format!("{}:resident_consent_evidence_missing", run.run_id));
         }
     }
     if phase == Phase::Replication {
         if !run.independent_reviewer_id.as_deref().is_some_and(nonempty)
-            || !run.independent_review_sha256.as_deref().is_some_and(valid_sha256)
+            || !run
+                .independent_review_sha256
+                .as_deref()
+                .is_some_and(valid_sha256)
         {
-            unknown.insert(format!("{}:independent_review_evidence_missing", run.run_id));
+            unknown.insert(format!(
+                "{}:independent_review_evidence_missing",
+                run.run_id
+            ));
         }
     }
 }
@@ -567,7 +685,11 @@ pub fn validate(manifest: &CampaignManifest) -> Validation {
     match manifest.tr398.mode {
         Tr398Mode::NotApplicable | Tr398Mode::Informed => {}
         Tr398Mode::AuthorizedFullPlan => {
-            if !manifest.tr398.authorized_spec_sha256.as_deref().is_some_and(valid_sha256)
+            if !manifest
+                .tr398
+                .authorized_spec_sha256
+                .as_deref()
+                .is_some_and(valid_sha256)
                 || manifest.tr398.executed_clause_ids.is_empty()
             {
                 unknown.insert("tr398_authorized_full_plan_evidence_incomplete".to_string());
@@ -609,7 +731,13 @@ pub fn validate(manifest: &CampaignManifest) -> Validation {
             blocked.insert(format!("{}:undeclared_scenario", run.run_id));
             continue;
         }
-        validate_run(run, manifest.phase, &manifest.reference, &mut blocked, &mut unknown);
+        validate_run(
+            run,
+            manifest.phase,
+            &manifest.reference,
+            &mut blocked,
+            &mut unknown,
+        );
         if run.status == RunStatus::Completed {
             completed_pairs.insert((run.comparator_id.as_str(), run.scenario_id.as_str()));
         }
@@ -636,11 +764,13 @@ pub fn validate_json(input: &str) -> Result<Validation, serde_json::Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use serde_json::{json, Value};
+    use serde_json::{Value, json};
 
     const DESIGN: &str = include_str!("../fixtures/design_only_valid.json");
 
-    fn fixture_value() -> Value { serde_json::from_str(DESIGN).expect("fixture parses") }
+    fn fixture_value() -> Value {
+        serde_json::from_str(DESIGN).expect("fixture parses")
+    }
 
     fn lab_value() -> Value {
         let mut root = fixture_value();
@@ -718,8 +848,12 @@ mod tests {
         // The fixture is structurally coherent, but exact products and
         // South African radio/support evidence are deliberately unresolved.
         assert_eq!(result.disposition, Disposition::Unknown);
-        assert!(result.reason_codes.iter().any(|x| x.contains("unfrozen")
-            || x.contains("unknown_or_unsubstantiated")));
+        assert!(
+            result
+                .reason_codes
+                .iter()
+                .any(|x| x.contains("unfrozen") || x.contains("unknown_or_unsubstantiated"))
+        );
     }
 
     #[test]
@@ -745,7 +879,12 @@ mod tests {
         value["comparators"].as_array_mut().unwrap().pop();
         let result = validate_value(value);
         assert_eq!(result.disposition, Disposition::Unknown);
-        assert!(result.reason_codes.iter().any(|x| x == "comparator_B3_missing"));
+        assert!(
+            result
+                .reason_codes
+                .iter()
+                .any(|x| x == "comparator_B3_missing")
+        );
     }
 
     #[test]
@@ -754,14 +893,22 @@ mod tests {
         value["comparators"][2]["ap_count"] = json!(1);
         let result = validate_value(value);
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.reason_codes.iter().any(|x| x.contains("matched_ap_count_mismatch")));
+        assert!(
+            result
+                .reason_codes
+                .iter()
+                .any(|x| x.contains("matched_ap_count_mismatch"))
+        );
     }
 
     #[test]
     fn missing_radio_approval_remains_unknown() {
         let mut value = fixture_value();
         value["comparators"][1]["radio_approval"] = json!("unknown");
-        value["comparators"][1].as_object_mut().unwrap().remove("radio_approval_record_sha256");
+        value["comparators"][1]
+            .as_object_mut()
+            .unwrap()
+            .remove("radio_approval_record_sha256");
         let result = validate_value(value);
         assert_eq!(result.disposition, Disposition::Unknown);
     }
@@ -777,7 +924,10 @@ mod tests {
     #[test]
     fn complete_lab_campaign_is_only_eligible_for_review() {
         let result = validate_value(lab_value());
-        assert_eq!(result.disposition, Disposition::EligibleForProfessionalReview);
+        assert_eq!(
+            result.disposition,
+            Disposition::EligibleForProfessionalReview
+        );
     }
 
     #[test]
@@ -799,7 +949,12 @@ mod tests {
         });
         let result = validate_value(value);
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.reason_codes.iter().any(|x| x.contains("unauthorized_cross_zone_flow_observed")));
+        assert!(
+            result
+                .reason_codes
+                .iter()
+                .any(|x| x.contains("unauthorized_cross_zone_flow_observed"))
+        );
     }
 
     #[test]
@@ -813,7 +968,8 @@ mod tests {
     #[test]
     fn network_energy_boundary_must_include_all_declared_components() {
         let mut value = lab_value();
-        value["runs"][0]["energy"]["included_component_roles"] = json!(["gateway","access_points"]);
+        value["runs"][0]["energy"]["included_component_roles"] =
+            json!(["gateway", "access_points"]);
         let result = validate_value(value);
         assert_eq!(result.disposition, Disposition::Unknown);
     }
@@ -824,7 +980,12 @@ mod tests {
         value["phase"] = json!("design");
         let result = validate_value(value);
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.reason_codes.iter().any(|x| x == "design_phase_must_not_claim_measurement_runs"));
+        assert!(
+            result
+                .reason_codes
+                .iter()
+                .any(|x| x == "design_phase_must_not_claim_measurement_runs")
+        );
     }
 
     #[test]
