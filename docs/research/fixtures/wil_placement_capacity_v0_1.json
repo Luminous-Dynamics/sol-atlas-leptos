@@ -1294,10 +1294,10 @@
             "duration_weeks": 52
           },
           "capacity": {
-            "learner_slots": 6,
-            "supervisor_hours_per_week": 24,
+            "learner_slots": 4,
+            "supervisor_hours_per_week": 16,
             "required_supervisor_hours_per_learner_week": 4,
-            "equipment_slots": 6,
+            "equipment_slots": 4,
             "hours_per_learner_per_week": 20
           },
           "resource_claims": [],
@@ -1391,10 +1391,10 @@
             "duration_weeks": 52
           },
           "capacity": {
-            "learner_slots": 6,
-            "supervisor_hours_per_week": 24,
+            "learner_slots": 4,
+            "supervisor_hours_per_week": 16,
             "required_supervisor_hours_per_learner_week": 4,
-            "equipment_slots": 6,
+            "equipment_slots": 4,
             "hours_per_learner_per_week": 20
           },
           "resource_claims": [],
@@ -1488,10 +1488,10 @@
             "duration_weeks": 52
           },
           "capacity": {
-            "learner_slots": 6,
-            "supervisor_hours_per_week": 24,
+            "learner_slots": 4,
+            "supervisor_hours_per_week": 16,
             "required_supervisor_hours_per_learner_week": 4,
-            "equipment_slots": 6,
+            "equipment_slots": 4,
             "hours_per_learner_per_week": 20
           },
           "resource_claims": [],
