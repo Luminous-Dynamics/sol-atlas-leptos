@@ -820,10 +820,11 @@ mod tests {
 
     #[test]
     fn design_phase_cannot_smuggle_in_measurement_run() {
-        let mut value = fixture_value();
-        value["runs"] = json!([{"run_id":"r1"}]);
+        let mut value = lab_value();
+        value["phase"] = json!("design");
         let result = validate_value(value);
         assert_eq!(result.disposition, Disposition::Blocked);
+        assert!(result.reason_codes.iter().any(|x| x == "design_phase_must_not_claim_measurement_runs"));
     }
 
     #[test]
