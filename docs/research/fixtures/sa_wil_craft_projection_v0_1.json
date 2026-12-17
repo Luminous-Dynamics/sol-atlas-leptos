@@ -1,0 +1,488 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_id": "sa-wil-craft-projection-v0.1",
+  "evidence_class": "SYNTHETIC_TEST_ONLY",
+  "cases": [
+    {
+      "case_id": "PX-01",
+      "source": {
+        "system": "mycelix-craft",
+        "contract_version": "1.0.0",
+        "snapshot_id": "snapshot-01",
+        "source_revision": "craft-rev-synthetic-01",
+        "event_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2027-01-15",
+        "coverage_status": "complete"
+      },
+      "rows": [
+        {
+          "row_id": "row-01",
+          "scope": {
+            "task_scope_id": "water-maintenance-v1",
+            "qualification_route_id": "artisan-water-v1",
+            "taxonomy": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "mapped_with_loss"
+            },
+            "region": "Gauteng",
+            "geography_precision": "district"
+          },
+          "period": {
+            "start": "2027-01-01",
+            "end": "2027-12-31",
+            "duration_weeks": 40,
+            "hours_per_learner_week": 20
+          },
+          "capacity": {
+            "declared_slots": 8,
+            "qualified_offer_slots": 8,
+            "committed_slots": 6,
+            "reserved_slots": 2,
+            "started_slots": 1,
+            "completed_wil_slots": 0,
+            "assessed_slots": 0,
+            "qualification_outcomes": 0,
+            "paid_work_starts": 0,
+            "available_committed_slots": 4
+          },
+          "shared_resources": [],
+          "source_lineage": {
+            "unique_offer_lineages": 1,
+            "source_offer_revision_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "assurance": {
+            "issuer_authority": "confirmed",
+            "currentness": "current",
+            "source_integrity": "verified",
+            "scope_mapping": "lossy",
+            "privacy": "aggregate_no_personal_data"
+          },
+          "disposition": "qualified_supply"
+        }
+      ],
+      "expected": {
+        "disposition": "qualified_supply",
+        "available_committed_slots": 4,
+        "reason": "Six current committed slots less two reservations; all source and scope checks pass."
+      }
+    },
+    {
+      "case_id": "PX-02",
+      "source": {
+        "system": "mycelix-craft",
+        "contract_version": "1.0.0",
+        "snapshot_id": "snapshot-02",
+        "source_revision": "craft-rev-synthetic-01",
+        "event_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2027-01-15",
+        "coverage_status": "complete"
+      },
+      "rows": [
+        {
+          "row_id": "row-02",
+          "scope": {
+            "task_scope_id": "water-maintenance-v1",
+            "qualification_route_id": "artisan-water-v1",
+            "taxonomy": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "mapped_with_loss"
+            },
+            "region": "Gauteng",
+            "geography_precision": "district"
+          },
+          "period": {
+            "start": "2027-01-01",
+            "end": "2027-12-31",
+            "duration_weeks": 40,
+            "hours_per_learner_week": 20
+          },
+          "capacity": {
+            "declared_slots": 8,
+            "qualified_offer_slots": 0,
+            "committed_slots": 0,
+            "reserved_slots": 0,
+            "started_slots": 0,
+            "completed_wil_slots": 0,
+            "assessed_slots": 0,
+            "qualification_outcomes": 0,
+            "paid_work_starts": 0,
+            "available_committed_slots": 0
+          },
+          "shared_resources": [],
+          "source_lineage": {
+            "unique_offer_lineages": 1,
+            "source_offer_revision_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "assurance": {
+            "issuer_authority": "confirmed",
+            "currentness": "current",
+            "source_integrity": "verified",
+            "scope_mapping": "lossy",
+            "privacy": "aggregate_no_personal_data"
+          },
+          "disposition": "no_eligible_supply"
+        }
+      ],
+      "expected": {
+        "disposition": "no_eligible_supply",
+        "available_committed_slots": 0,
+        "reason": "An expression of interest has no committed WIL slots."
+      }
+    },
+    {
+      "case_id": "PX-03",
+      "source": {
+        "system": "mycelix-craft",
+        "contract_version": "1.0.0",
+        "snapshot_id": "snapshot-03",
+        "source_revision": "craft-rev-synthetic-01",
+        "event_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2027-01-15",
+        "coverage_status": "indeterminate"
+      },
+      "rows": [
+        {
+          "row_id": "row-03",
+          "scope": {
+            "task_scope_id": "water-maintenance-v1",
+            "qualification_route_id": "artisan-water-v1",
+            "taxonomy": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "mapped_with_loss"
+            },
+            "region": "Gauteng",
+            "geography_precision": "district"
+          },
+          "period": {
+            "start": "2027-01-01",
+            "end": "2027-12-31",
+            "duration_weeks": 40,
+            "hours_per_learner_week": 20
+          },
+          "capacity": {
+            "declared_slots": 8,
+            "qualified_offer_slots": 8,
+            "committed_slots": 6,
+            "reserved_slots": 2,
+            "started_slots": 0,
+            "completed_wil_slots": 0,
+            "assessed_slots": 0,
+            "qualification_outcomes": 0,
+            "paid_work_starts": 0,
+            "available_committed_slots": null
+          },
+          "shared_resources": [],
+          "source_lineage": {
+            "unique_offer_lineages": 1,
+            "source_offer_revision_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "assurance": {
+            "issuer_authority": "unknown",
+            "currentness": "unknown",
+            "source_integrity": "unknown",
+            "scope_mapping": "lossy",
+            "privacy": "aggregate_no_personal_data"
+          },
+          "disposition": "indeterminate"
+        }
+      ],
+      "expected": {
+        "disposition": "indeterminate",
+        "available_committed_slots": null,
+        "reason": "Unknown issuer authority and currentness do not become zero or available capacity."
+      }
+    },
+    {
+      "case_id": "PX-04",
+      "source": {
+        "system": "mycelix-craft",
+        "contract_version": "1.0.0",
+        "snapshot_id": "snapshot-04",
+        "source_revision": "craft-rev-synthetic-01",
+        "event_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2027-01-15",
+        "coverage_status": "complete"
+      },
+      "rows": [
+        {
+          "row_id": "row-04",
+          "scope": {
+            "task_scope_id": "water-maintenance-v1",
+            "qualification_route_id": "artisan-water-v1",
+            "taxonomy": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "mapped_with_loss"
+            },
+            "region": "Gauteng",
+            "geography_precision": "district"
+          },
+          "period": {
+            "start": "2027-01-01",
+            "end": "2027-12-31",
+            "duration_weeks": 40,
+            "hours_per_learner_week": 20
+          },
+          "capacity": {
+            "declared_slots": 6,
+            "qualified_offer_slots": 6,
+            "committed_slots": 6,
+            "reserved_slots": 0,
+            "started_slots": 0,
+            "completed_wil_slots": 0,
+            "assessed_slots": 0,
+            "qualification_outcomes": 0,
+            "paid_work_starts": 0,
+            "available_committed_slots": 6
+          },
+          "shared_resources": [],
+          "source_lineage": {
+            "unique_offer_lineages": 1,
+            "source_offer_revision_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "assurance": {
+            "issuer_authority": "confirmed",
+            "currentness": "current",
+            "source_integrity": "verified",
+            "scope_mapping": "lossy",
+            "privacy": "aggregate_no_personal_data"
+          },
+          "disposition": "qualified_supply"
+        }
+      ],
+      "expected": {
+        "disposition": "qualified_supply",
+        "available_committed_slots": 6,
+        "reason": "A duplicate intermediary representation shares the same lineage and is counted once."
+      }
+    },
+    {
+      "case_id": "PX-05",
+      "source": {
+        "system": "mycelix-craft",
+        "contract_version": "1.0.0",
+        "snapshot_id": "snapshot-05",
+        "source_revision": "craft-rev-synthetic-01",
+        "event_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2027-01-15",
+        "coverage_status": "complete"
+      },
+      "rows": [
+        {
+          "row_id": "row-05",
+          "scope": {
+            "task_scope_id": "water-maintenance-v1",
+            "qualification_route_id": "artisan-water-v1",
+            "taxonomy": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "mapped_with_loss"
+            },
+            "region": "Gauteng",
+            "geography_precision": "district"
+          },
+          "period": {
+            "start": "2027-01-01",
+            "end": "2027-12-31",
+            "duration_weeks": 40,
+            "hours_per_learner_week": 20
+          },
+          "capacity": {
+            "declared_slots": 8,
+            "qualified_offer_slots": 8,
+            "committed_slots": 8,
+            "reserved_slots": 0,
+            "started_slots": 0,
+            "completed_wil_slots": 0,
+            "assessed_slots": 0,
+            "qualification_outcomes": 0,
+            "paid_work_starts": 0,
+            "available_committed_slots": null
+          },
+          "shared_resources": [
+            {
+              "resource_id_digest": "sha256:sharedpool",
+              "period": "2027-Q1",
+              "claimed_capacity": 24,
+              "unit": "supervisor_hours_per_week",
+              "allocation_status": "conflict"
+            }
+          ],
+          "source_lineage": {
+            "unique_offer_lineages": 1,
+            "source_offer_revision_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "assurance": {
+            "issuer_authority": "confirmed",
+            "currentness": "current",
+            "source_integrity": "verified",
+            "scope_mapping": "lossy",
+            "privacy": "aggregate_no_personal_data"
+          },
+          "disposition": "requires_portfolio_allocation"
+        }
+      ],
+      "expected": {
+        "disposition": "requires_portfolio_allocation",
+        "available_committed_slots": null,
+        "reason": "Shared supervisor capacity requires the existing Sol Atlas #214 allocator before an allocatable number is published."
+      }
+    },
+    {
+      "case_id": "PX-06",
+      "source": {
+        "system": "mycelix-craft",
+        "contract_version": "1.0.0",
+        "snapshot_id": "snapshot-06",
+        "source_revision": "craft-rev-synthetic-01",
+        "event_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2027-01-15",
+        "coverage_status": "complete"
+      },
+      "rows": [
+        {
+          "row_id": "row-06",
+          "scope": {
+            "task_scope_id": "water-maintenance-v1",
+            "qualification_route_id": "artisan-water-v1",
+            "taxonomy": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "mapped_with_loss"
+            },
+            "region": "Gauteng",
+            "geography_precision": "district"
+          },
+          "period": {
+            "start": "2027-01-01",
+            "end": "2027-12-31",
+            "duration_weeks": 40,
+            "hours_per_learner_week": 20
+          },
+          "capacity": {
+            "declared_slots": 8,
+            "qualified_offer_slots": 0,
+            "committed_slots": 0,
+            "reserved_slots": 0,
+            "started_slots": 0,
+            "completed_wil_slots": 0,
+            "assessed_slots": 0,
+            "qualification_outcomes": 0,
+            "paid_work_starts": 0,
+            "available_committed_slots": null
+          },
+          "shared_resources": [],
+          "source_lineage": {
+            "unique_offer_lineages": 1,
+            "source_offer_revision_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "assurance": {
+            "issuer_authority": "confirmed",
+            "currentness": "current",
+            "source_integrity": "verified",
+            "scope_mapping": "unmapped",
+            "privacy": "aggregate_no_personal_data"
+          },
+          "disposition": "not_comparable"
+        }
+      ],
+      "expected": {
+        "disposition": "not_comparable",
+        "available_committed_slots": null,
+        "reason": "An unmapped qualification/task scope cannot be compared to placement-ready demand."
+      }
+    },
+    {
+      "case_id": "PX-07",
+      "source": {
+        "system": "mycelix-craft",
+        "contract_version": "1.0.0",
+        "snapshot_id": "snapshot-07",
+        "source_revision": "craft-rev-synthetic-01",
+        "event_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2027-01-15",
+        "coverage_status": "complete"
+      },
+      "rows": [
+        {
+          "row_id": "row-07",
+          "scope": {
+            "task_scope_id": "water-maintenance-v1",
+            "qualification_route_id": "artisan-water-v1",
+            "taxonomy": {
+              "system": "OFO",
+              "version": "2021",
+              "code": "671301",
+              "mapping_status": "mapped_with_loss"
+            },
+            "region": "Gauteng",
+            "geography_precision": "district"
+          },
+          "period": {
+            "start": "2027-01-01",
+            "end": "2027-12-31",
+            "duration_weeks": 40,
+            "hours_per_learner_week": 20
+          },
+          "capacity": {
+            "declared_slots": 8,
+            "qualified_offer_slots": 8,
+            "committed_slots": 6,
+            "reserved_slots": 1,
+            "started_slots": 3,
+            "completed_wil_slots": 2,
+            "assessed_slots": 1,
+            "qualification_outcomes": 1,
+            "paid_work_starts": 0,
+            "available_committed_slots": 5
+          },
+          "shared_resources": [],
+          "source_lineage": {
+            "unique_offer_lineages": 1,
+            "source_offer_revision_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "assurance": {
+            "issuer_authority": "confirmed",
+            "currentness": "current",
+            "source_integrity": "verified",
+            "scope_mapping": "lossy",
+            "privacy": "aggregate_no_personal_data"
+          },
+          "disposition": "qualified_supply"
+        }
+      ],
+      "expected": {
+        "disposition": "qualified_supply",
+        "available_committed_slots": 5,
+        "reason": "Started, completed, assessed, qualified and paid-work outcomes remain separately counted; none is inferred from another."
+      }
+    },
+    {
+      "case_id": "PX-08",
+      "source": {
+        "system": "mycelix-craft",
+        "contract_version": "1.0.0",
+        "snapshot_id": "snapshot-08",
+        "source_revision": "craft-rev-synthetic-01",
+        "event_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "as_of": "2027-01-15",
+        "coverage_status": "complete"
+      },
+      "rows": [],
+      "expected": {
+        "disposition": "no_eligible_supply",
+        "available_committed_slots": 0,
+        "reason": "No eligible aggregate WIL offer rows are supplied; the projection contains no person-level data."
+      }
+    }
+  ]
+}
