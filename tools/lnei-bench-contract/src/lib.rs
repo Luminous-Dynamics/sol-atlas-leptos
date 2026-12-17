@@ -480,7 +480,9 @@ fn validate_run(
     }
 
     match &run.energy {
-        None => unknown.insert(format!("{}:network_energy_measurement_missing", run.run_id)),
+        None => {
+            unknown.insert(format!("{}:network_energy_measurement_missing", run.run_id));
+        }
         Some(energy) => {
             if !nonempty(&energy.meter_id) || !valid_sha256(&energy.meter_calibration_sha256)
                 || !energy.total_wh.is_finite() || energy.total_wh < 0.0
@@ -505,7 +507,9 @@ fn validate_run(
 
     if run.scenario_id == "S09" || run.scenario_id == "security_negative_controls" {
         match &run.security {
-            None => unknown.insert(format!("{}:security_observation_missing", run.run_id)),
+            None => {
+                unknown.insert(format!("{}:security_observation_missing", run.run_id));
+            }
             Some(security) => {
                 if !valid_sha256(&security.test_corpus_sha256)
                     || !valid_sha256(&security.packet_capture_sha256)
