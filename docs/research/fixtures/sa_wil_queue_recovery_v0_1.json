@@ -74,7 +74,8 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 2,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           },
           {
             "period": "2027-Q2",
@@ -83,7 +84,8 @@
             "completions": 4,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           },
           {
             "period": "2027-Q3",
@@ -92,7 +94,8 @@
             "completions": 4,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 0
+            "active_end": 0,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [
@@ -103,7 +106,8 @@
         ],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     },
     {
@@ -125,7 +129,12 @@
           "initial_waiting": 4,
           "initial_age_periods": 0,
           "duration_periods": 2,
-          "arrivals": []
+          "arrivals": [
+            {
+              "period": "2027-Q2",
+              "count": 4
+            }
+          ]
         }
       ],
       "capacity_by_period": [
@@ -172,16 +181,18 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           },
           {
             "period": "2027-Q2",
-            "arrivals": 0,
+            "arrivals": 4,
             "starts": 0,
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 4,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           },
           {
             "period": "2027-Q3",
@@ -190,7 +201,8 @@
             "completions": 4,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [
@@ -201,7 +213,8 @@
         ],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     },
     {
@@ -248,13 +261,15 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 4,
-            "active_end": 0
+            "active_end": 0,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     },
     {
@@ -322,7 +337,8 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 4,
-            "active_end": 0
+            "active_end": 0,
+            "restarts": 0
           },
           {
             "period": "2027-Q2",
@@ -331,7 +347,8 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [
@@ -342,7 +359,8 @@
         ],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     },
     {
@@ -389,13 +407,15 @@
             "completions": null,
             "interruptions": null,
             "waiting_end": null,
-            "active_end": null
+            "active_end": null,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     },
     {
@@ -418,7 +438,12 @@
           "initial_waiting": 4,
           "initial_age_periods": 0,
           "duration_periods": 1,
-          "arrivals": []
+          "arrivals": [
+            {
+              "period": "2027-Q2",
+              "count": 4
+            }
+          ]
         }
       ],
       "capacity_by_period": [
@@ -494,16 +519,18 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           },
           {
             "period": "2027-Q2",
-            "arrivals": 0,
+            "arrivals": 4,
             "starts": 2,
             "completions": 4,
             "interruptions": 0,
             "waiting_end": 2,
-            "active_end": 2
+            "active_end": 2,
+            "restarts": 0
           },
           {
             "period": "2027-Q3",
@@ -512,7 +539,8 @@
             "completions": 2,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 2
+            "active_end": 2,
+            "restarts": 0
           },
           {
             "period": "2027-Q4",
@@ -521,7 +549,8 @@
             "completions": 2,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 0
+            "active_end": 0,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [
@@ -532,7 +561,8 @@
         ],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     },
     {
@@ -633,7 +663,8 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           },
           {
             "period": "2027-Q2",
@@ -642,16 +673,18 @@
             "completions": 0,
             "interruptions": 2,
             "waiting_end": 2,
-            "active_end": 2
+            "active_end": 2,
+            "restarts": 0
           },
           {
             "period": "2027-Q3",
             "arrivals": 0,
-            "starts": 2,
+            "starts": 0,
             "completions": 2,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 2
+            "active_end": 2,
+            "restarts": 2
           },
           {
             "period": "2027-Q4",
@@ -660,7 +693,8 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 2
+            "active_end": 2,
+            "restarts": 0
           },
           {
             "period": "2028-Q1",
@@ -669,7 +703,8 @@
             "completions": 2,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 0
+            "active_end": 0,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [
@@ -680,7 +715,13 @@
         ],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": [
+          {
+            "cohort_id": "cohort-interrupt",
+            "starts": 2
+          }
+        ]
       }
     },
     {
@@ -727,13 +768,15 @@
             "completions": null,
             "interruptions": null,
             "waiting_end": null,
-            "active_end": null
+            "active_end": null,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     },
     {
@@ -806,7 +849,8 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 2,
-            "active_end": 3
+            "active_end": 3,
+            "restarts": 0
           },
           {
             "period": "2027-Q2",
@@ -815,7 +859,8 @@
             "completions": 3,
             "interruptions": 0,
             "waiting_end": 2,
-            "active_end": 0
+            "active_end": 0,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [
@@ -830,7 +875,8 @@
         ],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     },
     {
@@ -851,7 +897,12 @@
           "initial_waiting": 4,
           "initial_age_periods": 0,
           "duration_periods": 1,
-          "arrivals": []
+          "arrivals": [
+            {
+              "period": "2027-Q2",
+              "count": 2
+            }
+          ]
         }
       ],
       "capacity_by_period": [
@@ -898,16 +949,18 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           },
           {
             "period": "2027-Q2",
-            "arrivals": 0,
+            "arrivals": 2,
             "starts": 2,
             "completions": 4,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 2
+            "active_end": 2,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [
@@ -918,7 +971,8 @@
         ],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     },
     {
@@ -939,7 +993,12 @@
           "initial_waiting": 4,
           "initial_age_periods": 0,
           "duration_periods": 1,
-          "arrivals": []
+          "arrivals": [
+            {
+              "period": "2027-Q2",
+              "count": 2
+            }
+          ]
         }
       ],
       "capacity_by_period": [
@@ -976,16 +1035,18 @@
             "completions": 0,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 4
+            "active_end": 4,
+            "restarts": 0
           },
           {
             "period": "2027-Q2",
-            "arrivals": 0,
-            "starts": 4,
+            "arrivals": 2,
+            "starts": 2,
             "completions": 4,
             "interruptions": 0,
             "waiting_end": 0,
-            "active_end": 4
+            "active_end": 2,
+            "restarts": 0
           }
         ],
         "started_by_cohort": [
@@ -996,7 +1057,8 @@
         ],
         "stock_flow_conserved": true,
         "duration_occupancy_enforced": true,
-        "no_future_information_leakage": true
+        "no_future_information_leakage": true,
+        "restarts_by_cohort": []
       }
     }
   ]

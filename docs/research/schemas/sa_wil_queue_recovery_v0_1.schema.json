@@ -224,7 +224,8 @@
         "completions",
         "interruptions",
         "waiting_end",
-        "active_end"
+        "active_end",
+        "restarts"
       ],
       "properties": {
         "period": {
@@ -268,6 +269,10 @@
             "integer",
             "null"
           ],
+          "minimum": 0
+        },
+        "restarts": {
+          "type": "integer",
           "minimum": 0
         }
       }
@@ -373,7 +378,8 @@
             "started_by_cohort",
             "stock_flow_conserved",
             "duration_occupancy_enforced",
-            "no_future_information_leakage"
+            "no_future_information_leakage",
+            "restarts_by_cohort"
           ],
           "properties": {
             "disposition": {
@@ -405,6 +411,12 @@
             },
             "no_future_information_leakage": {
               "type": "boolean"
+            },
+            "restarts_by_cohort": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/startedByCohort"
+              }
             }
           }
         }

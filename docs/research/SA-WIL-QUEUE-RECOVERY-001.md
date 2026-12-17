@@ -56,7 +56,7 @@ Keep these stocks distinct:
 2. reserved but not started;
 3. accepted agreement;
 4. started / active WIL;
-5. interrupted and awaiting permitted recovery;
+5. interrupted and awaiting permitted recovery; record restarts separately from first starts; a restart is recorded separately from a first start;
 6. completed WIL;
 7. assessed;
 8. qualified by a competent authority;
