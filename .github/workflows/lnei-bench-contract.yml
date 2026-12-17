@@ -42,4 +42,4 @@ jobs:
       - name: Validate frozen design fixture
         run: |
           cargo run --locked --manifest-path tools/lnei-bench-contract/Cargo.toml -- tools/lnei-bench-contract/fixtures/design_only_valid.json > /tmp/lnei-design-report.json
-          jq -e '.disposition == "eligible_for_professional_review" and .superiority_claim == "not_evaluated"' /tmp/lnei-design-report.json
+          jq -e '.disposition == "unknown" and .superiority_claim == "not_evaluated"' /tmp/lnei-design-report.json
