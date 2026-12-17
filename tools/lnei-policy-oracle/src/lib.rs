@@ -62,7 +62,9 @@ pub enum ReasonCode {
     EmptyDeviceId,
     DuplicateDeviceId,
     DeviceOwnerUnknown,
+    DeviceOwnerInvalid,
     DeviceSupportUnknown,
+    DeviceSupportInvalid,
     DefaultCredentialPresent,
     WanAdminExposed,
     MissingRequiredTrustZone,
@@ -92,7 +94,9 @@ impl ReasonCode {
             Self::EmptyDeviceId => "empty_device_id",
             Self::DuplicateDeviceId => "duplicate_device_id",
             Self::DeviceOwnerUnknown => "device_owner_unknown",
+            Self::DeviceOwnerInvalid => "device_owner_invalid",
             Self::DeviceSupportUnknown => "device_support_unknown",
+            Self::DeviceSupportInvalid => "device_support_invalid",
             Self::DefaultCredentialPresent => "default_credential_present",
             Self::WanAdminExposed => "wan_admin_exposed",
             Self::MissingRequiredTrustZone => "missing_required_trust_zone",
@@ -220,14 +224,14 @@ pub fn evaluate(profile: &NetworkProfile) -> Evaluation {
         classify_evidence(
             device.owner_evidence,
             ReasonCode::DeviceOwnerUnknown,
-            ReasonCode::DeviceOwnerUnknown,
+            ReasonCode::DeviceOwnerInvalid,
             &mut unknown,
             &mut blocked,
         );
         classify_evidence(
             device.support_lifecycle_evidence,
             ReasonCode::DeviceSupportUnknown,
-            ReasonCode::DeviceSupportUnknown,
+            ReasonCode::DeviceSupportInvalid,
             &mut unknown,
             &mut blocked,
         );
