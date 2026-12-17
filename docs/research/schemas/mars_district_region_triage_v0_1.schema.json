@@ -16,12 +16,27 @@
     "next_actions"
   ],
   "properties": {
-    "schema_version": { "const": "0.1.0" },
-    "triage_id": { "type": "string", "minLength": 1 },
-    "as_of_date": { "type": "string", "format": "date" },
-    "status": { "const": "regional_triage_only" },
-    "geometry_state": { "const": "region_labels_only_no_candidate_polygons" },
-    "decision": { "type": "string", "minLength": 1 },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "triage_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "const": "regional_triage_only"
+    },
+    "geometry_state": {
+      "const": "region_labels_only_no_candidate_polygons"
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1
+    },
     "regions": {
       "type": "array",
       "minItems": 3,
@@ -40,31 +55,55 @@
           "source_evidence"
         ],
         "properties": {
-          "region_id": { "type": "string", "minLength": 1 },
-          "display_name": { "type": "string", "minLength": 1 },
-          "geometry_state": { "const": "region_label_only" },
-          "screening_position": { "const": "investigate_no_rank" },
+          "region_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "geometry_state": {
+            "const": "region_label_only"
+          },
+          "screening_position": {
+            "const": "investigate_no_rank"
+          },
           "known_signals": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "constraints": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "unknowns": {
             "type": "array",
             "minItems": 1,
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "candidate_geometry_hypotheses": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "source_evidence": {
             "type": "array",
             "minItems": 1,
-            "items": { "$ref": "#/$defs/sourceEvidence" }
+            "items": {
+              "$ref": "#/$defs/sourceEvidence"
+            }
           }
         }
       }
@@ -86,21 +125,52 @@
           "limitations"
         ],
         "properties": {
-          "product_id": { "type": "string", "minLength": 1 },
-          "title": { "type": "string", "minLength": 1 },
-          "publisher": { "type": "string", "minLength": 1 },
-          "url": { "type": "string", "format": "uri" },
-          "coverage": { "type": "string", "minLength": 1 },
-          "scale_or_resolution": { "type": "string", "minLength": 1 },
-          "use": { "type": "string", "minLength": 1 },
-          "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+          "product_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "coverage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scale_or_resolution": {
+            "type": "string",
+            "minLength": 1
+          },
+          "use": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     },
     "next_actions": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     }
   },
   "$defs": {
@@ -119,11 +189,29 @@
         "does_not_support"
       ],
       "properties": {
-        "source_id": { "type": "string", "minLength": 1 },
-        "title": { "type": "string", "minLength": 1 },
-        "publisher": { "type": "string", "minLength": 1 },
-        "source_url": { "type": "string", "format": "uri" },
-        "publication_date": { "type": ["string", "null"], "format": "date" },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\\\d{4}(-\\\\d{2}(-\\\\d{2})?)?$"
+        },
         "epistemic_class": {
           "enum": [
             "peer_reviewed_interpretation",
@@ -131,9 +219,26 @@
             "agency_product_catalog"
           ]
         },
-        "observation_scope": { "type": "string", "minLength": 1 },
-        "supports": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
-        "does_not_support": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        "observation_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supports": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "does_not_support": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     }
   }
