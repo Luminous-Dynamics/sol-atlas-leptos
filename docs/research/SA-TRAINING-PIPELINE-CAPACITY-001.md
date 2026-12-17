@@ -104,3 +104,13 @@ The Minister has stated that about 29,000 N6 / NC(V) Level 4 completers still ne
 The proposed response is to qualify *placement offers* as capacity claims: task/occupation scope, locality, number of learners, availability dates, mentor/supervisor hours, worksite and equipment access, payment/stipend funding, safety, transport/accommodation conditions and actual start/completion outcomes. An employer expression of interest is not a committed slot; a committed slot is not an accepted placement; an accepted placement is not proof that the learner started; a start is not a qualification or paid job.
 
 The government has announced a March 2027 national WIL engagement and work on "One Learner, One Record". This project should provide interoperable, evidence-bound contracts and independent capacity/outcome evaluation, not create a duplicate learner record or national placement marketplace.
+
+## Cross-repository WIL source boundary — 17 Dec 2026
+
+The training pipeline consumes aggregate, time-phased demand. It does not own employer offers, learner records or individual matching. A source audit found that Mycelix Craft already owns job-posting, apprenticeship and employer-facing surfaces, and its integration issue #6674 calls for a separate employer-authored offer and one-learner agreement.
+
+- Canonical employer offer / commitment / placement agreement: [Mycelix Craft #7032](https://github.com/Luminous-Dynamics/mycelix/issues/7032) / [draft PR #7033](https://github.com/Luminous-Dynamics/mycelix/pull/7033).
+- Privacy-preserving aggregate source projection into Sol Atlas: [SA-WIL-INTEROP-001 #1034](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1034) / [draft PR #1035](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1035).
+- Sol Atlas #1030 is a synthetic analytical/qualification reference, not the authoritative employer-offer registry.
+- #214 remains the only shared-resource allocator; Craft #6694 retains person-level advisory matching.
+
