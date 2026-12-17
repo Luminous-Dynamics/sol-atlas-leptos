@@ -1,10 +1,10 @@
 //! LNEI policy oracle: a deterministic evaluator over declared configuration evidence.
- //!
- //! This crate does not inspect a live router, authenticate upstream evidence,
- //! scan RF emissions, test a building, or certify a network as secure/legal.
- //! It checks whether a declared profile has met the prerequisites for
- //! professional review. "eligible_for_professional_review" is not a safety,
- //! security, ICASA, building-code, or performance certification.
+//!
+//! This crate does not inspect a live router, authenticate upstream evidence,
+//! scan RF emissions, test a building, or certify a network as secure/legal.
+//! It checks whether a declared profile has met the prerequisites for
+//! professional review. "eligible_for_professional_review" is not a safety,
+//! security, ICASA, building-code, or performance certification.
 
 use std::collections::BTreeSet;
 
@@ -382,87 +382,167 @@ pub fn fixtures() -> Vec<Case> {
     let mut cases = Vec::new();
 
     let mut p = reference_profile();
-    cases.push(Case { id: "LNEI-01-baseline-private", profile: p.clone(), expected: Disposition::EligibleForProfessionalReview });
+    cases.push(Case {
+        id: "LNEI-01-baseline-private",
+        profile: p.clone(),
+        expected: Disposition::EligibleForProfessionalReview,
+    });
 
     p = reference_profile();
     p.devices[0].has_default_credentials = true;
-    cases.push(Case { id: "LNEI-02-default-credential", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-02-default-credential",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.devices[1].exposes_admin_to_wan = true;
-    cases.push(Case { id: "LNEI-03-wan-admin", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-03-wan-admin",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.unauthorized_cross_zone_flows = 1;
-    cases.push(Case { id: "LNEI-04-cross-zone-flow", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-04-cross-zone-flow",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.segmentation_enforced = false;
-    cases.push(Case { id: "LNEI-05-no-segmentation", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-05-no-segmentation",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.telemetry_enabled = true;
     p.telemetry_consent = ConsentState::Denied;
-    cases.push(Case { id: "LNEI-06-telemetry-denied", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-06-telemetry-denied",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.telemetry_enabled = true;
     p.telemetry_consent = ConsentState::Unknown;
-    cases.push(Case { id: "LNEI-07-telemetry-unknown", profile: p, expected: Disposition::Unknown });
+    cases.push(Case {
+        id: "LNEI-07-telemetry-unknown",
+        profile: p,
+        expected: Disposition::Unknown,
+    });
 
     p = reference_profile();
     p.essential_controls_operate_locally = false;
-    cases.push(Case { id: "LNEI-08-no-local-controls", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-08-no-local-controls",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.manual_egress_available = false;
-    cases.push(Case { id: "LNEI-09-no-manual-egress", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-09-no-manual-egress",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.devices[0].owner_evidence = EvidenceState::Unknown;
-    cases.push(Case { id: "LNEI-10-owner-unknown", profile: p, expected: Disposition::Unknown });
+    cases.push(Case {
+        id: "LNEI-10-owner-unknown",
+        profile: p,
+        expected: Disposition::Unknown,
+    });
 
     p = reference_profile();
     p.devices[1].support_lifecycle_evidence = EvidenceState::Stale;
-    cases.push(Case { id: "LNEI-11-support-stale", profile: p, expected: Disposition::Unknown });
+    cases.push(Case {
+        id: "LNEI-11-support-stale",
+        profile: p,
+        expected: Disposition::Unknown,
+    });
 
     p = reference_profile();
     p.radio_type_approval = EvidenceState::Missing;
-    cases.push(Case { id: "LNEI-12-type-approval-missing", profile: p, expected: Disposition::Unknown });
+    cases.push(Case {
+        id: "LNEI-12-type-approval-missing",
+        profile: p,
+        expected: Disposition::Unknown,
+    });
 
     p = reference_profile();
     p.spectrum_authorization = EvidenceState::Revoked;
-    cases.push(Case { id: "LNEI-13-spectrum-revoked", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-13-spectrum-revoked",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.rf_exposure = ExposureState::ExceedsDeclaredLimit;
-    cases.push(Case { id: "LNEI-14-exposure-exceeded", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-14-exposure-exceeded",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.service_mode = NetworkServiceMode::SharedCommunity;
     p.network_service_authorization = EvidenceState::Unknown;
-    cases.push(Case { id: "LNEI-15-community-authorization-unknown", profile: p, expected: Disposition::Unknown });
+    cases.push(Case {
+        id: "LNEI-15-community-authorization-unknown",
+        profile: p,
+        expected: Disposition::Unknown,
+    });
 
     p = reference_profile();
     p.devices.push(p.devices[0].clone());
-    cases.push(Case { id: "LNEI-16-duplicate-device-id", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-16-duplicate-device-id",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.far_field_power_transmitter_in_occupied_area = true;
-    cases.push(Case { id: "LNEI-17-far-field-power", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-17-far-field-power",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.devices[0].owner_evidence = EvidenceState::Missing;
     p.devices[0].has_default_credentials = true;
-    cases.push(Case { id: "LNEI-18-blocked-overrides-unknown", profile: p, expected: Disposition::Blocked });
+    cases.push(Case {
+        id: "LNEI-18-blocked-overrides-unknown",
+        profile: p,
+        expected: Disposition::Blocked,
+    });
 
     p = reference_profile();
     p.configured_zones.retain(|zone| zone != "guest");
-    cases.push(Case { id: "LNEI-19-required-zone-missing", profile: p, expected: Disposition::Unknown });
+    cases.push(Case {
+        id: "LNEI-19-required-zone-missing",
+        profile: p,
+        expected: Disposition::Unknown,
+    });
 
     p = reference_profile();
     p.devices.clear();
-    cases.push(Case { id: "LNEI-20-empty-inventory", profile: p, expected: Disposition::Unknown });
+    cases.push(Case {
+        id: "LNEI-20-empty-inventory",
+        profile: p,
+        expected: Disposition::Unknown,
+    });
 
     cases
 }
