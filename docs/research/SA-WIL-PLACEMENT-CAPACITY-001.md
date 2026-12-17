@@ -118,3 +118,13 @@ Report separate denominators for expression→qualified, qualified→committed, 
 ## 9. Claim ceiling
 
 This is an offline synthetic contract and benchmark. It does not establish a real WIL shortage by locality/trade, validate an employer offer, authorize a placement, verify qualifications, guarantee paid employment or demonstrate causal job creation. Real deployment requires authorised source owners, privacy agreements, provider/employer participation, worker/student safeguards and independent outcome verification.
+
+## Canonical source ownership correction — 17 Dec 2026
+
+A source audit located the canonical employer WIL offer and agreement domain in **Mycelix Craft**, which already has job-posting, apprenticeship-stake, employer and work-history surfaces. Its integration issue #6674 identifies the need to separate employer-authored offers from individual learner agreements.
+
+- Canonical offer / capacity commitment / one-learner agreement: [Mycelix Craft #7032](https://github.com/Luminous-Dynamics/mycelix/issues/7032) / [draft PR #7033](https://github.com/Luminous-Dynamics/mycelix/pull/7033).
+- Read-only aggregate projection for Sol Atlas: [SA-WIL-INTEROP-001 #1034](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1034) / [draft PR #1035](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1035).
+
+This document and its fixture are a **synthetic analytical/qualification reference**, not a canonical offer registry or write authority. Any live offer facts must be source-revision-bound projections from Craft. #1027 owns demand, #1032 owns comparability, #214 alone owns shared-resource allocation, and Craft #6694 owns individual advisory matching.
+
