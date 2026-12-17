@@ -641,6 +641,18 @@ mod tests {
     fn lab_value() -> Value {
         let mut root = fixture_value();
         root["phase"] = json!("lab");
+        // This fully populated fixture is synthetic and exists only to
+        // exercise the validator's E3 path. It is not supplier or test evidence.
+        for comparator in root["comparators"].as_array_mut().unwrap() {
+            comparator["sku"] = json!("synthetic-sku-r1");
+            comparator["hardware_revision"] = json!("synthetic-hw-r1");
+            comparator["firmware_version"] = json!("synthetic-fw-r1");
+            comparator["antenna_model"] = json!("synthetic-integrated-antenna");
+            comparator["radio_approval"] = json!("verified");
+            comparator["radio_approval_record_sha256"] = json!("4".repeat(64));
+            comparator["support_lifecycle"] = json!("verified");
+            comparator["support_record_sha256"] = json!("5".repeat(64));
+        }
         let scenarios = root["required_scenarios"].as_array().unwrap().clone();
         let mut runs = Vec::new();
         for comparator in ["B0", "B1", "B2", "B3"] {
