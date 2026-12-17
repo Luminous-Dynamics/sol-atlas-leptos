@@ -31,7 +31,7 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo run --locked
 ```
 
-The CLI emits one JSON summary. The frozen corpus contains 20 synthetic cases. The expected output distribution is 9 blocked, 7 unknown, 4 eligible (recompute from source before asserting any published count).
+The CLI emits one JSON summary. The frozen corpus contains 20 synthetic cases. The expected output distribution in the frozen source is 12 blocked, 7 unknown, 1 eligible. The CLI and tests compute the result from the current corpus; do not treat the fixture distribution as field performance.
 
 ## Architecture
 
