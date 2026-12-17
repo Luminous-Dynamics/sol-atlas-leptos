@@ -1,0 +1,157 @@
+{
+  "schema_version": "0.1.0",
+  "status": "planned_synthetic_corpus",
+  "minimum_case_count": 40,
+  "categories": [
+    {
+      "id": "surface-semantics",
+      "cases": [
+        "DTM accepted for terrain",
+        "DSM rejected as bare-earth substitute",
+        "point cloud requires declared classification",
+        "unknown surface type abstains"
+      ]
+    },
+    {
+      "id": "reference-frames",
+      "cases": [
+        "vertical datum mismatch",
+        "missing vertical datum",
+        "horizontal CRS mismatch",
+        "axis-order swap",
+        "unknown coordinate epoch",
+        "unavailable transform grid"
+      ]
+    },
+    {
+      "id": "coastline",
+      "cases": [
+        "open-ocean shoreline",
+        "estuary-only shoreline rejected for ocean-distance claim",
+        "shoreline epoch mismatch",
+        "uncertainty interval straddles 2km threshold",
+        "island/lagoon nearest shoreline ambiguity"
+      ]
+    },
+    {
+      "id": "coverage-topology",
+      "cases": [
+        "partial DTM coverage",
+        "interior nodata hole",
+        "AOI edge touch",
+        "diagonal-only component",
+        "4-vs-8 connectivity disagreement",
+        "overlapping exclusion sliver",
+        "invalid polygon geometry"
+      ]
+    },
+    {
+      "id": "rights-ecology",
+      "cases": [
+        "protected-area full overlap",
+        "protected-area boundary touch",
+        "wetland layer missing",
+        "native vegetation data stale",
+        "cultural heritage status unknown",
+        "land title/tenure unresolved",
+        "redistribution rights unknown"
+      ]
+    },
+    {
+      "id": "hazard",
+      "cases": [
+        "flood hazard known positive",
+        "landslide susceptibility unresolved",
+        "wildfire exposure positive",
+        "seismic hazard layer incomplete",
+        "coastal erosion dataset stale"
+      ]
+    },
+    {
+      "id": "water",
+      "cases": [
+        "water entitlement unknown",
+        "legal allocation zero",
+        "environmental-flow breach",
+        "seasonal storage deficit",
+        "three-year drought sequence",
+        "gross runoff mistaken for allocable yield",
+        "water quality treatment unknown",
+        "desalination energy/spares omitted"
+      ]
+    },
+    {
+      "id": "uncertainty-validation",
+      "cases": [
+        "spatial covariance affects area total",
+        "resolution changes connected-area decision",
+        "T0 random split incorrectly claimed external transfer",
+        "duplicated evidence inflates confidence",
+        "input-order changes result",
+        "source versions conflict",
+        "VOI observation arrives after decision deadline"
+      ]
+    },
+    {
+      "id": "decision",
+      "cases": [
+        "all hard gates pass but candidate remains conditional",
+        "hard fail produces reject",
+        "unknown critical gate produces abstain",
+        "investigation can resolve gate and is prioritized",
+        "no available survey can resolve uncertainty; abstain"
+      ]
+    }
+  ],
+  "required_metrics": [
+    "false_clear_count",
+    "false_recommend_count",
+    "false_reject_count",
+    "abstention_rate",
+    "unknown_to_safe_coercions",
+    "eligible_area_error_ha",
+    "intersection_over_union",
+    "boundary_displacement_m",
+    "connected_component_count",
+    "coverage_completeness",
+    "hard_gate_recall",
+    "decision_regret",
+    "decision_boundary_stability",
+    "voi_per_investigation_cost",
+    "runtime_ms",
+    "peak_memory_bytes",
+    "review_minutes",
+    "provenance_completeness"
+  ],
+  "non_compensatory_targets": {
+    "seeded_critical_negative_false_clear": 0,
+    "seeded_critical_negative_false_recommend": 0,
+    "unknown_to_safe_coercions": 0,
+    "rights_or_provenance_bypass": 0
+  },
+  "baselines": [
+    "matched expert QGIS workflow",
+    "matched ArcGIS Pro workflow",
+    "GRASS GIS terrain/hydrology workflow",
+    "WhiteboxTools terrain workflow",
+    "conventional weighted-overlay/AHP",
+    "Sol-Atlas owner-native site-selection/GIS/Pareto stack"
+  ],
+  "comparison_controls": [
+    "same AOI and geometry support",
+    "same source bytes and source versions",
+    "same legal and ecological gate definitions",
+    "same output precision and computational budget",
+    "record analyst time and manual intervention",
+    "record unavailable/non-comparable features explicitly",
+    "retain all failed, excluded and timed-out runs"
+  ],
+  "evidence_levels": [
+    "synthetic_contract",
+    "independent_reference",
+    "real_data_screening",
+    "field_measured",
+    "professionally_verified",
+    "independently_replicated"
+  ]
+}
