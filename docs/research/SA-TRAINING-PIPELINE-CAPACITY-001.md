@@ -1,6 +1,6 @@
 # SA-TRAINING-PIPELINE-001 — Time-dependent training-to-paid-work capacity v0.1
 
-**Tracking:** [Sol-Atlas #1027](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1027)  
+**Tracking:** [Sol-Atlas #1027](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1026)  
 **Status:** synthetic contract/fixture; not a South African workforce forecast.
 
 ## Thesis and paradigm shift
