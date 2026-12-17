@@ -35,7 +35,7 @@
           "title": "Spatiotemporal evolution, mineralogical composition, and transport mechanisms of long-runout landslides in Valles Marineris, Mars",
           "publisher": "Icarus / Elsevier",
           "source_url": "https://doi.org/10.1016/j.icarus.2020.113836",
-          "publication_date": "2020-11-01",
+          "publication_date": "2020",
           "epistemic_class": "peer_reviewed_interpretation",
           "observation_scope": "Mapped Valles Marineris landslide landforms and CRISM mineralogical observations.",
           "supports": [
@@ -53,7 +53,7 @@
           "title": "Landslide chronology on Mars: A window into the past of Valles Marineris and martian slopes",
           "publisher": "Icarus / Elsevier",
           "source_url": "https://doi.org/10.1016/j.icarus.2025.116653",
-          "publication_date": "2025-10",
+          "publication_date": "2025",
           "epistemic_class": "peer_reviewed_interpretation",
           "observation_scope": "Crater-count chronology and surrounding terrain for 102 mapped Martian landslides, including Valles Marineris examples.",
           "supports": [
@@ -95,7 +95,7 @@
           "title": "Geology of Hebes Chasma, Mars: 1. Structure, Stratigraphy, and Mineralogy of the Interior Layered Deposits",
           "publisher": "Journal of Geophysical Research: Planets / AGU",
           "source_url": "https://doi.org/10.1029/2018JE005658",
-          "publication_date": "2018-10-04",
+          "publication_date": "2018",
           "epistemic_class": "peer_reviewed_interpretation",
           "observation_scope": "HiRISE, CTX, HRSC topography/imagery and CRISM spectral interpretation of Hebes Chasma interior layered deposits.",
           "supports": [
@@ -113,7 +113,7 @@
           "title": "Hebes Chasma",
           "publisher": "European Space Agency / Mars Express HRSC",
           "source_url": "https://www.esa.int/ESA_Multimedia/Images/2008/12/Hebes_Chasma",
-          "publication_date": "2008-12",
+          "publication_date": "2008",
           "epistemic_class": "orbiter_observation_interpretation",
           "observation_scope": "Mars Express HRSC regional perspective image and morphology context.",
           "supports": [
@@ -187,7 +187,7 @@
           "title": "Widespread relict dunefields of Noctis Labyrinthus, Mars: Evidence of bedform formation on unusually steep slopes",
           "publisher": "Geomorphology / Elsevier",
           "source_url": "https://doi.org/10.1016/j.geomorph.2025.110075",
-          "publication_date": "2026-02-01",
+          "publication_date": "2026",
           "epistemic_class": "peer_reviewed_interpretation",
           "observation_scope": "Mapped relict dune fields and their local underlying canyon slopes in Noctis Labyrinthus.",
           "supports": [
