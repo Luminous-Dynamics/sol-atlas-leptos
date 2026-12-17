@@ -283,11 +283,11 @@ fn validate_reference(reference: &ReferenceProfile, blocked: &mut BTreeSet<Strin
     }
 }
 
-fn validate_comparators(
-    manifest: &CampaignManifest,
+fn validate_comparators<'a>(
+    manifest: &'a CampaignManifest,
     blocked: &mut BTreeSet<String>,
     unknown: &mut BTreeSet<String>,
-) -> BTreeMap<String, &Comparator> {
+) -> BTreeMap<String, &'a Comparator> {
     let expected = ["B0", "B1", "B2", "B3"];
     let mut by_id = BTreeMap::new();
 
