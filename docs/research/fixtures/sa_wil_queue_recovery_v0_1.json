@@ -1,0 +1,1003 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_id": "sa-wil-queue-recovery-v0.1",
+  "evidence_class": "SYNTHETIC_TEST_ONLY",
+  "cases": [
+    {
+      "case_id": "WQ-01",
+      "pair_id": null,
+      "policy": "fifo_aggregate",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1",
+        "2027-Q2",
+        "2027-Q3"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-carry",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 6,
+          "initial_age_periods": 0,
+          "duration_periods": 1,
+          "arrivals": [
+            {
+              "period": "2027-Q2",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q2",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q3",
+          "committed_new_start_slots": 0,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [],
+      "expected": {
+        "disposition": "computed",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": 4,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 2,
+            "active_end": 4
+          },
+          {
+            "period": "2027-Q2",
+            "arrivals": 2,
+            "starts": 4,
+            "completions": 4,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 4
+          },
+          {
+            "period": "2027-Q3",
+            "arrivals": 0,
+            "starts": 0,
+            "completions": 4,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 0
+          }
+        ],
+        "started_by_cohort": [
+          {
+            "cohort_id": "cohort-carry",
+            "starts": 8
+          }
+        ],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-02",
+      "pair_id": null,
+      "policy": "fifo_aggregate",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1",
+        "2027-Q2",
+        "2027-Q3"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-duration",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 4,
+          "initial_age_periods": 0,
+          "duration_periods": 2,
+          "arrivals": []
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q2",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q3",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [],
+      "expected": {
+        "disposition": "computed",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": 4,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 4
+          },
+          {
+            "period": "2027-Q2",
+            "arrivals": 0,
+            "starts": 0,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 4,
+            "active_end": 4
+          },
+          {
+            "period": "2027-Q3",
+            "arrivals": 0,
+            "starts": 4,
+            "completions": 4,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 4
+          }
+        ],
+        "started_by_cohort": [
+          {
+            "cohort_id": "cohort-duration",
+            "starts": 8
+          }
+        ],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-03",
+      "pair_id": null,
+      "policy": "fifo_aggregate",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-expired",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 4,
+          "initial_age_periods": 0,
+          "duration_periods": 1,
+          "arrivals": []
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "expired",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [],
+      "expected": {
+        "disposition": "blocked",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": 0,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 4,
+            "active_end": 0
+          }
+        ],
+        "started_by_cohort": [],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-04",
+      "pair_id": null,
+      "policy": "fifo_aggregate",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1",
+        "2027-Q2"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-support",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 4,
+          "initial_age_periods": 0,
+          "duration_periods": 1,
+          "arrivals": []
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "pending",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q2",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [
+        {
+          "event_id": "funding-ok",
+          "event_type": "funding_confirmed",
+          "effective_period": "2027-Q2",
+          "observed_period": "2027-Q2",
+          "target_id": "offer-support",
+          "count": 0,
+          "capacity_delta": 0
+        }
+      ],
+      "expected": {
+        "disposition": "computed",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": 0,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 4,
+            "active_end": 0
+          },
+          {
+            "period": "2027-Q2",
+            "arrivals": 0,
+            "starts": 4,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 4
+          }
+        ],
+        "started_by_cohort": [
+          {
+            "cohort_id": "cohort-support",
+            "starts": 4
+          }
+        ],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-05",
+      "pair_id": null,
+      "policy": "fifo_aggregate",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-shared",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 4,
+          "initial_age_periods": 0,
+          "duration_periods": 1,
+          "arrivals": []
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "conflict"
+        }
+      ],
+      "allocation_status": "unresolved",
+      "events": [],
+      "expected": {
+        "disposition": "requires_portfolio_allocation",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": null,
+            "completions": null,
+            "interruptions": null,
+            "waiting_end": null,
+            "active_end": null
+          }
+        ],
+        "started_by_cohort": [],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-06",
+      "pair_id": null,
+      "policy": "observed_prefix_recovery",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1",
+        "2027-Q2",
+        "2027-Q3",
+        "2027-Q4"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-shock",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 4,
+          "initial_age_periods": 0,
+          "duration_periods": 1,
+          "arrivals": []
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q2",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q3",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q4",
+          "committed_new_start_slots": 0,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [
+        {
+          "event_id": "shock-q2",
+          "event_type": "capacity_shock",
+          "effective_period": "2027-Q2",
+          "observed_period": "2027-Q2",
+          "target_id": "supervisor-pool",
+          "count": 0,
+          "capacity_delta": -2
+        },
+        {
+          "event_id": "restore-q3",
+          "event_type": "capacity_restored",
+          "effective_period": "2027-Q3",
+          "observed_period": "2027-Q3",
+          "target_id": "supervisor-pool",
+          "count": 0,
+          "capacity_delta": 2
+        }
+      ],
+      "expected": {
+        "disposition": "computed",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": 4,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 4
+          },
+          {
+            "period": "2027-Q2",
+            "arrivals": 0,
+            "starts": 2,
+            "completions": 4,
+            "interruptions": 0,
+            "waiting_end": 2,
+            "active_end": 2
+          },
+          {
+            "period": "2027-Q3",
+            "arrivals": 0,
+            "starts": 2,
+            "completions": 2,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 2
+          },
+          {
+            "period": "2027-Q4",
+            "arrivals": 0,
+            "starts": 0,
+            "completions": 2,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 0
+          }
+        ],
+        "started_by_cohort": [
+          {
+            "cohort_id": "cohort-shock",
+            "starts": 8
+          }
+        ],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-07",
+      "pair_id": null,
+      "policy": "observed_prefix_recovery",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1",
+        "2027-Q2",
+        "2027-Q3",
+        "2027-Q4",
+        "2028-Q1"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-interrupt",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 4,
+          "initial_age_periods": 0,
+          "duration_periods": 2,
+          "arrivals": []
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q2",
+          "committed_new_start_slots": 0,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q3",
+          "committed_new_start_slots": 2,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q4",
+          "committed_new_start_slots": 0,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2028-Q1",
+          "committed_new_start_slots": 0,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [
+        {
+          "event_id": "interruption-q2",
+          "event_type": "placement_interrupted",
+          "effective_period": "2027-Q2",
+          "observed_period": "2027-Q2",
+          "target_id": "cohort-interrupt",
+          "count": 2,
+          "capacity_delta": 0
+        }
+      ],
+      "expected": {
+        "disposition": "computed",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": 4,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 4
+          },
+          {
+            "period": "2027-Q2",
+            "arrivals": 0,
+            "starts": 0,
+            "completions": 0,
+            "interruptions": 2,
+            "waiting_end": 2,
+            "active_end": 2
+          },
+          {
+            "period": "2027-Q3",
+            "arrivals": 0,
+            "starts": 2,
+            "completions": 2,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 2
+          },
+          {
+            "period": "2027-Q4",
+            "arrivals": 0,
+            "starts": 0,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 2
+          },
+          {
+            "period": "2028-Q1",
+            "arrivals": 0,
+            "starts": 0,
+            "completions": 2,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 0
+          }
+        ],
+        "started_by_cohort": [
+          {
+            "cohort_id": "cohort-interrupt",
+            "starts": 6
+          }
+        ],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-08",
+      "pair_id": null,
+      "policy": "fifo_aggregate",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-unknown",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 4,
+          "initial_age_periods": 0,
+          "duration_periods": 1,
+          "arrivals": []
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "unknown",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [],
+      "expected": {
+        "disposition": "indeterminate",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": null,
+            "completions": null,
+            "interruptions": null,
+            "waiting_end": null,
+            "active_end": null
+          }
+        ],
+        "started_by_cohort": [],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-09",
+      "pair_id": null,
+      "policy": "age_aware_aggregate",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1",
+        "2027-Q2"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-older",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 2,
+          "initial_age_periods": 4,
+          "duration_periods": 1,
+          "arrivals": []
+        },
+        {
+          "cohort_id": "cohort-newer",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 0,
+          "initial_age_periods": 0,
+          "duration_periods": 1,
+          "arrivals": [
+            {
+              "period": "2027-Q1",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 3,
+          "active_supervision_slots": 3,
+          "equipment_active_slots": 3,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q2",
+          "committed_new_start_slots": 0,
+          "active_supervision_slots": 3,
+          "equipment_active_slots": 3,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [],
+      "expected": {
+        "disposition": "computed",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 3,
+            "starts": 3,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 2,
+            "active_end": 3
+          },
+          {
+            "period": "2027-Q2",
+            "arrivals": 0,
+            "starts": 0,
+            "completions": 3,
+            "interruptions": 0,
+            "waiting_end": 2,
+            "active_end": 0
+          }
+        ],
+        "started_by_cohort": [
+          {
+            "cohort_id": "cohort-older",
+            "starts": 2
+          },
+          {
+            "cohort_id": "cohort-newer",
+            "starts": 1
+          }
+        ],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-10",
+      "pair_id": "PAIR-NONANTICIPATION-01",
+      "policy": "observed_prefix_recovery",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1",
+        "2027-Q2"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-prefix",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 4,
+          "initial_age_periods": 0,
+          "duration_periods": 1,
+          "arrivals": []
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q2",
+          "committed_new_start_slots": 2,
+          "active_supervision_slots": 2,
+          "equipment_active_slots": 2,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [
+        {
+          "event_id": "future-shock",
+          "event_type": "capacity_shock",
+          "effective_period": "2027-Q2",
+          "observed_period": "2027-Q2",
+          "target_id": "supervisor-pool",
+          "count": 0,
+          "capacity_delta": -2
+        }
+      ],
+      "expected": {
+        "disposition": "computed",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": 4,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 4
+          },
+          {
+            "period": "2027-Q2",
+            "arrivals": 0,
+            "starts": 2,
+            "completions": 4,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 2
+          }
+        ],
+        "started_by_cohort": [
+          {
+            "cohort_id": "cohort-prefix",
+            "starts": 6
+          }
+        ],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    },
+    {
+      "case_id": "WQ-11",
+      "pair_id": "PAIR-NONANTICIPATION-01",
+      "policy": "observed_prefix_recovery",
+      "as_of": "2026-12-15",
+      "periods": [
+        "2027-Q1",
+        "2027-Q2"
+      ],
+      "cohorts": [
+        {
+          "cohort_id": "cohort-prefix",
+          "task_scope_id": "water-maintenance-v1",
+          "qualification_route_id": "artisan-water-v1",
+          "region": "Gauteng",
+          "initial_waiting": 4,
+          "initial_age_periods": 0,
+          "duration_periods": 1,
+          "arrivals": []
+        }
+      ],
+      "capacity_by_period": [
+        {
+          "period": "2027-Q1",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        },
+        {
+          "period": "2027-Q2",
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
+          "support_status": "confirmed",
+          "safety_status": "passed",
+          "source_status": "current",
+          "shared_resource_status": "none"
+        }
+      ],
+      "allocation_status": "not_required",
+      "events": [],
+      "expected": {
+        "disposition": "computed",
+        "per_period": [
+          {
+            "period": "2027-Q1",
+            "arrivals": 0,
+            "starts": 4,
+            "completions": 0,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 4
+          },
+          {
+            "period": "2027-Q2",
+            "arrivals": 0,
+            "starts": 4,
+            "completions": 4,
+            "interruptions": 0,
+            "waiting_end": 0,
+            "active_end": 4
+          }
+        ],
+        "started_by_cohort": [
+          {
+            "cohort_id": "cohort-prefix",
+            "starts": 8
+          }
+        ],
+        "stock_flow_conserved": true,
+        "duration_occupancy_enforced": true,
+        "no_future_information_leakage": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/docs/research/schemas/sa_wil_queue_recovery_v0_1.schema.json",
+  "title": "Sol Atlas aggregate WIL queue and recovery fixture v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_id",
+    "evidence_class",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "fixture_id": {
+      "const": "sa-wil-queue-recovery-v0.1"
+    },
+    "evidence_class": {
+      "const": "SYNTHETIC_TEST_ONLY"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "arrival": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "count"
+      ],
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^20[2-9][0-9]-Q[1-4]$"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "cohort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cohort_id",
+        "task_scope_id",
+        "qualification_route_id",
+        "region",
+        "initial_waiting",
+        "initial_age_periods",
+        "duration_periods",
+        "arrivals"
+      ],
+      "properties": {
+        "cohort_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualification_route_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "initial_waiting": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "initial_age_periods": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration_periods": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "arrivals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/arrival"
+          }
+        }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "committed_new_start_slots",
+        "active_supervision_slots",
+        "equipment_active_slots",
+        "support_status",
+        "safety_status",
+        "source_status",
+        "shared_resource_status"
+      ],
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^20[2-9][0-9]-Q[1-4]$"
+        },
+        "committed_new_start_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_supervision_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "equipment_active_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "support_status": {
+          "enum": [
+            "confirmed",
+            "pending",
+            "failed",
+            "unknown",
+            "not_required"
+          ]
+        },
+        "safety_status": {
+          "enum": [
+            "passed",
+            "pending",
+            "failed",
+            "unknown"
+          ]
+        },
+        "source_status": {
+          "enum": [
+            "current",
+            "stale",
+            "expired",
+            "revoked",
+            "unknown",
+            "conflicting"
+          ]
+        },
+        "shared_resource_status": {
+          "enum": [
+            "none",
+            "resolved",
+            "unresolved",
+            "conflict"
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "effective_period",
+        "observed_period",
+        "target_id",
+        "count",
+        "capacity_delta"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_type": {
+          "enum": [
+            "capacity_shock",
+            "capacity_restored",
+            "funding_delayed",
+            "funding_confirmed",
+            "offer_revoked",
+            "placement_interrupted",
+            "source_conflict"
+          ]
+        },
+        "effective_period": {
+          "type": "string",
+          "pattern": "^20[2-9][0-9]-Q[1-4]$"
+        },
+        "observed_period": {
+          "type": "string",
+          "pattern": "^20[2-9][0-9]-Q[1-4]$"
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capacity_delta": {
+          "type": "integer"
+        }
+      }
+    },
+    "periodResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "arrivals",
+        "starts",
+        "completions",
+        "interruptions",
+        "waiting_end",
+        "active_end"
+      ],
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^20[2-9][0-9]-Q[1-4]$"
+        },
+        "arrivals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "starts": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "completions": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "interruptions": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "waiting_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "active_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "startedByCohort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cohort_id",
+        "starts"
+      ],
+      "properties": {
+        "cohort_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "starts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "pair_id",
+        "policy",
+        "as_of",
+        "periods",
+        "cohorts",
+        "capacity_by_period",
+        "allocation_status",
+        "events",
+        "expected"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pair_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "policy": {
+          "enum": [
+            "fifo_aggregate",
+            "age_aware_aggregate",
+            "observed_prefix_recovery"
+          ]
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "periods": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^20[2-9][0-9]-Q[1-4]$"
+          }
+        },
+        "cohorts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cohort"
+          }
+        },
+        "capacity_by_period": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/capacity"
+          }
+        },
+        "allocation_status": {
+          "enum": [
+            "not_required",
+            "resolved",
+            "unresolved",
+            "conflict"
+          ]
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "expected": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "disposition",
+            "per_period",
+            "started_by_cohort",
+            "stock_flow_conserved",
+            "duration_occupancy_enforced",
+            "no_future_information_leakage"
+          ],
+          "properties": {
+            "disposition": {
+              "enum": [
+                "computed",
+                "blocked",
+                "indeterminate",
+                "requires_portfolio_allocation"
+              ]
+            },
+            "per_period": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/periodResult"
+              }
+            },
+            "started_by_cohort": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/startedByCohort"
+              }
+            },
+            "stock_flow_conserved": {
+              "type": "boolean"
+            },
+            "duration_occupancy_enforced": {
+              "type": "boolean"
+            },
+            "no_future_information_leakage": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}
