@@ -234,6 +234,14 @@ fn valid_sha256(value: &str) -> bool {
 
 fn nonempty(value: &str) -> bool { !value.trim().is_empty() }
 
+fn is_placeholder(value: &str) -> bool {
+    let normalized = value.trim().to_ascii_lowercase();
+    [
+        "to-be-frozen", "not-fabricated", "not-applicable",
+        "site-selected", "design-only", "tbd", "placeholder", "unknown",
+    ].iter().any(|token| normalized == *token)
+}
+
 fn valid_utc_timestamp(value: &str) -> bool {
     // Deliberately narrow RFC3339-Z form: YYYY-MM-DDTHH:MM:SSZ.
     let bytes = value.as_bytes();
@@ -319,6 +327,8 @@ fn validate_comparators(
         ] {
             if !nonempty(value) {
                 unknown.insert(format!("{}:{field}_missing", comparator.id));
+            } else if is_placeholder(value) {
+                unknown.insert(format!("{}:{field}_unfrozen", comparator.id));
             }
         }
         if !valid_sha256(&comparator.antenna_configuration_sha256)
@@ -689,8 +699,11 @@ mod tests {
     #[test]
     fn design_fixture_is_eligible_for_professional_review() {
         let result = validate_json(DESIGN).unwrap();
-        assert_eq!(result.disposition, Disposition::EligibleForProfessionalReview);
-        assert!(result.reason_codes.is_empty());
+        // The fixture is structurally coherent, but exact products and
+        // South African radio/support evidence are deliberately unresolved.
+        assert_eq!(result.disposition, Disposition::Unknown);
+        assert!(result.reason_codes.iter().any(|x| x.contains("unfrozen")
+            || x.contains("unknown_or_unsubstantiated")));
     }
 
     #[test]
