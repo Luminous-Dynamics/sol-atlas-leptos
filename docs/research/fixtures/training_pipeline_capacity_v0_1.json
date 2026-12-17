@@ -4,6 +4,8 @@
   "evidence_class": "SYNTHETIC_TEST_ONLY",
   "time_unit": "quarter",
   "periods": [
+    "2026-Q1",
+    "2026-Q4",
     "2027-Q1",
     "2027-Q2",
     "2027-Q3",
