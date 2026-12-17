@@ -719,7 +719,7 @@
         "restarts_by_cohort": [
           {
             "cohort_id": "cohort-interrupt",
-            "starts": 2
+            "restarts": 2
           }
         ]
       }

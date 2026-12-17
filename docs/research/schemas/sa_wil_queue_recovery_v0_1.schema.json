@@ -415,10 +415,28 @@
             "restarts_by_cohort": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/startedByCohort"
+                "$ref": "#/$defs/restartedByCohort"
               }
             }
           }
+        }
+      }
+    },
+    "restartedByCohort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cohort_id",
+        "restarts"
+      ],
+      "properties": {
+        "cohort_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "restarts": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }
