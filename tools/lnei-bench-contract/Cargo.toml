@@ -1,0 +1,20 @@
+[package]
+name = "lnei-bench-contract"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Strict matched-comparison and evidence-completeness contract for LNEI residential network benchmarks"
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.150"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "lnei-bench-contract"
+path = "src/main.rs"
