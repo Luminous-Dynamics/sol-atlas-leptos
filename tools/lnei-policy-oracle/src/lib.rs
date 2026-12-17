@@ -195,7 +195,11 @@ pub fn evaluate(profile: &NetworkProfile) -> Evaluation {
     }
 
     let required: BTreeSet<&str> = profile.required_zones.iter().map(String::as_str).collect();
-    let configured: BTreeSet<&str> = profile.configured_zones.iter().map(String::as_str).collect();
+    let configured: BTreeSet<&str> = profile
+        .configured_zones
+        .iter()
+        .map(String::as_str)
+        .collect();
 
     if !profile.segmentation_enforced {
         blocked.insert(ReasonCode::SegmentationNotEnforced);
