@@ -1,0 +1,241 @@
+{
+  "schema_version": "0.1.0",
+  "triage_id": "MARS_DISTRICT_REGION_TRIAGE_V0_1",
+  "as_of_date": "2026-12-17",
+  "status": "regional_triage_only",
+  "geometry_state": "region_labels_only_no_candidate_polygons",
+  "decision": "No region is ranked or selected. The initial search should compare exact, source-grounded plateau/bench polygons against canyon-floor and subsurface options; region names are not landing-site geometries.",
+  "regions": [
+    {
+      "region_id": "valles_marineris_system",
+      "display_name": "Valles Marineris (system-level region)",
+      "geometry_state": "region_label_only",
+      "screening_position": "investigate_no_rank",
+      "known_signals": [
+        "The canyon system contains major landslide deposits and spatially variable hydrated-mineral signatures.",
+        "Some published long-runout landslide deposits exceed 50 km, demonstrating that mass-wasting geometry must be represented explicitly in corridor and foundation screening."
+      ],
+      "constraints": [
+        "A system-level name spans many distinct chasmata, plateaus, benches and floor deposits; it is not a candidate district.",
+        "Landslide and slope evidence from one chasma cannot be transferred to another polygon without local source coverage."
+      ],
+      "unknowns": [
+        "No exact district polygon, landing ellipse or construction footprint is selected.",
+        "Local slope distributions, rock-size distribution, regolith thickness and foundation properties are not yet extracted.",
+        "No candidate-specific accessible-ice depth, concentration, continuity or overburden evidence is attached.",
+        "Landing/cargo access, relay geometry, radiation, thermal conditions and preserve overlays require exact-polygon analysis."
+      ],
+      "candidate_geometry_hypotheses": [
+        "Screen plateau-margin or stable bench polygons as separate candidates from canyon floors and steep walls.",
+        "Treat canyon interiors as science/remote-survey targets until local slope, mass-wasting and geotechnical evidence supports physical access."
+      ],
+      "source_evidence": [
+        {
+          "source_id": "VM_LANDSLIDE_MORPHOLOGY_2020",
+          "title": "Spatiotemporal evolution, mineralogical composition, and transport mechanisms of long-runout landslides in Valles Marineris, Mars",
+          "publisher": "Icarus / Elsevier",
+          "source_url": "https://doi.org/10.1016/j.icarus.2020.113836",
+          "publication_date": "2020",
+          "epistemic_class": "peer_reviewed_interpretation",
+          "observation_scope": "Mapped Valles Marineris landslide landforms and CRISM mineralogical observations.",
+          "supports": [
+            "Regional inventory evidence that long-runout landslides exceeding 50 km are widespread in Valles Marineris.",
+            "Some landslide outer zones and nearby trough-floor deposits have hydrated-silicate detections."
+          ],
+          "does_not_support": [
+            "A present-day landslide probability or recurrence rate for a proposed district polygon.",
+            "A geotechnical safety or foundation-bearing-capacity determination.",
+            "A recoverable water or industrial feedstock reserve."
+          ]
+        },
+        {
+          "source_id": "VM_LANDSLIDE_CHRONOLOGY_2025",
+          "title": "Landslide chronology on Mars: A window into the past of Valles Marineris and martian slopes",
+          "publisher": "Icarus / Elsevier",
+          "source_url": "https://doi.org/10.1016/j.icarus.2025.116653",
+          "publication_date": "2025",
+          "epistemic_class": "peer_reviewed_interpretation",
+          "observation_scope": "Crater-count chronology and surrounding terrain for 102 mapped Martian landslides, including Valles Marineris examples.",
+          "supports": [
+            "A dated regional landslide inventory and evidence that younger deposits can bury older landslide surfaces in Valles Marineris."
+          ],
+          "does_not_support": [
+            "A forward prediction of future slope failure.",
+            "A site-specific slope-stability factor or construction authorization."
+          ]
+        }
+      ]
+    },
+    {
+      "region_id": "hebes_chasma",
+      "display_name": "Hebes Chasma",
+      "geometry_state": "region_label_only",
+      "screening_position": "investigate_no_rank",
+      "known_signals": [
+        "A peer-reviewed geological study describes Hebes as an isolated basin approximately 126 by 314 km and about 8 km deep.",
+        "Interior layered deposits record water-altered strata; reported spectral interpretation is dominated by hydrated sulfate signatures, with sparse possible mixed-clay and mafic-mineral detections."
+      ],
+      "constraints": [
+        "The enclosed basin, deep walls, central mesa and mass-wasting deposits create substantial access and construction uncertainty.",
+        "The source study notes dust obscures some geological boundaries, whose locations are therefore inferred."
+      ],
+      "unknowns": [
+        "Hydrated minerals do not prove accessible near-surface water ice or a recoverable water reserve.",
+        "No exact stable bench, rim or basin-floor polygon has been screened for landing and heavy cargo.",
+        "No local foundation, subsurface void, slope stability, regolith thickness or bearing-strength evidence is attached.",
+        "No candidate-specific water concentration, depth, purity, overburden or extraction energy has been demonstrated."
+      ],
+      "candidate_geometry_hypotheses": [
+        "Screen stable external benches and plateau margins before a basin-floor settlement hypothesis.",
+        "Keep interior layered deposits as remote science targets unless exact local geotechnical and preserve evidence supports physical access."
+      ],
+      "source_evidence": [
+        {
+          "source_id": "HEBES_GEOLOGY_2018",
+          "title": "Geology of Hebes Chasma, Mars: 1. Structure, Stratigraphy, and Mineralogy of the Interior Layered Deposits",
+          "publisher": "Journal of Geophysical Research: Planets / AGU",
+          "source_url": "https://doi.org/10.1029/2018JE005658",
+          "publication_date": "2018",
+          "epistemic_class": "peer_reviewed_interpretation",
+          "observation_scope": "HiRISE, CTX, HRSC topography/imagery and CRISM spectral interpretation of Hebes Chasma interior layered deposits.",
+          "supports": [
+            "The regional dimensions and deep-basin morphology reported in the paper.",
+            "Three distinct interior layered-deposit units and hydrated-sulfate-dominated spectral interpretation."
+          ],
+          "does_not_support": [
+            "A present-day accessible ice deposit.",
+            "A resource reserve or industrial-grade material inventory.",
+            "A mechanically stable foundation or habitable cave."
+          ]
+        },
+        {
+          "source_id": "HEBES_HRSC_CONTEXT_2008",
+          "title": "Hebes Chasma",
+          "publisher": "European Space Agency / Mars Express HRSC",
+          "source_url": "https://www.esa.int/ESA_Multimedia/Images/2008/12/Hebes_Chasma",
+          "publication_date": "2008",
+          "epistemic_class": "orbiter_observation_interpretation",
+          "observation_scope": "Mars Express HRSC regional perspective image and morphology context.",
+          "supports": [
+            "Visual context for the enclosed trough and steep basin morphology."
+          ],
+          "does_not_support": [
+            "Local topographic precision sufficient for engineering design.",
+            "Foundation or slope qualification."
+          ]
+        }
+      ]
+    },
+    {
+      "region_id": "noctis_labyrinthus",
+      "display_name": "Noctis Labyrinthus",
+      "geometry_state": "region_label_only",
+      "screening_position": "investigate_no_rank",
+      "known_signals": [
+        "Orbiter imagery and CRISM interpretation document layered deposits with hydrated minerals in some pits and troughs, consistent with past aqueous processes.",
+        "A 2026 study reports widespread relict dune fields on canyon slopes, with underlying slopes locally around 32 to 34 degrees."
+      ],
+      "constraints": [
+        "The region is tectonically fractured and contains steep-sided valleys, pits, landslides and loose aeolian materials.",
+        "A steep paleodune slope observation is local evidence; it must not be generalized to every polygon in the region."
+      ],
+      "unknowns": [
+        "Hydrated mineral signatures do not demonstrate current accessible ice or extractable water.",
+        "No exact candidate polygon has been evaluated for landing, cargo movement, autonomous construction or foundation loads.",
+        "Local collapse, void geometry, regolith depth, bearing strength and landslide runout remain uncharacterized.",
+        "No candidate-specific radiation, thermal, power, communications or preserve boundary assessment is attached."
+      ],
+      "candidate_geometry_hypotheses": [
+        "Prioritize remote sensing and survey of stable plateau/bench polygons; do not treat pit floors or canyon walls as safe construction areas by default.",
+        "Compare remote-observation-only access to sensitive pits with any proposed physical traversal or sampling corridor."
+      ],
+      "source_evidence": [
+        {
+          "source_id": "NOCTIS_HYDRATED_MINERALS_HIRISE",
+          "title": "Water Bearing Minerals in Noctis Labyrinthus",
+          "publisher": "HiRISE / University of Arizona / NASA-JPL",
+          "source_url": "https://hirise.lpl.arizona.edu/PSP_009474_1705",
+          "publication_date": null,
+          "epistemic_class": "orbiter_observation_interpretation",
+          "observation_scope": "Specific HiRISE observation and CRISM spectral interpretation of layered rocks in a Noctis pit.",
+          "supports": [
+            "Hydrated minerals in specific layered exposures and evidence of ancient aqueous history."
+          ],
+          "does_not_support": [
+            "Present-day water ice recoverability or extraction yield.",
+            "A region-wide resource estimate."
+          ]
+        },
+        {
+          "source_id": "NOCTIS_DLR_MOSAIC_2024",
+          "title": "DLR's Mars camera – 20 years of operations",
+          "publisher": "German Aerospace Center (DLR)",
+          "source_url": "https://www.dlr.de/en/latest/news/2024/dlr-s-mars-camera-20-years-of-operations",
+          "publication_date": "2024",
+          "epistemic_class": "orbiter_observation_interpretation",
+          "observation_scope": "HRSC imaging and regional geomorphological interpretation of Noctis Labyrinthus.",
+          "supports": [
+            "Regional tectonic valley morphology, steep terrain, landslide deposits and hydrated sulfate/clay-bearing layers."
+          ],
+          "does_not_support": [
+            "Site-specific foundation stability or an operational traversability map.",
+            "A shallow-ice reserve."
+          ]
+        },
+        {
+          "source_id": "NOCTIS_PALEODUNES_2026",
+          "title": "Widespread relict dunefields of Noctis Labyrinthus, Mars: Evidence of bedform formation on unusually steep slopes",
+          "publisher": "Geomorphology / Elsevier",
+          "source_url": "https://doi.org/10.1016/j.geomorph.2025.110075",
+          "publication_date": "2026",
+          "epistemic_class": "peer_reviewed_interpretation",
+          "observation_scope": "Mapped relict dune fields and their local underlying canyon slopes in Noctis Labyrinthus.",
+          "supports": [
+            "Some mapped dune fields occupy unusually steep underlying slopes, reported up to approximately 32 to 34 degrees."
+          ],
+          "does_not_support": [
+            "A universal slope value for Noctis Labyrinthus.",
+            "A current landslide rate or engineering slope-stability certification."
+          ]
+        }
+      ]
+    }
+  ],
+  "shared_data_products": [
+    {
+      "product_id": "USGS_SIM_3292",
+      "title": "Geologic Map of Mars (Scientific Investigations Map 3292)",
+      "publisher": "USGS",
+      "url": "https://pubs.usgs.gov/sim/3292/",
+      "coverage": "Global Mars geological units and landforms",
+      "scale_or_resolution": "1:20,000,000 map with downloadable GIS/database products",
+      "use": "Regional geological context and stratigraphic unit screening",
+      "limitations": [
+        "Not local landing, slope, foundation or subsurface-ice qualification.",
+        "Regional units must not be used as local material-grade assays."
+      ]
+    },
+    {
+      "product_id": "USGS_MARS_FDP",
+      "title": "Mars Foundational Data Products inventory",
+      "publisher": "USGS Astrogeology",
+      "url": "https://fdp.astrogeology.usgs.gov/fdp/mars/",
+      "coverage": "Global and regional Mars elevation, imagery and derived terrain products",
+      "scale_or_resolution": "Catalog includes MOLA global DEMs, HRSC/MOLA blended DEMs, CTX-derived DEMs around 20 m/pixel and HiRISE-derived local DEMs at metre-scale where coverage exists",
+      "use": "Discover and select the correct multiscale topographic products for candidate polygons",
+      "limitations": [
+        "Coverage is uneven; high-resolution stereo products do not exist for every candidate polygon.",
+        "Resolution labels do not replace product-level accuracy, vertical error, stereo geometry and source-version checks."
+      ]
+    }
+  ],
+  "next_actions": [
+    "Pin exact USGS/HRSC/CTX/HiRISE product IDs, versions, licence, CRS, valid time and coverage for each candidate polygon.",
+    "Define exact candidate polygons only after locating source-grounded stable benches, plateau margins or alternative terrain units.",
+    "Extract local slope distributions at declared scales, rock-size/roughness statistics, landforms, dune/landslide deposits and no-data coverage.",
+    "Keep hydrated-mineral, radar ice hypothesis, exposed ice and ground-truthed recoverable feedstock as separate data classes.",
+    "Overlay planetary preserves and provisional no-contact/needs-review buffers before route, drilling, sampling or construction comparison.",
+    "Compare at least three exact polygons per region under identical metrics; retain unknowns and failed source coverage.",
+    "Deliver a regional evidence packet to Symtropy #8164; do not promote a region label to a mission-approved site."
+  ]
+}
