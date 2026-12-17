@@ -34,7 +34,7 @@ fn main() {
         }),
     };
     println!("{}", serde_json::to_string_pretty(&report).expect("report serializes"));
-    if report["disposition"] == Disposition::Blocked.as_str() {
+    if report["disposition"].as_str() == Some(Disposition::Blocked.as_str()) {
         process::exit(1);
     }
 }
