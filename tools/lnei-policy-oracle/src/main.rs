@@ -1,4 +1,4 @@
-use lnei_policy_oracle::{evaluate, fixtures, Disposition};
+use lnei_policy_oracle::{Disposition, evaluate, fixtures};
 
 fn main() {
     let cases = fixtures();
