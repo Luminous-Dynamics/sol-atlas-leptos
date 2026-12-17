@@ -1,4 +1,4 @@
-use lnei_bench_contract::{validate_json, Disposition};
+use lnei_bench_contract::{Disposition, validate_json};
 use std::{env, fs, process};
 
 fn main() {
@@ -33,7 +33,10 @@ fn main() {
             "superiority_claim": "not_evaluated"
         }),
     };
-    println!("{}", serde_json::to_string_pretty(&report).expect("report serializes"));
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&report).expect("report serializes")
+    );
     if report["disposition"].as_str() == Some(Disposition::Blocked.as_str()) {
         process::exit(1);
     }
