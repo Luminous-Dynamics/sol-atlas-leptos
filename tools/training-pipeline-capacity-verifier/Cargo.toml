@@ -1,0 +1,14 @@
+[package]
+name = "training-pipeline-capacity-verifier"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Fail-closed verifier for the synthetic SA training-to-paid-work capacity profile"
+
+[dependencies]
+jsonschema = "=0.33.0"
+serde_json = "=1.0.150"
+sha2 = "=0.10.9"
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,0 +1,1879 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_id": "sa-training-pipeline-capacity-v0.1",
+  "evidence_class": "SYNTHETIC_TEST_ONLY",
+  "time_unit": "quarter",
+  "periods": [
+    "2026-Q1",
+    "2026-Q4",
+    "2027-Q1",
+    "2027-Q2",
+    "2027-Q3",
+    "2027-Q4",
+    "2028-Q1",
+    "2028-Q2",
+    "2028-Q3",
+    "2028-Q4"
+  ],
+  "cases": [
+    {
+      "case_id": "TP-01",
+      "title": "Idle seats with no funded downstream work",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-01",
+        "entry_period": "2027-Q1",
+        "entrants": 100,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-01"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "absent",
+        "funded_slots": 0,
+        "payer_status": "absent",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 0,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "do_not_expand",
+        "binding_stage": "funded_work",
+        "paid_work_lower": 0,
+        "paid_work_upper": 0,
+        "reason": "No funded work and no separately approved strategic training rationale."
+      }
+    },
+    {
+      "case_id": "TP-02",
+      "title": "Workshop and equipment capacity binds",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-02",
+        "entry_period": "2027-Q1",
+        "entrants": 100,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-02"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 55,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "constrained_throughput",
+        "binding_stage": "workshop",
+        "paid_work_lower": 55,
+        "paid_work_upper": 55,
+        "reason": "Workshop capacity is the first binding stage in the fixed cohort schedule."
+      }
+    },
+    {
+      "case_id": "TP-03",
+      "title": "Workplace mentor and placement capacity binds",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-03",
+        "entry_period": "2027-Q1",
+        "entrants": 80,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-03"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 25,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "constrained_throughput",
+        "binding_stage": "workplace_learning",
+        "paid_work_lower": 25,
+        "paid_work_upper": 25,
+        "reason": "Workplace mentor/placement capacity is the first binding stage."
+      }
+    },
+    {
+      "case_id": "TP-04",
+      "title": "Trade-test and assessment slots bind",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-04",
+        "entry_period": "2027-Q1",
+        "entrants": 60,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-04"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 60,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 60,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 60,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 60,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 60,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 18,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 60,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 60,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "constrained_throughput",
+        "binding_stage": "assessment",
+        "paid_work_lower": 18,
+        "paid_work_upper": 18,
+        "reason": "Assessment capacity is the first binding stage."
+      }
+    },
+    {
+      "case_id": "TP-05",
+      "title": "Delayed stipend blocks productive workplace learning",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-05",
+        "entry_period": "2027-Q1",
+        "entrants": 50,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-05"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "delayed",
+        "stipend_status": "delayed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "hold_worker_protection",
+        "binding_stage": "workplace_learning",
+        "paid_work_lower": null,
+        "paid_work_upper": null,
+        "reason": "Productive placement cannot advance while stipend/payment protection is delayed."
+      }
+    },
+    {
+      "case_id": "TP-06",
+      "title": "Nominal vacancies have non-viable job conditions",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-06",
+        "entry_period": "2027-Q1",
+        "entrants": 40,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-06"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "nonviable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 40,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 40,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 40,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 40,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 40,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 40,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 40,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 40,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "hold_job_quality",
+        "binding_stage": "paid_work",
+        "paid_work_lower": null,
+        "paid_work_upper": null,
+        "reason": "Do not expand training into a non-viable work pathway."
+      }
+    },
+    {
+      "case_id": "TP-07",
+      "title": "Two regions compete for a shared assessor pool",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-07",
+        "entry_period": "2027-Q1",
+        "entrants": 30,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-07"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 30,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 30,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 30,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 30,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 30,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 30,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment",
+            "shared-trade-test-assessor-pool"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 30,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 30,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [
+        {
+          "resource_id": "shared-trade-test-assessor-pool",
+          "period": "2027-Q4",
+          "region": "Gauteng-synthetic",
+          "amount": 15,
+          "unit": "assessor-slots"
+        },
+        {
+          "resource_id": "shared-trade-test-assessor-pool",
+          "period": "2027-Q4",
+          "region": "Free-State-synthetic",
+          "amount": 15,
+          "unit": "assessor-slots"
+        }
+      ],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "requires_shared_resource_allocation",
+        "binding_stage": "shared-trade-test-assessor-pool",
+        "paid_work_lower": null,
+        "paid_work_upper": null,
+        "reason": "Aggregate requests compete for a shared resource; Sol-Atlas portfolio owner must allocate."
+      }
+    },
+    {
+      "case_id": "TP-08",
+      "title": "Foundational preparation is a prerequisite",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-08",
+        "entry_period": "2027-Q1",
+        "entrants": 80,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-08"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 40,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 80,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "constrained_throughput",
+        "binding_stage": "foundation",
+        "paid_work_lower": 40,
+        "paid_work_upper": 40,
+        "reason": "Foundational preparation capacity limits entry to later occupational training."
+      }
+    },
+    {
+      "case_id": "TP-09",
+      "title": "Source populations and periods are not comparable",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-09",
+        "entry_period": "2027-Q1",
+        "entrants": 100,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-09"
+      },
+      "evidence_quality": "not_comparable",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 100,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "not_comparable",
+        "binding_stage": null,
+        "paid_work_lower": null,
+        "paid_work_upper": null,
+        "reason": "Population, denominator or observation period does not support a valid pipeline comparison."
+      }
+    },
+    {
+      "case_id": "TP-10",
+      "title": "Workshop outage reduces capacity under a declared shock",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-10",
+        "entry_period": "2027-Q1",
+        "entrants": 70,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-10"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 70,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 70,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 70,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": 30,
+          "capacity_status": "scenario_bound",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 70,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 70,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 70,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 70,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "constrained_throughput",
+        "binding_stage": "workshop",
+        "paid_work_lower": 30,
+        "paid_work_upper": 30,
+        "reason": "Declared equipment/instructor shock reduces workshop stage capacity."
+      }
+    },
+    {
+      "case_id": "TP-11",
+      "title": "Historical paid starts and follow-up are distinct outcomes",
+      "mode": "historical_outcomes",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-11",
+        "entry_period": "2026-Q1",
+        "entrants": 40,
+        "population_definition": "synthetic historical aggregate cohort",
+        "denominator_id": "denom-TP-11"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 40,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [
+        {
+          "milestone": "paid_work_start",
+          "period": "2026-Q4",
+          "count": 32,
+          "denominator": 40,
+          "followup_status": "observed"
+        },
+        {
+          "milestone": "retained_6_months",
+          "period": "2027-Q2",
+          "count": 24,
+          "denominator": 32,
+          "followup_status": "observed"
+        },
+        {
+          "milestone": "retained_12_months",
+          "period": "2027-Q4",
+          "count": 18,
+          "denominator": 32,
+          "followup_status": "observed"
+        },
+        {
+          "milestone": "retained_24_months",
+          "period": "2028-Q4",
+          "count": null,
+          "denominator": 32,
+          "followup_status": "not_yet_due"
+        }
+      ],
+      "expected": {
+        "disposition": "historical_outcomes_only",
+        "binding_stage": null,
+        "paid_work_lower": null,
+        "paid_work_upper": null,
+        "reason": "Historical paid-work and retention observations are not a forecast of new cohort capacity."
+      }
+    },
+    {
+      "case_id": "TP-12",
+      "title": "Required workshop capacity is unknown",
+      "mode": "forward_plan",
+      "region": "Gauteng-synthetic",
+      "task_scope_id": "water-maintenance-artisan-v0",
+      "taxonomy_reference": {
+        "system": "OFO",
+        "version": "2021",
+        "mapping_status": "reference_only"
+      },
+      "cohort": {
+        "cohort_id": "cohort-TP-12",
+        "entry_period": "2027-Q1",
+        "entrants": 50,
+        "population_definition": "synthetic planned entrants; one aggregate cohort",
+        "denominator_id": "denom-TP-12"
+      },
+      "evidence_quality": "complete",
+      "funded_work": {
+        "status": "confirmed",
+        "funded_slots": 80,
+        "payer_status": "confirmed",
+        "strategic_training_rationale": "absent"
+      },
+      "worker_protections": {
+        "productive_work_in_pathway": true,
+        "payment_status": "confirmed",
+        "stipend_status": "confirmed",
+        "safety_status": "passed",
+        "job_conditions_status": "viable"
+      },
+      "stages": [
+        {
+          "stage_id": "stage-1-intake",
+          "stage_kind": "intake",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-intake"
+          ]
+        },
+        {
+          "stage_id": "stage-2-foundation",
+          "stage_kind": "foundation",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-foundation"
+          ]
+        },
+        {
+          "stage_id": "stage-3-theory",
+          "stage_kind": "theory",
+          "scheduled_period": "2027-Q1",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-theory"
+          ]
+        },
+        {
+          "stage_id": "stage-4-workshop",
+          "stage_kind": "workshop",
+          "scheduled_period": "2027-Q2",
+          "capacity_slots": null,
+          "capacity_status": "unknown",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workshop"
+          ]
+        },
+        {
+          "stage_id": "stage-5-workplace_learning",
+          "stage_kind": "workplace_learning",
+          "scheduled_period": "2027-Q3",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 1,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-workplace_learning"
+          ]
+        },
+        {
+          "stage_id": "stage-6-assessment",
+          "stage_kind": "assessment",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-assessment"
+          ]
+        },
+        {
+          "stage_id": "stage-7-qualification",
+          "stage_kind": "qualification",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": 0,
+          "yield_to_next_basis_points": {
+            "lower": 10000,
+            "upper": 10000
+          },
+          "resource_refs": [
+            "resource-qualification"
+          ]
+        },
+        {
+          "stage_id": "stage-8-paid_work",
+          "stage_kind": "paid_work",
+          "scheduled_period": "2027-Q4",
+          "capacity_slots": 50,
+          "capacity_status": "confirmed",
+          "lag_to_next_quarters": null,
+          "yield_to_next_basis_points": null,
+          "resource_refs": [
+            "resource-paid_work"
+          ]
+        }
+      ],
+      "shared_resource_requirements": [],
+      "historical_outcomes": [],
+      "expected": {
+        "disposition": "indeterminate",
+        "binding_stage": "workshop",
+        "paid_work_lower": null,
+        "paid_work_upper": null,
+        "reason": "Unknown required stage capacity must not be interpreted as zero capacity or success."
+      }
+    }
+  ]
+}
