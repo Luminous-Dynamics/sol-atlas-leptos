@@ -104,7 +104,7 @@ The validated differentiation to pursue is the cross-organization boundary betwe
 
 - **B0:** existing provider / employer / SETA spreadsheet process, if an actual authorized process can be observed.
 - **B1:** annual headcount totals with no temporal, stage or denominator reconciliation.
-- **B2:** stage-only pipeline model (#1027).
+- **B2:** stage-only pipeline model (#1026).
 - **B3:** naive sum of open job postings / expressions of interest (deliberately unsafe negative baseline).
 - **B4:** static sum of qualified offers with no time-expanded queues.
 - **B5:** first-come-first-served placement policy.
@@ -149,7 +149,7 @@ All values are synthetic and must never be shown as actual South African placeme
 
 ## 9. Existing work to compose
 
-- [Training pipeline #1027 / PR #1028](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1028)
+- [Training pipeline #1026 / PR #1028](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1028)
 - [Craft WIL contract #7032 / PR #7033](https://github.com/Luminous-Dynamics/mycelix/pull/7033)
 - [WIL offer analytic reference #1030 / PR #1031](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1031)
 - [Capacity composition #1032 / PR #1033](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1033)
