@@ -74,3 +74,10 @@ Report separately: false eligible-capacity rate; duplicate-capacity inflation; w
 ## Claim ceiling
 
 This is an offline synthetic accounting contract. It does not establish real employer capacity, a local or national placement gap, learner readiness, qualification, employment or causal impact. Operational use requires authorised source owners, compatible population/denominator definitions, student/worker safeguards and independent outcome verification.
+
+## Canonical offer source boundary — 17 Dec 2026
+
+The authoritative employer offer, capacity commitment, one-learner placement agreement and lifecycle-event domain is **Mycelix Craft**, not Sol Atlas. See [CRAFT-WIL-OFFER-001 #7032](https://github.com/Luminous-Dynamics/mycelix/issues/7032) / [draft PR #7033](https://github.com/Luminous-Dynamics/mycelix/pull/7033).
+
+Sol Atlas #1030 is a synthetic analytical/qualification reference only. This composition layer consumes the read-only, privacy-minimized aggregate projection defined in [SA-WIL-INTEROP-001 #1034](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1034) / [draft PR #1035](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1035). It performs no learner-level matching and no offer mutation. #214 remains the sole shared-resource allocator; Craft #6694 owns individual advisory matching.
+
