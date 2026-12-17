@@ -294,3 +294,61 @@ Vendor peak PHY rates, claimed coverage area and maximum client counts are not a
 - Mycelix [#5149 construction provenance](https://github.com/Luminous-Dynamics/mycelix/issues/5149), [#2328 Hearth physical-effect admission](https://github.com/Luminous-Dynamics/mycelix/issues/2328) and [#2879 Home Assistant/Matter integration](https://github.com/Luminous-Dynamics/mycelix/issues/2879): construction/device provenance, resident authority and bounded local execution. Do not add a second identity provider, home automation controller or authorization engine.
 
 LNEI owns only its building-side network/antenna/energy interface, explicit trust-zone and network service requirements, matched comparison protocol and the narrow benchmark manifest checker. The responsible physical/system owners retain their own authority and qualification boundaries.
+
+## 12. Resident security, privacy and OT qualification profile
+
+Security is a resident-safety and service-continuity property, not a premium add-on. It must be designed into the physical cabinet, logical architecture, firmware lifecycle, installer workflow and household operating procedures.
+
+### 12.1 Complementary standards and guidance
+
+| Reference | Appropriate LNEI use | Important limitation |
+|---|---|---|
+| NISTIR 8259 R1 (2026) | Manufacturer security-support activities before sale and across support lifecycle | Guidance, not South African law or certification |
+| NISTIR 8259A / 8259B | Device cybersecurity capabilities and non-technical manufacturer/support capabilities | Baselines to tailor; do not imply all devices meet them |
+| ETSI EN 303 645 V3.1.3 (2024-09) | Consumer IoT baseline for connected home devices and their services | Consumer IoT scope; not a complete building-OT or network-security programme |
+| IEC 62443-4-2:2019 + COR1:2022 | Component-level technical security requirements for building OT / automation components where applicable | Does not by itself qualify the full deployed system or assign a system security level |
+| IEC 62443-2-1:2024 | Asset-owner security programme for managed building/estate/community OT | Requires an actual operating programme, not just a device checklist |
+| NIST CSF 2.0 | Organisation-level cyber-risk governance and communication | Outcome framework; does not prescribe or certify implementation |
+
+Sources:
+- NISTIR 8259 series: https://www.nist.gov/itl/applied-cybersecurity/nist-cybersecurity-iot-program/nistir-8259-series
+- ETSI EN 303 645: https://www.etsi.org/deliver/etsi_en/303600_303699/303645/03.01.03_60/en_303645v030103p.pdf
+- IEC 62443-4-2: https://webstore.iec.ch/en/publication/34421
+- IEC 62443-2-1: https://webstore.iec.ch/en/publication/62883
+- NIST CSF 2.0: https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20
+
+### 12.2 Non-compensatory resident requirements
+
+- No default/shared credentials; unique commissioning and administrative credentials.
+- No WAN-exposed router/AP/controller administration.
+- MFA for privileged remote management where supported; local administrator access remains resident-controlled.
+- Separate resident, guest, building OT, optional security, landlord/operator and service-provider trust zones; firewall policy is tested, not inferred from VLAN creation.
+- No cloud-only essential local controls; internet, DNS, vendor cloud, mobile app and individual AP failures are tested.
+- Local owner-approved manual access and safe egress never depend on WLAN, cloud, mobile phone, an AI model or RF power.
+- Secure boot, signed updates, anti-rollback and supported recovery are preferred product requirements where the equipment provides them; unsupported capabilities are recorded, not silently assumed.
+- Every device has an identified owner, exact model/revision, firmware, support end date or support policy, update route, vulnerability disclosure channel, recovery/reset path and end-of-life handling. Missing values remain Unknown and block handover.
+- Installer/service-provider permissions are time-bounded, task-scoped and revocable. Building operator access does not imply resident LAN or personal-data access.
+- Telemetry, cameras, microphones, remote support, guest sharing and energy/network sharing are separately opt-in and revocable. No facial recognition by default.
+- Local event logs are minimised, access-controlled, time-bounded and exportable by the resident or lawful operator. Do not create resident traffic inspection or household behaviour analytics as a default feature.
+- Service cabinets, outdoor radios, roof mounts, batteries and utility isolation points are protected from casual tampering but remain serviceable and do not obstruct emergency access.
+
+### 12.3 Threat and negative-control set
+
+The physical pilot should include controlled tests for:
+- unauthorized resident-to-OT, guest-to-resident, operator-to-resident, and security-to-personal-device flows;
+- rogue access point / unauthorized gateway / device impersonation;
+- default credential, weak commissioning, replayed credential and revoked administrator;
+- expired, unsigned, downgraded or unsupported firmware; failed update and recovery;
+- vendor-cloud, DNS, internet and mobile-app outage;
+- stolen/resold device and household ownership transfer;
+- technician access after the maintenance window expires;
+- AP compromise or PoE-switch failure while local utility services remain isolated;
+- denial of telemetry/camera consent and revocation of previously granted consent.
+
+Acceptance is zero successful unauthorized cross-zone flows in the frozen test corpus, with raw packet captures and declared enforcement points. This is a finite test result, not proof of universal security. Any observed unauthorized success blocks the security gate.
+
+### 12.4 Physical and cyber common-mode failures
+
+Treat a shared service cabinet, central switch, router, roof radio, UPS or controller as a potential common-mode failure. Document which services are lost when each is disconnected or compromised. A single central controller must not become the sole authority for emergency egress, fire alarm, fire separation, electrical protection, pump overpressure or other life-safety functions.
+
+A security control that makes a building impossible to exit, or a privacy feature that disables a necessary safety alert, is unacceptable. Physical safety and statutory approval remain with qualified professionals and the relevant authorities.
