@@ -710,7 +710,7 @@
         "started_by_cohort": [
           {
             "cohort_id": "cohort-interrupt",
-            "starts": 6
+            "starts": 4
           }
         ],
         "stock_flow_conserved": true,
@@ -1052,7 +1052,7 @@
         "started_by_cohort": [
           {
             "cohort_id": "cohort-prefix",
-            "starts": 8
+            "starts": 6
           }
         ],
         "stock_flow_conserved": true,
