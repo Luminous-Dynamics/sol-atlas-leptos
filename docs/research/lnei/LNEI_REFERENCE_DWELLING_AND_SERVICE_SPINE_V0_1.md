@@ -36,6 +36,64 @@ This is a benchmark topology, not a claim that 110 m² is the average Johannesbu
 
 Reference zones: living, kitchen, bedroom-1, bedroom-2, bedroom-3, hall/service, and declared outdoor service points. The benchmark fixture's two-zone example is a software fixture only; expand the real measurement profile before lab execution.
 
+### A1. Conceptual room / AP / measurement topology
+
+This is a zone diagram for test planning only; it is not a dimensioned floor plan or a radio-propagation prediction.
+
+```mermaid
+flowchart TB
+  subgraph Home["Standalone reference dwelling — conceptual"]
+    subgraph Public["Day / public rooms"]
+      L["Living + dining\nP01"]
+      K["Kitchen\nP02"]
+    end
+    subgraph Private["Private rooms"]
+      B1["Bedroom 1\nP03"]
+      B2["Bedroom 2\nP04"]
+      B3["Bedroom 3\nP05"]
+    end
+    H["Hall / service route\nP06"]
+    U["Utility / service cabinet"]
+    O["Patio / yard\nP07 optional"]
+    AP1["Wired AP-1\nLiving ceiling"]
+    AP2["Wired AP-2\nHall / bedroom wing"]
+    L --- K
+    L --- H
+    H --- B1
+    H --- B2
+    H --- B3
+    U --- H
+    AP1 --- L
+    AP2 --- H
+    O --- L
+  end
+  ISP["Fibre / ISP handoff"] --> U
+  RF["Optional external radio\nonly after link budget + approvals"] -.-> U
+```
+
+The two-AP arrangement is a frozen comparison hypothesis, not a recommendation for every 110 m² house. A real installation uses the construction drawings, cable routes, AP orientation, local channel conditions and a site survey to determine coverage. If two APs cannot meet the declared service floors, the benchmark must record that result rather than quietly adding an AP only to the LNEI arm.
+
+### A2. Reference data path
+
+```mermaid
+flowchart LR
+  F["Fibre / ISP ONT"] --> R["Resident router / firewall"]
+  R --> S["Managed Ethernet / PoE switch"]
+  S --> A1["AP-1"]
+  S --> A2["AP-2"]
+  S --> W["Fixed work / TV / local host"]
+  S --> OT["Building OT gateway"]
+  S --> SEC["Optional security zone"]
+  R --> DNS["Local DNS / local control services"]
+  M["Independent metering"] -.-> S
+  M -.-> R
+  P["UPS / protected backup supply"] -.-> R
+  P -.-> S
+  RF["Optional roof radio / fixed wireless"] -.-> R
+```
+
+The diagrams intentionally keep mains distribution, battery systems, fire/life-safety circuits and any external radio installation under their own qualified design authorities. The LNEI network diagram is not a wiring diagram or installation instruction.
+
 ### B. Multi-residential reference (synthetic)
 
 A small apartment / townhouse building with:
