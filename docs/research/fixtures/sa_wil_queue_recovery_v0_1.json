@@ -918,9 +918,9 @@
         },
         {
           "period": "2027-Q2",
-          "committed_new_start_slots": 2,
-          "active_supervision_slots": 2,
-          "equipment_active_slots": 2,
+          "committed_new_start_slots": 4,
+          "active_supervision_slots": 4,
+          "equipment_active_slots": 4,
           "support_status": "confirmed",
           "safety_status": "passed",
           "source_status": "current",
