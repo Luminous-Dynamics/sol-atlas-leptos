@@ -189,3 +189,37 @@ This document is an E0/E1 synthetic reference-design profile. It does not establ
 - LNEI superiority over commercial products.
 
 Those claims require exact products, site-specific professional design, matched measurements, owner consent, calibrated instruments, raw evidence and independent review.
+
+## 10. Current SOTA comparator candidates (17 December 2026 snapshot)
+
+These are acquisition candidates, not selected products or verified compliant installations. Freeze exact local SKU, regulatory domain, hardware revision, firmware, antenna, support and type-approval evidence at acquisition.
+
+| Role | Candidate | Published capability snapshot | Why it belongs in the comparison |
+|---|---|---|---|
+| B1 consumer/residential | TP-Link Deco BE85 (South African TP-Link product page) | Wi-Fi 7 BE19000 tri-band, 12 streams, optional Ethernet backhaul, 10 GbE-class ports | A current whole-home mesh benchmark with local-market product documentation |
+| B2 enterprise WLAN | Ubiquiti UniFi E7 | Wi-Fi 7, 10 spatial streams, 10 GbE + 1 GbE ports, PoE++ and 43 W maximum power consumption on manufacturer spec | A currently listed South African enterprise AP candidate |
+| B2 alternate | RUCKUS R770 | Wi-Fi 7 tri-radio, 8 streams (2x2 / 4x4 / 2x2), published combined maximum PHY 12.22 Gbit/s, 10 GbE uplink | High-end enterprise comparator; local exact SKU, support and quotation still required |
+| B2 alternate | HPE Aruba Networking AP-735 (SKU SOH13A in the cited US datasheet) | Wi-Fi 7 triple 2x2 radio, up to 14.4 Gbit/s published peak, dual 5 GbE ports, 6 GHz support | Useful enterprise comparator candidate; South African SKU/configuration and approval remain unverified |
+| B3 LNEI architecture | Initial controlled candidate: two Ubiquiti E7 APs, same exact AP SKU/firmware as B2 | Same radios and AP placement as B2; differ only in declared LNEI service-spine, local network boundary, power resilience, observability and commissioning architecture | Isolates the building/network architecture contribution from a different Wi-Fi PHY |
+
+Manufacturer / local references:
+- TP-Link South Africa Deco BE85: https://www.tp-link.com/za/home-networking/deco/deco-be85/
+- Ubiquiti E7 technical specification: https://techspecs.ui.com/unifi/wifi/e7?subcategory=wifi-enterprise
+- South African distributor listing for E7 (stock/price subject to change): https://nexgencomputing.co.za/collections/ubiquiti-access-points/products/ubiquiti-unifi-wifi-7-enterprise-tri-band-ap
+- RUCKUS R770 product support: https://support.ruckuswireless.com/products/217-ruckus-r770
+- HPE Aruba AP-735 datasheet (US variant): https://www.hpe.com/psnow/generateDDS/HPE%20Aruba%20Networking%20AP-735%20%28US%29%20Tri%20Radio%202x2%20Wi-Fi%207%20Internal%20Antennas%205-pack%20Campus%20Access%20Point%20data%20sheet-PSN1014839288ILEN.pdf
+
+### Important comparison design
+
+B2 and B3 should initially use the same E7 AP hardware and firmware, with the same count, placement, wired backhaul, channel plan, client population and workloads. B3 can then differ in the LNEI physical service spine, local gateway/firewall policy, trust-zone design, local-first services, backup power boundary and resident-controlled commissioning. This deliberately tests whether LNEI improves service continuity, privacy, energy, installation, recovery and lifecycle outcomes without claiming to have invented a better radio.
+
+B1 remains a distinct consumer mesh product comparison; use wired Ethernet backhaul for the matched test. B0 remains the actual as-deployed ISP baseline and is clearly labelled unmatched if its AP count/backhaul differs.
+
+### South African 6 GHz qualification
+
+ICASA publicly states that lower 6 GHz RLAN/Wi-Fi use is licence-exempt over 5925–6425 MHz under the relevant Annexure B amendment, while equipment type approval, EMC and safety requirements continue to apply. This does **not** mean every 6 GHz-capable foreign SKU, channel width, antenna or power configuration is automatically permitted. Freeze country code, channel, bandwidth, EIRP, antenna, firmware and type-approval evidence for the exact installed product. Sources:
+- ICASA lower 6 GHz notice (23 May 2023): https://www.icasa.org.za/news/2023/icasa-releases-more-spectrum-for-wi-fi-services-in-the-lower-6ghz-band
+- ICASA type approval: https://www.icasa.org.za/pages/type-approval
+- ICASA NRFP 2026 notice: https://www.icasa.org.za/news/2026/icasa-publishes-an-updated-national-radio-frequency-plan-2026
+
+Vendor peak PHY rates, claimed coverage area and maximum client counts are not acceptance criteria. The matched campaign uses authorized TR-398i4 procedures where applicable, then reports per-room/per-client application goodput, latency, jitter, loss, roaming, outage behaviour, whole-network Wh/day, security outcomes, repair time and ZAR lifecycle cost.
