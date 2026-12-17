@@ -99,7 +99,7 @@ The goal is not to beat an apprenticeship LMS at onboarding or an FSM scheduler 
 
 ## 8. Benchmark corpus and gates
 
-The v0.1 fixture includes 15 synthetic cases: a fully qualified offer; expression-only; supervisor bottleneck; pending safety; unknown support funding; expired offer; task-scope mismatch; duplicate source lineage; revoked issuer; missing transport support; shared-resource overcommitment; accepted-not-started; started-with-payment delay; completed-WIL-without-qualification; and a part-time offer whose full-schedule equivalent is smaller than its headcount.
+The v0.1 fixture includes 16 synthetic cases: a fully qualified offer; expression-only; supervisor bottleneck; pending safety; unknown support funding; expired offer; task-scope mismatch; duplicate source lineage; revoked issuer; missing transport support; shared-resource overcommitment; accepted-not-started; started-with-payment delay; completed-WIL-without-qualification; a part-time offer whose full-schedule equivalent is smaller than its headcount, and an unpaid-WIL arrangement without explicit programme review.
 
 Acceptance targets:
 - zero expression-only, expired, stale, withdrawn or revoked capacity counted as committed;
