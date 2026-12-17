@@ -1,0 +1,51 @@
+name: LNEI Policy Oracle
+
+on:
+  pull_request:
+    branches: ["main", "research/lnei-residential-network-energy-interface-v0-1"]
+    paths:
+      - "tools/lnei-policy-oracle/**"
+      - ".github/workflows/lnei-policy-oracle.yml"
+  push:
+    branches:
+      - "main"
+      - "research/lnei-policy-oracle-v0-1"
+    paths:
+      - "tools/lnei-policy-oracle/**"
+      - ".github/workflows/lnei-policy-oracle.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lnei-policy-oracle-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-policy:
+    name: Rust 1.96 synthetic policy oracle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@v4
+
+      - name: Install pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.96.0
+          components: clippy, rustfmt
+
+      - name: Check formatting
+        run: cargo fmt --manifest-path tools/lnei-policy-oracle/Cargo.toml --all -- --check
+
+      - name: Run locked unit tests
+        run: cargo test --locked --manifest-path tools/lnei-policy-oracle/Cargo.toml
+
+      - name: Run strict Clippy
+        run: cargo clippy --locked --manifest-path tools/lnei-policy-oracle/Cargo.toml --all-targets -- -D warnings
+
+      - name: Run frozen synthetic corpus
+        run: |
+          cargo run --locked --manifest-path tools/lnei-policy-oracle/Cargo.toml > /tmp/lnei-policy-report.json
+          jq -e '.passed == true and .case_count == 20 and .mismatched_cases == 0' /tmp/lnei-policy-report.json
