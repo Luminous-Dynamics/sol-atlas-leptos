@@ -98,3 +98,48 @@ The following are distinct and may not be collapsed:
 - independent replication.
 
 The public PR descriptions contain their own validation statements and claim ceilings. Their presence in this crosswalk does not turn their current open state into a merge or make synthetic results into physical qualification.
+
+## 6. 17 December 2026 standards and benchmark update
+
+### Residential WLAN performance baseline — Broadband Forum TR-398 Issue 4
+
+The targeted v0.1 snapshot did not explicitly anchor its residential Wi-Fi testing plan to the then-current Broadband Forum residential test specification. Addendum [LNEI_SOTA_BENCHMARK_AND_DEVICE_ASSURANCE_ADDENDUM_V0_2.md](LNEI_SOTA_BENCHMARK_AND_DEVICE_ASSURANCE_ADDENDUM_V0_2.md) corrects this gap.
+
+Broadband Forum TR-398 Issue 4 (TR-398i4), titled *Wi-Fi Residential & SOHO Performance Testing*, is listed by Broadband Forum as **In Force**, dated September 2026, superseding Issue 3 Corrigendum 1. Use the current authorized specification and applicable test clauses as the standards-aligned residential AP performance reference. LNEI must record exact clauses, testbed, deviations and outcomes; a partial/adapted test is not represented as full TR-398i4 conformance.
+
+Official source: https://broadband-forum.org/public/technical-library/specifications/TR-398i4
+
+TR-398i4 does not, by itself, qualify resident sovereignty, privacy, offline controls, cybersecurity, ICASA approval, RF exposure, antenna structure, lightning protection, network energy, community governance or whole-building lifecycle performance. Those remain separate LNEI benchmark dimensions.
+
+### IoT device cybersecurity and support lifecycle
+
+Map the LNEI manufacturer/device profile to the current NISTIR 8259 series as a design benchmark:
+- NISTIR 8259 R1 (April 2026): manufacturer development and support activities.
+- NISTIR 8259A: IoT device cybersecurity capability baseline.
+- NISTIR 8259B: non-technical supporting capability baseline.
+
+These are reference baselines, not South African legal mandates or a certification. Use a tailored LNEI profile with explicit device identity, configuration, data protection, interface access, update/support lifetime, vulnerability reporting, recovery and ownership-transfer controls.
+
+Official source: https://www.nist.gov/itl/applied-cybersecurity/nist-cybersecurity-iot-program/nistir-8259-series
+
+### Regulatory snapshot
+
+ICASA published the National Radio Frequency Plan 2026 on 24 July 2026. ICASA's type-approval requirements and exemptions must be checked against each exact radio SKU, antenna, gain, power, firmware and indoor/outdoor configuration. A foreign approval or band allocation alone is not evidence that a configured product is approved for South African use.
+
+Sources:
+- https://www.icasa.org.za/news/2026/icasa-publishes-an-updated-national-radio-frequency-plan-2026
+- https://www.icasa.org.za/pages/type-approval
+
+### LNEI executable policy oracle follow-on
+
+- [Sol-Atlas PR #1021](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1021) adds a narrow, dependency-free Rust oracle evaluating caller-declared residential network profiles. It returns only blocked / unknown / eligible-for-professional-review and does not scan or configure live routers, authenticate external evidence, test actual firewall enforcement, measure RF exposure, or certify a building/network.
+- The first dedicated exact-head workflow failed at Rust formatting, before unit tests, Clippy or the frozen corpus ran. The formatting-only defects were corrected on the PR branch.
+- Corrected exact branch head: `84ccca7230a8187a75dc3cd451a1a670ba58dacd`.
+- Exact-head dedicated workflow runs #50111103449 (push) and #50111116584 (pull_request) passed formatting, locked unit tests, strict Clippy and the 20-case synthetic corpus. The general PR check run #50111116660 also passed fmt, native test and WASM check.
+- This is E1 synthetic software evidence only. It is not a penetration test, external-document verification, ICASA determination, RF measurement or field qualification.
+
+### Competitive comparison rule
+
+Retain the B0/B1/B2/B3 matched comparator plan. Use TR-398i4 where applicable for radio/AP performance, then add separate resident-service, outage, security/privacy, network-energy, serviceability and lifecycle tests. Freeze all exact SKUs, firmware, antennas, channels, licenses/controllers, clients, floorplan, construction materials and test workloads before comparison. Report distributions and per-room/per-client outcomes; do not substitute PHY link rate or average RSSI for delivered service.
+
+No LNEI SOTA superiority claim is justified until the matched B0/B1/B2/B3 campaign is physically executed, evidence captured and independently reviewed.
