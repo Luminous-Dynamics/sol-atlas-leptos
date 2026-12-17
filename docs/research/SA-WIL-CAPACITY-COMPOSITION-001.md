@@ -1,7 +1,7 @@
 # SA-WIL-CAPACITY-COMPOSITION-001 — WIL demand/offer comparability v0.1
 
 **Tracking:** [Sol-Atlas #1032](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1032)  
-**Composes:** training-pipeline capacity [#1027](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1027), employer WIL offer capacity [#1030](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1030), and portfolio owner [#214](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/214).  
+**Composes:** training-pipeline capacity [#1026](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1026), employer WIL offer capacity [#1030](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/1030), and portfolio owner [#214](https://github.com/Luminous-Dynamics/sol-atlas-leptos/issues/214).  
 **Status:** synthetic compositional contract; no real placement supply/demand is asserted.
 
 ## Paradigm shift
@@ -12,7 +12,7 @@ A 10-slot demand and a 10-slot offer are not comparable if the trade, qualificat
 
 ## Ownership
 
-- #1027 owns stage/cohort demand and its evidence denominators.
+- #1026 owns stage/cohort demand and its evidence denominators.
 - #1030 owns issuer/source/offer qualification, supervisor/equipment capacity and WIL lifecycle events.
 - #1032 owns only the non-allocating comparability decision and gap receipt.
 - #214 alone owns shared-resource allocation and portfolio selection.
