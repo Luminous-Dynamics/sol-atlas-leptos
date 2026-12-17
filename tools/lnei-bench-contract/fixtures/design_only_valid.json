@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "campaign_id": "LNEI-REF-DWELLING-001-DESIGN",
+  "phase": "design",
+  "required_scenarios": [
+    "S01",
+    "S09"
+  ],
+  "reference": {
+    "dwelling_profile_id": "JPC-REF-HOME-001",
+    "floorplan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "construction_profile_id": "highveld-masonry-insulated-v0.1",
+    "workload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "client_set_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "wan_profile_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "channel_plan_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "matched_ap_placement_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "matched_ap_count": 2,
+    "declared_zones": [
+      "living",
+      "bedroom"
+    ]
+  },
+  "tr398": {
+    "mode": "informed",
+    "authorized_spec_sha256": null,
+    "executed_clause_ids": [],
+    "deviation_record_sha256": null
+  },
+  "comparators": [
+    {
+      "id": "B0",
+      "role": "as_deployed_baseline",
+      "manufacturer": "ISP-selected",
+      "model": "CPE Gateway",
+      "sku": "to-be-frozen",
+      "hardware_revision": "to-be-frozen",
+      "firmware_version": "to-be-frozen",
+      "regulatory_domain": "ZA",
+      "antenna_model": "integrated",
+      "antenna_configuration_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "ap_count": 1,
+      "ap_placement_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "channel_plan_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "wired_backhaul": false,
+      "radio_approval": "unknown",
+      "radio_approval_record_sha256": null,
+      "support_lifecycle": "unknown",
+      "support_record_sha256": null
+    },
+    {
+      "id": "B1",
+      "role": "matched_candidate",
+      "manufacturer": "Commercial Residential Vendor",
+      "model": "Wi-Fi 7 Kit",
+      "sku": "to-be-frozen",
+      "hardware_revision": "to-be-frozen",
+      "firmware_version": "to-be-frozen",
+      "regulatory_domain": "ZA",
+      "antenna_model": "integrated",
+      "antenna_configuration_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "ap_count": 2,
+      "ap_placement_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "channel_plan_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "wired_backhaul": true,
+      "radio_approval": "verified",
+      "radio_approval_record_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "support_lifecycle": "verified",
+      "support_record_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    {
+      "id": "B2",
+      "role": "matched_candidate",
+      "manufacturer": "Enterprise WLAN Vendor",
+      "model": "Wi-Fi 7 AP System",
+      "sku": "to-be-frozen",
+      "hardware_revision": "to-be-frozen",
+      "firmware_version": "to-be-frozen",
+      "regulatory_domain": "ZA",
+      "antenna_model": "integrated",
+      "antenna_configuration_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "ap_count": 2,
+      "ap_placement_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "channel_plan_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "wired_backhaul": true,
+      "radio_approval": "verified",
+      "radio_approval_record_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "support_lifecycle": "verified",
+      "support_record_sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+    },
+    {
+      "id": "B3",
+      "role": "matched_candidate",
+      "manufacturer": "Luminous",
+      "model": "LNEI Reference",
+      "sku": "design-only",
+      "hardware_revision": "not-fabricated",
+      "firmware_version": "not-applicable",
+      "regulatory_domain": "ZA",
+      "antenna_model": "site-selected",
+      "antenna_configuration_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+      "ap_count": 2,
+      "ap_placement_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "channel_plan_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "wired_backhaul": true,
+      "radio_approval": "unknown",
+      "radio_approval_record_sha256": null,
+      "support_lifecycle": "unknown",
+      "support_record_sha256": null
+    }
+  ],
+  "runs": []
+}
