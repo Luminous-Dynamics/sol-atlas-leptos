@@ -8,7 +8,10 @@
     "2027-Q2",
     "2027-Q3",
     "2027-Q4",
-    "2028-Q1"
+    "2028-Q1",
+    "2028-Q2",
+    "2028-Q3",
+    "2028-Q4"
   ],
   "cases": [
     {
@@ -1097,7 +1100,8 @@
             "upper": 10000
           },
           "resource_refs": [
-            "resource-assessment"
+            "resource-assessment",
+            "shared-trade-test-assessor-pool"
           ]
         },
         {
