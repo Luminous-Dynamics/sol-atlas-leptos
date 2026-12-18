@@ -76,5 +76,37 @@ class CorridorEvidenceTests(unittest.TestCase):
         self.assertTrue(validate_record([], self.schema))
 
 
+    def test_malformed_cost_object_fails_without_crashing(self):
+        record = copy.deepcopy(self.valid)
+        record["cost"] = "not-an-object"
+        errors = validate_record(record, self.schema)
+        self.assertTrue(any("cost" in error for error in errors))
+
+    def test_malformed_provenance_fails_without_crashing(self):
+        record = copy.deepcopy(self.valid)
+        record["provenance"] = None
+        errors = validate_record(record, self.schema)
+        self.assertTrue(errors)
+
+    def test_duplicate_source_ids_are_rejected(self):
+        record = copy.deepcopy(self.valid)
+        record["provenance"]["sources"].append(copy.deepcopy(record["provenance"]["sources"][0]))
+        errors = validate_record(record, self.schema)
+        self.assertTrue(any("source_id values must be unique" in error for error in errors))
+
+    def test_source_retrieval_cannot_precede_publication(self):
+        record = copy.deepcopy(self.valid)
+        record["provenance"]["sources"][0]["publication_date"] = "2026-12-20"
+        errors = validate_record(record, self.schema)
+        self.assertTrue(any("retrieved_at precedes publication_date" in error for error in errors))
+
+    def test_malformed_hard_gate_entry_fails_without_crashing(self):
+        record = copy.deepcopy(self.valid)
+        record["assessment"]["decision"] = "proceed_to_next_gate"
+        record["assessment"]["hard_gates"] = [None]
+        errors = validate_record(record, self.schema)
+        self.assertTrue(any("hard_gates[0]" in error for error in errors))
+
+
 if __name__ == "__main__":
     unittest.main()
