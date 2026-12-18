@@ -1,0 +1,52 @@
+name: OCF ocean projection (Sol Atlas core)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "sol-atlas-core/src/ocean_observations.rs"
+      - "sol-atlas-core/src/lib.rs"
+      - "sol-atlas-core/Cargo.toml"
+      - ".github/workflows/ocf-ocean-projection.yml"
+  push:
+    branches: [main]
+    paths:
+      - "sol-atlas-core/src/ocean_observations.rs"
+      - "sol-atlas-core/src/lib.rs"
+      - "sol-atlas-core/Cargo.toml"
+      - ".github/workflows/ocf-ocean-projection.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ocf-ocean-projection-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sol-atlas-core
+
+      - name: Check formatting
+        run: cargo fmt --manifest-path sol-atlas-core/Cargo.toml -- --check
+
+      - name: Test Sol Atlas core
+        run: cargo test --manifest-path sol-atlas-core/Cargo.toml
+
+      - name: Check Sol Atlas core with Clippy
+        run: cargo clippy --manifest-path sol-atlas-core/Cargo.toml --all-targets -- -D warnings
