@@ -79,7 +79,7 @@ class TravelTimeCalibrationTests(unittest.TestCase):
                 load_records(path)
 
     def test_p50_above_p90_rejected(self):
-        text = FIXTURE.read_text(encoding="utf-8").replace("12,11,20,30", "13,11,20,30", 1)
+        text = FIXTURE.read_text(encoding="utf-8").replace("12,15,20,30", "16,15,20,30", 1)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad-quantiles.csv"
             path.write_text(text, encoding="utf-8")
@@ -95,7 +95,7 @@ class TravelTimeCalibrationTests(unittest.TestCase):
                 load_records(path)
 
     def test_negative_forecast_rejected(self):
-        text = FIXTURE.read_text(encoding="utf-8").replace("12,11,20,30", "-1,11,20,30", 1)
+        text = FIXTURE.read_text(encoding="utf-8").replace("12,15,20,30", "-1,15,20,30", 1)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "negative.csv"
             path.write_text(text, encoding="utf-8")
