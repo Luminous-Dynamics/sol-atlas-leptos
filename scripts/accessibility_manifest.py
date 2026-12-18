@@ -175,10 +175,27 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         opportunity_ids = cohort.get("opportunity_ids")
         _fail(isinstance(opportunity_ids, list) and bool(opportunity_ids),
               f"cohorts[{index}].opportunity_ids must be a non-empty array")
+        _fail(all(isinstance(value, str) and bool(value.strip()) for value in opportunity_ids),
+              f"cohorts[{index}].opportunity_ids must contain non-empty strings")
         _fail(len(opportunity_ids) == len(set(opportunity_ids)), f"cohorts[{index}] contains duplicate opportunity IDs")
         for opportunity_id in opportunity_ids:
             _fail(opportunity_id in opportunities, f"cohort {key} references unknown opportunity_id {opportunity_id!r}")
         cohorts[key] = set(opportunity_ids)
+
+    used_opportunities = set().union(*cohorts.values())
+    _fail(used_opportunities == set(opportunities), "every declared opportunity must be used by at least one cohort")
+
+    review = manifest.get("independent_review")
+    _fail(isinstance(review, dict), "independent_review is required")
+    review_status = review.get("status", "not_reviewed")
+    _fail(review_status in {"not_reviewed", "reviewed", "rejected"}, "independent_review.status is invalid")
+    if review_status == "reviewed":
+        _fail(isinstance(review.get("reviewer"), str) and bool(review["reviewer"].strip()),
+              "reviewed manifest requires independent_review.reviewer")
+        _iso_datetime(review.get("reviewed_at"), "independent_review.reviewed_at")
+        evidence_uri = review.get("evidence_uri")
+        _fail(isinstance(evidence_uri, str) and urlparse(evidence_uri).scheme in {"https", "http"} and bool(urlparse(evidence_uri).netloc),
+              "reviewed manifest requires an absolute HTTP(S) independent_review.evidence_uri")
 
     minimum_coverage = manifest.get("minimum_common_known_population_opportunity_mass_share", 0.95)
     _fail(isinstance(minimum_coverage, (int, float)) and not isinstance(minimum_coverage, bool)
@@ -270,8 +287,7 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
             })
         common_share = common_mass / total_mass if total_mass else 0.0
         coverage_pass = common_share >= float(minimum_coverage) and all(g["meets_minimum_coverage"] for g in group_reports)
-        review = manifest.get("independent_review", {})
-        review_status = review.get("status", "not_reviewed") if isinstance(review, dict) else "not_reviewed"
+        review_status = manifest["independent_review"]["status"]
         comparison_eligible = coverage_pass and review_status == "reviewed"
         decision_status = ("eligible_for_independent_decision_review" if comparison_eligible
                            else "insufficient_evidence" if not coverage_pass
