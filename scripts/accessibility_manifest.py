@@ -86,7 +86,7 @@ def _source(source: Any, label: str) -> dict[str, Any]:
     _fail(isinstance(base_year, int) and not isinstance(base_year, bool) and 1900 <= base_year <= 2200,
           f"{label}.base_year must be a plausible integer year")
     return {
-        "source_uri": uri, "publication_date": source["publication_date"],
+        "source_uri": uri, "publication_date": source.get("publication_date"),
         "retrieved_at": source["retrieved_at"], "snapshot_sha256": digest,
         "licence": licence, "spatial_scope": scope, "base_year": base_year,
     }
@@ -136,7 +136,31 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         _fail(isinstance(system.get("name"), str) and bool(system["name"].strip()), f"routing.{role}.name is required")
         _fail(isinstance(system.get("version"), str) and bool(system["version"].strip()), f"routing.{role}.version is required")
         config_digest = _sha256(system.get("configuration_sha256"), f"routing.{role}.configuration_sha256")
-        routing_systems[role] = {"name": system["name"], "version": system["version"], "configuration_sha256": config_digest}
+        graph_digest = _sha256(system.get("graph_snapshot_sha256"), f"routing.{role}.graph_snapshot_sha256")
+        routing_systems[role] = {"name": system["name"], "version": system["version"], "configuration_sha256": config_digest, "graph_snapshot_sha256": graph_digest}
+
+    routing_inputs_raw = manifest.get("routing_inputs")
+    _fail(isinstance(routing_inputs_raw, list) and bool(routing_inputs_raw), "routing_inputs must be a non-empty array")
+    routing_inputs: dict[str, dict[str, Any]] = {}
+    for index, item in enumerate(routing_inputs_raw):
+        _fail(isinstance(item, dict), f"routing_inputs[{index}] must be an object")
+        input_id = item.get("input_id")
+        _fail(isinstance(input_id, str) and bool(input_id.strip()), f"routing_inputs[{index}].input_id is required")
+        _fail(input_id not in routing_inputs, f"duplicate routing input_id: {input_id}")
+        role_name = item.get("role")
+        allowed_roles = {"street_network", "transit_schedule", "transit_realtime", "fare_data", "accessibility_data", "service_observations", "boundary_data", "other"}
+        _fail(role_name in allowed_roles, f"routing_inputs[{index}].role is invalid")
+        used_by = item.get("used_by")
+        _fail(isinstance(used_by, list) and bool(used_by) and len(used_by) == len(set(used_by)) and set(used_by) <= {"candidate", "reference"},
+              f"routing_inputs[{index}].used_by must be a non-empty unique subset of candidate/reference")
+        source = _source(item.get("source"), f"routing_inputs[{index}]")
+        routing_inputs[input_id] = {"role": role_name, "used_by": used_by, "source": source}
+
+    modes = {mode.lower() for mode, _ in cohorts}
+    roles_present = {item["role"] for item in routing_inputs.values()}
+    _fail("street_network" in roles_present, "routing_inputs must include street_network")
+    if modes & {"transit", "public_transport", "bus", "rail", "train", "ferry"}:
+        _fail("transit_schedule" in roles_present, "transit cohorts require a transit_schedule routing input")
 
     origins_raw = manifest.get("origins")
     _fail(isinstance(origins_raw, list) and bool(origins_raw), "origins must be a non-empty array")
@@ -323,6 +347,7 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         "input_csv_sha256": matrix_sha,
         "source_snapshots": {"population": population_source, "opportunities": opportunity_source},
         "routing_systems": routing_systems,
+        "routing_inputs": routing_inputs,
         "expected_origin_count": len(origins),
         "expected_opportunity_count": len(opportunities),
         "expected_pair_count": len(expected),
