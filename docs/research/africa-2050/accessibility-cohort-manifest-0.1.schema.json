@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.org/schemas/accessibility-cohort-manifest-0.1.schema.json",
+  "title": "Sol Atlas Accessibility Cohort Manifest",
+  "description": "Independently declared origin and opportunity universe for one frozen accessibility matrix. A valid manifest does not itself prove that source universes are complete.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "manifest_id",
+    "created_at",
+    "input_csv_sha256",
+    "provenance",
+    "routing",
+    "origins",
+    "opportunities",
+    "cohorts",
+    "minimum_common_known_population_opportunity_mass_share",
+    "independent_review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "manifest_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "input_csv_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "population",
+        "opportunities"
+      ],
+      "properties": {
+        "population": {
+          "$ref": "#/$defs/source"
+        },
+        "opportunities": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate",
+        "reference"
+      ],
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/system"
+        },
+        "reference": {
+          "$ref": "#/$defs/system"
+        }
+      }
+    },
+    "origins": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "origin_id",
+          "population",
+          "equity_group"
+        ],
+        "properties": {
+          "origin_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "population": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "equity_group": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "opportunity_id",
+          "opportunity_type",
+          "opportunity_weight"
+        ],
+        "properties": {
+          "opportunity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opportunity_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opportunity_weight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "cohorts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mode",
+          "time_period",
+          "opportunity_ids"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "time_period": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opportunity_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "minimum_common_known_population_opportunity_mass_share": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "default": 0.95
+    },
+    "independent_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_reviewed",
+            "reviewed",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "evidence_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_uri",
+        "publication_date",
+        "retrieved_at",
+        "snapshot_sha256",
+        "licence",
+        "spatial_scope",
+        "base_year"
+      ],
+      "properties": {
+        "source_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "snapshot_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "licence": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Use explicit 'unknown' when licence is unresolved; do not leave blank."
+        },
+        "spatial_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2200
+        }
+      }
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
