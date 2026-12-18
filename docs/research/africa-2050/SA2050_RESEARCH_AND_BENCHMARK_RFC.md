@@ -622,3 +622,7 @@ Research updates:
 
 - **E26 - Accessibility manifest 0.2:** bind built graph snapshot hashes and router configuration hashes, plus exact street-network, schedule, realtime, fare, accessibility and operational-observation source snapshots. Require the same declared routing inputs for both candidate and reference. The draft 0.1 schema was replaced with version 0.2 because this is a breaking contract update.
 - **E27 - Observed travel-time quantile calibration:** add a paired evaluator for p50/p90 predictions versus actual completed journeys. Measure quantile coverage, p90 exceedance, p50 error/bias, pinball loss, candidate/reference skill and per-stratum calibration. The new fixture and tests are synthetic; no real operator AVL or journey log has been ingested.
+
+
+- **E28 - Survey-grounded local equity context:** qualify the GCRO Quality of Life Survey 2023-2024 Round 7 (DOI 10.25828/v2ky-v879; CC-BY; ward-level lowest aggregation; DataFirst login required for microdata). Use its transport, safety, disability, education, employment and income modules with survey weights, strata and clusters. Treat it as sample survey context—not population census, observed OD journeys or operator service data.
+- **E29 - Versioned ward geometry:** qualify GCRO's direct Municipal Demarcation Board Gauteng 2020 ward-boundary ZIP as the matching geometry candidate for Stats SA's 2022 ward estimates. Record hashes, CRS and explicit future-boundary crosswalks before joining. File bytes have not yet been acquired in this environment.
