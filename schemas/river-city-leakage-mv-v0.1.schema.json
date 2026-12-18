@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/river-city-leakage-mv-v0.1.schema.json",
+  "title": "River-City Atlas Leakage Measurement and Verification Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "evidence_tier",
+    "system_boundary",
+    "period",
+    "meters",
+    "mnf",
+    "hdf",
+    "intervention",
+    "outcome_claim"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_tier": {
+      "enum": [
+        "synthetic",
+        "laboratory",
+        "pilot",
+        "utility_operational"
+      ]
+    },
+    "source_snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "rights_status": {
+      "enum": [
+        "public",
+        "permissioned",
+        "restricted",
+        "unknown"
+      ]
+    },
+    "system_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boundary_id",
+        "topology_revision",
+        "boundary_stable",
+        "imports_exports_accounted",
+        "tank_storage_change_accounted"
+      ],
+      "properties": {
+        "boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topology_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boundary_stable": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "imports_exports_accounted": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "tank_storage_change_accounted": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "timezone",
+        "supply_continuity",
+        "representative_stratum"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supply_continuity": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "representative_stratum": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "meters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "meter_id",
+          "role",
+          "calibration_status",
+          "uncertainty_model"
+        ],
+        "properties": {
+          "meter_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "bulk_inlet",
+              "bulk_outlet",
+              "pressure",
+              "customer",
+              "flow_profile"
+            ]
+          },
+          "calibration_status": {
+            "enum": [
+              "valid",
+              "expired",
+              "unknown"
+            ]
+          },
+          "calibration_certificate_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "uncertainty_model": {
+            "enum": [
+              "interval",
+              "standard_uncertainty",
+              "covariance_model",
+              "unknown"
+            ]
+          },
+          "shared_systematic_group": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "mnf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flow_verified_hour",
+        "flow_m3_per_hour",
+        "legitimate_night_use_m3_per_hour",
+        "n1",
+        "reference_pressure_m",
+        "status"
+      ],
+      "properties": {
+        "flow_verified_hour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23
+        },
+        "flow_m3_per_hour": {
+          "$ref": "#/$defs/interval"
+        },
+        "legitimate_night_use_m3_per_hour": {
+          "$ref": "#/$defs/interval"
+        },
+        "n1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "estimate",
+            "method",
+            "uncertainty_status"
+          ],
+          "properties": {
+            "estimate": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "method": {
+              "enum": [
+                "local_step_test",
+                "calibrated_model",
+                "published_value",
+                "unavailable"
+              ]
+            },
+            "uncertainty_status": {
+              "enum": [
+                "quantified",
+                "not_quantified",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "reference_pressure_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "status": {
+          "enum": [
+            "qualified",
+            "not_qualified",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "hdf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "pressure_dependent_flow_split",
+        "hourly_pressure_dependent_flow_m3_per_hour",
+        "mnf_hour_index",
+        "status"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "wrc_pressure_dependent_flow_ratio",
+            "declared_power_law_approximation",
+            "unavailable"
+          ]
+        },
+        "pressure_dependent_flow_split": {
+          "enum": [
+            "qualified",
+            "not_qualified",
+            "unknown"
+          ]
+        },
+        "hourly_pressure_dependent_flow_m3_per_hour": {
+          "type": "array",
+          "minItems": 24,
+          "maxItems": 24,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "mnf_hour_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23
+        },
+        "hdf_factor": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "status": {
+          "enum": [
+            "qualified",
+            "not_qualified",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "intervention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "treated_zone",
+        "control_zone",
+        "pretrend_status",
+        "concurrent_interventions"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "pressure_management",
+            "leak_repair",
+            "combined",
+            "none"
+          ]
+        },
+        "treated_zone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "control_zone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pretrend_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "concurrent_interventions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "outcome_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_class",
+        "monthly_water_balance_status",
+        "service_floor_status",
+        "credited_savings_m3_per_day"
+      ],
+      "properties": {
+        "claim_class": {
+          "enum": [
+            "descriptive_mnf",
+            "hdf_daily_equivalent",
+            "controlled_effect",
+            "verified_real_loss_saving",
+            "none"
+          ]
+        },
+        "monthly_water_balance_status": {
+          "enum": [
+            "reconciled",
+            "not_reconciled",
+            "not_available"
+          ]
+        },
+        "service_floor_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "credited_savings_m3_per_day": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "uncertainty_method": {
+          "enum": [
+            "interval_bounds",
+            "covariance_aware",
+            "not_available"
+          ]
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lower",
+        "central",
+        "upper"
+      ],
+      "properties": {
+        "lower": {
+          "type": "number"
+        },
+        "central": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "lower",
+              "central",
+              "upper"
+            ]
+          },
+          "then": {
+            "properties": {
+              "lower": {
+                "maximum": 0
+              }
+            }
+          }
+        }
+      ],
+      "description": "Numeric interval. Producers must enforce lower <= central <= upper; cross-field ordering is checked by the independent verifier."
+    }
+  }
+}
