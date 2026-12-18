@@ -26,11 +26,13 @@
   "routing": {
     "candidate": {
       "name": "synthetic-candidate",
-      "version": "0.0.0"
+      "version": "0.0.0",
+      "configuration_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
     },
     "reference": {
       "name": "synthetic-reference",
-      "version": "0.0.0"
+      "version": "0.0.0",
+      "configuration_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
     }
   },
   "origins": [
@@ -49,12 +51,14 @@
     {
       "opportunity_id": "J1",
       "opportunity_type": "jobs",
-      "opportunity_weight": 500
+      "opportunity_weight": 500,
+      "opportunity_weight_unit": "jobs"
     },
     {
       "opportunity_id": "H1",
       "opportunity_type": "healthcare",
-      "opportunity_weight": 2
+      "opportunity_weight": 2,
+      "opportunity_weight_unit": "facility_count"
     }
   ],
   "cohorts": [
