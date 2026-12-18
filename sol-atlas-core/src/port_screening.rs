@@ -158,7 +158,7 @@ pub fn evaluate_candidate(
             blockers.push(format!("duplicate assessment for {:?}", assessment.gate));
         }
         if assessment.rationale.trim().is_empty() {
-            warnings.push(format!("missing rationale for {:?}", assessment.gate));
+            blockers.push(format!("gate {:?} has no rationale", assessment.gate));
         }
     }
 
@@ -227,6 +227,13 @@ pub fn evaluate_candidate(
                             blockers.push(format!(
                                 "gate {:?} references missing receipt {}",
                                 required_gate, evidence_id
+                            ));
+                        }
+                        Some(receipt) if receipt.status == EvidenceStatus::Conflicted => {
+                            has_conflict = true;
+                            blockers.push(format!(
+                                "receipt {} is explicitly conflicted",
+                                evidence_id
                             ));
                         }
                         Some(receipt) if !receipt.is_decision_grade_at(now_unix_ms) => {
@@ -382,6 +389,22 @@ mod tests {
         let (assessments, mut receipts) = all_pass();
         receipts[0].valid_until_unix_ms = Some(NOW);
         let report = evaluate_candidate("TEST-EXPIRED", NOW, &assessments, &receipts);
+        assert_eq!(report.decision, ScreeningDecision::Incomplete);
+    }
+
+    #[test]
+    fn conflicted_receipt_produces_conflicted_decision() {
+        let (assessments, mut receipts) = all_pass();
+        receipts[0].status = EvidenceStatus::Conflicted;
+        let report = evaluate_candidate("TEST-CONFLICTED-RECEIPT", NOW, &assessments, &receipts);
+        assert_eq!(report.decision, ScreeningDecision::Conflicted);
+    }
+
+    #[test]
+    fn missing_gate_rationale_is_incomplete() {
+        let (mut assessments, receipts) = all_pass();
+        assessments[0].rationale.clear();
+        let report = evaluate_candidate("TEST-NO-RATIONALE", NOW, &assessments, &receipts);
         assert_eq!(report.decision, ScreeningDecision::Incomplete);
     }
 
