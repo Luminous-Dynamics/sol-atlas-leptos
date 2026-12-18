@@ -1,0 +1,106 @@
+{
+  "record_id": "SYN-RIVER-CITY-HDF-001",
+  "evidence_tier": "synthetic",
+  "source_snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "rights_status": "public",
+  "system_boundary": {
+    "boundary_id": "SYN-DMA-01",
+    "topology_revision": "synthetic-v1",
+    "boundary_stable": "pass",
+    "imports_exports_accounted": "pass",
+    "tank_storage_change_accounted": "pass"
+  },
+  "period": {
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-01-02T00:00:00Z",
+    "timezone": "UTC",
+    "supply_continuity": "pass",
+    "representative_stratum": "pass"
+  },
+  "meters": [
+    {
+      "meter_id": "SYN-FLOW-01",
+      "role": "bulk_inlet",
+      "calibration_status": "valid",
+      "calibration_certificate_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "uncertainty_model": "interval",
+      "shared_systematic_group": "synthetic-common-meter"
+    },
+    {
+      "meter_id": "SYN-PRESSURE-01",
+      "role": "pressure",
+      "calibration_status": "valid",
+      "calibration_certificate_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "uncertainty_model": "interval",
+      "shared_systematic_group": null
+    }
+  ],
+  "mnf": {
+    "flow_verified_hour": 3,
+    "flow_m3_per_hour": {
+      "lower": 9.8,
+      "central": 10,
+      "upper": 10.2
+    },
+    "legitimate_night_use_m3_per_hour": {
+      "lower": 1.8,
+      "central": 2,
+      "upper": 2.2
+    },
+    "n1": {
+      "estimate": 1,
+      "method": "local_step_test",
+      "uncertainty_status": "quantified"
+    },
+    "reference_pressure_m": 40,
+    "status": "qualified"
+  },
+  "hdf": {
+    "method": "wrc_pressure_dependent_flow_ratio",
+    "pressure_dependent_flow_split": "qualified",
+    "hourly_pressure_dependent_flow_m3_per_hour": [
+      1.5,
+      1.4,
+      1.3,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.7,
+      2,
+      2.4,
+      2.8,
+      3,
+      2.9,
+      2.8,
+      2.7,
+      2.6,
+      2.5,
+      2.4,
+      2.3,
+      2.2,
+      2,
+      1.9,
+      1.8,
+      1.6
+    ],
+    "mnf_hour_index": 3,
+    "hdf_factor": 41,
+    "status": "qualified"
+  },
+  "intervention": {
+    "type": "pressure_management",
+    "treated_zone": "SYN-TREATED",
+    "control_zone": "SYN-CONTROL",
+    "pretrend_status": "pass",
+    "concurrent_interventions": []
+  },
+  "outcome_claim": {
+    "claim_class": "hdf_daily_equivalent",
+    "monthly_water_balance_status": "not_reconciled",
+    "service_floor_status": "pass",
+    "credited_savings_m3_per_day": null,
+    "uncertainty_method": "interval_bounds"
+  },
+  "notes": "Synthetic contract fixture only. HDF factor is sum(hourly pressure-dependent flow)/pressure-dependent flow in the flow-verified MNF hour. It is not derived from pressure values alone. No field savings are claimed."
+}
