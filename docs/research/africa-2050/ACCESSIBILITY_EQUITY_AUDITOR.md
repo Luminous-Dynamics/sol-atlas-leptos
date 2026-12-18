@@ -92,3 +92,80 @@ No South African operator feed or national origin–destination dataset has been
 - R5py documentation: https://r5py.readthedocs.io/latest/
 - GTFS accessibility fields: https://gtfs.org/getting-started/features/accessibility/
 - GTFS station pathways: https://gtfs.org/documentation/schedule/examples/pathways/
+
+
+## 0.2: independent universe manifest and fail-closed decision gate
+
+Version 0.2 adds an independently declared cohort universe. The prior tool could verify internal matrix consistency, but an entire origin or destination could be absent from both the inferred universe and matrix without detection. That is no longer sufficient for a decision-grade comparison.
+
+Added:
+- `scripts/accessibility_manifest.py`
+- `scripts/tests/test_accessibility_manifest.py`
+- `docs/research/africa-2050/accessibility-cohort-manifest-0.1.schema.json`
+- `docs/research/africa-2050/examples/accessibility-equity.synthetic.manifest.json`
+
+The manifest declares:
+- every expected origin, population weight and declared equity group;
+- every opportunity ID, type, weight and unit (e.g. jobs, facility count, school places);
+- every applicable mode/time cohort and the opportunity IDs expected in it;
+- the exact SHA-256 of the frozen input matrix;
+- population and opportunity source URI, publication/retrieval dates, licence, geographic scope, base year and source snapshot hashes;
+- candidate/reference system names, versions and configuration SHA-256 digests;
+- a minimum common-known population-opportunity mass coverage, defaulting to 95%;
+- an independent-review status and retained review-evidence URI.
+
+It now detects an omitted entire origin, omitted opportunity, missing OD row, extra OD row, changed population, changed group, changed opportunity weight/type, stale/mismatched input hash, and incomplete cohort declaration. Coverage is measured both overall and separately for each declared equity group. A strong aggregate cannot hide a group below the coverage floor.
+
+### Decision status and command
+
+```bash
+python scripts/analyze_accessibility_equity.py \
+  path/to/frozen-accessibility-matrix.csv \
+  --candidate "R5@pinned-version" \
+  --reference "OTP@pinned-version" \
+  --thresholds 15,30,45,60 \
+  --manifest path/to/independently-reviewed-cohort-manifest.json \
+  --output accessibility-equity.json
+```
+
+Exit codes:
+- `0`: all coverage gates pass and the manifest records an independent review;
+- `2`: malformed input, invalid matrix, digest mismatch or invalid manifest;
+- `3`: common-known population-opportunity mass is below the floor overall or in any equity group;
+- `4`: no manifest supplied; output is exploratory only and must not be used for portfolio ranking;
+- `5`: coverage passes but independent review is not yet recorded;
+- `6`: independent review rejected the manifest.
+
+The fixture manifest is deliberately marked `not_reviewed`, uses `example.invalid` source URIs and synthetic hashes, and is not real South African data. It demonstrates contract shape and expected fail-closed behaviour only. A `reviewed` value is an explicit attestation with reviewer, date and evidence URI; code cannot prove that the review was genuinely independent. Store the external review and source-owner reconciliation receipts.
+
+**Important boundary:** a manifest can detect deviations from a declared universe; it cannot prove that the declared universe itself is complete. Population frames and opportunity inventories still require reconciliation to source-owner publications, administrative registers, licensing and field checks.
+
+## South African data and behavioural evidence: implications for the next pilot
+
+- Statistics South Africa's 2022 ward-level Small Area Population Estimates combine Census 2011 and 2022 information and use iterative proportional fitting/raking. The release provides ward-level spreadsheets, technical documentation and ward shapefiles. This is a workable first pilot population frame, but its published boundary vintage is 2020 ward boundaries and it is not a substitute for a current small-area household register. https://www.statssa.gov.za/?p=18967
+- Stats SA describes the Small Area Layer as 56,255 polygons, but notes that the lower-than-sub-place product is provided on CD and that the link to Census variables is a special request. Do not assume that this fine-grained geography is freely downloadable. https://www.statssa.gov.za/?page_id=4086
+- A June 2026 South African transport-poverty paper estimates approximately 15 million affected people using the 2020 National Household Travel Survey. This is study evidence based on a historical survey, not a 2026 headcount or a population-weighting file. https://doi.org/10.1016/j.retrec.2026.101735
+- An April 2026 Soweto stated-preference study reports that safety valuations dominated time savings in a sample of 201 interviews; its authors state they did not have permission to share the data. This is a strong reason to measure perceived/actual safety as a distinct dimension and investigate local heterogeneity—not to copy a national willingness-to-pay coefficient or present the study sample as representative. https://doi.org/10.1016/j.jtrangeo.2026.104607
+
+### Effective accessibility: do not collapse lived constraints into a single score
+
+The next data model should retain separate measures for:
+1. door-to-door time distributions (including p50/p90 and observed operational reliability);
+2. fare and total transport expenditure relative to household resources;
+3. actual and perceived personal safety, by segment, time, mode and group where ethically collected;
+4. first/last-mile effort and step-free continuity;
+5. capacity/crowding and probability of boarding;
+6. opportunity capacity/competition, not just facility location;
+7. service availability outside the peak and during disruptions.
+
+These dimensions should first be reported separately with missingness and uncertainty. Any generalized-cost or transport-poverty index must state local empirical preference weights, sensitivity ranges and distributional effects; do not hard-code the Soweto sample's valuations into every city or population.
+
+### R5 comparison: what we can and cannot claim
+
+Conveyal documents a regular grid designed to reduce spatial aggregation bias and a regional computation capability of up to five million cells. Its R5 accessibility method computes departure-time travel-time distributions and permits percentile selection. The same documentation explicitly states that the default routing assumes perfectly reliable operations, complete schedule information, and boarding without crowding or accessibility constraints. This is a methodological assumption, not a defect: it makes the engine useful for scenario planning, while indicating which real-world dimensions a complementary operational evidence layer must supply.
+
+References:
+- https://docs.conveyal.com/analysis/methodology
+- https://docs.conveyal.com/analysis/regional
+
+The research aim is not to out-compute R5. It is to demonstrate better *decision completeness*: independent universe reconciliation, group-level missingness gates, evidence provenance, separate affordability/safety/accessibility dimensions, and validation against observed outcomes. No performance superiority is claimed until a same-input, same-version, independently adjudicated benchmark is run.
