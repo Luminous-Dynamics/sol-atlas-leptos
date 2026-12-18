@@ -74,6 +74,9 @@ def _source(source: Any, label: str) -> dict[str, Any]:
     _iso_datetime(source.get("retrieved_at"), f"{label}.retrieved_at")
     if source.get("publication_date") is not None:
         _iso_date(source.get("publication_date"), f"{label}.publication_date")
+        published = date.fromisoformat(source["publication_date"])
+        retrieved = datetime.fromisoformat(source["retrieved_at"].replace("Z", "+00:00"))
+        _fail(published <= retrieved.date(), f"{label}.publication_date cannot be after retrieved_at")
     digest = _sha256(source.get("snapshot_sha256"), f"{label}.snapshot_sha256")
     licence = source.get("licence")
     _fail(isinstance(licence, str) and bool(licence.strip()), f"{label}.licence must be explicit (use 'unknown' if unresolved)")
@@ -194,13 +197,13 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
     _fail(isinstance(review, dict), "independent_review is required")
     review_status = review.get("status", "not_reviewed")
     _fail(review_status in {"not_reviewed", "reviewed", "rejected"}, "independent_review.status is invalid")
-    if review_status == "reviewed":
+    if review_status in {"reviewed", "rejected"}:
         _fail(isinstance(review.get("reviewer"), str) and bool(review["reviewer"].strip()),
-              "reviewed manifest requires independent_review.reviewer")
+              f"{review_status} manifest requires independent_review.reviewer")
         _iso_datetime(review.get("reviewed_at"), "independent_review.reviewed_at")
         evidence_uri = review.get("evidence_uri")
         _fail(isinstance(evidence_uri, str) and urlparse(evidence_uri).scheme in {"https", "http"} and bool(urlparse(evidence_uri).netloc),
-              "reviewed manifest requires an absolute HTTP(S) independent_review.evidence_uri")
+              f"{review_status} manifest requires an absolute HTTP(S) independent_review.evidence_uri")
 
     minimum_coverage = manifest.get("minimum_common_known_population_opportunity_mass_share", 0.95)
     _fail(isinstance(minimum_coverage, (int, float)) and not isinstance(minimum_coverage, bool)
