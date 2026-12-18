@@ -172,3 +172,33 @@ References:
 - https://docs.conveyal.com/analysis/regional
 
 The research aim is not to out-compute R5. It is to demonstrate better *decision completeness*: independent universe reconciliation, group-level missingness gates, evidence provenance, separate affordability/safety/accessibility dimensions, and validation against observed outcomes. No performance superiority is claimed until a same-input, same-version, independently adjudicated benchmark is run.
+
+
+## 0.3: route-input provenance and exact graph identity
+
+Manifest schema is now 0.2.0 at `accessibility-cohort-manifest-0.2.schema.json`. The earlier draft 0.1 schema was removed because the additions are a breaking contract change.
+
+The 0.2 contract additionally requires:
+- a SHA-256 for each candidate/reference router's built graph snapshot, alongside its full configuration digest;
+- a list of upstream routing inputs, each with an input ID, role, source URI, publication/retrieval date, snapshot SHA-256, licence, spatial scope and base year;
+- roles for street network, transit schedule, realtime, fare, accessibility, service observations, boundary and other inputs;
+- explicit declaration that each routing input is used by both candidate and reference, so the benchmark is a same-input comparison;
+- a street-network source for all routing cohorts and at least one transit-schedule source for transit, bus, rail, train, ferry and public-transport modes.
+
+This binds population and opportunity evidence, routing input evidence, built graph identity, router version/configuration and final matrix bytes. It does not prove that a declared source is complete or that a graph was genuinely built from those sources; retain build receipts and independent source-owner checks.
+
+The 0.2 example uses `example.invalid` URIs and synthetic hashes. It is not a live dataset. A source with unknown publication date may record null; the exact retrieved timestamp and file hash remain mandatory.
+
+## 0.4: observed journey-time calibration
+
+Added:
+- `scripts/analyze_travel_time_calibration.py`
+- `scripts/tests/test_analyze_travel_time_calibration.py`
+- `scripts/tests/fixtures/travel-time-calibration.synthetic.csv`
+- `docs/research/africa-2050/TRAVEL_TIME_CALIBRATION_BENCHMARK.md`
+
+The evaluator compares p50/p90 forecasts against observed completed trips on paired cases. It reports empirical quantile coverage, p90 exceedance, p50 MAE and bias, pinball loss, paired skill versus a reference, Wilson intervals and per-stratum results. Quantile calibration targets are 50% of observations at or below p50 and 90% at or below p90, within a proposed ±5 percentage-point tolerance after at least 200 observations per diagnostic stratum. Larger production samples and cluster-aware inference are required.
+
+This addresses a key distinction: R5 percentiles describe a modelled departure-time distribution under stated assumptions; observed trip calibration measures whether real service behaves similarly. Do not mix completed-trip time with cancelled or abandoned journeys without explicit censored-outcome and service-failure modelling. Do not report a global "calibrated" status if important subgroups or peak/off-peak strata are uncalibrated.
+
+The fixture is synthetic. No real AVL or operator trip log has been ingested, and no candidate outperformance is claimed.
