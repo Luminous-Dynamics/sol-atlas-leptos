@@ -604,7 +604,7 @@ The tests were executed from local working copies in the current research enviro
 
 ### E21-E24: accessibility integrity and lived-service benchmarks (18 December 2026)
 
-- **E21 - Independent accessibility universe manifest:** declare complete origin/opportunity universes, mode/time cohort membership, source snapshots, licences, route-engine versions and configuration digests. Bind the exact matrix bytes by SHA-256; detect omitted/extra origins and pairs; enforce common-known coverage both overall and per equity group; require documented independent review before decision use. Seventeen new manifest-auditor tests pass locally on synthetic-only inputs.
+- **E21 - Independent accessibility universe manifest:** declare complete origin/opportunity universes, mode/time cohort membership, source snapshots, licences, route-engine versions and configuration digests. Bind the exact matrix bytes by SHA-256; detect omitted/extra origins and pairs; enforce common-known coverage both overall and per equity group; require documented independent review before decision use. The manifest test suite now contains 22 synthetic adversarial cases. Seventeen passed in the earlier isolated local run; five additional tests were added with routing-input provenance and have not yet been executed against the exact latest branch head.
 - **E22 - Multidimensional transport poverty:** report time, affordability, safety, first/last-mile effort, step-free continuity, service availability and crowding separately before considering any locally calibrated composite. Do not use preference weights from a small local sample as national constants.
 - **E23 - South African population frame:** use Stats SA's Ward-level Small Area Population Estimates 2022 as a candidate first pilot population frame, explicitly retaining its 2020 ward boundary vintage and its methodological limitations. Evaluate access to the Small Area Layer separately; do not imply it is a freely downloadable national fine-grid dataset.
 - **E24 - Observed reliability calibration:** keep R5's departure-time travel-time percentiles distinct from real-world on-time performance. Where operator AVL, cancellations and observed trip data can legally be obtained, calibrate predicted journey-time distributions and publish empirical coverage by time period, mode, geography and equity group.
@@ -616,3 +616,9 @@ Research updates:
 
 
 - **E25 - Gauteng pilot source acquisition:** build and maintain a source-readiness inventory for Stats SA ward estimates, DBE ECD/school registers, GCRO/OSM health and transport layers, GCRO Quality of Life waves, municipal GIS, operator timetable/fare/AVL data, safety observations and spatial jobs. All sources remain in discovery or secondary-candidate status until file hashes, licences, vintages, scope and data fields are checked. The accompanying plan documents specific stale/partial sources and pilot stop conditions.
+
+
+### E26-E27: provenance-complete routing comparison and observed calibration
+
+- **E26 - Accessibility manifest 0.2:** bind built graph snapshot hashes and router configuration hashes, plus exact street-network, schedule, realtime, fare, accessibility and operational-observation source snapshots. Require the same declared routing inputs for both candidate and reference. The draft 0.1 schema was replaced with version 0.2 because this is a breaking contract update.
+- **E27 - Observed travel-time quantile calibration:** add a paired evaluator for p50/p90 predictions versus actual completed journeys. Measure quantile coverage, p90 exceedance, p50 error/bias, pinball loss, candidate/reference skill and per-stratum calibration. The new fixture and tests are synthetic; no real operator AVL or journey log has been ingested.
