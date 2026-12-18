@@ -1,0 +1,11 @@
+case_id,stratum,observed_min,candidate_p50_min,candidate_p90_min,reference_p50_min,reference_p90_min
+C01,peak_transit,10,12,15,20,30
+C02,peak_transit,20,20,21,30,40
+C03,peak_transit,30,30,31,40,50
+C04,peak_transit,40,38,41,50,60
+C05,peak_transit,50,45,51,60,70
+C06,offpeak_transit,60,60,61,70,80
+C07,offpeak_transit,70,65,71,80,90
+C08,offpeak_transit,80,85,90,90,100
+C09,offpeak_transit,90,88,91,100,110
+C10,offpeak_transit,100,90,95,110,120

@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1.0",
+  "id": "ZA-CPT-SOUTHERN-LINE-STATUS-2026-08",
+  "name": "Cape Town Southern Line service-status reference",
+  "description": "Example evidence record based on the City of Cape Town Draft Comprehensive Integrated Transport Plan 2026 Annual Update. The document reports the Southern Line to Simon's Town as resumed, while noting that operating limitations remain. This record does not claim a particular frequency, punctuality, or current live timetable.",
+  "mode": "urban_rail",
+  "claim_status": "authority_published",
+  "delivery_status": "operational",
+  "country_codes": [
+    "ZA"
+  ],
+  "region": "Western Cape",
+  "geometry_confidence": "unknown",
+  "uncertainty": {
+    "level": "medium",
+    "method": "Authority-published network-status classification; current operator timetable and service performance not independently verified in this record.",
+    "notes": "Treat asset/service status as authority-published. Verify current operating extent, timetable, cancellations, speed restrictions, accessibility and safety before passenger-information or investment decisions."
+  },
+  "assessment": {
+    "decision_stage": "discovery",
+    "hard_gates": [],
+    "decision": "not_assessed",
+    "decision_rationale": "Reference fixture only. No investment or construction decision is implied."
+  },
+  "provenance": {
+    "sources": [
+      {
+        "source_id": "CCT-CITP-2026-DRAFT",
+        "title": "Draft Comprehensive Integrated Transport Plan 2026 Annual Update",
+        "publisher": "City of Cape Town",
+        "url": "https://www.capetown.gov.za/media/avhl4fkn/draft-citp-2026-annual-update.pdf",
+        "publication_date": "2026-08-17",
+        "effective_date": null,
+        "retrieved_at": "2026-12-18T00:00:00Z",
+        "evidence_type": "government_plan",
+        "supports": [
+          "delivery_status",
+          "description"
+        ],
+        "licence": null,
+        "source_quality_note": "Draft municipal plan. A published status statement is not a substitute for a current operator timetable or real-time feed."
+      }
+    ],
+    "observed_at": null,
+    "publication_date": "2026-08-17",
+    "retrieved_at": "2026-12-18T00:00:00Z",
+    "recorded_at": "2026-12-18T00:00:00Z",
+    "recorded_by": "Sol Atlas Africa 2050 evidence-fixture proposal",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "snapshot_hash": null,
+    "licence": null,
+    "limitations": [
+      "No route geometry supplied.",
+      "No patronage or OD demand supplied.",
+      "No current timetable or real-time performance supplied.",
+      "Draft policy source; current operator verification required."
+    ]
+  },
+  "tags": [
+    "south-africa",
+    "cape-town",
+    "rail",
+    "reference-fixture",
+    "authority-published"
+  ]
+}

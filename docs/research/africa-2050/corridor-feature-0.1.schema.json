@@ -1,0 +1,839 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.org/schemas/corridor-feature-0.1.schema.json",
+  "title": "Sol Atlas Corridor Feature",
+  "description": "Proposed claim-level schema for transport and infrastructure corridor records. This is a review draft and is not yet wired into the Sol Atlas runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "mode",
+    "claim_status",
+    "delivery_status",
+    "provenance",
+    "assessment"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "description": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "urban_rail",
+        "regional_rail",
+        "intercity_rail",
+        "high_speed_rail",
+        "maglev",
+        "freight_rail",
+        "road",
+        "bus",
+        "coach",
+        "air",
+        "ferry",
+        "waterway",
+        "active_mobility",
+        "multimodal",
+        "other"
+      ]
+    },
+    "claim_status": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "authority_published",
+        "proposed",
+        "scenario",
+        "unknown"
+      ]
+    },
+    "delivery_status": {
+      "type": "string",
+      "enum": [
+        "operational",
+        "under_construction",
+        "funded",
+        "approved_not_funded",
+        "proposed",
+        "scenario",
+        "retired",
+        "unknown"
+      ]
+    },
+    "country_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+      },
+      "uniqueItems": true
+    },
+    "region": {
+      "type": "string"
+    },
+    "geometry": {
+      "description": "GeoJSON geometry. Omit or mark alignment confidence low when only schematic endpoints are known.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "LineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "MultiLineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false
+                }
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "geometry_confidence": {
+      "type": "string",
+      "enum": [
+        "surveyed",
+        "authority_alignment",
+        "approximate",
+        "schematic",
+        "unknown"
+      ]
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/endpoint"
+      },
+      "minItems": 2
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/alternative"
+      }
+    },
+    "demand": {
+      "$ref": "#/$defs/demand"
+    },
+    "performance": {
+      "$ref": "#/$defs/performance"
+    },
+    "cost": {
+      "$ref": "#/$defs/cost"
+    },
+    "impacts": {
+      "$ref": "#/$defs/impacts"
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "decision_stage",
+        "hard_gates"
+      ],
+      "properties": {
+        "decision_stage": {
+          "type": "string",
+          "enum": [
+            "discovery",
+            "screening",
+            "pre_feasibility",
+            "feasibility",
+            "business_case",
+            "approved",
+            "delivery",
+            "operation",
+            "decommissioning"
+          ]
+        },
+        "hard_gates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gate_result"
+          }
+        },
+        "scorecard_id": {
+          "type": "string"
+        },
+        "scorecard_version": {
+          "type": "string"
+        },
+        "weighted_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "score_is_comparable_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "proceed_to_next_gate",
+            "redesign",
+            "defer",
+            "stop",
+            "monitor",
+            "not_assessed"
+          ]
+        },
+        "decision_rationale": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "sources",
+        "retrieved_at",
+        "recorded_at",
+        "recorded_by"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recorded_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reviewed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "snapshot_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(sha256:)?[a-fA-F0-9]{64}$"
+        },
+        "licence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "uncertainty": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "confidence_interval": {
+          "type": "object",
+          "properties": {
+            "lower": {
+              "type": "number"
+            },
+            "upper": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lower",
+            "upper"
+          ],
+          "additionalProperties": false
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object",
+          "required": [
+            "lon",
+            "lat"
+          ],
+          "properties": {
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            }
+          },
+          "additionalProperties": false
+        },
+        "node_type": {
+          "type": "string",
+          "enum": [
+            "station",
+            "terminal",
+            "port",
+            "airport",
+            "destination",
+            "city",
+            "industrial_site",
+            "border_post",
+            "other"
+          ]
+        },
+        "claim_status": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "authority_published",
+            "proposed",
+            "scenario",
+            "unknown"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "title",
+        "publisher",
+        "url",
+        "evidence_type",
+        "retrieved_at"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "law_or_regulation",
+            "government_plan",
+            "operator_data",
+            "official_statistics",
+            "peer_reviewed_research",
+            "engineering_survey",
+            "independent_audit",
+            "media_report",
+            "model_output",
+            "other"
+          ]
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "licence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_quality_note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "alternative": {
+      "type": "object",
+      "required": [
+        "alternative_id",
+        "description",
+        "mode",
+        "claim_status"
+      ],
+      "properties": {
+        "alternative_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "claim_status": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "authority_published",
+            "proposed",
+            "scenario",
+            "unknown"
+          ]
+        },
+        "cost_id": {
+          "type": "string"
+        },
+        "demand_id": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "demand": {
+      "type": "object",
+      "properties": {
+        "base_year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2200
+        },
+        "annual_passengers": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_direction_pax_per_hour": {
+          "type": "number",
+          "minimum": 0
+        },
+        "annual_freight_tonnes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "od_dataset_id": {
+          "type": "string"
+        },
+        "forecast_horizon_year": {
+          "type": "integer"
+        },
+        "forecast_method": {
+          "type": "string"
+        },
+        "scenario": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "scheduled_trips_per_day": {
+          "type": "number",
+          "minimum": 0
+        },
+        "operated_trip_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "punctuality_tolerance_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "punctuality_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "connection_success_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "journey_time_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "energy_kwh_per_passenger_km": {
+          "type": "number",
+          "minimum": 0
+        },
+        "energy_kwh_per_tonne_km": {
+          "type": "number",
+          "minimum": 0
+        },
+        "measurement_period": {
+          "type": "string"
+        },
+        "metric_definition": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "price_base_year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2200
+        },
+        "capex_low": {
+          "type": "number",
+          "minimum": 0
+        },
+        "capex_central": {
+          "type": "number",
+          "minimum": 0
+        },
+        "capex_high": {
+          "type": "number",
+          "minimum": 0
+        },
+        "capex_p50": {
+          "type": "number",
+          "minimum": 0
+        },
+        "capex_p80": {
+          "type": "number",
+          "minimum": 0
+        },
+        "annual_opex": {
+          "type": "number",
+          "minimum": 0
+        },
+        "renewal_cost_profile_id": {
+          "type": "string"
+        },
+        "discount_rate_real": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "analysis_period_years": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope_boundary": {
+          "type": "string"
+        },
+        "reference_class_id": {
+          "type": "string"
+        },
+        "estimate_status": {
+          "type": "string",
+          "enum": [
+            "not_estimated",
+            "screening",
+            "preliminary",
+            "independently_reviewed",
+            "outturn"
+          ]
+        },
+        "exchange_rate_assumption": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "impacts": {
+      "type": "object",
+      "properties": {
+        "water_basin_id": {
+          "type": "string"
+        },
+        "annual_water_demand_m3": {
+          "type": "number",
+          "minimum": 0
+        },
+        "environmental_flow_review": {
+          "type": "string",
+          "enum": [
+            "not_required",
+            "not_started",
+            "in_progress",
+            "passed",
+            "failed",
+            "unknown"
+          ]
+        },
+        "biodiversity_review": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "passed",
+            "failed",
+            "unknown"
+          ]
+        },
+        "heritage_review": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "passed",
+            "failed",
+            "unknown"
+          ]
+        },
+        "community_engagement_status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "completed",
+            "disputed",
+            "unknown"
+          ]
+        },
+        "lifecycle_ghg_tco2e": {
+          "type": "number",
+          "minimum": 0
+        },
+        "impact_boundary": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "gate_result": {
+      "type": "object",
+      "required": [
+        "gate_id",
+        "status"
+      ],
+      "properties": {
+        "gate_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "passed",
+            "failed",
+            "waived_not_applicable"
+          ]
+        },
+        "evidence_source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "review_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

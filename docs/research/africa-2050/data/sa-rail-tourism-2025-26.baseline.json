@@ -1,0 +1,294 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "SA-RAIL-TOURISM-2025-26",
+  "title": "South African rail and tourism observed baseline",
+  "snapshot_date": "2026-12-18",
+  "description": "Source-indexed baseline extracted from official 2025/26 Transnet Rail Infrastructure Manager performance reporting, Stats SA Domestic Tourism Survey 2025 and Cape Town Tourism 2025 visitor-economy reporting. Values retain the source's definitions; they are not a harmonized passenger-rail benchmark.",
+  "records": [
+    {
+      "id": "TRIM-FREIGHT-RAIL-VOLUME",
+      "domain": "freight_rail",
+      "metric": "freight_rail_volume",
+      "value": 167.72,
+      "unit": "million_tonnes",
+      "period": "FY2025/26",
+      "population": "Transnet Rail Infrastructure Manager network",
+      "interpretation": "Published actual in the 2026 operational performance table. Do not compare directly with corridor plan/ran shares or passenger traffic.",
+      "source_ids": [
+        "TRIM-2026"
+      ]
+    },
+    {
+      "id": "TRIM-CENTRAL",
+      "domain": "freight_rail",
+      "corridor": "Central",
+      "metrics": {
+        "train_plan_vs_ran_percent": {
+          "value": 40,
+          "unit": "percent"
+        },
+        "on_time_departures_including_80s_percent": {
+          "value": 88,
+          "unit": "percent"
+        },
+        "on_time_departures_excluding_80s_percent": {
+          "value": 56,
+          "unit": "percent"
+        },
+        "asset_availability_on_time_arrivals_ota_percent": {
+          "value": 50,
+          "unit": "percent"
+        }
+      },
+      "period": "FY2025/26",
+      "interpretation": "Labels copied from the 2026 report. 'Including 80s'/'excluding 80s' require operator clarification; the report labels OTA under 'asset availability'. Do not reinterpret or compare to passenger punctuality without harmonized definitions.",
+      "source_ids": [
+        "TRIM-2026"
+      ]
+    },
+    {
+      "id": "TRIM-CONTAINER",
+      "domain": "freight_rail",
+      "corridor": "Container",
+      "metrics": {
+        "train_plan_vs_ran_percent": {
+          "value": 24,
+          "unit": "percent"
+        },
+        "on_time_departures_including_80s_percent": {
+          "value": 96,
+          "unit": "percent"
+        },
+        "on_time_departures_excluding_80s_percent": {
+          "value": 18,
+          "unit": "percent"
+        },
+        "asset_availability_on_time_arrivals_ota_percent": {
+          "value": 56,
+          "unit": "percent"
+        }
+      },
+      "period": "FY2025/26",
+      "interpretation": "Labels copied from the 2026 report. 'Including 80s'/'excluding 80s' require operator clarification; the report labels OTA under 'asset availability'. Do not reinterpret or compare to passenger punctuality without harmonized definitions.",
+      "source_ids": [
+        "TRIM-2026"
+      ]
+    },
+    {
+      "id": "TRIM-NORTH",
+      "domain": "freight_rail",
+      "corridor": "North",
+      "metrics": {
+        "train_plan_vs_ran_percent": {
+          "value": 69,
+          "unit": "percent"
+        },
+        "on_time_departures_including_80s_percent": {
+          "value": 92,
+          "unit": "percent"
+        },
+        "on_time_departures_excluding_80s_percent": {
+          "value": 6,
+          "unit": "percent"
+        },
+        "asset_availability_on_time_arrivals_ota_percent": {
+          "value": 23,
+          "unit": "percent"
+        }
+      },
+      "period": "FY2025/26",
+      "interpretation": "Labels copied from the 2026 report. 'Including 80s'/'excluding 80s' require operator clarification; the report labels OTA under 'asset availability'. Do not reinterpret or compare to passenger punctuality without harmonized definitions.",
+      "source_ids": [
+        "TRIM-2026"
+      ]
+    },
+    {
+      "id": "TRIM-NORTH-EAST",
+      "domain": "freight_rail",
+      "corridor": "North-East",
+      "metrics": {
+        "train_plan_vs_ran_percent": {
+          "value": 71,
+          "unit": "percent"
+        },
+        "on_time_departures_including_80s_percent": {
+          "value": 82,
+          "unit": "percent"
+        },
+        "on_time_departures_excluding_80s_percent": {
+          "value": 36,
+          "unit": "percent"
+        },
+        "asset_availability_on_time_arrivals_ota_percent": {
+          "value": 52,
+          "unit": "percent"
+        }
+      },
+      "period": "FY2025/26",
+      "interpretation": "Labels copied from the 2026 report. 'Including 80s'/'excluding 80s' require operator clarification; the report labels OTA under 'asset availability'. Do not reinterpret or compare to passenger punctuality without harmonized definitions.",
+      "source_ids": [
+        "TRIM-2026"
+      ]
+    },
+    {
+      "id": "TRIM-ORE",
+      "domain": "freight_rail",
+      "corridor": "Ore",
+      "metrics": {
+        "train_plan_vs_ran_percent": {
+          "value": 91,
+          "unit": "percent"
+        },
+        "on_time_departures_including_80s_percent": {
+          "value": 93,
+          "unit": "percent"
+        },
+        "on_time_departures_excluding_80s_percent": {
+          "value": 1,
+          "unit": "percent"
+        },
+        "asset_availability_on_time_arrivals_ota_percent": {
+          "value": 35,
+          "unit": "percent"
+        }
+      },
+      "period": "FY2025/26",
+      "interpretation": "Labels copied from the 2026 report. 'Including 80s'/'excluding 80s' require operator clarification; the report labels OTA under 'asset availability'. Do not reinterpret or compare to passenger punctuality without harmonized definitions.",
+      "source_ids": [
+        "TRIM-2026"
+      ]
+    },
+    {
+      "id": "TRIM-CAPE",
+      "domain": "freight_rail",
+      "corridor": "Cape",
+      "metrics": {
+        "train_plan_vs_ran_percent": {
+          "value": 75,
+          "unit": "percent"
+        },
+        "on_time_departures_including_80s_percent": {
+          "value": 97,
+          "unit": "percent"
+        },
+        "on_time_departures_excluding_80s_percent": {
+          "value": 70,
+          "unit": "percent"
+        },
+        "asset_availability_on_time_arrivals_ota_percent": {
+          "value": 36,
+          "unit": "percent"
+        }
+      },
+      "period": "FY2025/26",
+      "interpretation": "Labels copied from the 2026 report. 'Including 80s'/'excluding 80s' require operator clarification; the report labels OTA under 'asset availability'. Do not reinterpret or compare to passenger punctuality without harmonized definitions.",
+      "source_ids": [
+        "TRIM-2026"
+      ]
+    },
+    {
+      "id": "STATSSA-DOMESTIC-DAY-TRIPS",
+      "domain": "tourism",
+      "metric": "domestic_day_trips",
+      "value": 29.1,
+      "unit": "million_trips",
+      "period": "calendar_2025",
+      "interpretation": "Stats SA Domestic Tourism Survey 2025.",
+      "source_ids": [
+        "STATSSA-DTS-2025"
+      ]
+    },
+    {
+      "id": "STATSSA-DOMESTIC-OVERNIGHT-TRIPS",
+      "domain": "tourism",
+      "metric": "domestic_overnight_trips",
+      "value": 24.5,
+      "unit": "million_trips",
+      "period": "calendar_2025",
+      "interpretation": "Stats SA Domestic Tourism Survey 2025.",
+      "source_ids": [
+        "STATSSA-DTS-2025"
+      ]
+    },
+    {
+      "id": "STATSSA-DOMESTIC-EXPENDITURE",
+      "domain": "tourism",
+      "metric": "domestic_trip_expenditure",
+      "value": 63.2,
+      "unit": "billion_ZAR",
+      "period": "calendar_2025",
+      "interpretation": "Approximately R63.2 billion; nominal expenditure. Trips declined year-on-year despite expenditure increasing.",
+      "source_ids": [
+        "STATSSA-DTS-2025"
+      ]
+    },
+    {
+      "id": "CPT-DIRECT-VISITOR-SPEND",
+      "domain": "tourism",
+      "metric": "direct_visitor_spend",
+      "value": 24.5,
+      "unit": "billion_ZAR",
+      "period": "calendar_2025",
+      "interpretation": "Cape Town Tourism reported R24.5bn direct tourism spend.",
+      "source_ids": [
+        "CPT-TOURISM-2025"
+      ]
+    },
+    {
+      "id": "CPT-TOURISM-JOBS",
+      "domain": "tourism",
+      "metric": "tourism_supported_jobs",
+      "value": 106000,
+      "unit": "jobs_minimum",
+      "period": "calendar_2025",
+      "interpretation": "More than 106,000 tourism-supported jobs; lower-bound representation of a reported figure, not an exact count.",
+      "source_ids": [
+        "CPT-TOURISM-2025"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "TRIM-2026",
+      "publisher": "Transnet Rail Infrastructure Manager",
+      "title": "Rail Infrastructure Manager 2026 - Operational Performance Review",
+      "publication_date": "2026",
+      "url": "https://www.transnet.net/getFile.ashx?id=27812",
+      "pages": "8-10",
+      "evidence_type": "operator_data",
+      "limitations": [
+        "Freight rail performance, not passenger rail.",
+        "The report's OTD labels include and exclude '80s'; definition must be confirmed with operator.",
+        "The report labels on-time arrivals as asset availability; preserve exact wording."
+      ]
+    },
+    {
+      "source_id": "STATSSA-DTS-2025",
+      "publisher": "Statistics South Africa",
+      "title": "Domestic Tourism Survey 2025 - Key Findings",
+      "publication_date": "2026-10-27",
+      "url": "https://www.statssa.gov.za/?PPN=P0352.1&SCH=74605&page_id=1856",
+      "evidence_type": "official_statistics",
+      "limitations": [
+        "Survey estimates; use published survey methodology and confidence limits when comparing subgroups.",
+        "Domestic day/overnight trip counts are distinct trip measures."
+      ]
+    },
+    {
+      "source_id": "CPT-TOURISM-2025",
+      "publisher": "Cape Town Tourism",
+      "title": "Cape Town's Visitor Economy Holds Its Ground in 2025",
+      "publication_date": "2026-06-15",
+      "url": "https://www.capetown.travel/cape-towns-visitor-economy-holds-its-ground-in-2025-growing-international-strength-and-a-clear-plan-for-what-comes-next/",
+      "evidence_type": "operator_data",
+      "limitations": [
+        "Destination-level context, not evidence of causal effect from a specific corridor.",
+        "Use the report's own definitions of direct visitor spend and supported jobs."
+      ]
+    }
+  ],
+  "policy": {
+    "warning": "These are sourced baselines, not targets. No new corridor demand, project costs, ridership or benefit values have been inferred.",
+    "comparison_rule": "Freight and passenger metrics must remain separate. OTD variants and exception definitions must not be collapsed. Tourism trip volumes and expenditure are different measures."
+  }
+}

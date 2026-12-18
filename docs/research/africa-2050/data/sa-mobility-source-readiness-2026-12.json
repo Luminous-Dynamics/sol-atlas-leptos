@@ -1,0 +1,296 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "ZA-MOBILITY-SOURCE-READINESS-2026-12",
+  "as_of_date": "2026-12-18",
+  "scope": "Initial source-readiness inventory for a South African mobility data environment and destination observatory. Inclusion records source availability and caveats; it does not assert a complete census of all feeds.",
+  "records": [
+    {
+      "id": "PRASA-SCHEDULES-WEB",
+      "domain": "passenger_rail",
+      "owner": "Passenger Rail Agency of South Africa",
+      "source_type": "official_operator_web_page",
+      "source_url": "https://www.prasa.com/train-schedules/",
+      "product": "Train schedules / timetable publication",
+      "availability_status": "official_page_available_machine_readability_not_verified",
+      "machine_readable_gtfs_status": "not_verified",
+      "spatial_coverage": "National / corridor-specific schedules",
+      "temporal_coverage": "Current schedules vary by corridor and publication",
+      "freshness_evidence": "PRASA timetable page is JavaScript-driven in this research pass; Western Cape Government announced updated PRASA schedules effective 2026-06-08.",
+      "limitations": [
+        "No canonical official GTFS/GTFS-RT download URL verified in this pass.",
+        "A published timetable is not real-time operations or proof of operated service.",
+        "Schedule completeness and dates need corridor-level verification."
+      ],
+      "next_action": "Request stable operator timetable export, update calendar, planned cancellations, service alerts and permission/licence for reuse.",
+      "source_ids": [
+        "PRASA-SCHED",
+        "WCG-PRASA-2026"
+      ]
+    },
+    {
+      "id": "PRASA-RAIL-AGGREGATE-OV",
+      "domain": "passenger_rail",
+      "owner": "Operation Vulindlela / National Treasury reporting on PRASA",
+      "source_type": "official_government_programme_report",
+      "source_url": "https://www.treasury.gov.za/comm_media/press/2026/Operation%20Vulindlela%20Progress%20Report%20Q2%202026.pdf",
+      "product": "National passenger journey and on-time performance aggregates",
+      "availability_status": "official_pdf_aggregate",
+      "machine_readable_gtfs_status": "not_applicable",
+      "spatial_coverage": "National PRASA aggregate",
+      "temporal_coverage": "FY2021/22 to FY2025/26",
+      "freshness_evidence": "FY2025/26 aggregate reported as 101 million journeys and 91% on-time train performance; definitions and route mix must be obtained before corridor benchmarking.",
+      "limitations": [
+        "Aggregate not timetable feed.",
+        "Published 91% on-time statistic has no sufficiently detailed denominator/tolerance in the cited summary for direct comparison to international operator punctuality.",
+        "Not disaggregated in this row by specific line or trip."
+      ],
+      "next_action": "Obtain methodology, route-level breakouts, punctuality tolerance, cancellation treatment, denominator and original statistical series.",
+      "source_ids": [
+        "OV-RAIL-2026"
+      ]
+    },
+    {
+      "id": "PRASA-MABOPANE-CASE",
+      "domain": "passenger_rail",
+      "owner": "PRASA / Department of Transport reporting via SAnews",
+      "source_type": "official_government_news_release",
+      "source_url": "https://www.sanews.gov.za/south-africa/prasa-rail-recovery-mabopane",
+      "product": "Mabopane-Pretoria / Belle Ombre operational performance statements",
+      "availability_status": "official_narrative_metrics",
+      "machine_readable_gtfs_status": "not_applicable",
+      "spatial_coverage": "Mabopane-Pretoria and Mabopane-Belle Ombre",
+      "temporal_coverage": "FY2020/21 to FY2025/26",
+      "freshness_evidence": "SAnews reports FY2025/26 train trips, passenger journeys, daily trips and punctuality/cancellation figures.",
+      "limitations": [
+        "Narrative figures; denominator and measurement definitions need confirmation.",
+        "Not an official schedule export.",
+        "Do not extrapolate route-specific figures to all PRASA services."
+      ],
+      "next_action": "Request daily operating logs, timetable snapshots, cancelled-trip records, run-level timestamps and definitions for the published punctuality/cancellation claims.",
+      "source_ids": [
+        "PRASA-MABOPANE-2026"
+      ]
+    },
+    {
+      "id": "GAUTRAIN-ANNUAL-REPORT",
+      "domain": "passenger_rail",
+      "owner": "Gautrain Management Agency",
+      "source_type": "official_operator_annual_report",
+      "source_url": "https://www.gautrain.co.za/commuter/annual-reports",
+      "product": "Matched train passenger trips, timetable headway statements, feeder services and performance",
+      "availability_status": "official_pdf_aggregate_plus_timetable_information",
+      "machine_readable_gtfs_status": "not_verified",
+      "spatial_coverage": "Gautrain rail and feeder bus network",
+      "temporal_coverage": "FY2025/26 with previous-year comparison",
+      "freshness_evidence": "8,547,328 matched rail passenger trips reported in FY2025/26; weekday peak 10-minute headways, off-peak 20-minute, weekends 20-30 minute intervals as reported.",
+      "limitations": [
+        "Matched passenger trips exclude unmatched trips and some special/event movements as described by the report.",
+        "Published timetable statement is not a live vehicle feed.",
+        "Bus performance metrics must not be assigned to rail services."
+      ],
+      "next_action": "Request an official GTFS Schedule feed, realtime feed availability, planned service calendar, station pathways, fare data and cancellation/actual run records.",
+      "source_ids": [
+        "GAUTRAIN-AR-2026"
+      ]
+    },
+    {
+      "id": "TRANSNET-TRIM-REPORT",
+      "domain": "freight_rail",
+      "owner": "Transnet Rail Infrastructure Manager",
+      "source_type": "official_operator_performance_report",
+      "source_url": "https://www.transnet.net/getFile.ashx?id=27812",
+      "product": "Freight corridor plan execution, departure/arrival indicators, volumes and transit times",
+      "availability_status": "official_pdf_corridor_table_and_narrative",
+      "machine_readable_gtfs_status": "not_applicable",
+      "spatial_coverage": "Central, Container, North, North-East, Ore and Cape freight corridors",
+      "temporal_coverage": "FY2025/26",
+      "freshness_evidence": "Published corridor-level indicators and 167.72 Mt aggregate volume.",
+      "limitations": [
+        "Freight only, not passenger rail.",
+        "The same report contains material target/volume inconsistencies requiring source-owner clarification.",
+        "OTD inclusion/exclusion categories and OTA label need precise definitions."
+      ],
+      "next_action": "Obtain machine-readable KPI dictionary and data extracts, target scope reconciliation, Ore volume confirmation, OTD '80s' explanation and OTA definition.",
+      "source_ids": [
+        "TRIM-2026"
+      ]
+    },
+    {
+      "id": "GAUTENG-IIP-MOBILITY-DATA",
+      "domain": "mobility_data_platform",
+      "owner": "Gauteng Provincial Government / Gauteng Transport Authority",
+      "source_type": "official_final_integrated_implementation_plan",
+      "source_url": "https://gautengonthemove.co.za/wp-content/uploads/2026/11/IIP-Full-IIP_ReportFB_30102026_v6_Clean.pdf",
+      "product": "Proposed Provincial Mobility Data Environment",
+      "availability_status": "proposed_policy_project_not_verified_as_operational",
+      "machine_readable_gtfs_status": "target_architecture_references_gtfs",
+      "spatial_coverage": "Gauteng multi-operator mobility environment",
+      "temporal_coverage": "Implementation plan 2026-2030",
+      "freshness_evidence": "The plan describes an integration layer covering routes/timetables, realtime operations, passenger demand, fare/revenue and service quality/safety, with integration to existing operator systems.",
+      "limitations": [
+        "This is a proposed initiative, not evidence that the platform is already operational.",
+        "Must align with POPIA, cybersecurity, data ownership, operator systems and procurement arrangements.",
+        "Local Luminous work should complement government plans rather than duplicate statutory roles."
+      ],
+      "next_action": "Prepare an open-standard reference architecture and data-quality contribution that can be offered to government, universities and operators without assuming procurement or access.",
+      "source_ids": [
+        "GAUTENG-IIP-2026"
+      ]
+    },
+    {
+      "id": "ZA-TRANSIT-COMMUNITY",
+      "domain": "passenger_rail_and_transit",
+      "owner": "Community-maintained repository (mohag/za_transit)",
+      "source_type": "community_data_repository",
+      "source_url": "https://github.com/mohag/za_transit",
+      "product": "Community South African transit data, GTFS/KML including Gautrain-oriented data",
+      "availability_status": "repository_available_content_and_freshness_not_yet_audited",
+      "machine_readable_gtfs_status": "gtfs_files_or_work_in_progress_indicated_by_repository",
+      "spatial_coverage": "South African provinces; initial data coverage appears selective",
+      "temporal_coverage": "Must inspect each feed snapshot",
+      "freshness_evidence": "Repository description identifies South African transit data and GTFS/KML focus; no feed snapshot was downloaded or validated in this inventory.",
+      "limitations": [
+        "Not an official operator data source.",
+        "Repository availability does not prove schedule freshness, completeness, licence or operational truth.",
+        "No GTFS validator report attached yet."
+      ],
+      "next_action": "Inspect exact feed files, record commit hash, download feed ZIP, run MobilityData validator and local intake auditor; keep confidence as community-derived until operator confirmation.",
+      "source_ids": [
+        "ZA-TRANSIT-COMMUNITY"
+      ]
+    },
+    {
+      "id": "STATSSA-DTS-2025",
+      "domain": "domestic_tourism",
+      "owner": "Statistics South Africa",
+      "source_type": "official_statistics",
+      "source_url": "https://www.statssa.gov.za/?PPN=P0352.1&SCH=74605&page_id=1856",
+      "product": "Domestic day trips, overnight trips and expenditure",
+      "availability_status": "official_statistical_publication",
+      "machine_readable_gtfs_status": "not_applicable",
+      "spatial_coverage": "South Africa and reported provincial breakdowns",
+      "temporal_coverage": "Calendar year 2025",
+      "freshness_evidence": "29.1m day trips, 24.5m overnight trips and approximately R63.2bn trip expenditure.",
+      "limitations": [
+        "Survey estimates; use published methodology and confidence information for subgroup comparisons.",
+        "Trip counts and trip expenditure are different outcomes.",
+        "Do not assume transport projects causally create these trips."
+      ],
+      "next_action": "Use for destination-demand context; obtain trip purpose, province, origin-destination and mode cross-tabs before corridor demand modeling.",
+      "source_ids": [
+        "STATSSA-DTS-2025"
+      ]
+    },
+    {
+      "id": "CCT-CITP-2026",
+      "domain": "urban_mobility",
+      "owner": "City of Cape Town",
+      "source_type": "draft_municipal_transport_plan",
+      "source_url": "https://www.capetown.gov.za/media/avhl4fkn/draft-citp-2026-annual-update.pdf",
+      "product": "Commuter rail status and transport planning baseline",
+      "availability_status": "draft_plan_official_status_with_operating_limitations",
+      "machine_readable_gtfs_status": "not_verified",
+      "spatial_coverage": "Cape Town metropolitan network",
+      "temporal_coverage": "2026 draft annual update",
+      "freshness_evidence": "Southern Line to Simon's Town reported resumed; plan records service limitations and other partially/not resumed corridors.",
+      "limitations": [
+        "Draft plan and status snapshot are not a current train-by-train timetable.",
+        "No live arrival feed verified.",
+        "Use current operator schedule and observed service logs before routing."
+      ],
+      "next_action": "Request current corridor-specific schedule, run/cancellation log, station accessibility and feeder network information.",
+      "source_ids": [
+        "CCT-CITP-2026"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "PRASA-SCHED",
+      "publisher": "PRASA",
+      "title": "Train Schedules",
+      "url": "https://www.prasa.com/train-schedules/",
+      "publication_date": null,
+      "evidence_type": "operator_web_page"
+    },
+    {
+      "source_id": "WCG-PRASA-2026",
+      "publisher": "Western Cape Government",
+      "title": "PRASA schedule updates effective 8 June 2026",
+      "url": "https://www.westerncape.gov.za/mobility/article/updated-prasa-train-schedules-take-effect-8-june-2026",
+      "publication_date": "2026-06-11",
+      "evidence_type": "government_announcement"
+    },
+    {
+      "source_id": "OV-RAIL-2026",
+      "publisher": "Operation Vulindlela / National Treasury",
+      "title": "Progress Report Q2 2026",
+      "url": "https://www.treasury.gov.za/comm_media/press/2026/Operation%20Vulindlela%20Progress%20Report%20Q2%202026.pdf",
+      "publication_date": "2026-12",
+      "evidence_type": "government_report"
+    },
+    {
+      "source_id": "PRASA-MABOPANE-2026",
+      "publisher": "SAnews / Department of Transport reporting",
+      "title": "PRASA rail recovery: Mabopane case",
+      "url": "https://www.sanews.gov.za/south-africa/prasa-rail-recovery-mabopane",
+      "publication_date": "2026-10-16",
+      "evidence_type": "government_news_release"
+    },
+    {
+      "source_id": "GAUTRAIN-AR-2026",
+      "publisher": "Gautrain Management Agency",
+      "title": "Annual Report 2025/26",
+      "url": "https://www.gautrain.co.za/commuter/annual-reports",
+      "publication_date": "2026",
+      "evidence_type": "operator_annual_report"
+    },
+    {
+      "source_id": "TRIM-2026",
+      "publisher": "Transnet Rail Infrastructure Manager",
+      "title": "Rail Infrastructure Manager 2026 - Operational Performance Review",
+      "url": "https://www.transnet.net/getFile.ashx?id=27812",
+      "publication_date": "2026",
+      "evidence_type": "operator_performance_report"
+    },
+    {
+      "source_id": "GAUTENG-IIP-2026",
+      "publisher": "Gauteng Provincial Government",
+      "title": "Integrated Implementation Plan 2026-2030",
+      "url": "https://gautengonthemove.co.za/wp-content/uploads/2026/11/IIP-Full-IIP_ReportFB_30102026_v6_Clean.pdf",
+      "publication_date": "2026-10",
+      "evidence_type": "government_plan"
+    },
+    {
+      "source_id": "ZA-TRANSIT-COMMUNITY",
+      "publisher": "Community-maintained GitHub repository",
+      "title": "za_transit - South African transit data",
+      "url": "https://github.com/mohag/za_transit",
+      "publication_date": null,
+      "evidence_type": "community_repository"
+    },
+    {
+      "source_id": "STATSSA-DTS-2025",
+      "publisher": "Statistics South Africa",
+      "title": "Domestic Tourism Survey 2025",
+      "url": "https://www.statssa.gov.za/?PPN=P0352.1&SCH=74605&page_id=1856",
+      "publication_date": "2026-10-27",
+      "evidence_type": "official_statistics"
+    },
+    {
+      "source_id": "CCT-CITP-2026",
+      "publisher": "City of Cape Town",
+      "title": "Draft Comprehensive Integrated Transport Plan 2026 Annual Update",
+      "url": "https://www.capetown.gov.za/media/avhl4fkn/draft-citp-2026-annual-update.pdf",
+      "publication_date": "2026-08-17",
+      "evidence_type": "municipal_plan"
+    }
+  ],
+  "interpretation_rules": [
+    "A source being official does not mean its dataset is machine-readable or current at trip level.",
+    "A community GTFS feed is not operator-authoritative until validated and reconciled with operator schedules.",
+    "An aggregate performance metric cannot substitute for trip-level timetable, cancellation and arrival records.",
+    "Do not combine PRASA national passenger journeys, Gautrain matched rail passenger trips, and Transnet freight tonnes.",
+    "Source readiness is not equivalent to a feed being suitable for passenger routing."
+  ]
+}
