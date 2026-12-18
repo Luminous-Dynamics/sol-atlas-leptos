@@ -326,8 +326,8 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         review_status = manifest["independent_review"]["status"]
         comparison_eligible = coverage_pass and review_status == "reviewed"
         decision_status = ("eligible_for_independent_decision_review" if comparison_eligible
-                           else "insufficient_evidence" if not coverage_pass
                            else "manifest_rejected" if review_status == "rejected"
+                           else "insufficient_evidence" if not coverage_pass
                            else "awaiting_independent_review")
         cohort_reports.append({
             "mode": mode, "time_period": time_period,
