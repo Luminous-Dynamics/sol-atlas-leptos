@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "SYNTHETIC-ACCESSIBILITY-EQUITY-2026-12",
+  "created_at": "2026-12-18T09:00:00+02:00",
+  "input_csv_sha256": "17bb8728c7abecdf3e7fcd286fa97fdea2c2b9e5b8a94106a827aac5c2d6e2ec",
+  "provenance": {
+    "population": {
+      "source_uri": "https://example.invalid/synthetic-population",
+      "publication_date": "2026-12-18",
+      "retrieved_at": "2026-12-18T09:00:00+02:00",
+      "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "licence": "synthetic-only",
+      "spatial_scope": "two synthetic origins",
+      "base_year": 2026
+    },
+    "opportunities": {
+      "source_uri": "https://example.invalid/synthetic-opportunities",
+      "publication_date": "2026-12-18",
+      "retrieved_at": "2026-12-18T09:00:00+02:00",
+      "snapshot_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "licence": "synthetic-only",
+      "spatial_scope": "two synthetic opportunity locations",
+      "base_year": 2026
+    }
+  },
+  "routing": {
+    "candidate": {
+      "name": "synthetic-candidate",
+      "version": "0.0.0"
+    },
+    "reference": {
+      "name": "synthetic-reference",
+      "version": "0.0.0"
+    }
+  },
+  "origins": [
+    {
+      "origin_id": "O1",
+      "population": 1000,
+      "equity_group": "low_income"
+    },
+    {
+      "origin_id": "O2",
+      "population": 500,
+      "equity_group": "high_income"
+    }
+  ],
+  "opportunities": [
+    {
+      "opportunity_id": "J1",
+      "opportunity_type": "jobs",
+      "opportunity_weight": 500
+    },
+    {
+      "opportunity_id": "H1",
+      "opportunity_type": "healthcare",
+      "opportunity_weight": 2
+    }
+  ],
+  "cohorts": [
+    {
+      "mode": "transit",
+      "time_period": "am_peak",
+      "opportunity_ids": [
+        "J1",
+        "H1"
+      ]
+    }
+  ],
+  "minimum_common_known_population_opportunity_mass_share": 0.95,
+  "independent_review": {
+    "status": "not_reviewed",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence_uri": null
+  }
+}
