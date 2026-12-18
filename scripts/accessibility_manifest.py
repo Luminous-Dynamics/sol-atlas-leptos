@@ -72,7 +72,8 @@ def _source(source: Any, label: str) -> dict[str, Any]:
     _fail(isinstance(uri, str) and urlparse(uri).scheme in {"https", "http"} and bool(urlparse(uri).netloc),
           f"{label}.source_uri must be an absolute HTTP(S) URI")
     _iso_datetime(source.get("retrieved_at"), f"{label}.retrieved_at")
-    _iso_date(source.get("publication_date"), f"{label}.publication_date")
+    if source.get("publication_date") is not None:
+        _iso_date(source.get("publication_date"), f"{label}.publication_date")
     digest = _sha256(source.get("snapshot_sha256"), f"{label}.snapshot_sha256")
     licence = source.get("licence")
     _fail(isinstance(licence, str) and bool(licence.strip()), f"{label}.licence must be explicit (use 'unknown' if unresolved)")
@@ -131,7 +132,8 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         _fail(isinstance(system, dict), f"routing.{role} must be an object")
         _fail(isinstance(system.get("name"), str) and bool(system["name"].strip()), f"routing.{role}.name is required")
         _fail(isinstance(system.get("version"), str) and bool(system["version"].strip()), f"routing.{role}.version is required")
-        routing_systems[role] = {"name": system["name"], "version": system["version"]}
+        config_digest = _sha256(system.get("configuration_sha256"), f"routing.{role}.configuration_sha256")
+        routing_systems[role] = {"name": system["name"], "version": system["version"], "configuration_sha256": config_digest}
 
     origins_raw = manifest.get("origins")
     _fail(isinstance(origins_raw, list) and bool(origins_raw), "origins must be a non-empty array")
@@ -148,7 +150,7 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
 
     opportunities_raw = manifest.get("opportunities")
     _fail(isinstance(opportunities_raw, list) and bool(opportunities_raw), "opportunities must be a non-empty array")
-    opportunities: dict[str, tuple[str, float]] = {}
+    opportunities: dict[str, tuple[str, float, str]] = {}
     for index, opportunity in enumerate(opportunities_raw):
         _fail(isinstance(opportunity, dict), f"opportunities[{index}] must be an object")
         opportunity_id = opportunity.get("opportunity_id")
@@ -159,7 +161,10 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         _fail(isinstance(opportunity_type, str) and bool(opportunity_type.strip()),
               f"opportunities[{index}].opportunity_type is required")
         weight = _finite_positive(opportunity.get("opportunity_weight"), f"opportunities[{index}].opportunity_weight")
-        opportunities[opportunity_id] = (opportunity_type, weight)
+        weight_unit = opportunity.get("opportunity_weight_unit")
+        _fail(isinstance(weight_unit, str) and bool(weight_unit.strip()),
+              f"opportunities[{index}].opportunity_weight_unit is required")
+        opportunities[opportunity_id] = (opportunity_type, weight, weight_unit)
 
     cohorts_raw = manifest.get("cohorts")
     _fail(isinstance(cohorts_raw, list) and bool(cohorts_raw), "cohorts must be a non-empty array")
@@ -221,7 +226,7 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         _fail(opportunity_id in opportunities, f"row {row_number}: opportunity {opportunity_id!r} not declared in manifest")
         _fail((mode, time_period) in cohorts, f"row {row_number}: undeclared cohort {(mode, time_period)}")
         exp_population, exp_group = origins[origin_id]
-        exp_type, exp_weight = opportunities[opportunity_id]
+        exp_type, exp_weight, _exp_weight_unit = opportunities[opportunity_id]
         try:
             population = float(row.get("population", ""))
             weight = float(row.get("opportunity_weight", ""))
@@ -291,6 +296,7 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         comparison_eligible = coverage_pass and review_status == "reviewed"
         decision_status = ("eligible_for_independent_decision_review" if comparison_eligible
                            else "insufficient_evidence" if not coverage_pass
+                           else "manifest_rejected" if review_status == "rejected"
                            else "awaiting_independent_review")
         cohort_reports.append({
             "mode": mode, "time_period": time_period,
@@ -306,6 +312,7 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         })
     all_eligible = all(item["decision_status"] == "eligible_for_independent_decision_review" for item in cohort_reports)
     insufficient = any(item["decision_status"] == "insufficient_evidence" for item in cohort_reports)
+    rejected = any(item["decision_status"] == "manifest_rejected" for item in cohort_reports)
     return {
         "manifest_id": manifest["manifest_id"],
         "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
@@ -319,6 +326,7 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         "minimum_common_known_population_opportunity_mass_share": float(minimum_coverage),
         "cohorts": cohort_reports,
         "overall_decision_status": ("eligible_for_independent_decision_review" if all_eligible
+                                    else "manifest_rejected" if rejected
                                     else "insufficient_evidence" if insufficient
                                     else "awaiting_independent_review"),
         "limitations": [
