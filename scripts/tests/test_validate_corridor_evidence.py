@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from validate_corridor_evidence import validate_record
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "docs/research/africa-2050/corridor-feature-0.1.schema.json"
 EXAMPLE_PATH = ROOT / "docs/research/africa-2050/examples/cape-town-southern-line.status.json"
 
