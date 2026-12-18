@@ -195,7 +195,8 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
 
     review = manifest.get("independent_review")
     _fail(isinstance(review, dict), "independent_review is required")
-    review_status = review.get("status", "not_reviewed")
+    _fail("status" in review, "independent_review.status is required")
+    review_status = review["status"]
     _fail(review_status in {"not_reviewed", "reviewed", "rejected"}, "independent_review.status is invalid")
     if review_status in {"reviewed", "rejected"}:
         _fail(isinstance(review.get("reviewer"), str) and bool(review["reviewer"].strip()),
