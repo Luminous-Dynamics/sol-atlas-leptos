@@ -249,7 +249,8 @@
         "pressure_dependent_flow_split",
         "hourly_pressure_dependent_flow_m3_per_hour",
         "mnf_hour_index",
-        "status"
+        "status",
+        "hdf_factor"
       ],
       "properties": {
         "method": {
