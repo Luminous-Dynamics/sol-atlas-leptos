@@ -106,7 +106,7 @@ Complete seasonal marine and terrestrial studies by independent specialists. Map
 
 ### Cargo and corridor
 
-Separate ore, energy derivatives and multipurpose cargo cases. Distinguish contracted, probable and speculative throughput. Include vessel class, draft, LOA, berth occupancy, weather downtime, shipper offtake, commodity origin/destination, train paths, axle load, cycle time, freight rates, storage and competing port alternatives. No speculative hydrogen volume belongs in the bankable base case. Status caveat: the Northern Cape Premier's February 2026 address said a market-demand study had been completed, while a separate TNPA procurement document sought market-research analysis for the port/rail project. Do not assume these are the same scope or treat either statement as a signed cargo commitment. Obtain the completed study, procurement outcome, assumptions, customer validation and any binding offtake / rail arrangements.
+Separate ore, energy derivatives and multipurpose cargo cases. Distinguish contracted, probable and speculative throughput. Include vessel class, draft, LOA, berth occupancy, weather downtime, shipper offtake, commodity origin/destination, train paths, axle load, cycle time, freight rates, storage and competing port alternatives. No speculative hydrogen volume belongs in the bankable base case. Status caveat: TNPA published the Boegoebaai port-and-rail market-research RFP on 29 May 2025; the tender record now shows it as awarded. The Northern Cape Premier's 26 February 2026 address subsequently said a market-demand study had been completed. These statements are chronologically compatible, but the final study itself has not been reviewed in this programme. Obtain the deliverable, scope, assumptions, demand scenarios, customer validation and any binding offtake / rail arrangements; a completed study is not a signed cargo commitment.
 
 ### Water and energy
 
@@ -176,3 +176,11 @@ These are unit-test fixtures, not proof of environmental, legal, navigational or
 - South Africa National Coastal Management Programme 2026–2031: https://www.gov.za/sites/default/files/gcis_document/202610/55542gon8009.pdf
 - CSIR Boegoebaai Strategic Environmental Assessment: https://www.csir.co.za/work-with-us/services-and-testing/environmental-management-services/strategic-environmental-assessment/boegoebaai-port
 - Transnet annual results: https://www.transnet.net/AnnualResults
+
+
+### Market-demand source trail update (18 December 2026)
+
+TNPA's e-tender record lists RFP TNPA/2025/03/0002/92645/RFP, published 29 May 2025 for Boegoebaai port-and-rail market research, as Awarded. The Northern Cape Premier's 26 February 2026 address states that a market-demand study was completed. The procurement chronology is consistent with the completion statement. The final study's contents, model assumptions, cargo commitments and independent validation remain to be obtained and reviewed before demand can close an investment gate.
+
+- TNPA tender record: https://transnetetenders.azurewebsites.net/Home/TenderDetails?Id=92645
+- Northern Cape Premier, 26 February 2026: https://www.gov.za/news/speeches/premier-zamani-saul-northern-cape-state-province-address-2026-26-feb-2026
