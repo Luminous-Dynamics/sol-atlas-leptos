@@ -600,3 +600,16 @@ python -m unittest discover -s scripts/tests -v
 ```
 
 The tests were executed from local working copies in the current research environment. No CI/GitHub Actions result is implied by this table. Synthetic fixtures deliberately do not contain real South African schedules or route ground truth. The next evidence milestone remains acquisition and legal qualification of a real operator/community feed, followed by the canonical MobilityData validator and manual operator reconciliation.
+
+
+### E21-E24: accessibility integrity and lived-service benchmarks (18 December 2026)
+
+- **E21 - Independent accessibility universe manifest:** declare complete origin/opportunity universes, mode/time cohort membership, source snapshots, licences, route-engine versions and configuration digests. Bind the exact matrix bytes by SHA-256; detect omitted/extra origins and pairs; enforce common-known coverage both overall and per equity group; require documented independent review before decision use. Fourteen new manifest-auditor tests pass locally on synthetic-only inputs.
+- **E22 - Multidimensional transport poverty:** report time, affordability, safety, first/last-mile effort, step-free continuity, service availability and crowding separately before considering any locally calibrated composite. Do not use preference weights from a small local sample as national constants.
+- **E23 - South African population frame:** use Stats SA's Ward-level Small Area Population Estimates 2022 as a candidate first pilot population frame, explicitly retaining its 2020 ward boundary vintage and its methodological limitations. Evaluate access to the Small Area Layer separately; do not imply it is a freely downloadable national fine-grid dataset.
+- **E24 - Observed reliability calibration:** keep R5's departure-time travel-time percentiles distinct from real-world on-time performance. Where operator AVL, cancellations and observed trip data can legally be obtained, calibrate predicted journey-time distributions and publish empirical coverage by time period, mode, geography and equity group.
+
+Research updates:
+- The June 2026 South African transport-poverty paper applies its framework to the 2020 National Household Travel Survey and estimates approximately 15 million people affected. Treat this as study evidence tied to the 2020 survey—not a 2026 population count or an input population layer.
+- An April 2026 Soweto stated-preference study used 201 interviews and found safety valuations dominated the tested travel-time changes; its authors state the survey data cannot be shared. This supports separate safety measurement and local preference elicitation, not direct nationwide transfer of willingness-to-pay coefficients.
+- Conveyal's published methodology uses regular grids to address aggregation problems, supports regional analysis up to five million cells, and documents assumptions of perfect service reliability, complete schedule information and boarding without crowding/accessibility constraints. Sol Atlas should integrate R5 as a baseline and complement it with observed reliability, fares, safety, capacity and step-free evidence—not claim to replace its routing engine.
