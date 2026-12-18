@@ -112,7 +112,7 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ManifestAuditError(f"cannot read manifest: {exc}") from exc
     _fail(isinstance(manifest, dict), "manifest root must be an object")
-    _fail(manifest.get("schema_version") == "0.1.0", "unsupported manifest schema_version")
+    _fail(manifest.get("schema_version") == "0.2.0", "unsupported manifest schema_version")
     _fail(isinstance(manifest.get("manifest_id"), str) and bool(manifest["manifest_id"].strip()),
           "manifest_id is required")
     _iso_datetime(manifest.get("created_at"), "created_at")
