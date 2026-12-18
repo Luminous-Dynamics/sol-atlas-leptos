@@ -16,6 +16,9 @@ Owns:
 - #214 SA-PORTFOLIO-OPT-001: staged portfolio allocation and robust portfolio frontier.
 - #615 CITY-REFERENCE-DISTRICT-001 / #549 CITY-MAKER-001: above-ground functional reference and built-environment delivery. #549 remains above-ground; do not move tunnelling into its scope.
 - #138 / #136 / #140 / #450: evidence graph, source freshness, spatial overlays and shared geo semantics.
+- #206 LAND-DATA-001: canonical provenance-first South African/Johannesburg spatial-source catalogue. Consume its versioned candidate catalogue and admission semantics; do not create a parallel city/land source registry.
+- #264 LAND-PILOT-001: canonical preregistration and field-study protocol for Johannesburg/Highveld landscape pilots (BACI/controls, repeated baselines, power, consent/privacy, calibration, missingness and causal-claim downgrade). This programme defines civic-district alternative requirements and comparison outputs; it does not create a second field-pilot protocol.
+- #195 benchmark contract and #197 evidence-linked performance registry: reuse their metric/source/receipt semantics where compatible; this programme defines the civic-district comparison profile, not a second generic performance registry.
 
 ## Symtropy
 - #4910 SUBTERRANEAN-UTILITY-FABRIC-001 owns underground utility corridor system alternatives and service/lifecycle benchmark.
