@@ -6,6 +6,7 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
+    "schema_version",
     "id",
     "name",
     "mode",
@@ -104,6 +105,8 @@
               "minItems": 2,
               "items": {
                 "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
                 "prefixItems": [
                   {
                     "type": "number",
@@ -114,10 +117,12 @@
                     "type": "number",
                     "minimum": -90,
                     "maximum": 90
+                  },
+                  {
+                    "type": "number"
                   }
                 ],
-                "minItems": 2,
-                "maxItems": 3
+                "items": false
               }
             }
           },
@@ -141,6 +146,8 @@
                 "minItems": 2,
                 "items": {
                   "type": "array",
+                  "minItems": 2,
+                  "maxItems": 3,
                   "prefixItems": [
                     {
                       "type": "number",
@@ -151,10 +158,12 @@
                       "type": "number",
                       "minimum": -90,
                       "maximum": 90
+                    },
+                    {
+                      "type": "number"
                     }
                   ],
-                  "minItems": 2,
-                  "maxItems": 3
+                  "items": false
                 }
               }
             }
@@ -263,6 +272,7 @@
       "type": "object",
       "required": [
         "sources",
+        "retrieved_at",
         "recorded_at",
         "recorded_by"
       ],
