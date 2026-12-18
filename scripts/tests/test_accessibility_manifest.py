@@ -115,7 +115,8 @@ class AccessibilityManifestTests(unittest.TestCase):
 
     def test_rejected_manifest_never_passes(self):
         document = self._write()
-        document["independent_review"] = {"status": "rejected"}
+        document["independent_review"] = {"status": "rejected", "reviewer": "independent-test-reviewer",
+                                          "reviewed_at": "2026-12-18T10:00:00+02:00", "evidence_uri": "https://example.invalid/rejection-receipt"}
         self._write(manifest=document)
         result = audit_input_manifest(self.csv_path, self.manifest_path)
         self.assertEqual(result["overall_decision_status"], "manifest_rejected")
