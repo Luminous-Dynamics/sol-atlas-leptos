@@ -90,7 +90,7 @@ Screening datasets are not design datasets. Each candidate must use the same sco
 
 ### Hydrography
 
-Use the current IHO S-44 edition and the order appropriate to the intended use, agreed by the hydrographic authority and survey lead. Record horizontal CRS, chart/vertical datum, tide correction, sounding density, coverage, uncertainty, equipment, calibration, environmental conditions, processing and independent check results. Produce S-102-compatible bathymetric products where applicable. Regional GEBCO grids, chart screenshots and the 20 m isobath are screening context only; none establishes a safe approach or berth.
+As of 18 December 2026, the IHO catalogue lists S-44 Edition 6.2.0 (October 2024) as the current published edition. Edition 6.3.0 is listed among draft publications awaiting Member State approval; IHO Circular Letter 66/2026 (9 November 2026) called for approval. Use the edition in force for the contracted survey, record the edition and order explicitly, and monitor formal adoption rather than treating a draft as binding. The hydrographic authority and survey lead may require more stringent national / site-specific specifications. Record horizontal CRS, chart/vertical datum, tide correction, sounding density, coverage, uncertainty, equipment, calibration, environmental conditions, processing and independent check results. Produce S-102-compatible bathymetric products where applicable. Regional GEBCO grids, chart screenshots and the 20 m isobath are screening context only; none establishes a safe approach or berth.
 
 ### Metocean and coastal processes
 
@@ -106,7 +106,7 @@ Complete seasonal marine and terrestrial studies by independent specialists. Map
 
 ### Cargo and corridor
 
-Separate ore, energy derivatives and multipurpose cargo cases. Distinguish contracted, probable and speculative throughput. Include vessel class, draft, LOA, berth occupancy, weather downtime, shipper offtake, commodity origin/destination, train paths, axle load, cycle time, freight rates, storage and competing port alternatives. No speculative hydrogen volume belongs in the bankable base case.
+Separate ore, energy derivatives and multipurpose cargo cases. Distinguish contracted, probable and speculative throughput. Include vessel class, draft, LOA, berth occupancy, weather downtime, shipper offtake, commodity origin/destination, train paths, axle load, cycle time, freight rates, storage and competing port alternatives. No speculative hydrogen volume belongs in the bankable base case. Status caveat: the Northern Cape Premier's February 2026 address said a market-demand study had been completed, while a separate TNPA procurement document sought market-research analysis for the port/rail project. Do not assume these are the same scope or treat either statement as a signed cargo commitment. Obtain the completed study, procurement outcome, assumptions, customer validation and any binding offtake / rail arrangements.
 
 ### Water and energy
 
@@ -164,6 +164,9 @@ These are unit-test fixtures, not proof of environmental, legal, navigational or
 ## References
 
 - IHO Standards in Force: https://iho.int/en/s-100-standards-in-force-0
+- IHO S-44 current published catalogue: https://iho.int/en/standards-and-specifications
+- IHO Draft Publications (S-44 Ed.6.3.0 pending approval): https://iho.int/en/draft-publications
+- IHO Circular Letter 66/2026, S-44 Ed.6.3.0 approval request: https://iho.int/uploads/user/circular_letters/eng_2026/CL66_2026_EN_v1.pdf
 - IHO Standards and Specifications: https://iho.int/en/standards-and-specifications
 - World Bank CPPI and methodology: https://www.worldbank.org/en/topic/transport/publication/cppi
 - UNCTAD Review of Maritime Transport 2026: https://unctad.org/publication/review-maritime-transport-2026
