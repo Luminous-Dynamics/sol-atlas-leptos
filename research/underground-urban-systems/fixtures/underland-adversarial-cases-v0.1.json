@@ -1,0 +1,78 @@
+{
+  "schema_version": "0.1",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "case_id": "ADV-01",
+      "mutation": "Mandatory geology gate is UNKNOWN",
+      "expected": "HOLD",
+      "property": "unknown_never_means_safe"
+    },
+    {
+      "case_id": "ADV-02",
+      "mutation": "Groundwater evidence is stale",
+      "expected": "HOLD",
+      "property": "stale_blocks_promotion"
+    },
+    {
+      "case_id": "ADV-03",
+      "mutation": "Two independent geological records conflict",
+      "expected": "HOLD",
+      "property": "conflict_preserved_not_averaged"
+    },
+    {
+      "case_id": "ADV-04",
+      "mutation": "Land rights are WITHHELD or unresolved",
+      "expected": "HOLD",
+      "property": "rights_gate_non_compensatory"
+    },
+    {
+      "case_id": "ADV-05",
+      "mutation": "Intact priority habitat intersects the option",
+      "expected": "INELIGIBLE_OR_REDRAW",
+      "property": "ecological_floor_not_weighted"
+    },
+    {
+      "case_id": "ADV-06",
+      "mutation": "Option delivers a different service programme but is compared as equivalent",
+      "expected": "REJECT_COMPARISON",
+      "property": "functional_equivalence_required"
+    },
+    {
+      "case_id": "ADV-07",
+      "mutation": "A weighted sum attempts to compensate for a failed hard gate",
+      "expected": "REJECT_PROMOTION",
+      "property": "no_compensatory_scalar"
+    },
+    {
+      "case_id": "ADV-08",
+      "mutation": "No lifecycle owner or funded maintenance path is identified",
+      "expected": "HOLD",
+      "property": "lifecycle_owner_required"
+    },
+    {
+      "case_id": "ADV-09",
+      "mutation": "A model prediction is presented as an observed geological fact",
+      "expected": "REJECT_EVIDENCE",
+      "property": "observation_interpretation_separation"
+    },
+    {
+      "case_id": "ADV-10",
+      "mutation": "A synthetic result is labelled as site qualification or approval",
+      "expected": "REJECT_CLAIM",
+      "property": "claim_ceiling_enforced"
+    },
+    {
+      "case_id": "ADV-11",
+      "mutation": "A stale parcel map is used as current title/cadastral proof",
+      "expected": "HOLD",
+      "property": "source_vintage_and_authority_required"
+    },
+    {
+      "case_id": "ADV-12",
+      "mutation": "An underground utility geometry is exposed without purpose-bound access",
+      "expected": "REJECT_DISCLOSURE",
+      "property": "sensitive_asset_access_control"
+    }
+  ]
+}
