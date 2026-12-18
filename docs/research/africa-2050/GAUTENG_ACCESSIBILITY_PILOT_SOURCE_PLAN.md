@@ -88,3 +88,42 @@ Source references:
 ## Claims we are not making
 
 This inventory does not establish a complete Gauteng jobs register, health-facility universe, current pedestrian network, reliable public-transport timetable, route-level fare database or passenger-safety surface. The next objective is to qualify one region's source set, not to publish a national accessibility number from incomplete inputs.
+
+
+## Material upgrade: GCRO Quality of Life Round 7 is a verified data asset
+
+The GCRO portal's 2023/24 link resolves to a DataFirst dataset record:
+
+- Dataset: **Quality of Life Survey 2023-2024, Round 7**
+- Reference ID: `zaf-gcro-qols-2023-2024-v1`
+- DOI: https://doi.org/10.25828/v2ky-v879
+- Fieldwork: 28 September 2023 to 19 April 2024
+- Last metadata update: 3 December 2024
+- Producer: Gauteng City-Region Observatory
+- Unit: households and individuals; sample survey
+- Coverage: Gauteng; lowest aggregation level stated is ward
+- Licence: CC-BY attribution-only
+- Access: public-use microdata, but a free DataFirst account login/registration is required to obtain the files.
+
+The survey includes questions on transport, health including disability, education, employment sector, community amenities, household income/debt/social grants, safety/crime and personal well-being. This gives a useful survey-derived, locally relevant equity context that should complement the spatial access model.
+
+It must not be misused as:
+- a census or population denominator;
+- observed OD journeys or operator trip logs;
+- actual travel times, timetables, fares or route availability;
+- a current facility capacity dataset.
+
+Before analysis, inspect the questionnaire, DDI, variable dictionary, sampling weights, strata, PSU/cluster identifiers, nonresponse, spatial disclosure controls and all derived-variable definitions. Use survey design weights and clustered inference; do not treat records as independent or simply aggregate unweighted percentages. Restrict extraction to necessary approved variables and retain disclosure/privacy controls.
+
+Dataset record: https://www.datafirst.uct.ac.za/dataportal/index.php/catalog/995
+
+## A concrete 2020 ward-geometry file was identified
+
+GCRO links the Municipal Demarcation Board's 2020 ward geography to a direct ZIP:
+https://gcro.ac.za/documents/2749/Gauteng_Wards_2020.zip
+
+It is the matching candidate geometry for Stats SA's 2022 ward estimates (which are aligned to 2020 ward boundaries). The ZIP has not been successfully downloaded or inspected in this environment. Once acquired, record SHA-256, CRS, component files, field dictionary and reuse terms. Do not replace it with a newer ward geography without an explicit versioned crosswalk.
+
+## Acquisition status this turn
+
+The DataFirst catalogue metadata and direct 2020 ward ZIP URL have been verified. The actual DataFirst microdata bytes require a free account login, and the direct ward ZIP could not be retrieved by this execution environment. Neither dataset is marked acquired or hash-qualified. The rest of the pilot's acquisition gates remain unchanged.
