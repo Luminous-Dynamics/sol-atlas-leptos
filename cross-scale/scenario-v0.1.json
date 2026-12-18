@@ -1,0 +1,42 @@
+{
+  "schema_version":"0.1.0",
+  "scenario_id":"ZA-XSWC-SYNTHETIC-001",
+  "evidence_class":"synthetic",
+  "claim_ceiling":"Synthetic conservation-composition fixture only. Not South African measured water data, a water allocation, calibrated hydrology model, utility result, potable-water assessment, legal determination, or construction design.",
+  "period":{"start":"2026-01-01T00:00:00Z","end":"2026-02-01T00:00:00Z","time_basis":"UTC","duration_seconds":2678400},
+  "volume_unit":"m3",
+  "control_volumes":[
+    {"id":"source_river","kind":"river_reach","scale":"catchment_component","storage_initial_m3":1000000,"storage_observed_final_m3":1010000,"inflow_interface_ids":["rain_runoff","upstream_inflow","wwtw_return"],"outflow_interface_ids":["source_abstraction","environmental_release","evapotranspiration","other_river_outflow"]},
+    {"id":"raw_conveyance","kind":"conveyance","scale":"bulk_supply","storage_initial_m3":0,"storage_observed_final_m3":0,"inflow_interface_ids":["source_abstraction"],"outflow_interface_ids":["raw_to_wtw"]},
+    {"id":"wtw","kind":"water_treatment_works","scale":"utility","storage_initial_m3":0,"storage_observed_final_m3":0,"inflow_interface_ids":["raw_to_wtw"],"outflow_interface_ids":["treated_to_dma","wtw_residual"]},
+    {"id":"dma","kind":"district_metered_area","scale":"distribution","storage_initial_m3":0,"storage_observed_final_m3":0,"inflow_interface_ids":["treated_to_dma"],"outflow_interface_ids":["customer_delivery","real_losses_to_aquifer"]},
+    {"id":"customer_use","kind":"customer_use","scale":"household_and_nonhousehold","storage_initial_m3":0,"storage_observed_final_m3":0,"inflow_interface_ids":["customer_delivery"],"outflow_interface_ids":["sewer_return","nonreturn_use"]},
+    {"id":"sewer","kind":"sewer_network","scale":"utility","storage_initial_m3":0,"storage_observed_final_m3":0,"inflow_interface_ids":["sewer_return"],"outflow_interface_ids":["sewer_to_wwtw","sewer_seepage"]},
+    {"id":"wwtw","kind":"wastewater_treatment_works","scale":"utility","storage_initial_m3":0,"storage_observed_final_m3":0,"inflow_interface_ids":["sewer_to_wwtw"],"outflow_interface_ids":["wwtw_return","reuse_export","wwtw_process_loss"]},
+    {"id":"shallow_aquifer","kind":"aquifer","scale":"catchment_component","storage_initial_m3":50000,"storage_observed_final_m3":55500,"inflow_interface_ids":["real_losses_to_aquifer","sewer_seepage"],"outflow_interface_ids":[]}
+  ],
+  "interfaces":[
+    {"id":"rain_runoff","from_cv":null,"to_cv":"source_river","volume_m3":100000,"unit":"m3","period_ref":"scenario_period","flow_class":"external_input"},
+    {"id":"upstream_inflow","from_cv":null,"to_cv":"source_river","volume_m3":30000,"unit":"m3","period_ref":"scenario_period","flow_class":"external_input"},
+    {"id":"source_abstraction","from_cv":"source_river","to_cv":"raw_conveyance","volume_m3":20000,"unit":"m3","period_ref":"scenario_period","flow_class":"internal_transfer"},
+    {"id":"raw_to_wtw","from_cv":"raw_conveyance","to_cv":"wtw","volume_m3":20000,"unit":"m3","period_ref":"scenario_period","flow_class":"internal_transfer"},
+    {"id":"treated_to_dma","from_cv":"wtw","to_cv":"dma","volume_m3":19000,"unit":"m3","period_ref":"scenario_period","flow_class":"internal_transfer"},
+    {"id":"customer_delivery","from_cv":"dma","to_cv":"customer_use","volume_m3":14000,"unit":"m3","period_ref":"scenario_period","flow_class":"internal_transfer"},
+    {"id":"real_losses_to_aquifer","from_cv":"dma","to_cv":"shallow_aquifer","volume_m3":5000,"unit":"m3","period_ref":"scenario_period","flow_class":"internal_transfer"},
+    {"id":"sewer_return","from_cv":"customer_use","to_cv":"sewer","volume_m3":9000,"unit":"m3","period_ref":"scenario_period","flow_class":"internal_transfer"},
+    {"id":"sewer_to_wwtw","from_cv":"sewer","to_cv":"wwtw","volume_m3":8500,"unit":"m3","period_ref":"scenario_period","flow_class":"internal_transfer"},
+    {"id":"sewer_seepage","from_cv":"sewer","to_cv":"shallow_aquifer","volume_m3":500,"unit":"m3","period_ref":"scenario_period","flow_class":"internal_transfer"},
+    {"id":"wwtw_return","from_cv":"wwtw","to_cv":"source_river","volume_m3":5000,"unit":"m3","period_ref":"scenario_period","flow_class":"internal_transfer"},
+    {"id":"environmental_release","from_cv":"source_river","to_cv":null,"volume_m3":35000,"unit":"m3","period_ref":"scenario_period","flow_class":"external_output"},
+    {"id":"evapotranspiration","from_cv":"source_river","to_cv":null,"volume_m3":60000,"unit":"m3","period_ref":"scenario_period","flow_class":"external_output"},
+    {"id":"other_river_outflow","from_cv":"source_river","to_cv":null,"volume_m3":10000,"unit":"m3","period_ref":"scenario_period","flow_class":"external_output"},
+    {"id":"wtw_residual","from_cv":"wtw","to_cv":null,"volume_m3":1000,"unit":"m3","period_ref":"scenario_period","flow_class":"external_output"},
+    {"id":"nonreturn_use","from_cv":"customer_use","to_cv":null,"volume_m3":5000,"unit":"m3","period_ref":"scenario_period","flow_class":"external_output"},
+    {"id":"reuse_export","from_cv":"wwtw","to_cv":null,"volume_m3":3000,"unit":"m3","period_ref":"scenario_period","flow_class":"external_output"},
+    {"id":"wwtw_process_loss","from_cv":"wwtw","to_cv":null,"volume_m3":500,"unit":"m3","period_ref":"scenario_period","flow_class":"external_output"}
+  ],
+  "system_boundary":{"initial_storage_m3":1050000,"observed_final_storage_m3":1065500,"external_inflow_interface_ids":["rain_runoff","upstream_inflow"],"external_outflow_interface_ids":["environmental_release","evapotranspiration","other_river_outflow","wtw_residual","nonreturn_use","reuse_export","wwtw_process_loss"]},
+  "allocation_and_environment":{"authority_evidence_state":"synthetic_fixture_only","abstraction_interface_id":"source_abstraction","abstracted_volume_m3":20000,"authorised_volume_limit_m3":20000,"environmental_release_interface_id":"environmental_release","environmental_release_requirement_m3":35000},
+  "distribution_balance":{"system_input_volume_m3":19000,"billed_authorised_consumption_m3":13000,"unbilled_authorised_consumption_m3":500,"apparent_losses_m3":500,"real_losses_m3":5000,"residual_tolerance_m3":0},
+  "tolerances":{"absolute_m3":0.001,"relative":0.000000001}
+}
