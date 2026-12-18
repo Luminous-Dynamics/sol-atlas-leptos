@@ -149,10 +149,13 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
         _fail(input_id not in routing_inputs, f"duplicate routing input_id: {input_id}")
         role_name = item.get("role")
         allowed_roles = {"street_network", "transit_schedule", "transit_realtime", "fare_data", "accessibility_data", "service_observations", "boundary_data", "other"}
-        _fail(role_name in allowed_roles, f"routing_inputs[{index}].role is invalid")
+        _fail(isinstance(role_name, str) and role_name in allowed_roles, f"routing_inputs[{index}].role is invalid")
         used_by = item.get("used_by")
-        _fail(isinstance(used_by, list) and bool(used_by) and len(used_by) == len(set(used_by)) and set(used_by) <= {"candidate", "reference"},
-              f"routing_inputs[{index}].used_by must be a non-empty unique subset of candidate/reference")
+        _fail(isinstance(used_by, list) and bool(used_by)
+              and all(isinstance(value, str) for value in used_by)
+              and len(used_by) == len(set(used_by))
+              and set(used_by) == {"candidate", "reference"},
+              f"routing_inputs[{index}].used_by must contain candidate and reference exactly; otherwise the comparison is not same-input")
         source = _source(item.get("source"), f"routing_inputs[{index}]")
         routing_inputs[input_id] = {"role": role_name, "used_by": used_by, "source": source}
 
@@ -221,7 +224,7 @@ def audit_input_manifest(csv_path: Path, manifest_path: Path) -> dict[str, Any]:
     _fail(isinstance(review, dict), "independent_review is required")
     _fail("status" in review, "independent_review.status is required")
     review_status = review["status"]
-    _fail(review_status in {"not_reviewed", "reviewed", "rejected"}, "independent_review.status is invalid")
+    _fail(isinstance(review_status, str) and review_status in {"not_reviewed", "reviewed", "rejected"}, "independent_review.status is invalid")
     if review_status in {"reviewed", "rejected"}:
         _fail(isinstance(review.get("reviewer"), str) and bool(review["reviewer"].strip()),
               f"{review_status} manifest requires independent_review.reviewer")
