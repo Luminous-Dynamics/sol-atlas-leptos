@@ -58,7 +58,8 @@ ELIGIBLE_FOR_HUMAN_REVIEW is not a Mycelix authorization, a lawful/legitimate pu
 | Portfolio feasibility/frontier | Sol-Atlas #214 | Binds and preserves the exact frontier; does not optimize it |
 | CityMaker scope and district | Sol-Atlas #615 / #623 | Requires unchanged scope binding |
 | Owner receipt projection | Sol-Atlas #606 | Consumes exact references; does not invent owner schemas |
-| Decision/authority/evidence lifecycle | Mycelix #6113 / LISE #6108 | Requires owner-adapter disposition; does not issue authority |
+| Decision/authority/implementation lifecycle | Mycelix #2953 / #3117 | Own canonical decision-to-authority-to-attempt/outcome and governance decision-to-authorization-to-implementation/review lineage; this profile consumes references only |
+| Institutional assurance composition | Mycelix #6113 / LISE #6108 | Maps exact owner-native artifacts and preserves claim ceilings; does not replace those owners |
 | Deliberation/dissent | Mycelix #5999 | Requires references and explicit coverage/dissent state |
 | Bitemporal history/challenge/appeal | Mycelix #6069 | Defines the as-known-at reconstruction boundary |
 | Contested/open-world uncertainty | Mycelix #3126 | Missing or contested required evidence must abstain |
