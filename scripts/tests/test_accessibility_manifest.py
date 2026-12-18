@@ -149,6 +149,41 @@ class AccessibilityManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ManifestAuditError, "status is required"):
             audit_input_manifest(self.csv_path, self.manifest_path)
 
+    def test_unknown_publication_date_is_supported(self):
+        document = self._write()
+        document["provenance"]["population"]["publication_date"] = None
+        self._write(manifest=document)
+        result = audit_input_manifest(self.csv_path, self.manifest_path)
+        self.assertIsNone(result["source_snapshots"]["population"]["publication_date"])
+
+    def test_transit_requires_network_and_schedule_snapshots(self):
+        document = self._write()
+        document["routing_inputs"] = [item for item in document["routing_inputs"] if item["role"] != "transit_schedule"]
+        self._write(manifest=document)
+        with self.assertRaisesRegex(ManifestAuditError, "transit_schedule"):
+            audit_input_manifest(self.csv_path, self.manifest_path)
+
+    def test_route_graph_digest_is_required(self):
+        document = self._write()
+        document["routing"]["candidate"].pop("graph_snapshot_sha256")
+        self._write(manifest=document)
+        with self.assertRaisesRegex(ManifestAuditError, "graph_snapshot_sha256"):
+            audit_input_manifest(self.csv_path, self.manifest_path)
+
+    def test_duplicate_routing_input_id_rejected(self):
+        document = self._write()
+        document["routing_inputs"].append(copy.deepcopy(document["routing_inputs"][0]))
+        self._write(manifest=document)
+        with self.assertRaisesRegex(ManifestAuditError, "duplicate routing input_id"):
+            audit_input_manifest(self.csv_path, self.manifest_path)
+
+    def test_routing_input_used_by_must_be_declared(self):
+        document = self._write()
+        document["routing_inputs"][0]["used_by"] = ["candidate", "unknown"]
+        self._write(manifest=document)
+        with self.assertRaisesRegex(ManifestAuditError, "used_by"):
+            audit_input_manifest(self.csv_path, self.manifest_path)
+
     def test_duplicate_cohort_rejected(self):
         document = copy.deepcopy(self.manifest)
         document["cohorts"].append(copy.deepcopy(document["cohorts"][0]))
