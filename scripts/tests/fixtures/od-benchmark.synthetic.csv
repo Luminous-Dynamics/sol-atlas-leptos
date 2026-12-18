@@ -1,0 +1,7 @@
+case_id,stratum,ground_truth_feasible,candidate_returned_route,candidate_route_valid,candidate_generalized_cost,best_reference_cost,query_latency_ms
+SYN-001,Peak commute,true,true,true,120,100,100
+SYN-002,Peak commute,true,true,false,,,200
+SYN-003,Peak commute,true,false,,,,300
+SYN-004,Off-peak weekday,false,false,,,,400
+SYN-005,Off-peak weekday,false,true,false,,,500
+SYN-006,Tourist access,true,true,true,90,100,150
