@@ -1,0 +1,50 @@
+name: Cross-scale water composition
+
+on:
+  pull_request:
+    paths:
+      - 'research/water-infrastructure/CROSS_SCALE_WATER_CONSERVATION_COMPOSITION_V0_1.md'
+      - 'cross-scale/**'
+      - 'schemas/cross-scale-water-composition-v0.1.schema.json'
+      - 'tools/water-cross-scale/**'
+      - '.github/workflows/water-cross-scale-composition.yml'
+  push:
+    paths:
+      - 'research/water-infrastructure/CROSS_SCALE_WATER_CONSERVATION_COMPOSITION_V0_1.md'
+      - 'cross-scale/**'
+      - 'schemas/cross-scale-water-composition-v0.1.schema.json'
+      - 'tools/water-cross-scale/**'
+      - '.github/workflows/water-cross-scale-composition.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: water-cross-scale-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-composition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify schema and fixture JSON syntax
+        run: |
+          python -m json.tool schemas/cross-scale-water-composition-v0.1.schema.json >/dev/null
+          python -m json.tool cross-scale/scenario-v0.1.json >/dev/null
+      - name: Run adversarial unit tests
+        run: python -m unittest discover -s tools/water-cross-scale -p 'test_*.py' -v
+      - name: Reject 10,000 deterministic mutations
+        run: python tools/water-cross-scale/mutation_sweep.py --count 10000 --seed 20261218
+      - name: Validate frozen synthetic composition
+        run: python tools/water-cross-scale/validate.py cross-scale/scenario-v0.1.json --output "$RUNNER_TEMP/water-composition-report.json"
