@@ -83,3 +83,16 @@ Do not declare a model calibrated solely because aggregate coverage is close to 
 - OpenTripPlanner route-request parameters: https://docs.opentripplanner.org/en/latest/RouteRequest/
 - OpenTripPlanner accessibility documentation and unknown-data caveat: https://docs.opentripplanner.org/en/latest/Accessibility/
 - Gneiting, T. & Raftery, A.E. (2007), Strictly Proper Scoring Rules, Prediction, and Estimation. Journal of the American Statistical Association 102(477), 359–378. https://doi.org/10.1198/016214506000001437
+
+
+## Synthetic fixture arithmetic check
+
+The small fixture is intentionally constructed to make expected behaviour inspectable:
+- candidate observed p50 coverage: 0.50;
+- candidate observed p90 coverage: 0.90;
+- reference observed p50/p90 coverage: 1.00 / 1.00 (over-conservative);
+- candidate mean pinball loss: 1.11 minutes;
+- reference mean pinball loss: 3.50 minutes;
+- candidate pinball skill versus this synthetic reference: 68.3%.
+
+These values verify scoring and output semantics only. They are not South African service measurements and do not show that any production router is 68.3% better.
