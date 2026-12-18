@@ -383,6 +383,8 @@ def main(argv: list[str] | None = None) -> int:
         return 3
     if result["decision_gate"]["status"] == "awaiting_independent_review":
         return 5
+    if result["decision_gate"]["status"] == "manifest_rejected":
+        return 6
     return 0
 
 
