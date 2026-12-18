@@ -6,7 +6,8 @@
   "status_vocabulary": {
     "discovered_not_acquired": "A live publisher/portal page was found; files, licences and content have not yet been captured and checked.",
     "candidate_secondary": "A useful secondary/community dataset exists; it requires source-owner and ground-truth reconciliation.",
-    "unavailable_or_unverified": "A reliable dataset was not verified in this research pass; this is not proof that none exists."
+    "unavailable_or_unverified": "A reliable dataset was not verified in this research pass; this is not proof that none exists.",
+    "public_metadata_verified_login_required": "Official dataset catalogue metadata and licence/access conditions are verified; microdata bytes are not yet obtained and require account login."
   },
   "sources": [
     {
@@ -122,24 +123,54 @@
     {
       "source_id": "SOC-GCRO-QOL",
       "topic": "socioeconomic_and_resident_context",
-      "status": "discovered_not_acquired",
+      "status": "public_metadata_verified_login_required",
       "publisher": "Gauteng City-Region Observatory",
-      "title": "Quality of Life survey and spatial data portal",
-      "source_uri": "https://www.gcro.ac.za/outputs/dataportal/",
+      "title": "Quality of Life Survey 2023-2024, Round 7 (latest GCRO round)",
+      "source_uri": "https://www.datafirst.uct.ac.za/dataportal/index.php/catalog/995",
       "portal_claims": [
         "7+ waves of survey data",
         "spatial and survey datasets",
         "public service delivery, governance satisfaction, social mobility and environmental sustainability themes"
       ],
       "limitations": [
-        "The portal's '15+ million lives represented' is regional coverage language, not a claim that 15 million people were individually surveyed.",
-        "Wave-level sample design, geography, variable dictionary, weights, access conditions and reuse licence must be inspected before analysis.",
-        "Use aggregate or approved microdata only; do not expose household-level sensitive records."
+        "This is a weighted sample survey, not a census of all adults or a population count.",
+        "Ward-level is the lowest geography described; survey-design weights, strata, clusters, disclosure protections and questionnaire codebook must be inspected before estimating subgroup values.",
+        "It provides self-reported conditions/experience, not observed origin-destination journeys, operator timetables, AVL or route-level fares.",
+        "Microdata download requires a free DataFirst login; files have not yet been acquired or hashed."
       ],
       "next_actions": [
-        "Inspect wave metadata, sampling frame, weights and geography.",
-        "Request access to appropriate anonymised or aggregate variables where needed.",
-        "Use survey measures to contextualise administrative data, not to substitute for travel-time or service-operation observations."
+        "Obtain microdata via a free DataFirst account and retain the official citation/CC-BY attribution.",
+        "Inspect documentation, DDI, variable dictionary, sample weights, strata, PSU/cluster fields, response and missingness.",
+        "Select only approved variables needed for transport access, safety, income, education, disability and geography; assess disclosure risk.",
+        "Use the survey as a separate contextual/equity validation layer, not as the origin universe or as observed route performance."
+      ],
+      "doi": "10.25828/v2ky-v879",
+      "reference_id": "zaf-gcro-qols-2023-2024-v1",
+      "vintage": "Round 7 fieldwork 2023-09-28 to 2024-04-19; version 1; metadata last modified 2024-12-03; DataFirst catalogue says latest survey round.",
+      "access": {
+        "licence": "Creative Commons CC-BY attribution-only",
+        "access_policy": "Public access; login/registration with free DataFirst account required to obtain microdata.",
+        "metadata_resources": [
+          "Documentation PDF",
+          "DDI/XML",
+          "JSON"
+        ],
+        "citation": "Gauteng City-Region Observatory (GCRO). Quality of Life Survey 2023-2024, Round 7 [dataset]. Version 1. Johannesburg: GCRO [producer], 2024. Cape Town: DataFirst [distributor], 2024. DOI: 10.25828/v2ky-v879."
+      },
+      "geography": "Gauteng Province; lowest level of geographic aggregation in the public dataset is ward.",
+      "unit_of_analysis": "Households and individuals; sample survey, universe declared as adult residents of Gauteng.",
+      "coverage_topics": [
+        "demographics",
+        "housing",
+        "household services",
+        "health including disability",
+        "education",
+        "employment and employment sector",
+        "community services and amenities",
+        "transport",
+        "financial data including debt/income/social grants",
+        "safety and crime",
+        "wellbeing and quality of life"
       ]
     },
     {
@@ -212,6 +243,24 @@
         "Seek an approved establishment/employment dataset or spatially aggregated administrative source.",
         "If using POI/land-use proxies, give them a distinct opportunity type and never label them jobs.",
         "Document job count, vacancy, shift pattern and workplace accessibility distinctions."
+      ]
+    },
+    {
+      "source_id": "BOUNDARY-GCRO-MDB-WARD-2020",
+      "topic": "ward_boundary_geometry",
+      "status": "discovered_not_acquired",
+      "publisher": "Municipal Demarcation Board via Gauteng City-Region Observatory",
+      "title": "Gauteng 2020 ward boundaries",
+      "source_uri": "https://gcro.ac.za/documents/2749/Gauteng_Wards_2020.zip",
+      "vintage": "2020 ward boundary shapefile; GCRO data portal dated 2 September 2026 lists this layer.",
+      "limitations": [
+        "Exact file bytes, checksum, CRS, field dictionary and licence must be inspected after download.",
+        "This geometry vintage must be retained for joining Stats SA 2022 Ward-level Small Area Estimates; do not silently join to a later ward boundary edition."
+      ],
+      "next_actions": [
+        "Download the ZIP, SHA-256 it, inspect shapefile components/CRS and compare its IDs to the Stats SA 2022 ward spreadsheet.",
+        "Record the Municipal Demarcation Board source attribution and check redistribution terms.",
+        "Keep current ward boundaries as a separate edition and create explicit split/merge crosswalks."
       ]
     }
   ],
