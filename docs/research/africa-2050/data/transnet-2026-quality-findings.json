@@ -1,0 +1,121 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "TRIM-2026-SOURCE-QA-ANOMALIES",
+  "source_id": "TRIM-2026",
+  "source_url": "https://www.transnet.net/getFile.ashx?id=27812",
+  "audit_date": "2026-12-18",
+  "scope": "Document-level quality findings for the published Transnet Rail Infrastructure Manager 2026 performance report. The findings identify unresolved inconsistencies and definition gaps; they do not assume which figure is correct.",
+  "findings": [
+    {
+      "id": "TRIM-A01",
+      "severity": "critical",
+      "category": "aggregate_reconciliation",
+      "claim": "Freight rail actual volume is reported as 167.72 Mt. The KPI table target is 168 Mt; narrative says shortfall of 7.2% against 180.64 Mt.",
+      "values": {
+        "actual_mt": 167.72,
+        "kpi_table_target_mt": 168,
+        "narrative_target_mt": 180.64,
+        "shortfall_vs_kpi_table_target_percent": 0.1666667,
+        "shortfall_vs_narrative_target_percent": 7.14897,
+        "reported_narrative_shortfall_percent": 7.2
+      },
+      "status": "unresolved_source_inconsistency",
+      "interpretation": "The 167.72 Mt actual is repeated. The KPI table and narrative imply materially different target bases or scopes. Do not choose one target without clarification.",
+      "required_resolution": "Obtain definition, scope and source for 168 Mt KPI target and 180.64 Mt narrative target; confirm whether one is original plan, revised plan, network total or a different metric."
+    },
+    {
+      "id": "TRIM-A02",
+      "severity": "critical",
+      "category": "magnitude_reconciliation",
+      "claim": "Narrative reports Ore Corridor volume of 586.0 Mt while total freight rail volume is 167.72 Mt.",
+      "values": {
+        "ore_corridor_narrative_mt": 586,
+        "network_total_mt": 167.72,
+        "ore_over_total_ratio": 3.49606
+      },
+      "status": "unresolved_source_inconsistency",
+      "interpretation": "The corridor value exceeds the reported network total by a large multiple. A decimal or unit error is possible, but no corrected value is assumed.",
+      "required_resolution": "Request source table and correction/erratum from Transnet. Do not substitute 58.60 Mt or any other inferred value."
+    },
+    {
+      "id": "TRIM-A03",
+      "severity": "high",
+      "category": "metric_definition",
+      "claim": "On Time Departures (OTD) is published both including and excluding '80s'.",
+      "values": {
+        "metric_labels": [
+          "OTD including 80s",
+          "OTD excluding 80s"
+        ],
+        "examples": {
+          "container": {
+            "including_80s_percent": 96,
+            "excluding_80s_percent": 18
+          },
+          "ore": {
+            "including_80s_percent": 93,
+            "excluding_80s_percent": 1
+          }
+        }
+      },
+      "status": "definition_missing_in_extract",
+      "interpretation": "The report extract does not define '80s', event taxonomy, eligible trains, denominator or exclusions. Both figures must be retained as separate measures.",
+      "required_resolution": "Request the precise '80s' definition, eligible population, numerator/denominator, exclusion rules, late threshold, sample period and reconciliation."
+    },
+    {
+      "id": "TRIM-A04",
+      "severity": "high",
+      "category": "metric_label_ambiguity",
+      "claim": "Table labels 'Asset availability: On time arrivals (OTA)'.",
+      "values": {
+        "metric_label": "Asset availability: On time arrivals (OTA)",
+        "corridor_values_percent": {
+          "central": 50,
+          "container": 56,
+          "north": 23,
+          "north_east": 52,
+          "ore": 35,
+          "cape": 36
+        }
+      },
+      "status": "definition_missing_in_extract",
+      "interpretation": "This is not safe to reinterpret as rolling-stock availability or passenger punctuality. Preserve the exact label.",
+      "required_resolution": "Request definition of availability, train arrival denominator, threshold, exclusions and relationship to operational asset availability."
+    },
+    {
+      "id": "TRIM-A05",
+      "severity": "medium",
+      "category": "planned_vs_actual",
+      "claim": "Third-party train operator target 56.01 Mt has no actual value shown, while narrative says TFR was the sole train operating company for the year.",
+      "values": {
+        "target_mt": 56.01,
+        "actual": null
+      },
+      "status": "requires_scope_explanation",
+      "interpretation": "This may be a target for access by third-party operators, but the report does not provide actual volume. Do not treat target as realized traffic.",
+      "required_resolution": "Confirm KPI intent, access agreements, approved operators, slots allocated, train paths used and actual third-party tonnage."
+    },
+    {
+      "id": "TRIM-A06",
+      "severity": "medium",
+      "category": "financial_sign_convention",
+      "claim": "Maintenance line appears with negative sign in operating cost table while report also discusses capitalized maintenance expenditure.",
+      "values": {
+        "reported_maintenance_r_m": -248,
+        "capex_r_bn": 8.041,
+        "capitalized_maintenance_r_bn": 6.4,
+        "medium_term_requirement_r_bn": 70
+      },
+      "status": "requires_accounting_note",
+      "interpretation": "Negative line may be an accounting reclassification, recovery or sign convention. Do not interpret it as negative real maintenance cost.",
+      "required_resolution": "Obtain note for maintenance row sign, classification between operating and capitalized maintenance, price base and scope of R70bn requirement."
+    }
+  ],
+  "metric_handling_rules": [
+    "Preserve original value, label, page/table and publication date.",
+    "Store derived calculations as separate fields with formulas and version, never overwrite source values.",
+    "Block aggregate rankings or corridor comparisons when denominators/definitions differ.",
+    "Use unresolved_source_inconsistency status until the publisher responds.",
+    "Do not silently correct likely decimal or typographical errors."
+  ]
+}
