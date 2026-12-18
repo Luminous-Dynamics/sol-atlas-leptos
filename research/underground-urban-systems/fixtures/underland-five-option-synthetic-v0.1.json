@@ -1,0 +1,454 @@
+{
+  "schema_version": "0.1",
+  "fixture_kind": "SYNTHETIC_CONFORMANCE_FIXTURE",
+  "synthetic_only": true,
+  "programme_binding": {
+    "programme_id": "UNDERLAND-CIVIC-PORTFOLIO-001",
+    "requirements_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "functional_profile_id": "SYNTHETIC_COMMON_CIVIC_SERVICE_PROFILE",
+    "analysis_horizon_years": 30
+  },
+  "options": [
+    {
+      "option_id": "O0",
+      "option_revision": "0.1-synthetic",
+      "alternative_code": "O0",
+      "strategy_name": "Adaptive reuse / surface-first",
+      "synthetic_only": true,
+      "programme_binding": {
+        "programme_id": "UNDERLAND-CIVIC-PORTFOLIO-001",
+        "requirements_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "functional_profile_id": "SYNTHETIC_COMMON_CIVIC_SERVICE_PROFILE",
+        "analysis_horizon_years": 30
+      },
+      "site_context": {
+        "site_state": "NOT_SELECTED",
+        "spatial_scope": "NO_GEOGRAPHIC_SCOPE",
+        "parcel_reference": null,
+        "geometry_reference": null
+      },
+      "gate_assessments": [
+        {
+          "gate_id": "LAND_RIGHTS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "PLANNING_HERITAGE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "COMMUNITY_TENURE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "ECOLOGY_FLOOD",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "GEOLOGY_MINING",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "HYDROLOGY_WATER",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "UTILITIES_ACCESS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "OCCUPIED_ENVIRONMENT",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "FIRE_LIFE_SAFETY",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "LIFECYCLE_MAINTENANCE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        }
+      ],
+      "performance_metrics": [],
+      "decision": {
+        "state": "HOLD",
+        "maximum_claim": "NOT_SITE_ASSESSMENT_OR_CONSTRUCTION_AUTHORITY",
+        "reason": "All mandatory site-specific gates are UNKNOWN; no performance data or site identity is provided."
+      }
+    },
+    {
+      "option_id": "O1",
+      "option_revision": "0.1-synthetic",
+      "alternative_code": "O1",
+      "strategy_name": "Shallow earth-sheltered",
+      "synthetic_only": true,
+      "programme_binding": {
+        "programme_id": "UNDERLAND-CIVIC-PORTFOLIO-001",
+        "requirements_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "functional_profile_id": "SYNTHETIC_COMMON_CIVIC_SERVICE_PROFILE",
+        "analysis_horizon_years": 30
+      },
+      "site_context": {
+        "site_state": "NOT_SELECTED",
+        "spatial_scope": "NO_GEOGRAPHIC_SCOPE",
+        "parcel_reference": null,
+        "geometry_reference": null
+      },
+      "gate_assessments": [
+        {
+          "gate_id": "LAND_RIGHTS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "PLANNING_HERITAGE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "COMMUNITY_TENURE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "ECOLOGY_FLOOD",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "GEOLOGY_MINING",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "HYDROLOGY_WATER",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "UTILITIES_ACCESS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "OCCUPIED_ENVIRONMENT",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "FIRE_LIFE_SAFETY",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "LIFECYCLE_MAINTENANCE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        }
+      ],
+      "performance_metrics": [],
+      "decision": {
+        "state": "HOLD",
+        "maximum_claim": "NOT_SITE_ASSESSMENT_OR_CONSTRUCTION_AUTHORITY",
+        "reason": "All mandatory site-specific gates are UNKNOWN; no performance data or site identity is provided."
+      }
+    },
+    {
+      "option_id": "O2",
+      "option_revision": "0.1-synthetic",
+      "alternative_code": "O2",
+      "strategy_name": "Hybrid garden-threshold",
+      "synthetic_only": true,
+      "programme_binding": {
+        "programme_id": "UNDERLAND-CIVIC-PORTFOLIO-001",
+        "requirements_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "functional_profile_id": "SYNTHETIC_COMMON_CIVIC_SERVICE_PROFILE",
+        "analysis_horizon_years": 30
+      },
+      "site_context": {
+        "site_state": "NOT_SELECTED",
+        "spatial_scope": "NO_GEOGRAPHIC_SCOPE",
+        "parcel_reference": null,
+        "geometry_reference": null
+      },
+      "gate_assessments": [
+        {
+          "gate_id": "LAND_RIGHTS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "PLANNING_HERITAGE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "COMMUNITY_TENURE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "ECOLOGY_FLOOD",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "GEOLOGY_MINING",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "HYDROLOGY_WATER",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "UTILITIES_ACCESS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "OCCUPIED_ENVIRONMENT",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "FIRE_LIFE_SAFETY",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "LIFECYCLE_MAINTENANCE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        }
+      ],
+      "performance_metrics": [],
+      "decision": {
+        "state": "HOLD",
+        "maximum_claim": "NOT_SITE_ASSESSMENT_OR_CONSTRUCTION_AUTHORITY",
+        "reason": "All mandatory site-specific gates are UNKNOWN; no performance data or site identity is provided."
+      }
+    },
+    {
+      "option_id": "O3",
+      "option_revision": "0.1-synthetic",
+      "alternative_code": "O3",
+      "strategy_name": "Limited underground connections",
+      "synthetic_only": true,
+      "programme_binding": {
+        "programme_id": "UNDERLAND-CIVIC-PORTFOLIO-001",
+        "requirements_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "functional_profile_id": "SYNTHETIC_COMMON_CIVIC_SERVICE_PROFILE",
+        "analysis_horizon_years": 30
+      },
+      "site_context": {
+        "site_state": "NOT_SELECTED",
+        "spatial_scope": "NO_GEOGRAPHIC_SCOPE",
+        "parcel_reference": null,
+        "geometry_reference": null
+      },
+      "gate_assessments": [
+        {
+          "gate_id": "LAND_RIGHTS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "PLANNING_HERITAGE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "COMMUNITY_TENURE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "ECOLOGY_FLOOD",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "GEOLOGY_MINING",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "HYDROLOGY_WATER",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "UTILITIES_ACCESS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "OCCUPIED_ENVIRONMENT",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "FIRE_LIFE_SAFETY",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "LIFECYCLE_MAINTENANCE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        }
+      ],
+      "performance_metrics": [],
+      "decision": {
+        "state": "HOLD",
+        "maximum_claim": "NOT_SITE_ASSESSMENT_OR_CONSTRUCTION_AUTHORITY",
+        "reason": "All mandatory site-specific gates are UNKNOWN; no performance data or site identity is provided."
+      }
+    },
+    {
+      "option_id": "O4",
+      "option_revision": "0.1-synthetic",
+      "alternative_code": "O4",
+      "strategy_name": "Deep underground comparator",
+      "synthetic_only": true,
+      "programme_binding": {
+        "programme_id": "UNDERLAND-CIVIC-PORTFOLIO-001",
+        "requirements_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "functional_profile_id": "SYNTHETIC_COMMON_CIVIC_SERVICE_PROFILE",
+        "analysis_horizon_years": 30
+      },
+      "site_context": {
+        "site_state": "NOT_SELECTED",
+        "spatial_scope": "NO_GEOGRAPHIC_SCOPE",
+        "parcel_reference": null,
+        "geometry_reference": null
+      },
+      "gate_assessments": [
+        {
+          "gate_id": "LAND_RIGHTS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "PLANNING_HERITAGE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "COMMUNITY_TENURE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "ECOLOGY_FLOOD",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "GEOLOGY_MINING",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "HYDROLOGY_WATER",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "UTILITIES_ACCESS",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "OCCUPIED_ENVIRONMENT",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "FIRE_LIFE_SAFETY",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        },
+        {
+          "gate_id": "LIFECYCLE_MAINTENANCE",
+          "disposition": "UNKNOWN",
+          "rationale": "No parcel or source-backed site evidence is present in this synthetic contract fixture.",
+          "evidence_refs": []
+        }
+      ],
+      "performance_metrics": [],
+      "decision": {
+        "state": "HOLD",
+        "maximum_claim": "NOT_SITE_ASSESSMENT_OR_CONSTRUCTION_AUTHORITY",
+        "reason": "All mandatory site-specific gates are UNKNOWN; no performance data or site identity is provided."
+      }
+    }
+  ],
+  "notes": [
+    "All five alternatives are abstract design archetypes and contain no geographic coordinates or real parcel references.",
+    "The 30-year horizon is a fixture constant for contract testing, not a Highveld project commitment or forecast.",
+    "All site-specific gate assessments are UNKNOWN, all performance metric arrays are empty, and all options remain HOLD.",
+    "No comparative ranking, cost, excavation quantity, ecological outcome, geological safety or construction claim can be derived from this fixture."
+  ]
+}

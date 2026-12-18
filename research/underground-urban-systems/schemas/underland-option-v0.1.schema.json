@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.luminousdynamics.org/underland/underland-option-v0.1.schema.json",
+  "title": "UNDERLAND Civic District Option Bundle v0.1",
+  "description": "Strict contract for comparing five civic-district alternatives. Does not establish site suitability or construction authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_kind",
+    "synthetic_only",
+    "programme_binding",
+    "options"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "fixture_kind": {
+      "enum": [
+        "SYNTHETIC_CONFORMANCE_FIXTURE",
+        "SOURCE_BACKED_RESEARCH_BUNDLE"
+      ]
+    },
+    "synthetic_only": {
+      "type": "boolean"
+    },
+    "programme_binding": {
+      "$ref": "#/$defs/programmeBinding"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/option"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "programmeBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "programme_id",
+        "requirements_digest",
+        "functional_profile_id",
+        "analysis_horizon_years"
+      ],
+      "properties": {
+        "programme_id": {
+          "const": "UNDERLAND-CIVIC-PORTFOLIO-001"
+        },
+        "requirements_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "functional_profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "analysis_horizon_years": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_id",
+        "disposition",
+        "rationale",
+        "evidence_refs"
+      ],
+      "properties": {
+        "gate_id": {
+          "enum": [
+            "LAND_RIGHTS",
+            "PLANNING_HERITAGE",
+            "COMMUNITY_TENURE",
+            "ECOLOGY_FLOOD",
+            "GEOLOGY_MINING",
+            "HYDROLOGY_WATER",
+            "UTILITIES_ACCESS",
+            "OCCUPIED_ENVIRONMENT",
+            "FIRE_LIFE_SAFETY",
+            "LIFECYCLE_MAINTENANCE"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "VERIFIED_PASS",
+            "VERIFIED_FAIL",
+            "UNKNOWN",
+            "CONFLICTED",
+            "STALE",
+            "WITHHELD",
+            "NOT_APPLICABLE_WITH_RATIONALE"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "option_id",
+        "option_revision",
+        "alternative_code",
+        "strategy_name",
+        "synthetic_only",
+        "programme_binding",
+        "site_context",
+        "gate_assessments",
+        "performance_metrics",
+        "decision"
+      ],
+      "properties": {
+        "option_id": {
+          "type": "string",
+          "pattern": "^O[0-4]$"
+        },
+        "option_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alternative_code": {
+          "enum": [
+            "O0",
+            "O1",
+            "O2",
+            "O3",
+            "O4"
+          ]
+        },
+        "strategy_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "synthetic_only": {
+          "type": "boolean"
+        },
+        "programme_binding": {
+          "$ref": "#/$defs/programmeBinding"
+        },
+        "site_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "site_state",
+            "spatial_scope",
+            "parcel_reference",
+            "geometry_reference"
+          ],
+          "properties": {
+            "site_state": {
+              "enum": [
+                "NOT_SELECTED",
+                "SYNTHETIC_ABSTRACT",
+                "IDENTIFIED_UNQUALIFIED"
+              ]
+            },
+            "spatial_scope": {
+              "enum": [
+                "NO_GEOGRAPHIC_SCOPE",
+                "SYNTHETIC_ABSTRACT_ONLY",
+                "SOURCE_BACKED_DECLARED_SCOPE"
+              ]
+            },
+            "parcel_reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "geometry_reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "gate_assessments": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/gate"
+          }
+        },
+        "performance_metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "metric_id",
+              "value",
+              "unit",
+              "evidence_state",
+              "functional_boundary"
+            ],
+            "properties": {
+              "metric_id": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "evidence_state": {
+                "enum": [
+                  "OBSERVED",
+                  "MODELLED",
+                  "ESTIMATED",
+                  "SYNTHETIC",
+                  "UNKNOWN"
+                ]
+              },
+              "functional_boundary": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "maximum_claim",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "HOLD",
+                "INELIGIBLE",
+                "ELIGIBLE_FOR_DETAILED_INVESTIGATION"
+              ]
+            },
+            "maximum_claim": {
+              "const": "NOT_SITE_ASSESSMENT_OR_CONSTRUCTION_AUTHORITY"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
