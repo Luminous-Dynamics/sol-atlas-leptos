@@ -59,3 +59,12 @@ P2 field research:
 ## Limits
 
 The v0.1 lexicographic comparator is a reference method, not a claim about the best social-choice rule. Future research can compare partial orders, indifference classes, social-choice procedures and deliberative aggregation, but each must preserve group-level disagreement and expose its normative assumptions. A change in rankings is not proof that a preference regime is legitimate or representative.
+
+
+## Existing Mycelix lifecycle owners consumed by this work
+
+- Mycelix #2953 OPS-INTEL-006 owns the decision-candidate → policy evidence → current authority → capability/lease → execution attempt → independent observation → outcome reconciliation lineage. A recorded preference decision is not executable authority.
+- Mycelix #3117 MYC-GOV-003B owns governance decision → authorization → implementation receipt → observation/outcome → review/supersession. A review trigger may create a candidate but cannot mutate policy.
+- Mycelix #6113 / LISE-INTEG-001 composes these owner-native contracts into an independent assurance reconstruction; it does not create another lifecycle.
+- Mycelix #4824 CIV-ECON-007 requires behavioral pluralism and heterogeneous expectations. This profile therefore preserves cohort-specific priority regimes rather than assuming one representative preference model.
+- Mycelix #5698 CIV-ECON-009 studies endogenous institutional feedback and lock-in. This profile supplies one bounded input to that wider Civilization Twin research; it is not an institutional evolution simulator.
