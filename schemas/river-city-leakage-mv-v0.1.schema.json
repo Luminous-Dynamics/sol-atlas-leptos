@@ -411,25 +411,7 @@
           "type": "number"
         }
       },
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "lower",
-              "central",
-              "upper"
-            ]
-          },
-          "then": {
-            "properties": {
-              "lower": {
-                "maximum": 0
-              }
-            }
-          }
-        }
-      ],
-      "description": "Numeric interval. Producers must enforce lower <= central <= upper; cross-field ordering is checked by the independent verifier."
+      "description": "Numeric interval. Producers and independent verifiers must enforce lower <= central <= upper."
     }
   }
 }
