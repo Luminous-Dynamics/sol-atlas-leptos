@@ -113,6 +113,20 @@ class AccessibilityManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ManifestAuditError, "not declared"):
             audit_input_manifest(self.csv_path, self.manifest_path)
 
+    def test_rejected_manifest_never_passes(self):
+        document = self._write()
+        document["independent_review"] = {"status": "rejected"}
+        self._write(manifest=document)
+        result = audit_input_manifest(self.csv_path, self.manifest_path)
+        self.assertEqual(result["overall_decision_status"], "manifest_rejected")
+
+    def test_reviewed_manifest_requires_reviewer_evidence(self):
+        document = self._write()
+        document["independent_review"] = {"status": "reviewed"}
+        self._write(manifest=document)
+        with self.assertRaisesRegex(ManifestAuditError, "reviewer"):
+            audit_input_manifest(self.csv_path, self.manifest_path)
+
     def test_duplicate_cohort_rejected(self):
         document = copy.deepcopy(self.manifest)
         document["cohorts"].append(copy.deepcopy(document["cohorts"][0]))
