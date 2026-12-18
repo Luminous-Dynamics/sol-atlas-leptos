@@ -469,7 +469,21 @@ UN Tourism's FAQ also makes clear that indicators should be context-specific and
 - **E14 - Destination observatory alignment:** revise all destination sheets from nine to 11 INSTO issue areas and create resident-feedback and data-gap reporting.
 - **E15 - Model calibration ledger:** record training/calibration/holdout partitions, random seeds, error metrics and prediction-interval coverage for every MATSim/SUMO or economic model.
 - **E16 - Project outturn library:** create a normalized dataset of completed South African rail, port, station, road and water projects; record original and final scope, price base, schedule and cost outcomes.
+- **E17 - Offline OD benchmark evaluator:** dependency-free Python tool that calculates false-valid rate, feasibility recall, route precision, generalized-cost regret, p50/p95 latency, per-stratum results and Wilson intervals. Requires frozen, independently adjudicated CSV inputs; its synthetic fixture is test-only and is not South African performance evidence.
 
 ---
 
 **Updated review principle:** The project should compete on measured end-to-end public outcomes and transparent evidence, not on novelty of algorithms or presentation. Adopt mature standards and tools, build South African data capability, publish benchmark fixtures, and let independent results determine whether an enhancement is better.
+
+
+## 16. Offline OD evaluator implementation
+
+The draft branch now contains `scripts/analyze_od_benchmark.py`, a standard-library-only evaluator and `scripts/tests/test_analyze_od_benchmark.py`. It computes:
+- false-valid rate over returned routes;
+- feasibility recall over ground-truth feasible cases;
+- route precision over returned routes;
+- generalized-cost regret only where candidate and reference costs are both supplied;
+- p50/p95 latency and stratum-level breakdowns;
+- two-sided 95% Wilson intervals for binomial rates.
+
+The test fixture in `scripts/tests/fixtures/od-benchmark.synthetic.csv` is deliberately synthetic. Eleven local tests passed against the evaluator and fixture. This verifies arithmetic and input-validation behaviour, not real-world routing quality. Do not use the tool to claim South African operator performance until cases have source-backed origin/destination/time constraints, frozen timetables/fares, independent route adjudication and dataset snapshot hashes. Store any real run with `benchmark-run-0.1.schema.json`.
