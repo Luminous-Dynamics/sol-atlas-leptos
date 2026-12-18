@@ -48,6 +48,9 @@ python scripts/analyze_accessibility_equity.py \
   --output accessibility-equity.json
 ```
 
+
+
+The synthetic example manifest is deliberately marked `not_reviewed`; the command should produce an `awaiting_independent_review` decision status and exit code 5. This verifies that complete synthetic coverage alone does not authorize a planning decision.
 Run unit tests:
 
 ```bash
