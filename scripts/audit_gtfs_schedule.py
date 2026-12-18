@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 import sys
@@ -44,7 +45,7 @@ def _read_table(archive: zipfile.ZipFile, name: str, *, required: bool = True) -
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
         raise FeedAuditError(f"{name} is not valid UTF-8: {exc}") from exc
-    reader = csv.DictReader(text.splitlines())
+    reader = csv.DictReader(io.StringIO(text, newline=""))
     if not reader.fieldnames:
         raise FeedAuditError(f"{name} has no CSV header")
     headers = [header.strip() for header in reader.fieldnames]
@@ -97,6 +98,8 @@ def _sha256(path: Path) -> str:
 def audit_feed(path: Path, as_of: date, *, source_uri: str | None = None) -> dict[str, Any]:
     if not path.is_file():
         raise FeedAuditError(f"feed archive does not exist: {path}")
+    if as_of < date(1900, 1, 1) or as_of > date(2200, 12, 31):
+        raise FeedAuditError("audit date is outside supported range")
     if not zipfile.is_zipfile(path):
         raise FeedAuditError(f"input is not a ZIP archive: {path}")
 
@@ -118,12 +121,22 @@ def audit_feed(path: Path, as_of: date, *, source_uri: str | None = None) -> dic
                 headers_by_table[filename] = headers
                 tables[filename] = rows
                 _check_headers(filename, headers, required_columns, errors)
+            optional_columns = {
+                "calendar.txt": {"service_id", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "start_date", "end_date"},
+                "calendar_dates.txt": {"service_id", "date", "exception_type"},
+                "feed_info.txt": {"feed_publisher_name", "feed_publisher_url", "feed_lang"},
+            }
             for optional in ("calendar.txt", "calendar_dates.txt", "feed_info.txt"):
                 headers, rows = _read_table(archive, optional, required=False)
                 headers_by_table[optional] = headers
                 tables[optional] = rows
+                if headers:
+                    _check_headers(optional, headers, optional_columns[optional], errors)
             if not tables.get("calendar.txt") and not tables.get("calendar_dates.txt"):
                 errors.append("at least one of calendar.txt or calendar_dates.txt is required")
+            for required_name in REQUIRED_FILES:
+                if not tables.get(required_name):
+                    errors.append(f"{required_name} contains no data rows")
     except (zipfile.BadZipFile, OSError) as exc:
         raise FeedAuditError(f"could not read GTFS ZIP: {exc}") from exc
 
@@ -160,7 +173,7 @@ def audit_feed(path: Path, as_of: date, *, source_uri: str | None = None) -> dic
 
     for index, row in enumerate(route_rows, start=2):
         agency_id = row.get("agency_id", "")
-        if agency_id and agency_ids and agency_id not in agency_ids:
+        if agency_id and (not agency_ids or agency_id not in agency_ids):
             errors.append(f"routes.txt:{index} references unknown agency_id={agency_id!r}")
         try:
             route_type = int(row.get("route_type", ""))
@@ -293,13 +306,14 @@ def audit_feed(path: Path, as_of: date, *, source_uri: str | None = None) -> dic
     coverage_end = min([d for d in (base_end, max(feed_ends) if feed_ends else None) if d]) if (base_end or feed_ends) else None
     if coverage_start and coverage_end and coverage_start > coverage_end:
         errors.append("declared feed_info date range does not overlap calendar service date range")
-    coverage_days = (coverage_end - as_of).days + 1 if coverage_end else None
+    effective_start = max(as_of, coverage_start) if coverage_start else as_of
+    coverage_days = max(0, (coverage_end - effective_start).days + 1) if coverage_end else None
     if coverage_start and coverage_start > as_of:
         warnings.append(f"schedule coverage starts {coverage_start.isoformat()}, after audit date {as_of.isoformat()}")
     if coverage_end is None:
         warnings.append("could not determine schedule coverage end date")
     else:
-        remaining = (coverage_end - as_of).days + 1
+        remaining = coverage_days if coverage_days is not None else 0
         if remaining < 7:
             warnings.append(f"schedule coverage ends in {max(0, remaining)} day(s); GTFS best practice is at least 7 days")
         elif remaining < 30:
@@ -342,6 +356,7 @@ def audit_feed(path: Path, as_of: date, *, source_uri: str | None = None) -> dic
         "status": "fail" if errors else ("pass_with_warnings" if warnings else "pass"),
         "limitations": [
             "This is a focused intake audit, not full GTFS Schedule conformance validation.",
+            "Coverage horizon is a date-range estimate; it does not prove that every route or day has scheduled service.",
             "It does not prove that the operator actually operates the published service.",
             "It does not validate fares, pathways, shapes, transfers, accessibility, or realtime feeds in this version.",
             "It does not replace independent ground-truth checks, operator confirmation, or MobilityData's canonical GTFS Validator.",
