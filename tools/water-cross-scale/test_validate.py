@@ -29,6 +29,10 @@ class CrossScaleWaterTests(unittest.TestCase):
         d = copy.deepcopy(BASE); d["period"]["duration_seconds"] = 86400
         with self.assertRaises(ValidationError): validate(d)
 
+    def test_non_string_period_boundary_rejected(self):
+        d = copy.deepcopy(BASE); d["period"]["start"] = 20260101
+        with self.assertRaises(ValidationError): validate(d)
+
     def test_mismatched_period_blocks(self):
         d = copy.deepcopy(BASE); d["interfaces"][0]["period_ref"] = "other_period"
         with self.assertRaises(ValidationError): validate(d)
