@@ -27,12 +27,14 @@
     "candidate": {
       "name": "synthetic-candidate",
       "version": "0.0.0",
-      "configuration_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      "configuration_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "graph_snapshot_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
     },
     "reference": {
       "name": "synthetic-reference",
       "version": "0.0.0",
-      "configuration_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      "configuration_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "graph_snapshot_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
     }
   },
   "origins": [
@@ -77,5 +79,75 @@
     "reviewer": null,
     "reviewed_at": null,
     "evidence_uri": null
-  }
+  },
+  "routing_inputs": [
+    {
+      "input_id": "synthetic-street-network",
+      "role": "street_network",
+      "used_by": [
+        "candidate",
+        "reference"
+      ],
+      "source": {
+        "source_uri": "https://example.invalid/synthetic-routing-input",
+        "publication_date": "2026-12-18",
+        "retrieved_at": "2026-12-18T09:00:00+02:00",
+        "snapshot_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "licence": "synthetic-only",
+        "spatial_scope": "two synthetic origin and two opportunity fixtures",
+        "base_year": 2026
+      }
+    },
+    {
+      "input_id": "synthetic-transit-schedule",
+      "role": "transit_schedule",
+      "used_by": [
+        "candidate",
+        "reference"
+      ],
+      "source": {
+        "source_uri": "https://example.invalid/synthetic-routing-input",
+        "publication_date": "2026-12-18",
+        "retrieved_at": "2026-12-18T09:00:00+02:00",
+        "snapshot_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "licence": "synthetic-only",
+        "spatial_scope": "two synthetic origin and two opportunity fixtures",
+        "base_year": 2026
+      }
+    },
+    {
+      "input_id": "synthetic-fare-table",
+      "role": "fare_data",
+      "used_by": [
+        "candidate",
+        "reference"
+      ],
+      "source": {
+        "source_uri": "https://example.invalid/synthetic-routing-input",
+        "publication_date": "2026-12-18",
+        "retrieved_at": "2026-12-18T09:00:00+02:00",
+        "snapshot_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "licence": "synthetic-only",
+        "spatial_scope": "two synthetic origin and two opportunity fixtures",
+        "base_year": 2026
+      }
+    },
+    {
+      "input_id": "synthetic-accessibility-network",
+      "role": "accessibility_data",
+      "used_by": [
+        "candidate",
+        "reference"
+      ],
+      "source": {
+        "source_uri": "https://example.invalid/synthetic-routing-input",
+        "publication_date": "2026-12-18",
+        "retrieved_at": "2026-12-18T09:00:00+02:00",
+        "snapshot_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "licence": "synthetic-only",
+        "spatial_scope": "two synthetic origin and two opportunity fixtures",
+        "base_year": 2026
+      }
+    }
+  ]
 }
