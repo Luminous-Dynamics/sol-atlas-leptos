@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/sa-conduit-hydropower-candidate-v0.1.schema.json",
+  "title": "South African Conduit Hydropower Candidate Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidate_id",
+    "archetype",
+    "evidence_tier",
+    "operator",
+    "resource",
+    "service_constraints",
+    "permissions",
+    "claim_class"
+  ],
+  "properties": {
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "archetype": {
+      "enum": [
+        "pressure_reducing_station",
+        "water_treatment_works",
+        "wastewater_treatment_works",
+        "irrigation_canal",
+        "river_hydrokinetic",
+        "weir",
+        "existing_dam_release",
+        "pumped_storage"
+      ]
+    },
+    "evidence_tier": {
+      "enum": [
+        "desktop_screen",
+        "metered_pilot",
+        "operational_measurement",
+        "independently_engineering_reviewed"
+      ]
+    },
+    "operator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "permission_status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "permission_status": {
+          "enum": [
+            "confirmed",
+            "pending",
+            "not_required",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flow_data_status",
+        "head_data_status",
+        "seasonal_coverage",
+        "meter_calibration_status"
+      ],
+      "properties": {
+        "flow_data_status": {
+          "enum": [
+            "qualified",
+            "incomplete",
+            "missing",
+            "unknown"
+          ]
+        },
+        "head_data_status": {
+          "enum": [
+            "qualified",
+            "incomplete",
+            "missing",
+            "unknown"
+          ]
+        },
+        "seasonal_coverage": {
+          "enum": [
+            "multi_season",
+            "single_season",
+            "spot_measurement",
+            "none"
+          ]
+        },
+        "meter_calibration_status": {
+          "enum": [
+            "valid",
+            "expired",
+            "unknown"
+          ]
+        },
+        "flow_duration_curve_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "head_duration_curve_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "net_energy_estimate_kwh_year": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "uncertainty_method": {
+          "enum": [
+            "interval_bounds",
+            "covariance_aware",
+            "not_available"
+          ]
+        }
+      }
+    },
+    "service_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "water_service_floor",
+        "water_quality",
+        "environmental_flow",
+        "flood_and_transient_safety"
+      ],
+      "properties": {
+        "water_service_floor": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "water_quality": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "environmental_flow": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "flood_and_transient_safety": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "not_applicable"
+          ]
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "water_use",
+        "land_access",
+        "environmental_authorization"
+      ],
+      "properties": {
+        "water_use": {
+          "enum": [
+            "confirmed",
+            "pending",
+            "not_required",
+            "unknown"
+          ]
+        },
+        "land_access": {
+          "enum": [
+            "confirmed",
+            "pending",
+            "not_required",
+            "unknown"
+          ]
+        },
+        "environmental_authorization": {
+          "enum": [
+            "confirmed",
+            "pending",
+            "not_required",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "claim_class": {
+      "enum": [
+        "discovery_candidate",
+        "measured_resource",
+        "engineering_feasibility",
+        "bankable",
+        "none"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
