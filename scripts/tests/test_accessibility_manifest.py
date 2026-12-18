@@ -128,6 +128,27 @@ class AccessibilityManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ManifestAuditError, "reviewer"):
             audit_input_manifest(self.csv_path, self.manifest_path)
 
+    def test_source_publication_cannot_follow_retrieval(self):
+        document = self._write()
+        document["provenance"]["population"]["publication_date"] = "2026-12-19"
+        self._write(manifest=document)
+        with self.assertRaisesRegex(ManifestAuditError, "cannot be after retrieved_at"):
+            audit_input_manifest(self.csv_path, self.manifest_path)
+
+    def test_all_declared_opportunities_must_belong_to_a_cohort(self):
+        document = self._write()
+        document["cohorts"][0]["opportunity_ids"] = ["J1"]
+        self._write(manifest=document)
+        with self.assertRaisesRegex(ManifestAuditError, "every declared opportunity"):
+            audit_input_manifest(self.csv_path, self.manifest_path)
+
+    def test_review_status_cannot_be_omitted(self):
+        document = self._write()
+        document["independent_review"] = {}
+        self._write(manifest=document)
+        with self.assertRaisesRegex(ManifestAuditError, "status is required"):
+            audit_input_manifest(self.csv_path, self.manifest_path)
+
     def test_duplicate_cohort_rejected(self):
         document = copy.deepcopy(self.manifest)
         document["cohorts"].append(copy.deepcopy(document["cohorts"][0]))
