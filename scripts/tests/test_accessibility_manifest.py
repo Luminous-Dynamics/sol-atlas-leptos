@@ -184,6 +184,32 @@ class AccessibilityManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ManifestAuditError, "used_by"):
             audit_input_manifest(self.csv_path, self.manifest_path)
 
+    def test_rejected_review_dominates_coverage_warning(self):
+        matrix = self.csv_text.replace("reachable,20,35,reachable,45,55", "unknown,,,unknown,,,", 1)
+        document = self._write(text=matrix)
+        document["independent_review"] = {"status": "rejected", "reviewer": "independent-reviewer",
+                                          "reviewed_at": "2026-12-18T11:00:00+02:00",
+                                          "evidence_uri": "https://example.invalid/rejection"}
+        self._write(text=matrix, manifest=document)
+        result = audit_input_manifest(self.csv_path, self.manifest_path)
+        self.assertEqual(result["overall_decision_status"], "manifest_rejected")
+
+    def test_schema_example_is_valid(self):
+        from jsonschema import Draft202012Validator, FormatChecker
+        schema_path = ROOT / "docs/research/africa-2050/accessibility-cohort-manifest-0.2.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(self.manifest))
+        self.assertEqual(errors, [])
+
+    def test_schema_requires_routing_inputs(self):
+        from jsonschema import Draft202012Validator, FormatChecker
+        schema_path = ROOT / "docs/research/africa-2050/accessibility-cohort-manifest-0.2.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        document = self._write()
+        document.pop("routing_inputs")
+        errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(document))
+        self.assertTrue(errors)
+
     def test_duplicate_cohort_rejected(self):
         document = copy.deepcopy(self.manifest)
         document["cohorts"].append(copy.deepcopy(document["cohorts"][0]))
