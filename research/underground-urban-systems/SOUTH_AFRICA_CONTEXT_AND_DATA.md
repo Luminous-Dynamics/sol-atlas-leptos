@@ -27,6 +27,12 @@ Request current datasets with metadata and permitted-use terms:
 
 The 2023 orthophoto/LiDAR specifications mentioned in earlier City GIS materials must be reconfirmed for coverage, date, CRS, vertical datum, accuracy, access and licence before use. Do not treat a city-wide data inventory as evidence that a target parcel is covered.
 
+## Canonical Luminous data and field-study owners
+
+- Sol-Atlas #206 LAND-DATA-001 is the canonical provenance-first South African/Johannesburg spatial-source catalogue. Any new municipal, geological, ecological or transport source discovered by this programme should be proposed through that catalogue's admission and rights workflow rather than copied into a second registry.
+- Sol-Atlas #264 LAND-PILOT-001 is the canonical Johannesburg/Highveld landscape field-pilot protocol. It already specifies preregistration, BACI where feasible, repeated baselines, control/replicate design, power/variance analysis, consent/privacy, calibration, missing-data handling and a downgrade to descriptive/no-causal-claim when controls are absent.
+- Sol-Atlas #195/#197 own reusable benchmark-contract and evidence-linked performance-registry semantics. UNDERLAND-Q supplies a civic-district-specific metric profile and functional comparison, not a generic metric registry.
+
 ## Geological and regulatory evidence
 
 - OGC MUDDI Part 1 v1.0 is the approved conceptual model for subsurface data interoperability. It covers utilities, transport infrastructure, soils, groundwater and environmental parameters. It is a conceptual model, not a complete local logical schema; implementations must define fit-for-purpose logical models and encodings. https://www.ogc.org/standards/muddi/ and https://docs.ogc.org/is/23-024/23-024.html
