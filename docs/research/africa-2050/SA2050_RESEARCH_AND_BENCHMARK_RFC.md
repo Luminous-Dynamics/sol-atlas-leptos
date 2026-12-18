@@ -129,7 +129,7 @@ These are **proposed programme targets**, not statements of current South Africa
 | Journey reliability | Arrive within planned journey plus a declared buffer | Define and baseline for each OD cohort | >=95% for tested standard itineraries; disclose disruptions |
 | Affordability | Full recurring mobility cost / disposable household income, by income quintile | Baseline bottom-quintile burden and fares; publish concession coverage | Work toward the World Bank SDG 11.2.1 guidance that transport costs should not exceed 5% of net income for the poorest quintile; do not treat as a current South African result |
 | Accessibility | Door-to-door access to work, education, health and tourism | Report access by income, disability, gender, age and settlement type | Measurable improvement for the lowest-access groups; no aggregate-only reporting |
-| Destination stewardship | INSTO nine-dimension observatory | 100% of pilot destinations report all nine areas or explain missing data quarterly | Continuous open destination observatory with resident feedback |
+| Destination stewardship | INSTO nine-dimension observatory | 100% of pilot destinations report all 11 areas or explain missing data quarterly | Continuous open destination observatory with resident feedback |
 | Local economic retention | Share of visitor/procurement spend retained locally | Establish a transparent baseline and leakage method | Improve local retention without displacing residents or small businesses |
 | Water/ecology | Basin water balance, environmental flows, water quality, biodiversity and cumulative impacts | 100% of water-intensive or waterfront proposals have independent basin and ecology review before investment approval | No approval with unresolved critical water/ecological red flags |
 | Project cost | Outturn vs P50/P80 estimate, scope-adjusted | Publish P50/P80 and reference class for every major project; disclose exclusions | P80 portfolio calibration: no more than 20% of comparable outturns exceed P80, once sample size supports calibration |
@@ -202,7 +202,7 @@ The following can proceed as data, documentation and offline research work witho
 | E02 | Cape Town Southern Line visitor mobility | GTFS/service model, attraction access matrix, 200 OD tests | Valid route results and measured access gaps; no assumed service where timetable is absent |
 | E03 | Johannesburg-Durban alternatives | Comparable do-minimum, rehab, conventional HSR and maglev scenarios | Same demand, time horizon, scope, power and cost basis across options |
 | E04 | Gauteng metropolitan access | Work/education/health access by mode and income cohort | Reproducible baseline with documented population and timetable vintages |
-| E05 | Destination observatory | Cape Town + one Garden Route pilot scorecard | All nine INSTO dimensions populated or missingness justified |
+| E05 | Destination observatory | Cape Town + one Garden Route pilot scorecard | All 11 INSTO dimensions populated or missingness justified |
 | E06 | Water-sensitive destination screen | Knysna, Wilderness and St Lucia basin/ecology constraint records | No proposed growth scenario without water, wastewater and ecology checks |
 | E07 | Freight/service integration | Port, rail, terminal and industrial demand graph | Identify total logistics cost and dwell-time gaps, not just line speed |
 | E08 | Reference-class cost library | Comparable SA/regional project cost/schedule dataset | P50/P80 methods documented; no invented base rates |
@@ -294,3 +294,182 @@ The accompanying `corridor-feature.schema.json` is a proposal for review, not ye
 ---
 
 **Review principle:** This is a research and decision-support proposal. It is not a feasibility study, environmental authorization, public mandate, engineering design or investment recommendation. Any claim of superiority over current practice must be demonstrated on a preregistered, reproducible benchmark with comparable baselines and independently checked evidence.
+
+
+## 12. State-of-practice refresh (18 December 2026)
+
+This section records current versions and standards checked for this RFC. Versions are time-sensitive and should be refreshed at each benchmark freeze.
+
+| Capability | Current reference checked | Implication |
+|---|---|---|
+| Multimodal journey planning | OpenTripPlanner 2.10.0, released 9 September 2026 | Treat OTP as the reference routing engine; its release notes include graph-build and routing-performance improvements. Benchmark any local layer against a pinned OTP build rather than claiming generic routing superiority. |
+| Strategic demand simulation | MATSim 2026.0, released April 2026 | Use a versioned MATSim model only when calibrated local OD/household data exists; never manufacture demand inputs to make a simulation run. |
+| Static public transport data | GTFS Schedule best practices | Publish durable URLs and stable IDs; recommended feeds should cover at least 7 days ahead and ideally 30 days. Record feed version and source timestamp. |
+| Realtime public transport data | GTFS-Realtime | Keep vehicle, trip-update and alert freshness separate from static timetable validity. |
+| Flexible/rural service discovery | GTFS-Flex | Include demand-responsive and zone-based services in rural and visitor access tests where an operator publishes adequate service rules. |
+| Geospatial feature access | OGC API - Features | Use queryable feature collections for corridors, stations, destinations, access points and constraints. |
+| Field observations | OGC SensorThings API 2.0, published 30 November 2026 | Current interoperable option for contextualized water, weather, asset, ecological and traffic observations. |
+| Earth observation catalogues | STAC 1.1.0 | Preserve asset metadata, acquisition time, processing lineage and licence; do not store only a rendered map layer. |
+| Destination monitoring | UN Tourism INSTO current framework | The current framework lists **11 core issue areas**, not nine: seasonality, employment, destination economic benefits, governance, local satisfaction, accessibility, energy, water, wastewater, solid waste and climate action. All 11 require at least some monitoring, with locally selected indicators and a participatory process. |
+| Uncertainty and project appraisal | UK Department for Transport TAG Uncertainty Toolkit, May 2026 | Use outside-view reference-class forecasting, sensitivity/scenario analysis and probabilistic ranges. Do not rely on a single bottom-up project estimate. |
+
+Sources:
+- OTP releases: https://github.com/opentripplanner/OpenTripPlanner/releases
+- OTP docs: https://docs.opentripplanner.org/
+- MATSim install/releases: https://www.matsim.org/install/
+- GTFS best practices: https://gtfs.org/documentation/schedule/schedule-best-practices/
+- GTFS Flex: https://gtfs.org/community/extensions/flex/
+- OGC API - Features: https://www.ogc.org/standards/ogcapi-features/
+- OGC SensorThings API 2.0 announcement: https://www.ogc.org/announcement/sensorthings-api-version-2-0-standard/
+- STAC: https://www.ogc.org/standards/stac/
+- UN Tourism INSTO Framework: https://www.untourism.int/sustainable-development/into-framework
+- UN Tourism INSTO FAQ: https://www.untourism.int/sustainable-development/insto-faq
+- DfT TAG Uncertainty Toolkit (May 2026): https://assets.publishing.service.gov.uk/media/6a7096412d9e185c82e5b448/tag-uncertainty-toolkit-May-2026.pdf
+
+### South African operational baseline: do not use generic global averages
+
+Transnet Rail Infrastructure Manager's 2026 performance publication gives a useful freight-rail operational baseline for the financial year ended 31 March 2026. It is not a passenger-rail baseline, and its definitions must be preserved exactly.
+
+| Corridor | Train plan vs ran | OTD incl. “80s” | OTD excl. “80s” | “Asset availability: on-time arrivals (OTA)” |
+|---|---:|---:|---:|---:|
+| Central | 40% | 88% | 56% | 50% |
+| Container | 24% | 96% | 18% | 56% |
+| North | 69% | 92% | 6% | 23% |
+| North-East | 71% | 82% | 36% | 52% |
+| Ore | 91% | 93% | 1% | 35% |
+| Cape | 75% | 97% | 70% | 36% |
+
+The same table reports 167.72 million tonnes of freight rail. The report's on-time departure labels explicitly distinguish “including 80s” and “excluding 80s”; the meaning and exclusion rules must be clarified with the operator before comparisons. The report separately labels on-time arrivals as “asset availability”; do not silently reinterpret this as rolling-stock availability or passenger on-time arrival.
+
+This reveals a major benchmark design requirement: report **planned-vs-operated service, punctuality with and without exception categories, arrival performance, throughput, and transit time separately**. Headline punctuality can conceal suppressed or excluded disruption.
+
+Source: Transnet Rail Infrastructure Manager, 2026 performance publication, operational performance review, pp. 8-10: https://www.transnet.net/getFile.ashx?id=27812
+
+Stats SA's 2025 Domestic Tourism Survey reports 29.1 million day trips, 24.5 million overnight trips and approximately R63.2 billion in domestic trip expenditure. It also reports that trip volumes declined versus 2024, despite higher expenditure, and that financial constraints were the most common reason for not travelling. This means transport/tourism proposals must test affordability and actual trip demand rather than assume infrastructure creates demand.
+
+Source: https://www.statssa.gov.za/?PPN=P0352.1&SCH=74605&page_id=1856
+
+Cape Town Tourism's 2025 city figures reported R24.5 billion direct visitor spend and more than 106,000 tourism-supported jobs. The city reported 11.1 million two-way airport passengers in 2025. These are destination context indicators, not evidence that a particular rail corridor will capture additional spend.
+
+Sources:
+- https://www.capetown.travel/cape-towns-visitor-economy-holds-its-ground-in-2025-growing-international-strength-and-a-clear-plan-for-what-comes-next/
+- https://www.capetown.gov.za/media-and-news/growing-tourism-more-jobs-and-a-bumper-summer-season-top-the-agenda-for-the-new-term/
+
+## 13. Benchmark protocol v0.2: prove improvement, not just activity
+
+### 13.1 Freeze the benchmark before changing the system
+
+Every benchmark run must record:
+- benchmark ID and version;
+- metric definition and calculation code hash;
+- data source IDs, retrieval timestamps and immutable snapshot hashes;
+- timetable/feed versions and validity intervals;
+- model/tool version, configuration, machine profile and random seeds;
+- train/test split and exclusion log;
+- ground-truth adjudication procedure and reviewer;
+- results with denominator, missingness, confidence interval and subgroup breakdown.
+
+The test set must be frozen before tuning. Maintain a development set, a sealed holdout set and a small regression suite. If the holdout is used for tuning, retire it and create a new holdout.
+
+### 13.2 OD test suite: expand beyond “does a route render?”
+
+The earlier 200-case OD fixture remains a **pilot smoke-test set**, not a statistically persuasive accuracy claim. Use an 8-stratum pilot design:
+
+| Stratum | Initial pilot cases |
+|---|---:|
+| Peak commute | 40 |
+| Off-peak weekday | 30 |
+| Weekend/leisure | 30 |
+| Tourist attraction access | 30 |
+| Multi-operator / transfer | 20 |
+| Step-free or mobility-assistance need | 20 |
+| Early/late service window | 20 |
+| Disruption / replacement service | 10 |
+| **Total** | **200** |
+
+The 200 cases identify data and integration failures. For a public claim of less than 1% false-valid itineraries, use at least 300 independent, representative holdout cases with zero false-valid results as a minimum statistical screening rule; the approximate “rule of three” gives a one-sided 95% upper bound near 1% under independence. For clustered routes or repeated time windows, use cluster-aware confidence intervals and a larger sample. Do not infer subgroup performance from a small total sample.
+
+The ground-truth set must include:
+- valid itinerary cases;
+- no-service / no-feasible-route cases;
+- timetable boundary and calendar exceptions;
+- transfer feasibility and minimum-transfer times;
+- fares and fare caps where published;
+- step-free path and lift status;
+- walking distance and unsafe/unlit connector exclusions where evidence exists;
+- operating-day, holiday and special-event schedules;
+- cancelled, delayed and replacement service cases.
+
+### 13.3 Metrics that are harder to game
+
+1. **False-valid rate:** share of returned itineraries that are not actually operable under the frozen timetable, transfer and access constraints. A false-valid route is more serious than a route omitted by conservative filtering.
+2. **Feasibility recall:** share of known feasible ground-truth options returned. Report alongside false-valid rate to expose over-conservative routing.
+3. **Generalized-cost regret:** difference between the selected itinerary's generalized cost and the best feasible reference itinerary, with fare, time, reliability, transfers, walking, accessibility and user-specific constraints declared.
+4. **Arrival reliability:** probability of completing the whole journey within declared time buffers, including transfer failure. Do not substitute single-train punctuality.
+5. **Accessibility opportunity:** population-weighted jobs, schools, clinics and visitor assets reachable within 30/45/60 minutes, disaggregated by income, age, disability and settlement type.
+6. **Equity gap:** distribution of access and generalized cost between population groups; report absolute and relative gaps.
+7. **Feed quality:** static feed validity horizon, update interval, realtime age, missing entities and source outage. GTFS best practice recommends at least 7 days and ideally 30 days of upcoming service in static feeds.
+8. **System performance:** graph build time, query p50/p95 latency, memory, throughput and cold-start behaviour on a published machine profile.
+9. **Resilience:** itinerary degradation under service disruption, lift outage, route closure, flood/fire and timetable replacement scenarios.
+10. **Calibration:** out-of-sample passenger/freight demand error, prediction-interval coverage and post-opening benefit realisation.
+11. **Destination outcomes:** all 11 INSTO core areas, including resident satisfaction and accessibility, not merely arrivals and spend.
+12. **Environmental limits:** lifecycle energy/emissions, basin water balance, environmental flows, wastewater, biodiversity and cumulative impacts.
+
+### 13.4 Proposed thresholds (hypotheses to test, not existing performance)
+
+| Metric | Pilot acceptance | Mature-system ambition |
+|---|---|---|
+| Claim/status integrity | Zero scenario records rendered as operating/approved | 100% decision-critical claims source-linked, time-stamped and reviewable |
+| False-valid itineraries | Zero in the first 200 manually reviewed cases; any failure triggers root-cause analysis | <1% on independent representative holdout with confidence bounds |
+| Feasibility recall | Report baseline; investigate all false negatives | >=98% for supported modes/data, without relaxing false-valid constraint |
+| Generalized-cost regret | Establish baseline against independent reference routes | Median <=5%; p95 <=15% for supported, fully evidenced cases |
+| Query latency | Record p50/p95 on published hardware | p95 <=2 s on the declared pilot graph and hardware; scale tests separately |
+| Static feed horizon | Report per operator; flag <7 days as warning | 7 days minimum, 30 days preferred where operator can publish it |
+| Data/provenance coverage | 100% of P0 decision-critical feature fields have explicit values or explicit “unknown” | 100% with immutable source and revision history |
+| Destination observatory | Baseline all 11 INSTO issue areas or publish named gaps | Regular, participatory monitoring with locally relevant measures |
+| Cost/schedule calibration | Publish P50/P80 only when reference class and scope are defensible | P80 exceedance rate approaches 20% across sufficiently large comparable outturn samples |
+| Accessibility/equity | Baseline all pilot cohorts; no aggregate-only reporting | Demonstrable improvement in worst-served cohorts without worsening protected groups |
+| Environmental gate | No unresolved critical water, biodiversity, heritage or rights issue progresses | Independent monitoring continues after commissioning |
+
+The generalized-cost regret and 2-second p95 figures are proposed engineering targets. They are not claims that OTP or any current vendor performs at these exact values. A comparison must run the same inputs, network snapshot, hardware and request mix.
+
+### 13.5 Statistical and governance rules
+
+- Report sample size and 95% confidence intervals; publish denominators and missingness.
+- Use paired comparisons on identical inputs and data snapshots.
+- Use ablations to establish which added layer caused an improvement.
+- Include adverse and negative-control scenarios.
+- Separate model accuracy from user satisfaction and real-world service outcomes.
+- Maintain an independent adjudication process for disputed ground truth.
+- Never tune thresholds after observing sealed holdout results without retiring that holdout.
+- Do not turn a failed safety, legal, water, biodiversity or rights gate into a positive weighted score.
+
+## 14. Revised destination observatory: 11 INSTO core issue areas
+
+The current UN Tourism INSTO framework identifies 11 core issue areas and requires observatories to monitor all at least to some extent. The current issue list is:
+1. Tourism seasonality.
+2. Employment.
+3. Destination economic benefits.
+4. Governance.
+5. Local satisfaction.
+6. Accessibility.
+7. Energy management.
+8. Water management.
+9. Wastewater management.
+10. Solid waste management.
+11. Climate action.
+
+UN Tourism's FAQ also makes clear that indicators should be context-specific and participatory. The programme must therefore avoid imposing one globally fixed number for every destination.
+
+## 15. Further work packages
+
+- **E11 - Rail service reliability baseline:** import Transnet/PRASA published metrics with definitions and exclusions preserved; do not merge passenger and freight metrics.
+- **E12 - GTFS feed audit:** identify authoritative feed availability, service calendars, validity horizon, persistent IDs and real-time status for each pilot operator.
+- **E13 - Accessibility routing audit:** test wheelchair, reduced-mobility, child, luggage and late-night journeys; verify real station-path and lift data rather than assuming OSM completeness.
+- **E14 - Destination observatory alignment:** revise all destination sheets from nine to 11 INSTO issue areas and create resident-feedback and data-gap reporting.
+- **E15 - Model calibration ledger:** record training/calibration/holdout partitions, random seeds, error metrics and prediction-interval coverage for every MATSim/SUMO or economic model.
+- **E16 - Project outturn library:** create a normalized dataset of completed South African rail, port, station, road and water projects; record original and final scope, price base, schedule and cost outcomes.
+
+---
+
+**Updated review principle:** The project should compete on measured end-to-end public outcomes and transparent evidence, not on novelty of algorithms or presentation. Adopt mature standards and tools, build South African data capability, publish benchmark fixtures, and let independent results determine whether an enhancement is better.
