@@ -1,0 +1,233 @@
+{
+  "schema_version": "0.1.0",
+  "inventory_id": "ZA-GAUTENG-ACCESSIBILITY-PILOT-SOURCES-2026-12",
+  "compiled_at": "2026-12-18T10:05:00+02:00",
+  "scope": "Gauteng City-Region first pilot; source discovery only, not a qualified dataset.",
+  "status_vocabulary": {
+    "discovered_not_acquired": "A live publisher/portal page was found; files, licences and content have not yet been captured and checked.",
+    "candidate_secondary": "A useful secondary/community dataset exists; it requires source-owner and ground-truth reconciliation.",
+    "unavailable_or_unverified": "A reliable dataset was not verified in this research pass; this is not proof that none exists."
+  },
+  "sources": [
+    {
+      "source_id": "POP-STATSSA-WARD-SAE-2022",
+      "topic": "population_origins",
+      "status": "discovered_not_acquired",
+      "publisher": "Statistics South Africa",
+      "title": "Ward-level Small Area Population Estimates, 2022",
+      "source_uri": "https://www.statssa.gov.za/?p=18967",
+      "technical_note_uri": "https://www.statssa.gov.za/wp-content/uploads/2025/11/Ward-statistical-product-technical-note.pdf",
+      "vintage": "2022 estimates; Census 2011 and Census 2022 inputs; 2020 electoral ward boundaries",
+      "method": "Raking / iterative proportional fitting after assessment of instability in smaller geographies.",
+      "known_resources": [
+        "Excel spreadsheets",
+        "technical note",
+        "electoral ward shapefiles",
+        "provincial and district comparison maps"
+      ],
+      "limitations": [
+        "Ward boundary vintage is 2020, not automatically the current municipal/ward boundary set.",
+        "Estimates are modelled small-area outputs, not household-level counts.",
+        "Stats SA states this will be its last product at the lowest geography.",
+        "File-level metadata, licence terms, exact geographic identifiers and SHA-256 have not yet been inspected."
+      ],
+      "next_actions": [
+        "Acquire the Gauteng spreadsheet and matching 2020 ward shapefile from Stats SA.",
+        "Record file hashes, licences, base year, variable definitions and technical-note version.",
+        "Create a versioned crosswalk to current ward boundaries; report split/merge ambiguity instead of allocating silently.",
+        "Keep population groups/age structures only where the release and legal basis support their use."
+      ]
+    },
+    {
+      "source_id": "EDU-DBE-ECD-EMIS-Q3-2025",
+      "topic": "early_childhood_opportunities",
+      "status": "discovered_not_acquired",
+      "publisher": "Department of Basic Education",
+      "title": "ECD Masterlist Data, Quarter 3 of 2025; Gauteng listed",
+      "source_uri": "https://www.education.gov.za/EMIS/EMISDownloads/tabid/466/Default.aspx",
+      "vintage": "Quarter 3, 2025 (the most recent ECD quarter shown on the page at the research check)",
+      "known_resources": [
+        "Gauteng provincial download link on the official EMIS downloads page"
+      ],
+      "limitations": [
+        "This is an ECD master list, not a complete ordinary-school, TVET, university or adult-learning inventory.",
+        "Coordinates, operational status, age range, capacity, duplicates and licence have not been checked.",
+        "The direct download link could not be inspected by the research browser."
+      ],
+      "next_actions": [
+        "Acquire the Gauteng Q3 2025 file and preserve its original archive.",
+        "Inspect columns, coordinate reference system, facility status, capacity, identifiers and update dates.",
+        "Compare against GCRO's DBE-derived school-location layer and retain source disagreement.",
+        "Do not extrapolate ECD coverage into other education opportunity classes."
+      ]
+    },
+    {
+      "source_id": "EDU-GCRO-DBE-SCHOOL-POINTS",
+      "topic": "school_opportunities",
+      "status": "discovered_not_acquired",
+      "publisher": "Gauteng City-Region Observatory, pointing to Department of Basic Education school master lists",
+      "title": "Department of Education School Location Point Shapefiles",
+      "source_uri": "https://www.gcro.ac.za/outputs/dataportal/detail/?tab=public-infrastructure-data",
+      "vintage": "Not established from the landing page; underlying master-list vintages may differ.",
+      "limitations": [
+        "GCRO describes these as various school master lists; the underlying files and reconciliation lineage were not reviewed.",
+        "Do not merge with ECD masterlist until facility types and identifiers are reconciled."
+      ],
+      "next_actions": [
+        "Acquire the available school point layer and source metadata.",
+        "Reconcile EMIS IDs, coordinates, operational status, education phase and special-needs institutions.",
+        "Compare records to official DBE/Provincial EMIS sources and log unmatched rows."
+      ]
+    },
+    {
+      "source_id": "HEALTH-GCRO-HOTOSM",
+      "topic": "healthcare_opportunities",
+      "status": "candidate_secondary",
+      "publisher": "Gauteng City-Region Observatory, linking to Humanitarian OpenStreetMap Team South Africa health facilities",
+      "title": "South Africa Health Facilities data (OpenStreetMap-derived)",
+      "source_uri": "https://www.gcro.ac.za/outputs/dataportal/detail/?tab=public-infrastructure-data",
+      "underlying_source_uri": "https://data.humdata.org/dataset/hotosm_zaf_health_facilities",
+      "vintage": "Extract date and OSM replication timestamp not established from the GCRO page.",
+      "limitations": [
+        "Community-mapped data is not an authoritative operating-facility register.",
+        "Facility class, operating status, service availability, hours, referral capacity and coordinate quality require validation.",
+        "Absence from OSM cannot be interpreted as absence of a health service."
+      ],
+      "next_actions": [
+        "Acquire and hash the extract; record OSM replication timestamp and licence.",
+        "Seek a provincial/National Health Facility Repository extract for reconciliation.",
+        "Deduplicate by facility IDs/names/coordinates and preserve ambiguous matches.",
+        "Ground-truth a stratified sample, including informal/peripheral settlements."
+      ]
+    },
+    {
+      "source_id": "NETWORK-GCRO-OSM",
+      "topic": "road_rail_network",
+      "status": "candidate_secondary",
+      "publisher": "Gauteng City-Region Observatory, linking to OpenStreetMap road and railway line shapefiles",
+      "title": "National Roads Line Shapefiles and National Railway Line Shapefiles",
+      "source_uri": "https://www.gcro.ac.za/outputs/dataportal/detail/?tab=public-infrastructure-data",
+      "vintage": "Extract date/revision not established from the landing page.",
+      "limitations": [
+        "OSM geometry does not establish operational rail service, road condition, pedestrian safety, legal access or timetable validity.",
+        "Turn restrictions, sidewalks, crossings, gradients, step-free access and informal taxi operations need separate quality assessment."
+      ],
+      "next_actions": [
+        "Acquire date-stamped extracts and ODbL attribution/derivative requirements.",
+        "Run topology, connectivity, duplicate, grade-crossing and pedestrian-network QA.",
+        "Compare rail geometry and stations with operator/authority records.",
+        "Maintain separate topology layers for walking, cycling, road, rail and public transport."
+      ]
+    },
+    {
+      "source_id": "SOC-GCRO-QOL",
+      "topic": "socioeconomic_and_resident_context",
+      "status": "discovered_not_acquired",
+      "publisher": "Gauteng City-Region Observatory",
+      "title": "Quality of Life survey and spatial data portal",
+      "source_uri": "https://www.gcro.ac.za/outputs/dataportal/",
+      "portal_claims": [
+        "7+ waves of survey data",
+        "spatial and survey datasets",
+        "public service delivery, governance satisfaction, social mobility and environmental sustainability themes"
+      ],
+      "limitations": [
+        "The portal's '15+ million lives represented' is regional coverage language, not a claim that 15 million people were individually surveyed.",
+        "Wave-level sample design, geography, variable dictionary, weights, access conditions and reuse licence must be inspected before analysis.",
+        "Use aggregate or approved microdata only; do not expose household-level sensitive records."
+      ],
+      "next_actions": [
+        "Inspect wave metadata, sampling frame, weights and geography.",
+        "Request access to appropriate anonymised or aggregate variables where needed.",
+        "Use survey measures to contextualise administrative data, not to substitute for travel-time or service-operation observations."
+      ]
+    },
+    {
+      "source_id": "NETWORK-COJ-GIS",
+      "topic": "municipal_network_reference",
+      "status": "discovered_not_acquired",
+      "publisher": "City of Johannesburg Corporate Geo-Informatics",
+      "title": "Online Maps and GIS downloads",
+      "source_uri": "https://eservices.joburg.org.za/Pages/OnlineMaps.aspx",
+      "limitations": [
+        "City guidance says roads data from Johannesburg Roads Agency was last updated August 2019 at the time of the page check.",
+        "Aerial photography was flown May 2023; most other data were captured at varying times.",
+        "Do not treat displayed layers as current without layer-specific metadata."
+      ],
+      "next_actions": [
+        "Use as a historical comparison layer only until layer metadata is obtained.",
+        "Request current road/sidewalk/crossing and municipal-facility extracts from the relevant data owner.",
+        "Record update date per layer, not one portal-wide timestamp."
+      ]
+    },
+    {
+      "source_id": "TRANSIT-GTFS-ZA",
+      "topic": "public_transport_schedules_and_realtime",
+      "status": "unavailable_or_unverified",
+      "publisher": "PRASA, Gautrain, municipal and provincial public transport operators",
+      "title": "Stable, public, machine-readable GTFS / GTFS-Realtime feeds",
+      "source_uri": "https://gtfs.org/",
+      "limitations": [
+        "A stable, public PRASA/Gautrain feed was not verified in the prior research pass.",
+        "This does not prove that private, partner-only or time-limited feeds do not exist.",
+        "Schedules alone would not prove actual operations, cancellations, crowding, fares or accessible transfers."
+      ],
+      "next_actions": [
+        "Request dated schedule data and feed permissions directly from operators/authorities.",
+        "Ask for GTFS Schedule, GTFS-Realtime, fare tables, accessibility pathways, trip logs and cancellation/AVL samples separately.",
+        "Use distinct evidence states for official, community-derived, manually observed and inferred service records."
+      ]
+    },
+    {
+      "source_id": "FARES-SAFETY-OBSERVED",
+      "topic": "affordability_and_safety",
+      "status": "unavailable_or_unverified",
+      "publisher": "Operators, municipalities, SAPS, research partners and ethically designed local surveys",
+      "title": "Comparable fare burden and passenger safety observations with suitable denominators",
+      "source_uri": "https://doi.org/10.1016/j.jtrangeo.2026.104607",
+      "limitations": [
+        "The cited 2026 Soweto stated-preference study used 201 interviews and its authors say the dataset cannot be shared.",
+        "A stated-preference willingness-to-pay estimate is not an observed crime rate or a national safety coefficient.",
+        "Incident counts without exposure denominators (trips, passenger-km, service hours) cannot support fair route comparisons."
+      ],
+      "next_actions": [
+        "Collect published operator fare schedules and structured minibus-taxi fare observations by route/date.",
+        "Request appropriately aggregated official incident data with spatial/time definitions and exposure denominators where available.",
+        "Design a consent-based, privacy-preserving passenger perception survey with stratified time/mode/location sampling.",
+        "Report actual incidents, perceived safety and missingness separately."
+      ]
+    },
+    {
+      "source_id": "JOBS-OPPORTUNITY-REGISTER",
+      "topic": "employment_opportunities",
+      "status": "unavailable_or_unverified",
+      "publisher": "Stats SA, labour-market agencies, municipal economic-development offices and employers",
+      "title": "Current, spatially resolved employment opportunities with defensible counts/capacity",
+      "source_uri": "https://www.statssa.gov.za/",
+      "limitations": [
+        "No current, comprehensive, spatially resolved jobs inventory was verified in this research pass.",
+        "POI counts, business listings and land-use proxies are not equivalent to job counts or vacancies."
+      ],
+      "next_actions": [
+        "Seek an approved establishment/employment dataset or spatially aggregated administrative source.",
+        "If using POI/land-use proxies, give them a distinct opportunity type and never label them jobs.",
+        "Document job count, vacancy, shift pattern and workplace accessibility distinctions."
+      ]
+    }
+  ],
+  "recommended_pilot_sequence": [
+    "Start with one Gauteng metro or corridor and 2020-ward population estimates; define geography before ingesting points.",
+    "Acquire the Stats SA ward estimates and boundaries; hash, licence-check and crosswalk them.",
+    "Acquire DBE ECD Q3 2025 and separate ordinary-school source layers; reconcile facility types and EMIS IDs.",
+    "Acquire GCRO/OSM health and road/rail layers; label their secondary/community provenance and ground-truth a sample.",
+    "Seek operator timetables, fares, AVL/cancellations and accessibility pathways; keep missing services unknown.",
+    "Build an independently reviewed origin/opportunity manifest only after data-owner and sample validation.",
+    "Run R5/r5py, then OTP as an appropriate comparator on identical frozen inputs; publish group-level missingness and uncertainty."
+  ],
+  "not_yet_supported_claims": [
+    "No national jobs accessibility result can be computed from the sources identified here alone.",
+    "No current, complete Gauteng hospital/clinic universe has yet been established.",
+    "No passenger-facing transit routing claim can be made without schedule, fare, transfer, accessibility and operational validation.",
+    "No quantitative passenger safety comparison is currently supported by the identified sources alone."
+  ]
+}
