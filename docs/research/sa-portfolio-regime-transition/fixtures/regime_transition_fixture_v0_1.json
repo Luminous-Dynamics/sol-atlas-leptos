@@ -1,0 +1,101 @@
+{
+  "claim_ceiling": "SYNTHETIC_CONTRACT_ONLY_NO_AUTHORIZATION_OR_PUBLIC_LEGITIMACY_CLAIM",
+  "evidence_class": "SYNTHETIC_FIXTURE",
+  "frontier": {
+    "complete": true,
+    "frontier_digest": "eccbd4006ab090f05bfbc70f7a8ae15ea7f4f96fd52a478cdcddcc485c97b1b5",
+    "frontier_id": "SYNTH-JHB-NEIGHBOURHOOD-FRONTIER-01",
+    "hard_floor_digest": "141895c17a01ae40388c5c91fb03b4d2190cb98e37334caf41d858bfe80b88dc",
+    "hard_floor_profile": {
+      "heat_safety_min_index": 55,
+      "profile_id": "SYNTH-HARD-FLOORS-V1",
+      "rights_profile": "SYNTH-RIGHTS-V1",
+      "water_service_min_index": 60
+    },
+    "objectives": {
+      "capital_flexibility": {"direction": "MAX", "unit": "index_points"},
+      "ecological_integrity": {"direction": "MAX", "unit": "index_points"},
+      "essential_access": {"direction": "MAX", "unit": "index_points"}
+    },
+    "options": [
+      {"option_id": "P-A", "values": {"capital_flexibility": 40, "ecological_integrity": 65, "essential_access": 90}},
+      {"option_id": "P-B", "values": {"capital_flexibility": 70, "ecological_integrity": 88, "essential_access": 75}},
+      {"option_id": "P-C", "values": {"capital_flexibility": 90, "ecological_integrity": 76, "essential_access": 82}}
+    ],
+    "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "history_events": [
+    {
+      "effective_at": "2030-02-01T00:00:00Z",
+      "event_id": "SYNTH-EVENT-001",
+      "event_type": "REGIME_ACTIVATED",
+      "from_regime_digest": "6198985efdbfba89a8ef3bfcd7c61cfdf8e4a0127eeefc6a9c20b8a68c3aaa6f",
+      "recorded_at": "2030-01-03T00:00:00Z",
+      "sequence": 1,
+      "to_regime_digest": "27325b0706acf81735d30f52d381e873bdd6fe3c84801e75dd4104a0fcb2dd09"
+    },
+    {
+      "effective_at": "2030-04-01T00:00:00Z",
+      "event_id": "SYNTH-EVENT-002",
+      "event_type": "REGIME_CHALLENGED",
+      "recorded_at": "2030-04-01T00:00:00Z",
+      "regime_digest": "27325b0706acf81735d30f52d381e873bdd6fe3c84801e75dd4104a0fcb2dd09",
+      "sequence": 2
+    }
+  ],
+  "initial_regime": {
+    "cohort_profiles": {
+      "formal": {"priority_order": ["capital_flexibility", "essential_access", "ecological_integrity"]},
+      "informal": {"priority_order": ["essential_access", "ecological_integrity", "capital_flexibility"]}
+    },
+    "frontier_digest": "eccbd4006ab090f05bfbc70f7a8ae15ea7f4f96fd52a478cdcddcc485c97b1b5",
+    "hard_floor_digest": "141895c17a01ae40388c5c91fb03b4d2190cb98e37334caf41d858bfe80b88dc",
+    "regime_digest": "6198985efdbfba89a8ef3bfcd7c61cfdf8e4a0127eeefc6a9c20b8a68c3aaa6f",
+    "regime_id": "SYNTH-CIVIC-PRIORITIES",
+    "revision": 1,
+    "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "profile_id": "SA-PORTFOLIO-REGIME-001-v0.1",
+  "proposed_regime": {
+    "cohort_profiles": {
+      "formal": {"priority_order": ["ecological_integrity", "capital_flexibility", "essential_access"]},
+      "informal": {"priority_order": ["essential_access", "ecological_integrity", "capital_flexibility"]}
+    },
+    "frontier_digest": "eccbd4006ab090f05bfbc70f7a8ae15ea7f4f96fd52a478cdcddcc485c97b1b5",
+    "hard_floor_digest": "141895c17a01ae40388c5c91fb03b4d2190cb98e37334caf41d858bfe80b88dc",
+    "regime_digest": "27325b0706acf81735d30f52d381e873bdd6fe3c84801e75dd4104a0fcb2dd09",
+    "regime_id": "SYNTH-CIVIC-PRIORITIES",
+    "revision": 2,
+    "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "transition": {
+    "coverage": {
+      "dissent_preserved": true,
+      "known_omissions_reviewed": true,
+      "represented_cohorts": ["formal", "informal"]
+    },
+    "effective_at": "2030-02-01T00:00:00Z",
+    "execution_authorized": false,
+    "from_regime_digest": "6198985efdbfba89a8ef3bfcd7c61cfdf8e4a0127eeefc6a9c20b8a68c3aaa6f",
+    "frontier_digest": "eccbd4006ab090f05bfbc70f7a8ae15ea7f4f96fd52a478cdcddcc485c97b1b5",
+    "hard_floor_digest": "141895c17a01ae40388c5c91fb03b4d2190cb98e37334caf41d858bfe80b88dc",
+    "proposed_at": "2030-01-01T00:00:00Z",
+    "recorded_at": "2030-01-03T00:00:00Z",
+    "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "source_receipts": [
+      {"receipt_id": "SYNTH-MYX-DECISION_AUTHORITY", "role": "decision_authority"},
+      {"receipt_id": "SYNTH-MYX-DELIBERATION", "role": "deliberation"},
+      {"receipt_id": "SYNTH-MYX-DISSENT", "role": "dissent"},
+      {"receipt_id": "SYNTH-MYX-COVERAGE", "role": "coverage"},
+      {"receipt_id": "SYNTH-MYX-BITEMPORAL", "role": "bitemporal"}
+    ],
+    "synthetic_adapter_dispositions": {
+      "bitemporal": "SUPPORTED",
+      "coverage": "SUPPORTED",
+      "decision_authority": "SUPPORTED",
+      "deliberation": "SUPPORTED",
+      "dissent": "SUPPORTED"
+    },
+    "to_regime_digest": "27325b0706acf81735d30f52d381e873bdd6fe3c84801e75dd4104a0fcb2dd09"
+  }
+}
