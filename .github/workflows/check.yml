@@ -65,3 +65,7 @@ jobs:
       # (renderer::hex, sol-atlas-core). Must target the bin explicitly:
       # `cargo test --lib` fails with "no library targets found".
       - run: cargo test --bin sol-atlas-leptos
+      - name: Validate UNDERLAND synthetic civic option fixture
+        run: python3 research/underground-urban-systems/tools/validate_underland_fixture.py
+      - name: Test UNDERLAND fail-closed contract controls
+        run: python3 -m unittest discover -s research/underground-urban-systems/tests -v
