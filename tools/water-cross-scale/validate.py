@@ -57,6 +57,8 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
     exact_keys(period, {"start","end","time_basis","duration_seconds"}, "period")
     if not period.get("start") or not period.get("end") or not period.get("time_basis"):
         raise ValidationError("period must declare start, end and time_basis")
+    if not isinstance(period.get("start"), str) or not isinstance(period.get("end"), str):
+        raise ValidationError("period start/end must be strings")
     try:
         start = datetime.fromisoformat(period["start"].replace("Z","+00:00"))
         end = datetime.fromisoformat(period["end"].replace("Z","+00:00"))
