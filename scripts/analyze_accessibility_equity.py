@@ -17,6 +17,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
+from accessibility_manifest import ManifestAuditError, audit_input_manifest
 
 REQUIRED_COLUMNS = {
     "origin_id", "population", "equity_group", "opportunity_id",
@@ -349,12 +350,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--candidate", default="candidate")
     parser.add_argument("--reference", default="reference")
     parser.add_argument("--thresholds", type=_parse_thresholds, default=[15.0, 30.0, 45.0, 60.0])
+    parser.add_argument("--manifest", type=Path, help="Independent manifest declaring the expected origin/opportunity universe and source snapshots")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     try:
         records = load_records(args.input_csv)
         result = analyze(records, candidate_name=args.candidate, reference_name=args.reference, thresholds=args.thresholds)
-    except (OSError, AccessibilityInputError, ValueError) as exc:
+        if args.manifest:
+            audit = audit_input_manifest(args.input_csv, args.manifest)
+            result["input_provenance_audit"] = audit
+            result["decision_gate"] = {
+                "status": audit["overall_decision_status"],
+                "note": "Coverage is necessary but not sufficient; independent review must be documented in the manifest.",
+            }
+        else:
+            result["decision_gate"] = {
+                "status": "exploratory_only",
+                "note": "No independent universe manifest supplied. Do not use these metrics for portfolio ranking or public performance claims.",
+            }
+    except (OSError, AccessibilityInputError, ManifestAuditError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     payload = json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n"
@@ -363,6 +377,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Wrote {args.output}")
     else:
         print(payload, end="")
+    if not args.manifest:
+        return 4
+    if result["decision_gate"]["status"] == "insufficient_evidence":
+        return 3
+    if result["decision_gate"]["status"] == "awaiting_independent_review":
+        return 5
     return 0
 
 
