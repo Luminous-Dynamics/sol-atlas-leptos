@@ -233,7 +233,7 @@
           },
           "used_by": {
             "type": "array",
-            "minItems": 1,
+            "minItems": 2,
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -241,6 +241,10 @@
                 "candidate",
                 "reference"
               ]
+            },
+            "maxItems": 2,
+            "contains": {
+              "const": "candidate"
             }
           },
           "source": {
@@ -248,6 +252,9 @@
           }
         }
       }
+    },
+    "$schema": {
+      "const": "https://luminousdynamics.org/schemas/accessibility-cohort-manifest-0.2.schema.json"
     }
   },
   "$defs": {
@@ -336,7 +343,10 @@
           "independent_review": {
             "properties": {
               "status": {
-                "const": "reviewed"
+                "enum": [
+                  "reviewed",
+                  "rejected"
+                ]
               }
             }
           }
