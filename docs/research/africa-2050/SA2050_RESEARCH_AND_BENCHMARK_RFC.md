@@ -581,3 +581,22 @@ The key bottleneck is now source integrity and coverage rather than algorithm no
 
 This sequence can run locally. It does not require waiting for the full application CI runners.
 
+
+
+## 21. Local verification snapshot (18 December 2026)
+
+A local, runner-independent verification pass was executed against the working copies of the three offline tools and their synthetic fixtures:
+
+| Tool | Tests passed | What was verified |
+|---|---:|---|
+| Corridor evidence validator | 10 | Valid example, scenario/operational contradictions, gate progression, cost ordering, source ID resolution, surveyed geometry and malformed-record handling |
+| OD benchmark evaluator | 11 | Denominators, false-valid/recall/precision, generalized-cost regret, percentiles, strata, Wilson interval and invalid input controls |
+| GTFS Schedule intake auditor | 13 | Required files, IDs/foreign keys, timetable horizon, time syntax, post-midnight times, chronology, stale/future coverage and SHA-256 |
+| **Total** | **34** | **Local synthetic-fixture tests only** |
+
+Commands used:
+```bash
+python -m unittest discover -s scripts/tests -v
+```
+
+The tests were executed from local working copies in the current research environment. No CI/GitHub Actions result is implied by this table. Synthetic fixtures deliberately do not contain real South African schedules or route ground truth. The next evidence milestone remains acquisition and legal qualification of a real operator/community feed, followed by the canonical MobilityData validator and manual operator reconciliation.
