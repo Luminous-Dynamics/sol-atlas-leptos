@@ -470,6 +470,9 @@ UN Tourism's FAQ also makes clear that indicators should be context-specific and
 - **E15 - Model calibration ledger:** record training/calibration/holdout partitions, random seeds, error metrics and prediction-interval coverage for every MATSim/SUMO or economic model.
 - **E16 - Project outturn library:** create a normalized dataset of completed South African rail, port, station, road and water projects; record original and final scope, price base, schedule and cost outcomes.
 - **E17 - Offline OD benchmark evaluator:** dependency-free Python tool that calculates false-valid rate, feasibility recall, route precision, generalized-cost regret, p50/p95 latency, per-stratum results and Wilson intervals. Requires frozen, independently adjudicated CSV inputs; its synthetic fixture is test-only and is not South African performance evidence.
+- **E18 - GTFS Schedule source intake:** a local offline feed auditor that checks core tables, identifiers, referential integrity, service calendars, GTFS time formats, stop-time chronology, date horizon and SHA-256 snapshot identity. It has 13 synthetic-fixture tests; no South African feed has yet been qualified.
+- **E19 - South African source-quality reconciliation:** preserve unresolved Transnet KPI inconsistencies and request operator clarification; don't silently correct likely source errors.
+- **E20 - Mobility Data Environment alignment:** align Sol Atlas with Gauteng's proposed neutral multi-operator Mobility Data Environment, avoid duplicating the government's statutory role, and focus on open standards, provenance, quality gates and model calibration.
 
 ---
 
@@ -487,3 +490,94 @@ The draft branch now contains `scripts/analyze_od_benchmark.py`, a standard-libr
 - two-sided 95% Wilson intervals for binomial rates.
 
 The test fixture in `scripts/tests/fixtures/od-benchmark.synthetic.csv` is deliberately synthetic. Eleven local tests passed against the evaluator and fixture. This verifies arithmetic and input-validation behaviour, not real-world routing quality. Do not use the tool to claim South African operator performance until cases have source-backed origin/destination/time constraints, frozen timetables/fares, independent route adjudication and dataset snapshot hashes. Store any real run with `benchmark-run-0.1.schema.json`.
+
+
+## 17. South African mobility source-readiness audit
+
+The source-readiness inventory is stored at `docs/research/africa-2050/data/sa-mobility-source-readiness-2026-12.json`. It distinguishes operator-published timetables, official aggregate reporting, draft government plans, annual reports and community data.
+
+The important discovery is the Gauteng Integrated Implementation Plan 2026-2030, which proposes a Provincial Mobility Data Environment as a neutral integration layer for route/timetable data, live operations, demand/utilisation, fares/revenue and service quality/safety. It describes integration with existing operator systems and acknowledges institutional fragmentation and variable data quality. This is a proposed policy project; it is not evidence that a production platform is already operating.
+
+**Strategic response:** Sol Atlas should not propose a competing provincial platform. It can contribute an open, vendor-neutral evidence model, source-quality tooling, reproducible benchmark methods and interoperability adapters that complement the public-sector data environment if government/operator owners choose to adopt them.
+
+### Initial source readiness
+
+| Source | What is actually available | What remains unverified |
+|---|---|---|
+| PRASA | Official schedule webpage and official schedule-update announcements | Stable public GTFS/GTFS-RT export, all-network feed coverage, live operations, fare and accessibility completeness |
+| Gautrain | Official annual report with FY2025/26 matched rail trips, headway statements and feeder-service information | Official GTFS/GTFS-RT feed, machine-readable fare/pathway data and trip-level operational records |
+| Operation Vulindlela / National Treasury | National PRASA passenger journey and punctuality aggregate | Metric definition, line-level denominator, tolerance and cancellation treatment |
+| Transnet RIM | Official corridor-level freight KPI table and narrative | Reconciled aggregate targets/volumes and full metric dictionary |
+| Gauteng IIP | Proposed Mobility Data Environment architecture and governance considerations | Implementation status, selected standards, procurement, data-sharing permissions and actual feeds |
+| Community `za_transit` repository | Community-reported South African GTFS/KML work | Exact feed snapshot, commit, licence, route coverage, freshness, canonical validator output and operator confirmation |
+| Stats SA | Official domestic day/overnight trips and expenditure | OD/mode cross-tabs suitable for corridor demand modelling |
+| City of Cape Town | Draft transport plan and rail status snapshot | Current operator timetable, per-trip execution, cancellation, realtime and accessibility records |
+
+A current official PRASA timetable page is available, but a stable public machine-readable GTFS/GTFS-Realtime feed was **not verified in this research pass**. This is not a claim that no feed exists. The community repository is not operator-authoritative and must be assessed feed by feed.
+
+### Gauteng's EASI mobility paradigm
+
+The Gauteng IIP's EASI hierarchy is important: **Enable, Avoid, Shift, Improve**. The planning order should be:
+1. Enable access to opportunities and services.
+2. Avoid unnecessary travel through land-use integration, proximity, digital access and service co-location.
+3. Shift journeys to efficient public transport, walking and cycling.
+4. Improve the efficiency, safety, accessibility and emissions performance of the remaining motorized travel.
+
+This reverses an infrastructure-first default. A successful project may sometimes be a land-use, service-location, digital-access or timetable intervention—not a new railway.
+
+Source: Gauteng Provincial Government, Integrated Implementation Plan 2026-2030, final October 2026: https://gautengonthemove.co.za/wp-content/uploads/2026/11/IIP-Full-IIP_ReportFB_30102026_v6_Clean.pdf
+
+## 18. Transnet source-quality anomaly register
+
+The separate machine-readable anomaly register is `docs/research/africa-2050/data/transnet-2026-quality-findings.json`. It records six items that should be reconciled with the publisher before these KPIs are used as investment rankings or a performance league table.
+
+1. **Target discrepancy:** the KPI table shows a freight rail target of 168 Mt, while the narrative says 167.72 Mt was 7.2% below 180.64 Mt. The actual volume is repeated, but target bases differ. The arithmetic is approximately 0.17% below 168 Mt versus 7.15% below 180.64 Mt.
+2. **Ore volume magnitude:** the narrative states 586.0 Mt for Ore Corridor while network total is 167.72 Mt. This is internally impossible as a subset of the total. A decimal/units error is possible, but no correction (e.g. 58.60) is assumed.
+3. **OTD categories:** “including 80s” and “excluding 80s” diverge substantially. The report extract does not define “80s”, exclusions or denominator.
+4. **OTA label:** the report calls the measure “Asset availability: On time arrivals (OTA)”. Preserve this exact label until Transnet defines it; do not reinterpret as fleet availability or passenger punctuality.
+5. **Third-party train operator target:** a 56.01 Mt target has no actual value shown while the narrative says TFR was the sole TOC during the year. Its scope needs explanation.
+6. **Maintenance sign convention:** a maintenance line appears negative in the operating-cost table while capitalized maintenance is also discussed. Accounting treatment and scope need clarification.
+
+**Policy:** preserve source value, source label, page/table, snapshot and derived calculations separately. No guessed corrections. A source-quality anomaly should block comparative ranking when it affects the denominator, scope or unit.
+
+Source: Transnet Rail Infrastructure Manager, 2026 Operational Performance Review: https://www.transnet.net/getFile.ashx?id=27812
+
+## 19. GTFS Schedule intake auditor
+
+The branch now includes:
+- `scripts/audit_gtfs_schedule.py`
+- `scripts/tests/test_audit_gtfs_schedule.py`
+- `docs/research/africa-2050/GTFS_FEED_AUDIT.md`
+
+The tool is dependency-free and offline. It captures the SHA-256 of the exact feed ZIP, audits core GTFS Schedule tables/columns, identifiers and foreign keys, calendar references/date horizon, coordinates, stop-sequence uniqueness, GTFS times (including post-midnight times such as 25:00:00) and chronology by stop_sequence. It warns when estimated schedule coverage is below 7 days and when 7-30 days is available, reflecting GTFS best-practice guidance.
+
+**13 local synthetic tests passed.** They test the code and fixtures only; they do not qualify any real South African feed. The tool explicitly does not validate every optional table, fares, pathways, transfers, accessibility semantics, realtime, operational truth or feed licensing. Use MobilityData's canonical GTFS Validator as the full conformance validator: https://github.com/MobilityData/gtfs-validator
+
+### Realtime target definitions
+
+Where an operator publishes GTFS-Realtime, measure:
+- feed refresh interval separately from entity age;
+- Trip Updates and Vehicle Positions age;
+- Service Alerts age;
+- entity completeness, invalid references and feed outage duration.
+
+Current GTFS-Realtime best-practice guidance recommends frequent refreshes (commonly 30 seconds or less), Trip Updates/Vehicle Positions no older than 90 seconds and Service Alerts no older than 10 minutes. These are **targets for a feed that exists**, not claims that any South African operator currently publishes such a feed.
+
+Sources:
+- GTFS Schedule best practices: https://gtfs.org/documentation/schedule/schedule-best-practices/
+- GTFS-Realtime best practices: https://gtfs.org/documentation/realtime/realtime-best-practices/
+- MobilityData GTFS Validator: https://github.com/MobilityData/gtfs-validator
+
+## 20. Revised benchmark programme priorities
+
+The key bottleneck is now source integrity and coverage rather than algorithm novelty. The next benchmark sequence should be:
+
+1. Obtain one real, legally reusable, date-stamped GTFS feed (official first; community-derived only with a distinct trust label).
+2. Run the focused local intake auditor and MobilityData's canonical validator; archive the exact ZIP, SHA-256, validator version/report and licence.
+3. Reconcile every route/trip with the operator's currently published schedule and service-day exceptions.
+4. Create a manually adjudicated pilot OD set with exact departure dates/times, fares, transfer rules and accessibility requirements.
+5. Compare OpenTripPlanner on the same frozen network, feed snapshot and hardware. Only add local code if a reproducible baseline gap is demonstrated.
+6. Publish missingness, feed freshness and confidence bounds; refuse passenger-facing “valid” results when essential timetable/access data is unknown.
+
+This sequence can run locally. It does not require waiting for the full application CI runners.
+
