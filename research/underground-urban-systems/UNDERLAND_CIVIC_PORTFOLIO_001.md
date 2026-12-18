@@ -24,8 +24,11 @@ Existing Luminous programmes already own important parts of this problem:
 - SUBTERRANEAN-UTILITY-FABRIC #4910 owns the utility corridor and underground infrastructure system benchmark.
 - CEA-FULL-BOUNDARY #3957 and PHOTON-DELIVERY #3985 own controlled-environment agriculture accounting and photon delivery when relevant.
 - Portfolio optimizer #214 owns staged portfolio selection and budget/resource constraints.
+- LAND-DATA-001 #206 owns the authoritative project-local South African source catalogue and data-admission semantics.
+- LAND-PILOT-001 #264 owns preregistration and field-study methods for Johannesburg/Highveld environmental/landscape interventions.
+- #195 and #197 own generic benchmark/metric/evidence-linked performance registry contracts.
 
-What is missing is one integration contract for comparing complete civic-district alternatives by equivalent public service, human outcomes, geology, ecology, safety and lifecycle performance without duplicating those specialist owners.
+What is missing is one integration contract for comparing complete civic-district alternatives by equivalent public service, human outcomes, geology, ecology, safety and lifecycle performance without duplicating those specialist owners. This programme consumes #206 for South African spatial-source inventory and #264 for field-evaluation methodology; it does not create a competing source catalogue or experimental-design framework.
 
 ## Common functional programme
 
