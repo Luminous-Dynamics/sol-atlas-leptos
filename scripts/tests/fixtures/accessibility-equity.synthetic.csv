@@ -1,0 +1,5 @@
+origin_id,population,equity_group,opportunity_id,opportunity_type,opportunity_weight,mode,time_period,candidate_status,candidate_p50_min,candidate_p90_min,reference_status,reference_p50_min,reference_p90_min
+O1,1000,low_income,J1,jobs,500,transit,am_peak,reachable,20,35,reachable,45,55
+O1,1000,low_income,H1,healthcare,2,transit,am_peak,reachable,35,50,reachable,40,55
+O2,500,high_income,J1,jobs,500,transit,am_peak,reachable,10,18,reachable,12,20
+O2,500,high_income,H1,healthcare,2,transit,am_peak,reachable,15,25,reachable,20,30
