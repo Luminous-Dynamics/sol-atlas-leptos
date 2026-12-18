@@ -59,7 +59,7 @@ Use reference-class forecasting from completed comparable projects to challenge 
 
 A destination is a network of residents, workers, visitors, transport links, accommodation, public space, water, energy, ecosystems, heritage and local businesses.
 
-Monitor resident satisfaction and local benefit alongside visitor numbers and spend. The UN Tourism INSTO framework identifies nine monitoring areas: local satisfaction, destination economic benefits, employment, seasonality, energy, water, wastewater, solid waste and governance.
+Monitor resident satisfaction and local benefit alongside visitor numbers and spend. The current UN Tourism INSTO framework identifies 11 core issue areas: seasonality, employment, destination economic benefits, governance, local satisfaction, accessibility, energy, water, wastewater, solid waste and climate action.
 
 ### 2.5 From resource extraction to regenerative regional economies
 
@@ -107,7 +107,7 @@ External performance figures are useful only when the metric definition, operati
 
 ### Tourism
 
-OECD Tourism Trends and Policies 2026 emphasises destination-level management, resilience, sustainability, data and coordination across government and industry. UN Tourism's INSTO framework supplies a useful minimum monitoring set of nine destination dimensions.
+OECD Tourism Trends and Policies 2026 emphasises destination-level management, resilience, sustainability, data and coordination across government and industry. UN Tourism's current INSTO framework supplies 11 core issue areas for destination monitoring.
 
 ### Project delivery
 
@@ -129,7 +129,7 @@ These are **proposed programme targets**, not statements of current South Africa
 | Journey reliability | Arrive within planned journey plus a declared buffer | Define and baseline for each OD cohort | >=95% for tested standard itineraries; disclose disruptions |
 | Affordability | Full recurring mobility cost / disposable household income, by income quintile | Baseline bottom-quintile burden and fares; publish concession coverage | Work toward the World Bank SDG 11.2.1 guidance that transport costs should not exceed 5% of net income for the poorest quintile; do not treat as a current South African result |
 | Accessibility | Door-to-door access to work, education, health and tourism | Report access by income, disability, gender, age and settlement type | Measurable improvement for the lowest-access groups; no aggregate-only reporting |
-| Destination stewardship | INSTO nine-dimension observatory | 100% of pilot destinations report all 11 areas or explain missing data quarterly | Continuous open destination observatory with resident feedback |
+| Destination stewardship | INSTO 11-core-area observatory | 100% of pilot destinations report all 11 areas or explain missing data quarterly | Continuous open destination observatory with resident feedback |
 | Local economic retention | Share of visitor/procurement spend retained locally | Establish a transparent baseline and leakage method | Improve local retention without displacing residents or small businesses |
 | Water/ecology | Basin water balance, environmental flows, water quality, biodiversity and cumulative impacts | 100% of water-intensive or waterfront proposals have independent basin and ecology review before investment approval | No approval with unresolved critical water/ecological red flags |
 | Project cost | Outturn vs P50/P80 estimate, scope-adjusted | Publish P50/P80 and reference class for every major project; disclose exclusions | P80 portfolio calibration: no more than 20% of comparable outturns exceed P80, once sample size supports calibration |
