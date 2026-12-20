@@ -497,7 +497,7 @@
       "source_id": "jukskei-2023-microbial-study-supplementary-raw-counts-2025",
       "publisher": "Duze, Mkhize, Marimani and Patel; Applied and Environmental Microbiology; American Society for Microbiology (supplement hosting)",
       "dataset_name": "Supplementary tables for 2023 five-site Jukskei monthly microbial and water-quality study",
-      "product_version": "Supplementary file aem.01566-25-s0002.docx, associated with article DOI 10.1128/aem.01566-25, published online 8 October 2025. Article describes monthly Jan–Dec 2023 sampling at five sites (60 water samples).",
+      "product_version": "Supplementary file aem.01566-25-s0002.docx (29.55 KB), associated with article DOI 10.1128/aem.01566-25, published online 8 October 2025. The article explicitly describes the file as tables of sampling-site geography and raw bacterial count data expressed as log CFU/100 mL. Study design: five Jukskei sites sampled once monthly for 12 months in 2023 (60 samples).",
       "landing_page": "https://journals.asm.org/doi/10.1128/aem.01566-25",
       "metadata_page": "https://journals.asm.org/doi/10.1128/aem.01566-25",
       "source_type": "surface_water",
@@ -512,10 +512,10 @@
         "Candidate metadata and table structure for microbial surveillance evidence contracts"
       ],
       "known_limitations": [
-        "The supplement is hosted as a DOCX and has not been downloaded, parsed, or ingested into this repository.",
-        "The supplement's exact variables, units, detection qualifiers and sample-to-site mapping must be inspected before analysis; do not infer the full table structure from the filename.",
-        "Monthly grab samples do not constitute a continuous series, storm-event profile, flow-weighted load or current water-quality assessment.",
-        "Microbial counts (e.g. CFU/100 mL) are not mg/L and must not be passed through the chemical mass-flux estimator without a separate organism-concentration and transport model.",
+        "The article page identifies the supplement's contents (site geographic characteristics and raw bacterial counts in log CFU/100 mL), but the file itself has not been downloaded, parsed, or ingested into this repository.",
+        "The exact column names, per-sample timestamps, analyte-specific qualifiers, missing-value codes and site/sample linkage must be validated from the DOCX before analysis; do not infer them from the abstract.",
+        "The study sampled once monthly at five sites over 12 months; monthly grab samples do not constitute a continuous series, storm-event profile, flow-weighted load or current water-quality assessment.",
+        "Microbial counts (log CFU/100 mL) are not mg/L and must not be passed through the chemical mass-flux estimator without a separate organism-count and transport model.",
         "ASM states it does not own supplementary-material copyright and directs users to contact the corresponding author for reuse; obtain and record reuse permission before redistributing the supplement or derived tables."
       ],
       "licence_status": "product_specific_review_required",
@@ -527,8 +527,8 @@
       "source_id": "jukskei-2023-environmental-salmonella-typhi-genomic-surveillance-2026",
       "publisher": "Duze, Marimani and Patel; MicrobiologyOpen, Volume 15, Issue 5, e70408; Wiley",
       "dataset_name": "Whole-genome sequencing follow-up of four Salmonella Typhi isolates recovered from the Jukskei River",
-      "product_version": "Article DOI 10.1002/mbo3.70408; published online 27 September 2026. Four environmental isolates from 2023 sampling compared with 124 clinical Salmonella genomes.",
-      "landing_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13617252/",
+      "product_version": "Article DOI 10.1002/mbo3.70408; published online 27 September 2026. Four environmental S. Typhi isolates from 2023 sampling compared with 124 clinical Salmonella genomes. Article data availability statement points to NCBI BioProject PRJNA1332730 and public EnteroBase.",
+      "landing_page": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1332730",
       "metadata_page": "https://doi.org/10.1002/mbo3.70408",
       "source_type": "surface_water",
       "geographic_coverage": "Jukskei River, Johannesburg, Gauteng, South Africa; all four isolates were recovered in March 2023 from research sampling Sites A and B, around 3.35 km apart.",
@@ -546,7 +546,8 @@
         "The authors report that all four isolates clustered within five cgMLST allele differences of at least two clinical isolates, indicating shared epidemiological links and possible localized transmission; genomic similarity alone does not establish transmission direction, a specific source, or that the river caused a particular infection.",
         "The four isolates were recovered in March 2023 at Sites A and B; results cannot be generalized to all five sites or later years without further sampling.",
         "Genomic isolate detection is not a CFU time series, chemical concentration, pollutant mass load, exposure assessment or current public-health warning.",
-        "Accession-level raw sequence availability, sample metadata, sharing permissions and ethical constraints must be verified before importing genomic files or linking to human clinical metadata."
+        "The article links generated genome sequences to NCBI BioProject PRJNA1332730 and public EnteroBase; verify accession contents, BioSample metadata, assembly/read availability, checksums and version before import.",
+        "Clinical comparator genomes and any associated metadata require appropriate governance, purpose limitation and privacy review before linkage or republication."
       ],
       "licence_status": "product_specific_review_required",
       "licence_notes": "Review the article and underlying sequence-data access conditions, human clinical data protection and environmental isolate metadata permissions before ingestion or linkage; do not infer unrestricted rights from the article landing page.",
