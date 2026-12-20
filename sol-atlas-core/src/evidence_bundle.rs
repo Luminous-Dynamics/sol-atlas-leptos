@@ -1290,7 +1290,13 @@ mod tests {
     #[test]
     fn envelope_only_provider_capsule_does_not_authorize_restricted_evaluation() {
         let mut bundle = bundle(RightsClassification::Restricted);
-        let rights_id = bundle.rights_decision.as_ref().unwrap().envelope.receipt_id.clone();
+        let rights_id = bundle
+            .rights_decision
+            .as_ref()
+            .unwrap()
+            .envelope
+            .receipt_id
+            .clone();
         let source_id = bundle.source_snapshot.envelope.receipt_id.clone();
         bundle.provider_execution = Some(ProviderExecutionReceipt {
             envelope: envelope(
