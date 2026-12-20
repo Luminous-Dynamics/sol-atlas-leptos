@@ -1,0 +1,592 @@
+{
+  "schema_version": "federated-hydrometric-receipt-bundle-v0.1",
+  "bundle_id": "FHRB-SYNTHETIC-001",
+  "evidence_class": "synthetic",
+  "claim_ceiling": "Synthetic coverage-test bundle only. It is not global empirical evidence; all receipt records are synthetic and unsigned.",
+  "minimum_global_claim_coverage": {
+    "min_continents": 5,
+    "min_climate_families": 5,
+    "min_hydrologic_regimes": 8,
+    "min_instrument_families": 3,
+    "min_priority_region_strata": 2,
+    "require_african_priority_stratum": true
+  },
+  "receipts": [
+    {
+      "schema_version": "federated-hydrometric-evaluation-receipt-v0.1",
+      "receipt_id": "SYNTH-RECEIPT-01",
+      "evidence_class": "synthetic",
+      "claim_ceiling": "Synthetic federated receipt for validator coverage only; it is not an empirical station result, signed attestation, or global performance claim.",
+      "benchmark": {
+        "benchmark_id": "GLOBAL-HYDROMETRIC-PORTABILITY-0.1",
+        "release": "0.1.0",
+        "commit_sha": "1234567890abcdef1234567890abcdef12345678"
+      },
+      "method": {
+        "method_id": "reference_stage_discharge_ensemble",
+        "version": "0.1.0",
+        "commit_sha": "abcdef1234567890abcdef1234567890abcdef12"
+      },
+      "dataset": {
+        "manifest_sha256": "0101010101010101010101010101010101010101010101010101010101010101",
+        "provider_token_sha256": "1414141414141414141414141414141414141414141414141414141414141414",
+        "access_class": "restricted_local",
+        "continent": "Africa",
+        "priority_region_stratum": "sub_saharan_africa",
+        "climate_families": [
+          "tropical_humid"
+        ],
+        "hydrologic_regimes": [
+          "perennial_stable"
+        ],
+        "instrument_families": [
+          "pressure_transducer"
+        ],
+        "station_count": 10,
+        "basin_count": 1,
+        "sample_count": 500,
+        "period_start": "2010-01-01",
+        "period_end": "2024-12-31",
+        "raw_data_retained_locally": true,
+        "station_identifiers_disclosed": false,
+        "precise_coordinates_disclosed": false,
+        "personal_data_included": false
+      },
+      "evaluation": {
+        "holdout_type": "leave_region_out",
+        "held_out_scope": "regional_provider_boundary",
+        "evaluation_sample_count": 300,
+        "evaluation_event_count": 20,
+        "metrics": [
+          {
+            "endpoint": "discharge",
+            "unit": "percent_relative_error",
+            "sample_count": 300,
+            "median_absolute_relative_error_pct": 4,
+            "p95_absolute_relative_error_pct": 9,
+            "signed_bias_pct": 0.5,
+            "nominal_interval_level_pct": 95,
+            "observed_interval_coverage_pct": 93,
+            "mean_interval_width_pct": 22
+          }
+        ]
+      },
+      "data_quality": {
+        "missing_fraction": 0.03,
+        "left_censored_fraction": 0.02,
+        "datum_qualified_station_pct": 100,
+        "rating_lineage_coverage_pct": 95
+      },
+      "attestation": {
+        "status": "synthetic_fixture",
+        "audit_record_sha256": null,
+        "signer_public_key_sha256": null,
+        "signature_verified": false
+      }
+    },
+    {
+      "schema_version": "federated-hydrometric-evaluation-receipt-v0.1",
+      "receipt_id": "SYNTH-RECEIPT-02",
+      "evidence_class": "synthetic",
+      "claim_ceiling": "Synthetic federated receipt for validator coverage only; it is not an empirical station result, signed attestation, or global performance claim.",
+      "benchmark": {
+        "benchmark_id": "GLOBAL-HYDROMETRIC-PORTABILITY-0.1",
+        "release": "0.1.0",
+        "commit_sha": "1234567890abcdef1234567890abcdef12345678"
+      },
+      "method": {
+        "method_id": "reference_stage_discharge_ensemble",
+        "version": "0.1.0",
+        "commit_sha": "abcdef1234567890abcdef1234567890abcdef12"
+      },
+      "dataset": {
+        "manifest_sha256": "0202020202020202020202020202020202020202020202020202020202020202",
+        "provider_token_sha256": "1515151515151515151515151515151515151515151515151515151515151515",
+        "access_class": "public",
+        "continent": "Africa",
+        "priority_region_stratum": "mena",
+        "climate_families": [
+          "arid_semiarid"
+        ],
+        "hydrologic_regimes": [
+          "ephemeral_intermittent"
+        ],
+        "instrument_families": [
+          "manual_gauging"
+        ],
+        "station_count": 11,
+        "basin_count": 2,
+        "sample_count": 600,
+        "period_start": "2010-01-01",
+        "period_end": "2024-12-31",
+        "raw_data_retained_locally": true,
+        "station_identifiers_disclosed": false,
+        "precise_coordinates_disclosed": false,
+        "personal_data_included": false
+      },
+      "evaluation": {
+        "holdout_type": "leave_region_out",
+        "held_out_scope": "regional_provider_boundary",
+        "evaluation_sample_count": 320,
+        "evaluation_event_count": 21,
+        "metrics": [
+          {
+            "endpoint": "discharge",
+            "unit": "percent_relative_error",
+            "sample_count": 320,
+            "median_absolute_relative_error_pct": 4.2,
+            "p95_absolute_relative_error_pct": 9.4,
+            "signed_bias_pct": 0.45,
+            "nominal_interval_level_pct": 95,
+            "observed_interval_coverage_pct": 94,
+            "mean_interval_width_pct": 23
+          }
+        ]
+      },
+      "data_quality": {
+        "missing_fraction": 0.034999999999999996,
+        "left_censored_fraction": 0.03,
+        "datum_qualified_station_pct": 100,
+        "rating_lineage_coverage_pct": 94
+      },
+      "attestation": {
+        "status": "synthetic_fixture",
+        "audit_record_sha256": null,
+        "signer_public_key_sha256": null,
+        "signature_verified": false
+      }
+    },
+    {
+      "schema_version": "federated-hydrometric-evaluation-receipt-v0.1",
+      "receipt_id": "SYNTH-RECEIPT-03",
+      "evidence_class": "synthetic",
+      "claim_ceiling": "Synthetic federated receipt for validator coverage only; it is not an empirical station result, signed attestation, or global performance claim.",
+      "benchmark": {
+        "benchmark_id": "GLOBAL-HYDROMETRIC-PORTABILITY-0.1",
+        "release": "0.1.0",
+        "commit_sha": "1234567890abcdef1234567890abcdef12345678"
+      },
+      "method": {
+        "method_id": "reference_stage_discharge_ensemble",
+        "version": "0.1.0",
+        "commit_sha": "abcdef1234567890abcdef1234567890abcdef12"
+      },
+      "dataset": {
+        "manifest_sha256": "0303030303030303030303030303030303030303030303030303030303030303",
+        "provider_token_sha256": "1616161616161616161616161616161616161616161616161616161616161616",
+        "access_class": "restricted_local",
+        "continent": "Asia",
+        "priority_region_stratum": "south_asia",
+        "climate_families": [
+          "tropical_monsoonal"
+        ],
+        "hydrologic_regimes": [
+          "flashy_storm"
+        ],
+        "instrument_families": [
+          "radar_stage"
+        ],
+        "station_count": 12,
+        "basin_count": 3,
+        "sample_count": 700,
+        "period_start": "2010-01-01",
+        "period_end": "2024-12-31",
+        "raw_data_retained_locally": true,
+        "station_identifiers_disclosed": false,
+        "precise_coordinates_disclosed": false,
+        "personal_data_included": false
+      },
+      "evaluation": {
+        "holdout_type": "leave_region_out",
+        "held_out_scope": "regional_provider_boundary",
+        "evaluation_sample_count": 340,
+        "evaluation_event_count": 22,
+        "metrics": [
+          {
+            "endpoint": "discharge",
+            "unit": "percent_relative_error",
+            "sample_count": 340,
+            "median_absolute_relative_error_pct": 4.4,
+            "p95_absolute_relative_error_pct": 9.8,
+            "signed_bias_pct": 0.4,
+            "nominal_interval_level_pct": 95,
+            "observed_interval_coverage_pct": 95,
+            "mean_interval_width_pct": 24
+          }
+        ]
+      },
+      "data_quality": {
+        "missing_fraction": 0.04,
+        "left_censored_fraction": 0.04,
+        "datum_qualified_station_pct": 100,
+        "rating_lineage_coverage_pct": 93
+      },
+      "attestation": {
+        "status": "synthetic_fixture",
+        "audit_record_sha256": null,
+        "signer_public_key_sha256": null,
+        "signature_verified": false
+      }
+    },
+    {
+      "schema_version": "federated-hydrometric-evaluation-receipt-v0.1",
+      "receipt_id": "SYNTH-RECEIPT-04",
+      "evidence_class": "synthetic",
+      "claim_ceiling": "Synthetic federated receipt for validator coverage only; it is not an empirical station result, signed attestation, or global performance claim.",
+      "benchmark": {
+        "benchmark_id": "GLOBAL-HYDROMETRIC-PORTABILITY-0.1",
+        "release": "0.1.0",
+        "commit_sha": "1234567890abcdef1234567890abcdef12345678"
+      },
+      "method": {
+        "method_id": "reference_stage_discharge_ensemble",
+        "version": "0.1.0",
+        "commit_sha": "abcdef1234567890abcdef1234567890abcdef12"
+      },
+      "dataset": {
+        "manifest_sha256": "0404040404040404040404040404040404040404040404040404040404040404",
+        "provider_token_sha256": "1717171717171717171717171717171717171717171717171717171717171717",
+        "access_class": "public",
+        "continent": "Asia",
+        "priority_region_stratum": "central_asia",
+        "climate_families": [
+          "boreal_polar"
+        ],
+        "hydrologic_regimes": [
+          "snowmelt_ice_affected"
+        ],
+        "instrument_families": [
+          "acoustic_doppler"
+        ],
+        "station_count": 13,
+        "basin_count": 1,
+        "sample_count": 800,
+        "period_start": "2010-01-01",
+        "period_end": "2024-12-31",
+        "raw_data_retained_locally": true,
+        "station_identifiers_disclosed": false,
+        "precise_coordinates_disclosed": false,
+        "personal_data_included": false
+      },
+      "evaluation": {
+        "holdout_type": "leave_region_out",
+        "held_out_scope": "regional_provider_boundary",
+        "evaluation_sample_count": 360,
+        "evaluation_event_count": 23,
+        "metrics": [
+          {
+            "endpoint": "discharge",
+            "unit": "percent_relative_error",
+            "sample_count": 360,
+            "median_absolute_relative_error_pct": 4.6,
+            "p95_absolute_relative_error_pct": 10.2,
+            "signed_bias_pct": 0.35,
+            "nominal_interval_level_pct": 95,
+            "observed_interval_coverage_pct": 96,
+            "mean_interval_width_pct": 25
+          }
+        ]
+      },
+      "data_quality": {
+        "missing_fraction": 0.045,
+        "left_censored_fraction": 0.05,
+        "datum_qualified_station_pct": 100,
+        "rating_lineage_coverage_pct": 92
+      },
+      "attestation": {
+        "status": "synthetic_fixture",
+        "audit_record_sha256": null,
+        "signer_public_key_sha256": null,
+        "signature_verified": false
+      }
+    },
+    {
+      "schema_version": "federated-hydrometric-evaluation-receipt-v0.1",
+      "receipt_id": "SYNTH-RECEIPT-05",
+      "evidence_class": "synthetic",
+      "claim_ceiling": "Synthetic federated receipt for validator coverage only; it is not an empirical station result, signed attestation, or global performance claim.",
+      "benchmark": {
+        "benchmark_id": "GLOBAL-HYDROMETRIC-PORTABILITY-0.1",
+        "release": "0.1.0",
+        "commit_sha": "1234567890abcdef1234567890abcdef12345678"
+      },
+      "method": {
+        "method_id": "reference_stage_discharge_ensemble",
+        "version": "0.1.0",
+        "commit_sha": "abcdef1234567890abcdef1234567890abcdef12"
+      },
+      "dataset": {
+        "manifest_sha256": "0505050505050505050505050505050505050505050505050505050505050505",
+        "provider_token_sha256": "1818181818181818181818181818181818181818181818181818181818181818",
+        "access_class": "restricted_local",
+        "continent": "Europe",
+        "priority_region_stratum": "other",
+        "climate_families": [
+          "temperate"
+        ],
+        "hydrologic_regimes": [
+          "low_gradient_floodplain"
+        ],
+        "instrument_families": [
+          "index_velocity"
+        ],
+        "station_count": 14,
+        "basin_count": 2,
+        "sample_count": 900,
+        "period_start": "2010-01-01",
+        "period_end": "2024-12-31",
+        "raw_data_retained_locally": true,
+        "station_identifiers_disclosed": false,
+        "precise_coordinates_disclosed": false,
+        "personal_data_included": false
+      },
+      "evaluation": {
+        "holdout_type": "leave_region_out",
+        "held_out_scope": "regional_provider_boundary",
+        "evaluation_sample_count": 380,
+        "evaluation_event_count": 24,
+        "metrics": [
+          {
+            "endpoint": "discharge",
+            "unit": "percent_relative_error",
+            "sample_count": 380,
+            "median_absolute_relative_error_pct": 4.8,
+            "p95_absolute_relative_error_pct": 10.6,
+            "signed_bias_pct": 0.3,
+            "nominal_interval_level_pct": 95,
+            "observed_interval_coverage_pct": 97,
+            "mean_interval_width_pct": 26
+          }
+        ]
+      },
+      "data_quality": {
+        "missing_fraction": 0.05,
+        "left_censored_fraction": 0.06,
+        "datum_qualified_station_pct": 100,
+        "rating_lineage_coverage_pct": 91
+      },
+      "attestation": {
+        "status": "synthetic_fixture",
+        "audit_record_sha256": null,
+        "signer_public_key_sha256": null,
+        "signature_verified": false
+      }
+    },
+    {
+      "schema_version": "federated-hydrometric-evaluation-receipt-v0.1",
+      "receipt_id": "SYNTH-RECEIPT-06",
+      "evidence_class": "synthetic",
+      "claim_ceiling": "Synthetic federated receipt for validator coverage only; it is not an empirical station result, signed attestation, or global performance claim.",
+      "benchmark": {
+        "benchmark_id": "GLOBAL-HYDROMETRIC-PORTABILITY-0.1",
+        "release": "0.1.0",
+        "commit_sha": "1234567890abcdef1234567890abcdef12345678"
+      },
+      "method": {
+        "method_id": "reference_stage_discharge_ensemble",
+        "version": "0.1.0",
+        "commit_sha": "abcdef1234567890abcdef1234567890abcdef12"
+      },
+      "dataset": {
+        "manifest_sha256": "0606060606060606060606060606060606060606060606060606060606060606",
+        "provider_token_sha256": "1919191919191919191919191919191919191919191919191919191919191919",
+        "access_class": "public",
+        "continent": "North America",
+        "priority_region_stratum": "other",
+        "climate_families": [
+          "temperate"
+        ],
+        "hydrologic_regimes": [
+          "urban_regulated"
+        ],
+        "instrument_families": [
+          "ultrasonic_stage"
+        ],
+        "station_count": 15,
+        "basin_count": 3,
+        "sample_count": 1000,
+        "period_start": "2010-01-01",
+        "period_end": "2024-12-31",
+        "raw_data_retained_locally": true,
+        "station_identifiers_disclosed": false,
+        "precise_coordinates_disclosed": false,
+        "personal_data_included": false
+      },
+      "evaluation": {
+        "holdout_type": "leave_region_out",
+        "held_out_scope": "regional_provider_boundary",
+        "evaluation_sample_count": 400,
+        "evaluation_event_count": 25,
+        "metrics": [
+          {
+            "endpoint": "discharge",
+            "unit": "percent_relative_error",
+            "sample_count": 400,
+            "median_absolute_relative_error_pct": 5,
+            "p95_absolute_relative_error_pct": 11,
+            "signed_bias_pct": 0.25,
+            "nominal_interval_level_pct": 95,
+            "observed_interval_coverage_pct": 93,
+            "mean_interval_width_pct": 27
+          }
+        ]
+      },
+      "data_quality": {
+        "missing_fraction": 0.055,
+        "left_censored_fraction": 0.07,
+        "datum_qualified_station_pct": 100,
+        "rating_lineage_coverage_pct": 90
+      },
+      "attestation": {
+        "status": "synthetic_fixture",
+        "audit_record_sha256": null,
+        "signer_public_key_sha256": null,
+        "signature_verified": false
+      }
+    },
+    {
+      "schema_version": "federated-hydrometric-evaluation-receipt-v0.1",
+      "receipt_id": "SYNTH-RECEIPT-07",
+      "evidence_class": "synthetic",
+      "claim_ceiling": "Synthetic federated receipt for validator coverage only; it is not an empirical station result, signed attestation, or global performance claim.",
+      "benchmark": {
+        "benchmark_id": "GLOBAL-HYDROMETRIC-PORTABILITY-0.1",
+        "release": "0.1.0",
+        "commit_sha": "1234567890abcdef1234567890abcdef12345678"
+      },
+      "method": {
+        "method_id": "reference_stage_discharge_ensemble",
+        "version": "0.1.0",
+        "commit_sha": "abcdef1234567890abcdef1234567890abcdef12"
+      },
+      "dataset": {
+        "manifest_sha256": "0707070707070707070707070707070707070707070707070707070707070707",
+        "provider_token_sha256": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+        "access_class": "restricted_local",
+        "continent": "South America",
+        "priority_region_stratum": "other",
+        "climate_families": [
+          "alpine_glacial"
+        ],
+        "hydrologic_regimes": [
+          "braided_multichannel"
+        ],
+        "instrument_families": [
+          "satellite_altimetry"
+        ],
+        "station_count": 16,
+        "basin_count": 1,
+        "sample_count": 1100,
+        "period_start": "2010-01-01",
+        "period_end": "2024-12-31",
+        "raw_data_retained_locally": true,
+        "station_identifiers_disclosed": false,
+        "precise_coordinates_disclosed": false,
+        "personal_data_included": false
+      },
+      "evaluation": {
+        "holdout_type": "leave_region_out",
+        "held_out_scope": "regional_provider_boundary",
+        "evaluation_sample_count": 420,
+        "evaluation_event_count": 26,
+        "metrics": [
+          {
+            "endpoint": "discharge",
+            "unit": "percent_relative_error",
+            "sample_count": 420,
+            "median_absolute_relative_error_pct": 5.2,
+            "p95_absolute_relative_error_pct": 11.4,
+            "signed_bias_pct": 0.19999999999999996,
+            "nominal_interval_level_pct": 95,
+            "observed_interval_coverage_pct": 94,
+            "mean_interval_width_pct": 28
+          }
+        ]
+      },
+      "data_quality": {
+        "missing_fraction": 0.06,
+        "left_censored_fraction": 0.08,
+        "datum_qualified_station_pct": 100,
+        "rating_lineage_coverage_pct": 89
+      },
+      "attestation": {
+        "status": "synthetic_fixture",
+        "audit_record_sha256": null,
+        "signer_public_key_sha256": null,
+        "signature_verified": false
+      }
+    },
+    {
+      "schema_version": "federated-hydrometric-evaluation-receipt-v0.1",
+      "receipt_id": "SYNTH-RECEIPT-08",
+      "evidence_class": "synthetic",
+      "claim_ceiling": "Synthetic federated receipt for validator coverage only; it is not an empirical station result, signed attestation, or global performance claim.",
+      "benchmark": {
+        "benchmark_id": "GLOBAL-HYDROMETRIC-PORTABILITY-0.1",
+        "release": "0.1.0",
+        "commit_sha": "1234567890abcdef1234567890abcdef12345678"
+      },
+      "method": {
+        "method_id": "reference_stage_discharge_ensemble",
+        "version": "0.1.0",
+        "commit_sha": "abcdef1234567890abcdef1234567890abcdef12"
+      },
+      "dataset": {
+        "manifest_sha256": "0808080808080808080808080808080808080808080808080808080808080808",
+        "provider_token_sha256": "1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+        "access_class": "public",
+        "continent": "Oceania",
+        "priority_region_stratum": "sids",
+        "climate_families": [
+          "coastal_marine"
+        ],
+        "hydrologic_regimes": [
+          "tidal_backwater"
+        ],
+        "instrument_families": [
+          "adcp_boat"
+        ],
+        "station_count": 17,
+        "basin_count": 2,
+        "sample_count": 1200,
+        "period_start": "2010-01-01",
+        "period_end": "2024-12-31",
+        "raw_data_retained_locally": true,
+        "station_identifiers_disclosed": false,
+        "precise_coordinates_disclosed": false,
+        "personal_data_included": false
+      },
+      "evaluation": {
+        "holdout_type": "leave_region_out",
+        "held_out_scope": "regional_provider_boundary",
+        "evaluation_sample_count": 440,
+        "evaluation_event_count": 27,
+        "metrics": [
+          {
+            "endpoint": "discharge",
+            "unit": "percent_relative_error",
+            "sample_count": 440,
+            "median_absolute_relative_error_pct": 5.4,
+            "p95_absolute_relative_error_pct": 11.8,
+            "signed_bias_pct": 0.14999999999999997,
+            "nominal_interval_level_pct": 95,
+            "observed_interval_coverage_pct": 95,
+            "mean_interval_width_pct": 29
+          }
+        ]
+      },
+      "data_quality": {
+        "missing_fraction": 0.065,
+        "left_censored_fraction": 0.09000000000000001,
+        "datum_qualified_station_pct": 100,
+        "rating_lineage_coverage_pct": 88
+      },
+      "attestation": {
+        "status": "synthetic_fixture",
+        "audit_record_sha256": null,
+        "signer_public_key_sha256": null,
+        "signature_verified": false
+      }
+    }
+  ]
+}
