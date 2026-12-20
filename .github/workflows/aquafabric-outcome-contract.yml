@@ -47,5 +47,16 @@ jobs:
           errors=list(Draft202012Validator(schema).iter_errors(fixture))
           assert not errors, errors
           PY
-      - name: Run fail-closed semantic validator
-        run: python tools/aquafabric-outcomes/validate_fixture.py
+      - name: Run semantic adversarial tests
+        run: python -m unittest discover -s tools/aquafabric-outcomes -p 'test_*.py' -v
+      - name: Confirm synthetic unknown-evidence fixture is blocked
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.aquafabric_outcomes.validate_fixture import validate
+          fixture=json.loads(Path("research/water-infrastructure/AQUAFABRIC_OUTCOME_SYNTHETIC_FIXTURE_V0_1.json").read_text())
+          errors=validate(fixture)
+          assert any(item.startswith("blocking_guardrail:") for item in errors), errors
+          print("EXPECTED_BLOCK: unknown legal, ecological, service and rights evidence cannot pass")
+          PY
