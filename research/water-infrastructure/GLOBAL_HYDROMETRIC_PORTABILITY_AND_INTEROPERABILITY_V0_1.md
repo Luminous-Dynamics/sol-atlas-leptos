@@ -225,3 +225,21 @@ The provider-adapter validator now enforces:
 
 No live endpoint retrieval, authentication, service conformance, legal reuse review or empirical measurement-quality certification is claimed by these adapter examples.
 
+## 14. Global identity taxonomy: provider, station, time series, activity, result, reach and water body
+
+Interoperability failures often begin by coercing identifiers from different domains into a generic `station_id`. The canonical evidence model now treats these as distinct types:
+
+- **provider identity** — agency, data custodian, broker or source catalogue namespace;
+- **station identity** — physical monitoring site, including the provider's identifier scheme;
+- **time-series identity** — a specific parameter/statistic series at a site (for example USGS `time_series_id`), not the site itself;
+- **activity identity** — a sampling event or field/lab activity (for example WQX `ActivityIdentifier`);
+- **result identity** — one analytical/observational result (for example WQX `ResultIdentifier`);
+- **detection-limit entry** — a linked limit record/value with its own type, unit and comment, one-to-many under a result;
+- **reach identity** — a routed river-network reach or hydrographic segment;
+- **water-body identity** — a reporting water body with its own identifier and identifier scheme;
+- **water-body category** — a classification code (such as river, lake or groundwater), not the water-body identity itself.
+
+The WHOS adapter now maps broker/catalogue IDs to `provider_identity`, never `station_identity`. The USGS adapters keep `time_series_id` distinct from `monitoring_location_id`; WQX keeps activities, results and detection limits linked by their actual identifiers; EEA keeps the water-body category distinct from the composite water-body identity. The manifest validator has explicit checks for these non-equivalences.
+
+Do not join records on a name or a reused numeric code alone. Every identifier must retain its issuing namespace/scheme, temporal validity where applicable, and source record lineage. A station may host multiple time series; one activity can generate multiple results; a result can have multiple limit entries; a river reach can intersect more than one monitoring site; and a water body can contain many sites. The data model must represent these cardinalities instead of flattening them.
+
