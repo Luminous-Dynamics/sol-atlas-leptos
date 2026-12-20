@@ -284,6 +284,94 @@
       "licence_notes": "Use the Observatory to discover records, then verify ownership and current terms with the underlying data custodian; do not assume the discovery page grants redistribution rights.",
       "ingestion_status": "metadata_only",
       "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "campbell-jukskei-integrated-monitoring-case-study",
+      "publisher": "Campbell Scientific Africa",
+      "dataset_name": "Integrated upper-Jukskei water-quality, flow-rated sampling and meteorological monitoring case study",
+      "product_version": "Vendor case study page; installed system and configuration as described in source. Hardware model list requires confirmation against as-built records.",
+      "landing_page": "https://campbellsci.com.au/south-africa-polluted-river",
+      "metadata_page": "https://campbellsci.com.au/south-africa-polluted-river",
+      "source_type": "surface_water",
+      "geographic_coverage": "Upper Jukskei River at Victoria Yards, Johannesburg, South Africa.",
+      "temporal_coverage": "Case study published online; source page does not specify exact deployment start/end, data series extent or present operating state.",
+      "spatial_resolution": "One integrated monitoring installation; exact coordinates, river cross-section and sensor placement require custodian confirmation.",
+      "temporal_resolution": "Flow-rated concentration sampling: single samples at low flow and more frequent sampling as discharge rises during rainfall. Exact triggering thresholds, time stamps and logger intervals are not published.",
+      "update_cadence": "No public raw data endpoint or update cadence established; data intended for interested parties, research and City monitoring but access must be confirmed.",
+      "primary_uses": [
+        "Evidence of a locally deployed integrated flow and water-quality sampling concept",
+        "Reference architecture for event-responsive concentration sampling and concurrent discharge records",
+        "Potential technical baseline for comparing RPFB sampling designs with an actual field sampling plan"
+      ],
+      "known_limitations": [
+        "Vendor case study is a system description, not a calibration certificate, independent performance evaluation or proof of present station operation.",
+        "The page lists CR300, CELL215, CS475, HygroVue5 and TR-525; exact sensor roles, serial numbers, firmware, installed replacements and current availability must be verified from as-built records.",
+        "Campbell Scientific's current CR300 and CS475 product pages mark those models retired; do not infer that the station is offline, but verify lifecycle, support, repair and replacement arrangements.",
+        "Flow-rated concentration sampling does not automatically yield unbiased mass loads: discharge measurement, sampler trigger rule, sample representativeness, laboratory QA/QC, event coverage and uncertainty must all be documented."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Obtain data-use permission and the actual station as-built / operating records from Water for the Future, City of Johannesburg and relevant integrator/custodians. Vendor case-study text is not a licence to redistribute sensor data.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-a2h023-a2h047-jukskei-flow-network-review-2016",
+      "publisher": "South African Department of Water and Sanitation; AECOM SA",
+      "dataset_name": "Review, Evaluation and Optimisation of the South African Water Resources Monitoring Network — Jukskei flow-site review",
+      "product_version": "Final annexure, August 2016, DWS project WP10871; workshop findings based on monitoring-network information and consultations in 2016.",
+      "landing_page": "https://www.dws.gov.za/Projects/NWRM/doc/Main%20Scientific%20Review%20Report%20Annexure%20%20-%20Final%20August%202016.pdf",
+      "metadata_page": "https://www.dws.gov.za/Projects/NWRM/doc/Main%20Scientific%20Review%20Report%20Annexure%20%20-%20Final%20August%202016.pdf",
+      "source_type": "surface_water",
+      "geographic_coverage": "A2 secondary catchment, including Jukskei River at Nietgedacht (A2H023) and Little Jukskei River at Klipfontein (A2H047), Gauteng, South Africa.",
+      "temporal_coverage": "Network review dated August 2016; it is a historical assessment, not current station telemetry or an up-to-date operating register.",
+      "spatial_resolution": "Named DWS flow-station identifiers and descriptions; coordinate details and present river control-volume mapping require current DWS confirmation.",
+      "temporal_resolution": "The report evaluates the monitoring network; it does not provide a usable high-frequency time series in this record.",
+      "update_cadence": "Static final report. Check the current DWS hydrological database and custodians for station status, rating curves and observations.",
+      "primary_uses": [
+        "Historical locator and topology clues for Jukskei and Little Jukskei discharge monitoring",
+        "Identify DWS station IDs to query in current hydrological databases",
+        "Frame upstream/downstream flow-balance candidates for a future multi-reach benchmark"
+      ],
+      "known_limitations": [
+        "The 2016 report classified A2H023 Jukskei River at Nietgedacht as possibly redundant if A2H044 could be upgraded and return flow measured at N21.",
+        "The same report describes A2H047 as Little Jukskei River at Klipfontein and notes its small urban catchment; it does not establish that A2H047 remains open or data-complete today.",
+        "Station identity, coordinates, current operating state, rating-curve quality and observation availability must be revalidated directly with DWS.",
+        "These historical station references do not constitute contemporaneous Jukskei flow data or establish a valid load-estimation boundary."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Review current DWS report/data terms and source-specific reuse restrictions before republication or downstream redistribution.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jukskei-five-site-monthly-microbial-water-quality-study-2023",
+      "publisher": "American Society for Microbiology; Applied and Environmental Microbiology; authors Duze, Mkhize, Marimani and Patel",
+      "dataset_name": "A river in crisis: water quality, microbial burden, and public health implications of a South African urban river",
+      "product_version": "Research article published 8 October 2025; reports monthly collection from January to December 2023 at five Jukskei sites.",
+      "landing_page": "https://journals.asm.org/doi/full/10.1128/aem.01566-25",
+      "metadata_page": "https://doi.org/10.1128/aem.01566-25",
+      "source_type": "surface_water",
+      "geographic_coverage": "Five Jukskei River sampling sites in Johannesburg, from business district and recreational park to informal settlement, residential suburb and golf estate; paper publishes site coordinates.",
+      "temporal_coverage": "Monthly sampling January-December 2023; 60 water samples across five sites. This is one bounded 12-month study, not a continuous or current operational series.",
+      "spatial_resolution": "Five discrete river sampling locations: A 26.18147°S, 28.10237°E; B 26.16475°S, 28.13029°E; C 26.08208°S, 28.10873°E; D 26.06715°S, 28.10767°E; E 25.98690°S, 27.99731°E.",
+      "temporal_resolution": "Monthly sampling at each of five sites; individual collection time within each month and event-triggered storm sampling are not part of the described monthly design.",
+      "update_cadence": "Single published study; no ongoing update cadence.",
+      "primary_uses": [
+        "Independent published baseline on selected Jukskei reaches for 2023 microbial and selected physico-chemical parameters",
+        "Candidate reach/site context for future monitoring-design comparison and community exposure safeguards",
+        "Complementary evidence for microbial indicator surveillance, separate from mass-load time series"
+      ],
+      "known_limitations": [
+        "Study reports monthly grab samples, not continuous concentration or discharge records; it cannot alone establish event pollutant loads.",
+        "Measured pH, temperature, TDS, total coliform, E. coli and selected enteric pathogens; it is not a comprehensive chemical/toxicant inventory.",
+        "A reported site-specific public-health risk estimate depends on the article's exposure assumptions and dose-response modelling; do not treat it as an individual diagnosis or a real-time public warning.",
+        "The study sites are research locations and should not be assumed to coincide with official DWS gauge/station locations or the Water for the Future installation.",
+        "Obtain supplementary tables/raw data and confirm reuse permissions before computational ingestion."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Review the article and supplementary-material licence and obtain permission where required before redistributing raw tables or supplement files.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
     }
   ]
 }
