@@ -279,13 +279,13 @@ Non-goals for v0.1:
 
 The first win is not a megaproject. It is a small, independently reproducible demonstration that converts fragmented water data into a defensible decision and a measurable service improvement.
 
-## 10. Jukskei headwaters: first evidence-acquisition path
+## 16. Jukskei headwaters: first evidence-acquisition path
 
 A public Water for the Future page describes a monitoring station installed in a culvert near the upper Jukskei daylight point. The page says the installation combines water-quality sampling, integrated flow measurement and meteorological instrumentation, in collaboration with the City of Johannesburg and an SRK Consulting hydrologist; Bureau Veritas is named for laboratory analysis. It references E. coli and chemical results under Bureau Veritas report number 730109.
 
 This is a **documented station lead**, not proof of current operational status or a usable continuous dataset. The public page does not expose a machine-readable time series, confirmed station coordinates, sample cadence, instrument model, calibration history, quality flags, report sample dates or dataset licence. RPFB (#1051) therefore remains synthetic until custodians provide those records.
 
-### 10.1 Candidate data custodians and discovery sources
+### 16.1 Candidate data custodians and discovery sources
 
 1. **Water for the Future** — station description, report references and local stakeholder pathway: https://www.waterforthefuture.co.za/water-monitoring
 2. **Department of Water and Sanitation (DWS), Resource Quality Information Services (RQIS/WMS)** — national surface-water monitoring inventory, water-quality snapshots and requests for archived raw observations: https://www.dwa.gov.za/iwqs/wms/default.aspx
@@ -293,7 +293,7 @@ This is a **documented station lead**, not proof of current operational status o
 
 The Water Research Observatory page identifies separate historical river-chemistry products ending in 1998 and 2012, and historical E. coli records through October 2024. These are distinct products, not a continuous, current Jukskei time series. A DWS NIWIS monitoring-network guide says dashboard extracts are snapshots that may lag the WMS database; request the station-level extract from the primary custodian and record its retrieval time. DWS also states source-specific copyright and use restrictions, so permission for redistribution or commercial/public application must be reviewed before ingestion.
 
-### 10.2 Minimum evidence request
+### 16.2 Minimum evidence request
 
 Request the following as a single versioned evidence package, with explicit custodian and permitted purpose:
 
@@ -307,7 +307,7 @@ Request the following as a single versioned evidence package, with explicit cust
 
 A screenshot, plotted time-series image, sample count or lab report alone is not an adequate substitute for raw values plus provenance and method metadata.
 
-### 10.3 Qualification sequence
+### 16.3 Qualification sequence
 
 - **Gate A — access:** data custodian, lawful purpose, reuse permissions and community/land-access implications documented.
 - **Gate B — identity:** station/reach geometry, CRS, clock basis and upstream/downstream topology independently checked.
@@ -317,3 +317,61 @@ A screenshot, plotted time-series image, sample count or lab report alone is not
 - **Gate F — claims:** separate concentration, mass load, source attribution, compliance and intervention-effect claims. None implies another.
 
 The present registry marks all three leads as `metadata_only`. No Jukskei data have been ingested or independently validated in this programme branch.
+
+### 16.4 Installed monitoring concept: useful, but verify the as-built system
+
+A Campbell Scientific Africa case study independently describes the upper-Jukskei / Victoria Yards installation. It names a CR300 logger, CELL215, CS475 radar water-level sensor, HygroVue5 temperature/relative-humidity sensor and TR-525 rain gauge. The write-up describes **flow-rated water-quality sampling**: one sample at low flow, increasing sample frequency as discharge rises during rainfall, producing concurrent flow and water-quality evidence. It also states that the data were intended for City monitoring and research use.
+
+This makes RPFB's event-aware sampling question directly relevant to a locally described field design. It does not establish the sampler's actual trigger thresholds, bottle-change logic, sample representativeness, flow-rating method, time alignment or calibration performance.
+
+A practical lifecycle issue is visible in vendor catalogues: Campbell's current pages mark the CR300 and CS475 product models retired. This is not evidence that the Jukskei station is offline; it is a reason to request the as-built inventory, current replacement parts, repairability, firmware, support path and calibration/maintenance continuity before relying on the series.
+
+**Request specific to this installation:** wiring/as-built diagram; sampler model and bottle configuration; flow trigger rule and hysteresis; flow measurement method and rating curve; stage-to-discharge calibration; all sample timestamps and laboratory pairings; rain gauge exposure and calibration; logger clock drift; power and cellular outages; service and replacement history; and raw logger files.
+
+Vendor pages:
+- Campbell Scientific integrated Jukskei case study: https://campbellsci.com.au/south-africa-polluted-river
+- CR300 product status: https://www.campbellsci.co.za/cr300
+- CS475 product status: https://www.campbellsci.co.za/cs475-radar-water-level
+
+### 16.5 Independent published Jukskei sampling design
+
+A peer-reviewed *Applied and Environmental Microbiology* article published 8 October 2025 reports monthly sampling from January to December 2023 at five Jukskei sites (60 samples in total). The paper identifies sites as follows:
+
+| Site | Published description | Coordinates (decimal degrees) |
+|---|---|---|
+| A | Business district | -26.18147, 28.10237 |
+| B | Recreational park | -26.16475, 28.13029 |
+| C | Densely populated informal settlement | -26.08208, 28.10873 |
+| D | Residential suburb | -26.06715, 28.10767 |
+| E | Golf estate | -25.98690, 27.99731 |
+
+The study reports pH, temperature, total dissolved solids, total coliforms, E. coli, and cultured / PCR-confirmed enteric pathogen targets. Site C was the study's highest estimated infection-risk location under its stated exposure and dose-response assumptions. That is a study-specific result, not a current public-health advisory, individual risk assessment or real-time river status.
+
+**What this contributes:** a spatially distributed independent sampling frame and a 2023 historical microbial/selected chemistry baseline. It provides a useful cross-check against the upper-headwaters station and a way to stratify future monitoring by surrounding land use and population context.
+
+**What it does not contribute:** a continuous flow series, storm-event concentration record, pollutant mass load, source attribution, or current 2026 condition. Monthly grab samples cannot be converted to reliable event loads without an aligned discharge record and a defensible load-estimation model. The five research locations must not be assumed to be official DWS stations or coincident with Victoria Yards.
+
+Article DOI: https://doi.org/10.1128/aem.01566-25
+
+### 16.6 Historical DWS gauging topology: station IDs are leads, not live status
+
+The DWS/AECOM final August 2016 monitoring-network review names:
+- **A2H023 — Jukskei River at Nietgedacht.** The report marked it as possibly redundant if A2H044 could be upgraded and return flow measured at N21.
+- **A2H047 — Little Jukskei River at Klipfontein.** The report described it as a small urban catchment.
+
+These entries are useful for historical reach topology and for querying DWS station histories. They are not proof that either station is open, telemetering, calibrated or appropriate for a current mass balance. The redundancy comment for A2H023 is particularly important: blindly treating A2H023 and A2H044 as independent boundary observations could double-count or misinterpret return flows.
+
+The 2016 document is: https://www.dws.gov.za/Projects/NWRM/doc/Main%20Scientific%20Review%20Report%20Annexure%20%20-%20Final%20August%202016.pdf
+
+### 16.7 Consequences for the next benchmark phase
+
+The next RPFB extension should add a **field-protocol adapter**, not pretend the synthetic generator is a Jukskei calibration:
+
+1. Represent the flow-rated sampler's trigger rule as a versioned policy with thresholds, sampling interval, hysteresis, bottle capacity, cooldown and missed-trigger log.
+2. Pair each physical sample with sample start/end, bottle ID, aliquot/composite status, preservation, lab method, detection limit, QA/QC and chain-of-custody records.
+3. Align the sample windows with discharge and rainfall using explicit clock offsets and uncertainty bounds.
+4. Compare three policies on a common observation budget: fixed-interval, flow-rated, and flow-plus-randomized sentinel sampling. The randomized sentinel prevents the system from becoming blind to concentration events that do not produce a discharge signal.
+5. Keep separate estimands for microbial risk indicators, chemical concentration, pollutant mass load and intervention effect. A bacterial count is not a mass concentration and should not be run through the ordinary mg/L × m³/s flux calculation without a correctly dimensioned organism-load model.
+6. Require independent station and laboratory review before a field result graduates beyond observational metadata.
+
+This yields a stronger design principle: **hydrology-informed sensing must be paired with pollutant-blindness detection.** A sampler that follows flow can capture storm pulses efficiently, but a point-source pulse at near-constant flow can still evade it. The sentinel component is a way to measure that blind spot rather than assume it away.
