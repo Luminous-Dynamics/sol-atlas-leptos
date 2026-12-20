@@ -372,6 +372,66 @@
       "licence_notes": "Review the article and supplementary-material licence and obtain permission where required before redistributing raw tables or supplement files.",
       "ingestion_status": "metadata_only",
       "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-jukskei-water-quality-stations-historical-2013",
+      "publisher": "South African Department of Water Affairs; Ecological Water Requirements Report, June 2013, Appendix C, Report RDM/WMA 1,3/00/CON/CLA/0312",
+      "dataset_name": "Historical Jukskei River water-quality monitoring station inventory",
+      "product_version": "Station-level inventory reproduced in a DWS 2013 ecological water requirements report; the underlying DWS monitoring records require current retrieval and version pinning.",
+      "landing_page": "https://www.dws.gov.za/wem/WRCS/doc/mma/Main%20EWR%20report%20_Final.pdf#page=71",
+      "metadata_page": "https://www.dws.gov.za/wem/WRCS/doc/mma/Main%20EWR%20report%20_Final.pdf#page=71",
+      "source_type": "surface_water",
+      "geographic_coverage": "Multiple Jukskei River and Klein Jukskei reaches in Johannesburg/Gauteng, South Africa.",
+      "temporal_coverage": "The report's station inventory lists historical records with periods ranging from 1971-12-06 through 2012-04-12; exact periods vary by station.",
+      "spatial_resolution": "Seven named/identified stations; published coordinates in decimal degrees: 88648 DWJ12 (-26.086944, 28.108889); A2H023 / DWJ26 (-25.95465556, 27.96217222); A2H040 Q01 / DWJ37 (-26.031389, 28.112222); A2H047 (-26.06818056, 27.972025); 185640 downstream of Bruma Lake (-26.1787, 28.1096); 185641 / DWJ42 (-26.0947, 28.1066); 185688 upstream of Klein Jukskei/Braamfontein Spruit confluence (-26.0144, 28.0525).",
+      "temporal_resolution": "Station-specific sampling cadence is not stated in the inventory table; do not infer monthly or continuous sampling.",
+      "update_cadence": "Static 2013 report; request underlying raw time-stamped results from DWS RQIS/WMS and record retrieval date.",
+      "primary_uses": [
+        "Historical Jukskei water-quality station discovery and candidate spatial stratification",
+        "Request specific legacy stations from DWS rather than search by river name alone",
+        "Compare historic sampling locations with the 2023 five-site research study and current field installation"
+      ],
+      "known_limitations": [
+        "The report table documents station identifiers, counts and coverage dates, but not the complete analyte list, units, analytical methods, detection limits, QA/QC or exact per-sample timestamps.",
+        "All listed station record periods end no later than 2012-04-12; the inventory does not establish current station activity or post-2012 observations.",
+        "A station sample count does not establish regular frequency, seasonal/event representativeness, completeness or fitness for load estimation.",
+        "The listed station codes and coordinates must be reconciled against current DWS RQIS station identities before joining or merging series.",
+        "Water-quality samples alone are not pollutant loads; discharge and time-aligned concentration data plus uncertainty are required."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "DWS report states copyright is reserved and reproduction requires full acknowledgement. Confirm current raw-data permission and redistribution terms directly with DWS before public or commercial reuse.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-verified-jukskei-hydrology-gauge-catalogue-2025",
+      "publisher": "South African Department of Water and Sanitation, Hydrology / Verified station catalogue",
+      "dataset_name": "Verified hydrological station catalogue entries for Jukskei and Klein Jukskei gauges A2H023, A2H044 and A2H047",
+      "product_version": "SAFPUB V02 Output dated 16 November 2025; WMA1 Limpopo–Olifants station catalogue PDF, page 5 onward. The catalogue gives reported data periods, not a live telemetry feed.",
+      "landing_page": "https://www.dws.gov.za/Hydrology/Verified/dwafapp2_wma/WMA1_Limpopo-Olifants_River.pdf#page=5",
+      "metadata_page": "https://www.dws.gov.za/Hydrology/Verified/dwafapp2_wma/WMA1_Limpopo-Olifants_River.pdf#page=5",
+      "source_type": "surface_water",
+      "geographic_coverage": "Jukskei River at Nietgedacht (A2H023), Jukskei River at Vlakfontein (A2H044) and Little Jukskei River at Klipfontein (A2H047), Gauteng, South Africa.",
+      "temporal_coverage": "Catalogue reports A2H023 level data through 2025-09-15; A2H044 through 2025-09-16; A2H047 level data through 2025-09-15 and downstream level through 2025-07-15.",
+      "spatial_resolution": "A2H023: 25:57:16 S, 27:57:45 E, catchment area 686 km². A2H044: 25:53:44 S, 27:56:05 E, catchment area 798 km². A2H047: 26:04:06 S, 27:58:21 E, catchment area 65 km². Confirm datum and station control location before spatial joins.",
+      "temporal_resolution": "The catalogue lists data series but not sampling interval, raw timestamp density or telemetry latency.",
+      "update_cadence": "Static output dated 2025-11-16. Obtain current station history and raw time series from DWS Hydrology before using.",
+      "primary_uses": [
+        "Identify named Jukskei stage/level stations and the most recent catalogued data period",
+        "Build a candidate hydrometric network for a future reach water balance",
+        "Prioritise current discharge, stage-discharge rating curve and station-status requests"
+      ],
+      "known_limitations": [
+        "The catalogue fields are level and downstream-level series, not a verified discharge time series; do not multiply water-quality concentration by level to infer pollutant load.",
+        "The reported end dates are latest in this catalogue output, not a guarantee of current 2026 operation or ongoing data ingestion.",
+        "The historical 2016 report's comment that A2H023 might be redundant if A2H044 were upgraded is a dated network recommendation; the 2025 catalogue independently lists both stations and their level data periods.",
+        "The A2H023/A2H044 relationship, return-flow boundaries and rating-curve comparability must be checked before treating both as independent reach boundaries.",
+        "Station calibration, rating curves, datum changes, backwater effects, missing data and uncertainty are not supplied by this summary record."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Review current DWS hydrology data access and reuse conditions. This catalogue record is a metadata discovery pointer, not permission to redistribute raw station data.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
     }
   ]
 }
