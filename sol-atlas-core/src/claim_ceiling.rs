@@ -349,6 +349,7 @@ pub enum GateVectorStatus {
     NotAssessed,
     SyntheticOnly,
     BlockedAsExpected,
+    Blocked,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -621,7 +622,7 @@ fn method_test_decision(evidence: &ClaimEvidence) -> EvaluationDecision {
                 rights_and_purpose: GateVectorStatus::NotAssessed,
                 measurement: GateVectorStatus::NotAssessed,
                 physical_accounting: GateVectorStatus::Unknown,
-                outcome_identification: GateVectorStatus::Fail,
+                outcome_identification: GateVectorStatus::Blocked,
             },
         }
     }
@@ -1030,6 +1031,26 @@ mod tests {
                 case.case_id
             );
         }
+    }
+
+    #[test]
+    fn malformed_method_only_receipt_is_explicitly_blocked() {
+        let fixture = frozen_fixture();
+        let case = fixture
+            .cases
+            .iter()
+            .find(|case| case.case_id == "method-test-only-baseline")
+            .expect("method-only case exists");
+        let mut evidence = case.evidence();
+        evidence.outcome_stage.receipt_digest_present = false;
+
+        let result = evaluate(&evidence);
+        assert_eq!(result.disposition, Disposition::Blocked);
+        assert_eq!(result.claim_status, ClaimStatus::NotEstablished);
+        assert_eq!(
+            result.gate_vector.outcome_identification,
+            GateVectorStatus::Blocked
+        );
     }
 
     #[test]
