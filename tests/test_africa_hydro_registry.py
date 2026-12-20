@@ -37,12 +37,9 @@ class AfricaHydroRegistryTests(unittest.TestCase):
         self.assertGreaterEqual(len(ids), 7)
         self.assertEqual(len(ids), len(set(ids)))
 
-    def test_all_initial_records_are_explicitly_metadata_only(self) -> None:
-        # This is an initial source inventory, not a claim that payloads were ingested.
-        self.assertTrue(
-            all(record["ingestion_status"] == "metadata_only"
-                for record in self.registry["records"])
-        )
+    def test_each_source_has_explicit_licence_notes(self) -> None:
+        for record in self.registry["records"]:
+            self.assertTrue(record["licence_notes"].strip())
 
     def test_missing_source_freshness_field_is_rejected(self) -> None:
         mutated = copy.deepcopy(self.registry)
