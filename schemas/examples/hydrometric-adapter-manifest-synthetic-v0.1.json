@@ -2003,14 +2003,6 @@
           "transform": "semantic_mapping",
           "reversible": true,
           "lossy": false
-        },
-        {
-          "mapping_id": "wqp-dql-comment",
-          "source_property": "DetectionQuantitationLimitCommentText",
-          "canonical_property": "detection_limit_comment",
-          "transform": "semantic_mapping",
-          "reversible": true,
-          "lossy": false
         }
       ],
       "conformance_tests": [
