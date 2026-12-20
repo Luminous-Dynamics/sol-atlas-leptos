@@ -444,4 +444,12 @@ The next RPFB extension should add a **field-protocol adapter**, not pretend the
 5. Keep separate estimands for microbial risk indicators, chemical concentration, pollutant mass load and intervention effect. A bacterial count is not a mass concentration and should not be run through the ordinary mg/L × m³/s flux calculation without a correctly dimensioned organism-load model.
 6. Require independent station and laboratory review before a field result graduates beyond observational metadata.
 
+### 16.10 Water observation interoperability and level-to-flow lineage
+
+AquaFabric now has a dedicated local exchange profile at `research/water-infrastructure/OGC_WATER_OBSERVATION_INTEROP_PROFILE_V0_1.md`, with a strict schema, synthetic fixture, validator, adversarial tests and CI workflow. The profile targets OGC SensorThings API 2.0 for sensor/observation APIs and WaterML 2.0 for hydrological time-series exchange; WaterML-WQ is the reference profile for water-quality exchange.
+
+The local contract deliberately treats **water level and discharge as different observed properties**. A stage-derived discharge record must reference the exact same-station stage observation, rating-curve identifier and version, vertical datum, curve validity interval, and uncertainty model. Expired curves, datum mismatches, unresolved source-level records and impossible unit/property pairings block validation. The profile also separates phenomenon time from result time, requires timezone-aware timestamps and raw-payload hashes, and prevents invalid observations from being used in estimates.
+
+The current profile is a local synthetic test contract only. There is no live SensorThings endpoint, WaterML export, DWS adapter, calibration verification or formal OGC certification. Any future integration must preserve original source IDs, payloads, encodings, unit codes, quality flags and data revisions alongside normalized records.
+
 This yields a stronger design principle: **hydrology-informed sensing must be paired with pollutant-blindness detection.** A sampler that follows flow can capture storm pulses efficiently, but a point-source pulse at near-constant flow can still evade it. The sentinel component is a way to measure that blind spot rather than assume it away.
