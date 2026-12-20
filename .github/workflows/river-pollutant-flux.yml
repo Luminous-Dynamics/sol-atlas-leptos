@@ -1,0 +1,65 @@
+name: River pollutant flux benchmark contract
+on:
+  pull_request:
+    paths:
+      - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_BENCHMARK_V0_1.md'
+      - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/river-pollutant-flux-v0.1.schema.json'
+      - 'tools/river-pollutant-flux/**'
+      - '.github/workflows/river-pollutant-flux.yml'
+  push:
+    paths:
+      - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_BENCHMARK_V0_1.md'
+      - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/river-pollutant-flux-v0.1.schema.json'
+      - 'tools/river-pollutant-flux/**'
+      - '.github/workflows/river-pollutant-flux.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: river-pollutant-flux-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate fixture and schema
+        run: |
+          python -m json.tool schemas/river-pollutant-flux-v0.1.schema.json >/dev/null
+          python -m json.tool research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json >/dev/null
+          python -m pip install --disable-pip-version-check jsonschema==4.26.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          schema=json.loads(Path("schemas/river-pollutant-flux-v0.1.schema.json").read_text())
+          fixture=json.loads(Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          errors=list(Draft202012Validator(schema).iter_errors(fixture))
+          assert not errors, errors
+          assert fixture["evidence_class"] == "synthetic"
+          PY
+      - name: Run analytical and adversarial tests
+        run: python -m unittest discover -s tools/river-pollutant-flux -p 'test_*.py' -v
+      - name: Execute benchmark and enforce claim ceiling
+        run: |
+          python tools/river-pollutant-flux/benchmark.py > /tmp/rpfb-result.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result=json.loads(Path("/tmp/rpfb-result.json").read_text())
+          assert result["status"] == "SYNTHETIC_ONLY"
+          assert len(result["results"]) == 18
+          assert all(item["sample_count"] == 13 for item in result["results"])
+          assert all(item["reference_load_kg"] >= 0 for item in result["results"])
+          print("EXPECTED_SYNTHETIC_ONLY: benchmark comparisons executed; no field claim")
+          PY
