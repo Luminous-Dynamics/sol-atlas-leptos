@@ -112,6 +112,8 @@ Do not claim to beat EPANET at hydraulics, HydroServer at sensor ingestion, IWA 
 ### L1 — Conservation and residual integrity
 - Every admitted positive fixture closes within pre-registered, measurement-derived tolerance.
 - Zero false passes in at least 10,000 deterministic adversarial mutations.
+- Include paired tolerance-boundary controls: perturbations inside declared uncertainty tolerance remain admissible; perturbations just outside must block.
+- Synthetic v0.1 tolerance is frozen and caller cannot widen it. Field tolerances must be derived from independently qualified meter/sensor uncertainty and covariance, not self-declared by the model being evaluated.
 - Residuals preserve their category; no automatic promotion to leakage or consumption.
 - Deterministic replay for pinned inputs and code.
 
