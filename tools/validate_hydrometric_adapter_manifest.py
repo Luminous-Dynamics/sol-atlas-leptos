@@ -83,10 +83,10 @@ REQUIRED_WQP_RESULT_MAPPINGS = {
 }
 REQUIRED_WQP_DQL_MAPPINGS = {
     ("ResultIdentifier", "result_identity"),
-    ("DetectionQuantitationLimitIdentifier", "detection_limit_record_identity"),
     ("DetectionQuantitationLimitTypeName", "detection_limit_type"),
     ("DetectionQuantitationLimitMeasure/MeasureValue", "detection_limit"),
     ("DetectionQuantitationLimitMeasure/MeasureUnitCode", "detection_limit_unit"),
+    ("DetectionQuantitationLimitCommentText", "detection_limit_comment"),
 }
 EEA_ENDPOINT_MAPPINGS = {
     ("resultMinimumValue", "aggregate_minimum_value"),
