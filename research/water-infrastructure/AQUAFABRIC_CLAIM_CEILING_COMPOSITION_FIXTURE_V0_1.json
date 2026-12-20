@@ -11,7 +11,7 @@
       "files": [
         {
           "path": "schemas/hydrological-source-applicability-benchmark-v0.1.schema.json",
-          "blob_sha": "4c1b0cf2b2d0a424333b8ea484ed9b58f3d33c23"
+          "blob_sha": "0b50823bad53494fd781a7446e806138a9f76681"
         },
         {
           "path": "research/water-infrastructure/HYDROLOGICAL_SOURCE_APPLICABILITY_FIXTURE_V0_1.json",
