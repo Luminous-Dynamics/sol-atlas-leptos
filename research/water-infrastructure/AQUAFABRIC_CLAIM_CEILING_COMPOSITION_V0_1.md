@@ -181,9 +181,9 @@ The defensible competitive wedge is integration quality: preventing a chain of i
 
 ## 9. Pinned upstream artefacts and reproducibility
 
-The benchmark manifest pins the exact HSACB, XSWC and AIOB commits plus schema, fixture and validator blob SHAs. Those upstream PRs were each checked on their pinned heads with their focused workflow and repository Check successful when this manifest was created.
+The benchmark manifest pins the numeric PR, advertised `refs/pull/<number>/head` ref, exact commit SHA, and schema/fixture/validator blob SHAs for HSACB, XSWC and AIOB. The workflow fetches each advertised PR ref and fails if it no longer resolves to the frozen commit; it then checks every path's actual Git blob SHA. This avoids treating a mutable branch name or PR number alone as proof that the evidence is unchanged. Those upstream PRs were each checked on their pinned heads with their focused workflow and repository Check successful when this manifest was created.
 
-The pinned refs are draft PR commits, not merged release artefacts. After upstream changes or merges, update the manifest and rerun the cross-stage corpus. Do not silently follow a moving branch.
+The pinned refs are draft PR commits, not merged release artefacts. After upstream changes or merges, update the manifest and rerun the cross-stage corpus. Do not silently follow a moving branch. The Git object check proves identity and immutability of the referenced files, not the scientific validity of their contents.
 
 ## 10. Ownership boundaries
 
