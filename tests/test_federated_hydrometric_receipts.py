@@ -23,7 +23,9 @@ class FederatedHydrometricReceiptTests(unittest.TestCase):
         Draft202012Validator.check_schema(cls.bundle_schema)
 
     def test_synthetic_bundle_validates(self):
-        self.assertEqual(validate_bundle(self.bundle), [])
+        result = validate_bundle(self.bundle)
+        self.assertEqual(result["status"], "SYNTHETIC_COVERAGE_ONLY")
+        self.assertTrue(result["coverage_thresholds_met"])
 
     def test_coverage_thresholds_can_pass_without_claiming_global_proof(self):
         result = validate_bundle(self.bundle)
