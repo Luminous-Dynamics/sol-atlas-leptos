@@ -100,7 +100,7 @@ The frozen cases include:
 The reference evaluator uses deterministic reason codes and three ordered outcomes:
 
 1. **REJECT:** explicitly prohibited claim scope; known region not covered; incompatible target scale; spatial or temporal support known to be too coarse/incompatible. An unlisted claim scope is not presumed impossible; it is investigable unless another hard incompatibility applies.
-2. **INVESTIGATE:** unknown or partial coverage; unknown support/resolution/interval; source state below the task minimum; missing required version pin; unresolved licence or attribution.
+2. **INVESTIGATE:** unknown or partial coverage; unknown support/resolution/cadence/observation extent; incomplete requested period; an unlisted claim scope; source state below the task minimum; missing required version pin; unresolved licence or attribution.
 3. **SCREENING_CANDIDATE:** all declared screening conditions satisfied and no reason code present.
 
 A partial-coverage declaration is always investigable in v0.1. Without geometry or sub-region masks, the benchmark cannot claim complete coverage of an arbitrary target region from a partially covered source. The next release may refine this with exact footprint intersection, but it must preserve missing-geometry abstention.
