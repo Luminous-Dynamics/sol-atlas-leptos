@@ -21,7 +21,7 @@ RPFB v0.1 tests whether a monitoring/estimation method reconstructs a known poll
 - **Reference truth:** full synthetic high-resolution concentration and discharge series, integrated using the exact integral of the product of linearly varying Q and C on each interval.
 - **Sparse observations:** a subset of concentration observations. Discharge remains available on the high-resolution time grid in this first benchmark.
 - **Estimators:** piecewise-linear concentration interpolation, last-observation-carried-forward, and arithmetic sampled-mean concentration multiplied by total discharge volume.
-- **Sampling designs:** equal-budget time-stratified sampling and equal-budget flow-stratified sampling. The latter uses discharge level and absolute discharge change only; it cannot see an independent point-source pulse at steady flow.
+- **Sampling designs:** equal-budget time-stratified sampling; flow-stratified sampling using discharge level and absolute discharge change only; and a hybrid that reserves one-quarter of the same sample budget for seeded, time-stratified random sentinels while using the remaining samples for flow stratification. The hybrid's sentinel schedule is deterministic for a declared seed and does not inspect concentration values.
 
 This is a deliberately bounded v0.1. It does not implement LOADEST, WRTDS, WRTDS-Kalman, or data-driven sparse sensing. Those are comparator methods for a later adapter/benchmark phase, not methods this harness claims to outperform.
 
@@ -76,7 +76,7 @@ For comparisons with field models, hold site, analyte, period, discharge record,
 - **Data-driven sparse sensing (2025):** a recent study proposes optimising sample times and locations from high-resolution records; its reported site-specific errors were below ±2% for NOx and ±9% for total phosphorus with 20–80 samples/year at optimised times/locations. This is a research comparator, not a result transferable to a new catchment without validation: https://doi.org/10.1029/2025GL114935
 - **Storm/sampling-frequency evidence (2024):** a three-watershed study found that coarsening sampling can bias species in different directions; monthly sampling produced an average 32.5% underestimate for K across those watersheds, while some ions were overestimated. The result motivates event-stratified tests, not a universal correction: https://doi.org/10.1016/j.scitotenv.2023.167379
 
-The benchmark's contribution is not a new universal load estimator. It is a reproducible, adversarial, equal-information-budget harness to test estimators and sampling designs against transport-mass truth.
+The benchmark's contribution is not a new universal load estimator. It is a reproducible, adversarial, equal-information-budget harness to test estimators and sampling designs against transport-mass truth. The hybrid plan tests a key design response: hydrology-informed sampling can be efficient during runoff events, while randomized sentinels provide some chance of detecting pollutant pulses that are invisible in the flow signal. Sentinel sampling reduces but does not eliminate this blind spot.
 
 ## 7. Qualification gates
 
@@ -84,7 +84,8 @@ The benchmark's contribution is not a new universal load estimator. It is a repr
 - Exact analytical unit-conversion and piecewise-linear product-integration tests pass.
 - Zero invalid timestamp, duplicate timestamp, negative flow/concentration, NaN, or infinity inputs are accepted.
 - No extrapolation or silent missing-to-zero conversion.
-- Sampling plans have exactly the declared sample budget and include both temporal endpoints.
+- All three sampling plans have exactly the declared sample budget and include both temporal endpoints.
+- Sentinel selections are deterministic for a recorded seed and invariant to changes in concentration values; they must not leak target concentration into the sampling policy.
 - Synthetic fixture schema and semantic tests pass on the exact commit.
 
 **Research targets (not v0.1 claims)**
@@ -102,7 +103,7 @@ No fixed universal maximum percentage error is asserted here. Thresholds must be
 2. Add censoring-aware likelihoods and uncertainty ensembles; do not substitute half the detection limit without a declared method.
 3. Add multi-reach mass balances: upstream + tributary + point sources − downstream − withdrawals ± storage/change terms, with a closure residual and uncertainty.
 4. Add load partitioning by event, season, land-use/source hypothesis and receiving reach without treating correlation as source attribution.
-5. Add active sampling with a declared cost/budget and value-of-information score; flow alone is not a pollutant sensor.
+5. Extend active sampling to cost-weighted value-of-information policies; compare the flow-plus-random-sentinel design against fixed, flow-rated and event-triggered plans on equal sample, laboratory and telemetry budgets. Flow alone is not a pollutant sensor.
 6. Test real Jukskei data only after lawful data access, station metadata, discharge calibration, lab QA/QC, detection limits, and community/rights safeguards are established.
 
 ## 9. Claim ceiling
