@@ -9,6 +9,7 @@
 //! between rendering backends (web-sys, glam/nalgebra).
 
 pub mod aesthetics;
+pub mod claim_ceiling;
 pub mod confluence;
 pub mod constants;
 pub mod data;

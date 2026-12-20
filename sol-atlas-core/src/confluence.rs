@@ -77,6 +77,7 @@ impl ConfluenceCell {
 /// single source of truth `compute` draws from; the accompanying test
 /// (`eligible_layers_are_never_scenario`) is what makes that a checked
 /// invariant, not just a comment.
+#[cfg(test)]
 fn eligible_real_layers() -> [Layer; 10] {
     [
         Layer::Energy,
