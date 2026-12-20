@@ -662,11 +662,13 @@ pub fn evaluate(evidence: &ClaimEvidence) -> EvaluationDecision {
         ClaimClass::MethodValidationOnly => unreachable!("method claim returned above"),
     };
     if source.source_state.rank() < minimum_source_state.rank() {
-        reasons.insert(if minimum_source_state == SourceEvidenceState::IndependentlyValidated {
-            ReasonCode::SourceNotIndependentlyValidated
-        } else {
-            ReasonCode::SourcePayloadNotDownloaded
-        });
+        reasons.insert(
+            if minimum_source_state == SourceEvidenceState::IndependentlyValidated {
+                ReasonCode::SourceNotIndependentlyValidated
+            } else {
+                ReasonCode::SourcePayloadNotDownloaded
+            },
+        );
     }
     if !source.source_record_digest_present {
         reasons.insert(ReasonCode::SourceRecordMissing);
@@ -686,7 +688,8 @@ pub fn evaluate(evidence: &ClaimEvidence) -> EvaluationDecision {
             MeasurementQualificationStatus::Failed => {
                 reasons.insert(ReasonCode::MeasurementFailed);
             }
-            MeasurementQualificationStatus::Unknown | MeasurementQualificationStatus::NotAssessed => {
+            MeasurementQualificationStatus::Unknown
+            | MeasurementQualificationStatus::NotAssessed => {
                 reasons.insert(ReasonCode::MeasurementNotQualified);
             }
             MeasurementQualificationStatus::Passed => {
@@ -926,12 +929,7 @@ pub fn evaluate(evidence: &ClaimEvidence) -> EvaluationDecision {
         disposition,
         claim_status,
         reason_codes,
-        gate_vector: build_gate_vector(
-            &reasons,
-            needs_measurement,
-            needs_physical,
-            needs_outcome,
-        ),
+        gate_vector: build_gate_vector(&reasons, needs_measurement, needs_physical, needs_outcome),
     }
 }
 
@@ -1039,7 +1037,11 @@ mod tests {
 
         let result = evaluate(&evidence);
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.reason_codes.contains(&ReasonCode::PhysicalEvidenceSynthetic));
+        assert!(
+            result
+                .reason_codes
+                .contains(&ReasonCode::PhysicalEvidenceSynthetic)
+        );
     }
 
     #[test]
@@ -1056,7 +1058,11 @@ mod tests {
 
         let result = evaluate(&evidence);
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.reason_codes.contains(&ReasonCode::EffectEstimateNotPermittedAtTier));
+        assert!(
+            result
+                .reason_codes
+                .contains(&ReasonCode::EffectEstimateNotPermittedAtTier)
+        );
     }
 
     #[test]
