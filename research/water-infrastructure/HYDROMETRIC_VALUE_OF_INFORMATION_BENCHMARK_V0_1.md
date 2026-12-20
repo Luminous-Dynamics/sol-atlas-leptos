@@ -69,3 +69,8 @@ The same decision contract can be used across arid ephemeral, monsoonal flashy, 
 ## Claim ceiling
 
 This benchmark tests mathematical design policies on synthetic power-law ratings. It does not choose safe field locations, issue field instructions, prove universal performance, replace hydrographer judgement, or claim superiority over BaRatin, Ratingcurve, USGS methods or existing agency practice.
+### Statistical scope of the current design score
+
+The v0.1 I-optimal score is a local linearized information-matrix reduction proxy, not a full Bayesian expected value of sample information (EVSI), expected utility calculation or calibrated prediction interval. It assumes reported relative discharge uncertainty can be approximated as a known log-space observation standard deviation and uses a single-segment power-law reference model. The small ridge is numerical regularization, not a substantive hydraulic prior. The synthetic test therefore isolates candidate-selection mechanics; it does not validate uncertainty calibration or nonlinear/segmented rating inference.
+
+Before field use, compare the proxy against posterior simulation from BaRatin/Ratingcurve-like models, realistic heteroscedastic and correlated gauging errors, segmented ratings, hysteresis and shift uncertainty, as well as actual field cost and access constraints. The decision objective should eventually include the loss of the downstream decision (for example flood threshold exceedance or low-flow compliance), not only integrated parameter variance.
