@@ -1,0 +1,42 @@
+name: Water Quality sample lineage benchmark
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/wq-sample-lineage.yml"
+      - "schemas/wq-sample-lineage-v0.1.schema.json"
+      - "research/water-infrastructure/WQ_SAMPLE_LINEAGE_FIXTURE_V0_1.json"
+      - "research/water-infrastructure/WQ_SAMPLE_LINEAGE_BENCHMARK_V0_1.md"
+      - "tools/wq-sample-lineage/**"
+      - "tests/test_wq_sample_lineage.py"
+  push:
+    branches:
+      - "research/wq-sample-lineage-v0-1"
+    paths:
+      - ".github/workflows/wq-sample-lineage.yml"
+      - "schemas/wq-sample-lineage-v0.1.schema.json"
+      - "research/water-infrastructure/WQ_SAMPLE_LINEAGE_FIXTURE_V0_1.json"
+      - "research/water-infrastructure/WQ_SAMPLE_LINEAGE_BENCHMARK_V0_1.md"
+      - "tools/wq-sample-lineage/**"
+      - "tests/test_wq_sample_lineage.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact ref
+        uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validator dependency
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate sample lineage fixture
+        run: python tools/wq-sample-lineage/validate.py
+      - name: Run adversarial lineage tests
+        run: python -m unittest discover -s tests -p "test_wq_sample_lineage.py" -v
