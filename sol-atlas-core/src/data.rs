@@ -93,17 +93,15 @@ pub fn parse_climate_projects(json: &str) -> Result<Vec<ClimateProject>, serde_j
     serde_json::from_str(json)
 }
 
+/// Parsed infrastructure records from infrastructure.json.
+pub type ParsedInfrastructure = (
+    Vec<EmergencyShelter>,
+    Vec<HealthFacility>,
+    Vec<RoboticsDispatch>,
+);
+
 /// Parse infrastructure.json → (emergency_shelters, health_facilities, robotics_dispatch).
-pub fn parse_infrastructure(
-    json: &str,
-) -> Result<
-    (
-        Vec<EmergencyShelter>,
-        Vec<HealthFacility>,
-        Vec<RoboticsDispatch>,
-    ),
-    serde_json::Error,
-> {
+pub fn parse_infrastructure(json: &str) -> Result<ParsedInfrastructure, serde_json::Error> {
     let bundle: InfrastructureBundle = serde_json::from_str(json)?;
     Ok((
         bundle.emergency_shelters,
@@ -134,42 +132,49 @@ fn parse_or_log<T: Default>(dataset: &str, result: Result<T, serde_json::Error>)
     })
 }
 
+/// Borrowed JSON inputs for the complete Sol Atlas data-load operation.
+#[derive(Debug, Clone, Copy)]
+pub struct DatasetJsonInputs<'a> {
+    pub sites_json: &'a str,
+    pub maglev_json: &'a str,
+    pub vaults_json: &'a str,
+    pub terra_lumina_json: &'a str,
+    pub regions_json: &'a str,
+    pub supply_routes_json: &'a str,
+    pub climate_json: &'a str,
+    pub infrastructure_json: &'a str,
+    pub fossil_deposits_json: &'a str,
+    pub nuclear_sites_json: &'a str,
+    pub earthquakes_json: &'a str,
+    pub fires_json: &'a str,
+    pub storms_json: &'a str,
+    pub volcanoes_json: &'a str,
+    pub cities_json: &'a str,
+    pub chokepoints_json: &'a str,
+    pub critical_infra_json: &'a str,
+}
+
 /// Load all datasets from their respective JSON strings into a single `LoadedData`.
-pub fn load_all(
-    sites_json: &str,
-    maglev_json: &str,
-    vaults_json: &str,
-    terra_lumina_json: &str,
-    regions_json: &str,
-    supply_routes_json: &str,
-    climate_json: &str,
-    infrastructure_json: &str,
-    fossil_deposits_json: &str,
-    nuclear_sites_json: &str,
-    earthquakes_json: &str,
-    fires_json: &str,
-    storms_json: &str,
-    volcanoes_json: &str,
-    cities_json: &str,
-    chokepoints_json: &str,
-    critical_infra_json: &str,
-) -> LoadedData {
-    let sites = parse_or_log("sites-clustered", parse_sites(sites_json));
+pub fn load_all(inputs: DatasetJsonInputs<'_>) -> LoadedData {
+    let sites = parse_or_log("sites-clustered", parse_sites(inputs.sites_json));
     let (geothermal_nodes, maglev_corridors) =
-        parse_or_log("maglev-network", parse_maglev_network(maglev_json));
-    let resontia_vaults = parse_or_log("resontia-vaults", parse_vaults(vaults_json));
+        parse_or_log("maglev-network", parse_maglev_network(inputs.maglev_json));
+    let resontia_vaults = parse_or_log("resontia-vaults", parse_vaults(inputs.vaults_json));
     let terra_lumina_sites =
-        parse_or_log("terra-lumina-sites", parse_terra_lumina(terra_lumina_json));
-    let earth_regions = parse_or_log("earth-regions", parse_regions(regions_json));
-    let supply_routes = parse_or_log("supply-routes", parse_supply_routes(supply_routes_json));
-    let climate_projects = parse_or_log("climate-projects", parse_climate_projects(climate_json));
+        parse_or_log("terra-lumina-sites", parse_terra_lumina(inputs.terra_lumina_json));
+    let earth_regions = parse_or_log("earth-regions", parse_regions(inputs.regions_json));
+    let supply_routes =
+        parse_or_log("supply-routes", parse_supply_routes(inputs.supply_routes_json));
+    let climate_projects =
+        parse_or_log("climate-projects", parse_climate_projects(inputs.climate_json));
     let (emergency_shelters, health_facilities, robotics_dispatch) =
-        parse_or_log("infrastructure", parse_infrastructure(infrastructure_json));
+        parse_or_log("infrastructure", parse_infrastructure(inputs.infrastructure_json));
     let fossil_deposits = parse_or_log(
         "fossil-deposits",
-        parse_fossil_deposits(fossil_deposits_json),
+        parse_fossil_deposits(inputs.fossil_deposits_json),
     );
-    let nuclear_sites = parse_or_log("nuclear-sites", parse_nuclear_sites(nuclear_sites_json));
+    let nuclear_sites =
+        parse_or_log("nuclear-sites", parse_nuclear_sites(inputs.nuclear_sites_json));
 
     LoadedData {
         sites,
@@ -186,16 +191,19 @@ pub fn load_all(
         fossil_deposits,
         nuclear_sites,
         natural_events: parse_natural_events(
-            earthquakes_json,
-            fires_json,
-            storms_json,
-            volcanoes_json,
+            inputs.earthquakes_json,
+            inputs.fires_json,
+            inputs.storms_json,
+            inputs.volcanoes_json,
         ),
-        major_cities: parse_or_log("major-cities", serde_json::from_str(cities_json)),
-        chokepoints: parse_or_log("chokepoints", serde_json::from_str(chokepoints_json)),
+        major_cities: parse_or_log("major-cities", serde_json::from_str(inputs.cities_json)),
+        chokepoints: parse_or_log(
+            "chokepoints",
+            serde_json::from_str(inputs.chokepoints_json),
+        ),
         critical_infrastructure: parse_or_log(
             "critical-infrastructure",
-            serde_json::from_str(critical_infra_json),
+            serde_json::from_str(inputs.critical_infra_json),
         ),
     }
 }
@@ -237,8 +245,6 @@ fn parse_natural_events(
             place: Option<String>,
             #[serde(default)]
             name: Option<String>,
-            #[serde(rename = "type", default)]
-            event_kind: Option<String>,
         }
         #[derive(Deserialize)]
         struct Geometry {
@@ -453,7 +459,7 @@ mod infra_tests {
             let rgb = layer.rgb();
             for c in rgb {
                 assert!(
-                    c >= 0.0 && c <= 1.0,
+                    (0.0..=1.0).contains(&c),
                     "Layer {:?} RGB out of range: {:?}",
                     layer,
                     rgb
@@ -470,25 +476,25 @@ mod e2e_tests {
     #[test]
     fn loaded_data_has_all_fields() {
         // Test with minimal valid data for each type
-        let data = load_all(
-            "[]",                                                                         // sites
-            r#"{"geothermal_nodes":[],"maglev_corridors":[]}"#,                           // maglev
-            "[]",                                                                         // vaults
-            "[]", // terra lumina
-            "[]", // regions
-            "[]", // supply routes
-            "[]", // climate
-            r#"{"emergency_shelters":[],"health_facilities":[],"robotics_dispatch":[]}"#, // infra
-            "[]", // fossil
-            "[]", // nuclear
-            "[]", // earthquakes
-            "[]", // fires
-            "[]", // storms
-            "[]", // volcanoes
-            "[]", // cities
-            "[]", // chokepoints
-            "[]", // critical infra
-        );
+        let data = load_all(DatasetJsonInputs {
+            sites_json: "[]",
+            maglev_json: r#"{"geothermal_nodes":[],"maglev_corridors":[]}"#,
+            vaults_json: "[]",
+            terra_lumina_json: "[]",
+            regions_json: "[]",
+            supply_routes_json: "[]",
+            climate_json: "[]",
+            infrastructure_json: r#"{"emergency_shelters":[],"health_facilities":[],"robotics_dispatch":[]}"#,
+            fossil_deposits_json: "[]",
+            nuclear_sites_json: "[]",
+            earthquakes_json: "[]",
+            fires_json: "[]",
+            storms_json: "[]",
+            volcanoes_json: "[]",
+            cities_json: "[]",
+            chokepoints_json: "[]",
+            critical_infra_json: "[]",
+        });
         assert!(data.sites.is_empty());
         assert!(data.natural_events.is_empty());
         assert!(data.major_cities.is_empty());
@@ -498,10 +504,25 @@ mod e2e_tests {
 
     #[test]
     fn loaded_data_handles_invalid_json() {
-        let data = load_all(
-            "not json", "bad", "{}", "null", "[]", "", "[]", "[]", "[]", "[]", "[]", "[]", "[]",
-            "[]", "[]", "[]", "[]",
-        );
+        let data = load_all(DatasetJsonInputs {
+            sites_json: "not json",
+            maglev_json: "bad",
+            vaults_json: "{}",
+            terra_lumina_json: "null",
+            regions_json: "[]",
+            supply_routes_json: "",
+            climate_json: "[]",
+            infrastructure_json: "[]",
+            fossil_deposits_json: "[]",
+            nuclear_sites_json: "[]",
+            earthquakes_json: "[]",
+            fires_json: "[]",
+            storms_json: "[]",
+            volcanoes_json: "[]",
+            cities_json: "[]",
+            chokepoints_json: "[]",
+            critical_infra_json: "[]",
+        });
         // Should not panic, just return empty vecs
         assert!(data.sites.is_empty());
     }
