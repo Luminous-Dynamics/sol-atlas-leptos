@@ -58,9 +58,15 @@ def validate_manifest_shape(manifest: dict[str, Any]) -> None:
         commit_sha = bundle.get("commit_sha")
         if not isinstance(commit_sha, str) or not SHA1_RE.fullmatch(commit_sha):
             raise VerificationError(f"{bundle.get('artifact_id')}: invalid commit SHA")
+        pull_request_number = bundle.get("pull_request_number")
+        if not isinstance(pull_request_number, int) or pull_request_number < 1:
+            raise VerificationError(f"{bundle.get('artifact_id')}: invalid pull request number")
         fetch_ref = bundle.get("fetch_ref")
-        if not isinstance(fetch_ref, str) or not PULL_REF_RE.fullmatch(fetch_ref):
-            raise VerificationError(f"{bundle.get('artifact_id')}: invalid advertised pull ref")
+        expected_fetch_ref = f"refs/pull/{pull_request_number}/head"
+        if not isinstance(fetch_ref, str) or not PULL_REF_RE.fullmatch(fetch_ref) or fetch_ref != expected_fetch_ref:
+            raise VerificationError(
+                f"{bundle.get('artifact_id')}: fetch_ref must match PR #{pull_request_number}"
+            )
         files = bundle.get("files")
         if not isinstance(files, list) or not files:
             raise VerificationError(f"{bundle.get('artifact_id')}: files must be non-empty")
