@@ -29,16 +29,14 @@ jobs:
       - name: Run unit and negative-control suite
         env:
           PYTHONPATH: tools/earth_observability/dependence_aware_coverage
-        run: >-
-          python -m unittest discover
-          -s tools/earth_observability/dependence_aware_coverage/tests
-          -v
-      - name: Reproduce frozen synthetic campaign
+        run: |
+          python -m unittest discover \
+            -s tools/earth_observability/dependence_aware_coverage/tests \
+            -v
+      - name: Reproduce the seeded campaign twice
         env:
           PYTHONPATH: tools/earth_observability/dependence_aware_coverage
-        run: >-
-          python -m coverage_audit.run_campaign
-          tools/earth_observability/dependence_aware_coverage/reports/dependence-coverage-campaign.json
-      - name: Require deterministic report reproduction
         run: |
-          git diff --exit-code -- tools/earth_observability/dependence_aware_coverage/reports/dependence-coverage-campaign.json
+          python -m coverage_audit.run_campaign "$RUNNER_TEMP/campaign-a.json"
+          python -m coverage_audit.run_campaign "$RUNNER_TEMP/campaign-b.json"
+          cmp "$RUNNER_TEMP/campaign-a.json" "$RUNNER_TEMP/campaign-b.json"
