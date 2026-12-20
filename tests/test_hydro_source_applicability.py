@@ -69,6 +69,14 @@ class SourceApplicabilityTests(unittest.TestCase):
         source["temporal_support_seconds"] = 8640000
         self.assertEqual(evaluate(source, task)["disposition"], "REJECT")
 
+    def test_partial_region_coverage_requires_investigation(self) -> None:
+        source = self.source("chirps-v3-final-monthly")
+        task = self.task("chirps-catchment-precipitation-context")
+        source["coverage_status"] = "partial"
+        result = evaluate(source, task)
+        self.assertEqual(result["disposition"], "INVESTIGATE")
+        self.assertIn("region_coverage_partial", result["reason_codes"])
+
     def test_removing_coverage_cannot_preserve_candidate_status(self) -> None:
         source = self.source("chirps-v3-final-monthly")
         task = self.task("chirps-catchment-precipitation-context")
