@@ -38,7 +38,8 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
 
     def test_critical_identity_and_datum_mappings_cannot_be_lossy(self):
         payload = copy.deepcopy(self.payload)
-        mapping = payload["adapters"][0]["mappings"][0]
+        mapping = payload["adapters"][1]["mappings"][0]
+        mapping["canonical_property"] = "station_identity"
         mapping["lossy"] = True
         mapping["loss_reason"] = "intentionally dropped"
         self.assertTrue(any("critical identity/datum mapping cannot be lossy" in error for error in validate(payload)))
