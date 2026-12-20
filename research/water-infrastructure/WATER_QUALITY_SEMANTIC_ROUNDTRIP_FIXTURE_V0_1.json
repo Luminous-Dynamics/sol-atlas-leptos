@@ -1098,7 +1098,8 @@
       "expected_status": "INVESTIGATE",
       "expected_reason_codes": [
         "discovery_metadata_promoted_to_measurement",
-        "source_payload_missing"
+        "source_payload_missing",
+        "rights_unresolved"
       ]
     },
     {
