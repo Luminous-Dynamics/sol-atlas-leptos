@@ -82,9 +82,13 @@ def validate_crate(schema: dict[str, Any], crate: dict[str, Any]) -> list[str]:
     if len(graph_ids) != len(set(graph_ids)):
         messages.append("$.@graph: duplicate @id values")
     index = _node_index(graph)
+    prefixes = set(context_terms)
     for node in graph:
         for target in _ids(node):
-            if target.startswith("#") or "://" in target or target in {"./"}:
+            if target.startswith("#") or target in {"./"}:
+                continue
+            compact_prefix = target.split(":", 1)[0] if ":" in target else None
+            if "://" in target or compact_prefix in prefixes:
                 continue
             if target not in index:
                 messages.append(f"$.@graph[{node['@id']}]: unresolved local reference {target}")
