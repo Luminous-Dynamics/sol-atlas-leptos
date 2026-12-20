@@ -643,7 +643,8 @@
               "determinand_identity_missing",
               "method_identity_missing",
               "unit_identity_missing",
-              "rights_unresolved"
+              "rights_unresolved",
+              "time_series_samples_lost"
             ]
           }
         }
