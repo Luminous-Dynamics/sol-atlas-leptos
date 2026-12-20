@@ -477,6 +477,172 @@
         "missing_values_not_zero_filled",
         "license_and_access_policy_retained"
       ]
+    },
+    {
+      "adapter_id": "caravan_qual_zarr_daily",
+      "source_class": "published_dataset",
+      "source_name": "Caravan-Qual 2026 daily Zarr representation",
+      "source_reference": "https://github.com/SustainableWaterSystems/Caravan-Qual/blob/main/code/Caravan-Qual/create_Caravan-Qual_zarr.py",
+      "maturity": "published_open_dataset_representation",
+      "data_domains": [
+        "daily_water_quality_aggregates",
+        "linked_streamflow_context",
+        "catchment_attributes",
+        "meteorological_forcing"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "cqz-wqms-id",
+          "source_property": "wqms_id coordinate",
+          "canonical_property": "station_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cqz-time",
+          "source_property": "time coordinate (daily index)",
+          "canonical_property": "phenomenon_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cqz-obs",
+          "source_property": "constituent variable param_name (daily arithmetic mean of non-missing obs)",
+          "canonical_property": "processed_value",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cqz-flag",
+          "source_property": "param_name_flag codes 0 observed, 1 LOD/2, 2 ROS, 3 outlier, 255 missing",
+          "canonical_property": "quality_flag",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cqz-imputation",
+          "source_property": "param_name_flag codes 1 LOD/2 and 2 ROS; code 1 collapses non-ROS censored methods",
+          "canonical_property": "imputation_method",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Daily integer code does not retain the original per-sample imputation_method string and maps every non-ROS censored method to code 1."
+        },
+        {
+          "mapping_id": "cqz-detection-limit",
+          "source_property": "param_name_detection_limit (daily arithmetic mean of non-missing detection limits)",
+          "canonical_property": "detection_limit",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Daily mean does not retain per-sample detection limits or their distribution."
+        },
+        {
+          "mapping_id": "cqz-gauge-id",
+          "source_property": "gauge_id linkage coordinate",
+          "canonical_property": "linked_gauge_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cqz-flow",
+          "source_property": "streamflow variable from linked Caravan.zarr gauge series",
+          "canonical_property": "linked_flow_context",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cqz-link",
+          "source_property": "merged_LINKNO river-network linkage",
+          "canonical_property": "reach_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cqz-hydrobasin",
+          "source_property": "hydrobasin_level12",
+          "canonical_property": "hydrobasin_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cqz-units",
+          "source_property": "constituent variable attrs.units (dataset product unit)",
+          "canonical_property": "normalized_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained",
+        "raw_observation_preserved_separately_from_processed_value",
+        "left_censoring_flag_and_detection_limit_preserved",
+        "imputation_method_preserved_and_not_relabelled_as_observed",
+        "outlier_flag_preserved_without_silent_deletion",
+        "daily_aggregate_loss_is_disclosed",
+        "daily_flag_is_not_treated_as_per_sample_flag",
+        "outlier_values_included_in_daily_mean_are_disclosed",
+        "missing_sample_level_raw_obs_blocks_raw_observation_claim",
+        "missing_original_unit_blocks_unverified_unit_conversion",
+        "first_non_empty_imputation_method_is_not_treated_as_exact_daily_method"
+      ],
+      "aggregation_semantics": {
+        "temporal_resolution": "daily",
+        "observation_aggregation": "arithmetic_mean_of_non_missing_obs",
+        "flag_priority": [
+          "*",
+          "<",
+          ""
+        ],
+        "imputation_method_aggregation": "first_non_empty",
+        "detection_limit_aggregation": "arithmetic_mean_of_non_missing_limits",
+        "source_sample_rows_retained": false,
+        "aggregation_is_lossy": true,
+        "outlier_values_included_in_observation_mean": true
+      },
+      "representation_limits": [
+        "Does not contain the source raw_obs field or individual laboratory sample rows.",
+        "Daily observation is the arithmetic mean of all non-missing obs values in that WQMS/date group.",
+        "Daily quality flag uses priority '*' then '<' then blank and is not a per-sample flag.",
+        "Daily imputation method is the first non-empty method and may not describe every value entering the daily mean.",
+        "Daily detection limit is the mean of non-missing sample detection limits.",
+        "Outlier-flagged values remain in the daily observation mean because obs aggregation includes all non-missing obs values.",
+        "Original per-sample source units and per-sample method lineage are unavailable in this Zarr representation."
+      ]
     }
   ]
 }
