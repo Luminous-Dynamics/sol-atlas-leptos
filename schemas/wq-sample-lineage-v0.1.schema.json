@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Water Quality Sample Identity and Lineage Benchmark v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmark_id",
+    "version",
+    "claim_ceiling",
+    "cases"
+  ],
+  "properties": {
+    "benchmark_id": {
+      "const": "WQ-SAMPLE-LINEAGE-001"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "claim_ceiling": {
+      "const": "SYNTHETIC_SAMPLE_LINEAGE_ONLY"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_id",
+        "entity_type",
+        "provider_namespace",
+        "external_id"
+      ],
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_type": {
+          "enum": [
+            "monitoring_station",
+            "sampled_feature",
+            "sampling_feature",
+            "sample",
+            "composite_sample",
+            "aliquot",
+            "lab_accession",
+            "observation",
+            "sensor_stream"
+          ]
+        },
+        "provider_namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "external_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "source_entity_ids",
+        "target_entity_ids",
+        "occurred_at",
+        "timezone_evidence",
+        "procedure_uri",
+        "actor_from",
+        "actor_to"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_type": {
+          "enum": [
+            "COLLECTED",
+            "COMPOSITED",
+            "SPLIT",
+            "FILTERED",
+            "PRESERVED",
+            "TRANSFERRED",
+            "RECEIVED",
+            "PREPARED",
+            "ANALYZED",
+            "REPORTED"
+          ]
+        },
+        "source_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "target_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "occurred_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "timezone_evidence": {
+          "enum": [
+            "declared",
+            "missing",
+            "assumed",
+            "not_applicable"
+          ]
+        },
+        "procedure_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "actor_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_entity_id",
+        "sample_entity_id"
+      ],
+      "properties": {
+        "observation_entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample_entity_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "entities",
+        "events",
+        "result_links",
+        "required_event_types",
+        "expected_status",
+        "expected_reason_codes"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/entity"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "result_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        },
+        "required_event_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "COLLECTED",
+              "COMPOSITED",
+              "SPLIT",
+              "FILTERED",
+              "PRESERVED",
+              "TRANSFERRED",
+              "RECEIVED",
+              "PREPARED",
+              "ANALYZED",
+              "REPORTED"
+            ]
+          }
+        },
+        "expected_status": {
+          "enum": [
+            "PRESERVE",
+            "INVESTIGATE",
+            "REJECT"
+          ]
+        },
+        "expected_reason_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
