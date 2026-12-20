@@ -1,0 +1,379 @@
+{
+  "benchmark_id": "WQ-DECISION-VALUE-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_DECISION_THEORY_ONLY",
+  "cases": [
+    {
+      "case_id": "qualified-signal-has-positive-net-decision-value",
+      "states": [
+        {
+          "state_id": "event",
+          "probability": 0.5
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.5
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "intervene",
+          "utility_by_state": {
+            "event": 10,
+            "normal": -4
+          },
+          "hard_constraints_pass": true
+        },
+        {
+          "action_id": "wait",
+          "utility_by_state": {
+            "event": 0,
+            "normal": 0
+          },
+          "hard_constraints_pass": true
+        }
+      ],
+      "acquisition": {
+        "acquisition_id": "lab-panel-01",
+        "evidence_status": "ELIGIBLE",
+        "rights_status": "PASS",
+        "measurement_status": "PASS",
+        "modality_status": "PASS",
+        "missingness_modelled": true,
+        "acquisition_cost": 0.3,
+        "delay_cost": 0.2,
+        "signals": [
+          {
+            "outcome_id": "alert",
+            "likelihood_by_state": {
+              "event": 0.9,
+              "normal": 0.1
+            }
+          },
+          {
+            "outcome_id": "no-alert",
+            "likelihood_by_state": {
+              "event": 0.1,
+              "normal": 0.9
+            }
+          }
+        ]
+      },
+      "expected_status": "EVALUATED",
+      "expected_baseline_utility": 3,
+      "expected_with_information_utility": 4.3,
+      "expected_evsi": 1.3,
+      "expected_net_evsi": 0.8
+    },
+    {
+      "case_id": "perfect-information-is-worthless-for-decision",
+      "states": [
+        {
+          "state_id": "event",
+          "probability": 0.5
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.5
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "always-best",
+          "utility_by_state": {
+            "event": 8,
+            "normal": 8
+          },
+          "hard_constraints_pass": true
+        },
+        {
+          "action_id": "alternative",
+          "utility_by_state": {
+            "event": 2,
+            "normal": 2
+          },
+          "hard_constraints_pass": true
+        }
+      ],
+      "acquisition": {
+        "acquisition_id": "redundant-sensor",
+        "evidence_status": "ELIGIBLE",
+        "rights_status": "PASS",
+        "measurement_status": "PASS",
+        "modality_status": "PASS",
+        "missingness_modelled": true,
+        "acquisition_cost": 0.1,
+        "delay_cost": 0.05,
+        "signals": [
+          {
+            "outcome_id": "event",
+            "likelihood_by_state": {
+              "event": 1,
+              "normal": 0
+            }
+          },
+          {
+            "outcome_id": "normal",
+            "likelihood_by_state": {
+              "event": 0,
+              "normal": 1
+            }
+          }
+        ]
+      },
+      "expected_status": "EVALUATED",
+      "expected_baseline_utility": 8,
+      "expected_with_information_utility": 8,
+      "expected_evsi": 0,
+      "expected_net_evsi": -0.15
+    },
+    {
+      "case_id": "rights-ineligible-information-is-not-used",
+      "states": [
+        {
+          "state_id": "event",
+          "probability": 0.5
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.5
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "intervene",
+          "utility_by_state": {
+            "event": 10,
+            "normal": -4
+          },
+          "hard_constraints_pass": true
+        },
+        {
+          "action_id": "wait",
+          "utility_by_state": {
+            "event": 0,
+            "normal": 0
+          },
+          "hard_constraints_pass": true
+        }
+      ],
+      "acquisition": {
+        "acquisition_id": "restricted-unapproved",
+        "evidence_status": "BLOCKED",
+        "rights_status": "FAIL",
+        "measurement_status": "PASS",
+        "modality_status": "PASS",
+        "missingness_modelled": true,
+        "acquisition_cost": 0.3,
+        "delay_cost": 0.2,
+        "signals": [
+          {
+            "outcome_id": "alert",
+            "likelihood_by_state": {
+              "event": 0.9,
+              "normal": 0.1
+            }
+          },
+          {
+            "outcome_id": "no-alert",
+            "likelihood_by_state": {
+              "event": 0.1,
+              "normal": 0.9
+            }
+          }
+        ]
+      },
+      "expected_status": "BLOCKED",
+      "expected_baseline_utility": null,
+      "expected_with_information_utility": null,
+      "expected_evsi": null,
+      "expected_net_evsi": null
+    },
+    {
+      "case_id": "acquisition-cost-exceeds-information-value",
+      "states": [
+        {
+          "state_id": "event",
+          "probability": 0.5
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.5
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "intervene",
+          "utility_by_state": {
+            "event": 10,
+            "normal": -4
+          },
+          "hard_constraints_pass": true
+        },
+        {
+          "action_id": "wait",
+          "utility_by_state": {
+            "event": 0,
+            "normal": 0
+          },
+          "hard_constraints_pass": true
+        }
+      ],
+      "acquisition": {
+        "acquisition_id": "expensive-sensor",
+        "evidence_status": "ELIGIBLE",
+        "rights_status": "PASS",
+        "measurement_status": "PASS",
+        "modality_status": "PASS",
+        "missingness_modelled": true,
+        "acquisition_cost": 1.5,
+        "delay_cost": 0.2,
+        "signals": [
+          {
+            "outcome_id": "alert",
+            "likelihood_by_state": {
+              "event": 0.9,
+              "normal": 0.1
+            }
+          },
+          {
+            "outcome_id": "no-alert",
+            "likelihood_by_state": {
+              "event": 0.1,
+              "normal": 0.9
+            }
+          }
+        ]
+      },
+      "expected_status": "EVALUATED",
+      "expected_baseline_utility": 3,
+      "expected_with_information_utility": 4.3,
+      "expected_evsi": 1.3,
+      "expected_net_evsi": -0.4
+    },
+    {
+      "case_id": "hard-stakeholder-floor-excludes-high-total-utility-action",
+      "states": [
+        {
+          "state_id": "event",
+          "probability": 0.5
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.5
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "high-aggregate-low-floor",
+          "utility_by_state": {
+            "event": 15,
+            "normal": 1
+          },
+          "hard_constraints_pass": false
+        },
+        {
+          "action_id": "floor-compliant",
+          "utility_by_state": {
+            "event": 6,
+            "normal": 4
+          },
+          "hard_constraints_pass": true
+        }
+      ],
+      "acquisition": {
+        "acquisition_id": "extra-sensor",
+        "evidence_status": "ELIGIBLE",
+        "rights_status": "PASS",
+        "measurement_status": "PASS",
+        "modality_status": "PASS",
+        "missingness_modelled": true,
+        "acquisition_cost": 0.2,
+        "delay_cost": 0.1,
+        "signals": [
+          {
+            "outcome_id": "event",
+            "likelihood_by_state": {
+              "event": 1,
+              "normal": 0
+            }
+          },
+          {
+            "outcome_id": "normal",
+            "likelihood_by_state": {
+              "event": 0,
+              "normal": 1
+            }
+          }
+        ]
+      },
+      "expected_status": "EVALUATED",
+      "expected_baseline_utility": 5,
+      "expected_with_information_utility": 5,
+      "expected_evsi": 0,
+      "expected_net_evsi": -0.3
+    },
+    {
+      "case_id": "unmodelled-missingness-remains-investigate",
+      "states": [
+        {
+          "state_id": "event",
+          "probability": 0.5
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.5
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "intervene",
+          "utility_by_state": {
+            "event": 10,
+            "normal": -4
+          },
+          "hard_constraints_pass": true
+        },
+        {
+          "action_id": "wait",
+          "utility_by_state": {
+            "event": 0,
+            "normal": 0
+          },
+          "hard_constraints_pass": true
+        }
+      ],
+      "acquisition": {
+        "acquisition_id": "sensor-with-selective-dropout",
+        "evidence_status": "INVESTIGATE",
+        "rights_status": "UNKNOWN",
+        "measurement_status": "UNKNOWN",
+        "modality_status": "UNKNOWN",
+        "missingness_modelled": false,
+        "acquisition_cost": 0.1,
+        "delay_cost": 0.1,
+        "signals": [
+          {
+            "outcome_id": "alert",
+            "likelihood_by_state": {
+              "event": 0.9,
+              "normal": 0.1
+            }
+          },
+          {
+            "outcome_id": "no-alert",
+            "likelihood_by_state": {
+              "event": 0.1,
+              "normal": 0.9
+            }
+          }
+        ]
+      },
+      "expected_status": "INVESTIGATE",
+      "expected_baseline_utility": null,
+      "expected_with_information_utility": null,
+      "expected_evsi": null,
+      "expected_net_evsi": null
+    }
+  ]
+}
