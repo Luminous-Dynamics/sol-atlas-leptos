@@ -113,6 +113,22 @@ class SourceApplicabilityTests(unittest.TestCase):
         self.assertEqual(result["disposition"], "INVESTIGATE")
         self.assertIn("temporal_extent_unknown", result["reason_codes"])
 
+    def test_ongoing_source_rejects_period_before_known_start(self) -> None:
+        source = self.source("chirps-v3-final-monthly")
+        task = self.task("chirps-catchment-precipitation-context")
+        task["requested_period_start"] = "1970-01-01"
+        task["requested_period_end"] = "1980-01-01"
+        result = evaluate(source, task)
+        self.assertEqual(result["disposition"], "REJECT")
+        self.assertIn("requested_period_outside_source_extent", result["reason_codes"])
+
+    def test_reversed_requested_period_is_rejected_by_contract(self) -> None:
+        mutated = copy.deepcopy(self.fixture)
+        task = mutated["cases"][0]["task"]
+        task["requested_period_start"] = "2026-12-01"
+        task["requested_period_end"] = "2026-01-01"
+        self.assertTrue(validate_benchmark(self.schema, mutated))
+
     def test_partial_requested_period_requires_investigation(self) -> None:
         source = self.source("jrc-global-surface-water-v1-5")
         task = self.task("jrc-historical-surface-water-extent")
