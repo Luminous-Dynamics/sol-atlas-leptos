@@ -71,7 +71,15 @@ jobs:
           assert sweep["sample_budget"] == 13
           assert len(sweep["results"]) == 9
           assert len(sweep["event_detection"]) == 1
-          assert 0.0 <= sweep["event_detection"][0]["event_capture_rate"] <= 1.0
+          detection = sweep["event_detection"][0]
+          for key in (
+              "flow_core_capture_rate",
+              "sentinel_only_capture_rate",
+              "combined_capture_rate",
+              "incremental_capture_rate",
+          ):
+              assert 0.0 <= detection[key] <= 1.0
+          assert detection["incremental_detected_seed_count"] <= detection["sentinel_detected_seed_count"]
 
           fixture = Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json")
           engine = Path("tools/river-pollutant-flux/benchmark.py")
@@ -127,10 +135,18 @@ jobs:
           for item in sweep["event_detection"]:
               lines.extend([
                   "",
-                  f"Event-capture rate for {item['scenario_id']} in window "
-                  f"{item['event_window_minutes'][0]}–{item['event_window_minutes'][1]} min: "
-                  f"{item['detected_seed_count']}/{item['seed_count']} "
-                  f"({item['event_capture_rate'] * 100:.1f}%).",
+                  f"### Event-capture attribution — {item['scenario_id']}",
+                  "",
+                  f"- Diagnostic window: {item['event_window_minutes'][0]}–{item['event_window_minutes'][1]} min.",
+                  f"- Flow-core capture: {item['flow_core_detected_seed_count']}/{item['seed_count']} "
+                  f"({item['flow_core_capture_rate'] * 100:.1f}%).",
+                  f"- Sentinel-only capture: {item['sentinel_detected_seed_count']}/{item['seed_count']} "
+                  f"({item['sentinel_only_capture_rate'] * 100:.1f}%).",
+                  f"- Combined capture: {item['combined_detected_seed_count']}/{item['seed_count']} "
+                  f"({item['combined_capture_rate'] * 100:.1f}%).",
+                  f"- Incremental captures attributable to sentinels when flow core missed: "
+                  f"{item['incremental_detected_seed_count']}/{item['seed_count']} "
+                  f"({item['incremental_capture_rate'] * 100:.1f}%).",
               ])
           lines.extend(["", "### SHA-256 receipts", ""])
           for label, file_path in (
