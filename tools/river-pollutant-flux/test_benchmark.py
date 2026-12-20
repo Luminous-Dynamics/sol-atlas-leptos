@@ -1,5 +1,4 @@
 import json
-import math
 import unittest
 from pathlib import Path
 
@@ -62,10 +61,10 @@ class FluxBenchmarkTests(unittest.TestCase):
 
     def test_bool_is_not_numeric_measurement(self):
         with self.assertRaises(ValueError):
-            validate_series(points([(0, 1, 1), (10, 1, 1)]).__class__([
+            validate_series([
                 {"time_minutes": 0, "q_m3_s": True, "c_mg_l": 1},
                 {"time_minutes": 10, "q_m3_s": 1, "c_mg_l": 1},
-            ]))
+            ])
 
     def test_extrapolation_and_duplicate_sample_indices_block(self):
         series = points([(0, 1, 1), (10, 1, 2), (20, 1, 3)])
