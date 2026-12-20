@@ -58,7 +58,7 @@ jobs:
           from pathlib import Path
           result=json.loads(Path("/tmp/rpfb-result.json").read_text())
           assert result["status"] == "SYNTHETIC_ONLY"
-          assert len(result["results"]) == 18
+          assert len(result["results"]) == 27
           assert all(item["sample_count"] == 13 for item in result["results"])
           assert all(item["reference_load_kg"] >= 0 for item in result["results"])
           print("EXPECTED_SYNTHETIC_ONLY: benchmark comparisons executed; no field claim")
