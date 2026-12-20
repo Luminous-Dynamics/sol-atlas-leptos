@@ -17,7 +17,7 @@ Each candidate is compared against anchors evaluated on the same holdout data an
 
 ## Stratum identity
 
-Each envelope declares catchment regime/site, observed-property URI, matrix, fraction, method, unit, support, censoring model, season and observation-density class. The complete stratum has a digest. A benchmark anchor can be compared only when its stratum digest exactly matches the candidate's.
+Each envelope declares catchment regime/site, observed-property URI, matrix, fraction, method, unit, support, censoring model, season and observation-density class. The complete stratum has a digest. Each benchmark anchor must bind the exact stratum digest and partition/split digest; a mismatch blocks comparison.
 
 ## Lower and upper anchors
 
