@@ -432,6 +432,66 @@
       "licence_notes": "Review current DWS hydrology data access and reuse conditions. This catalogue record is a metadata discovery pointer, not permission to redistribute raw station data.",
       "ingestion_status": "metadata_only",
       "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-rqis-dwj30-jukskei-upstream-crocodile-100000782",
+      "publisher": "South African Department of Water and Sanitation, Resource Quality Information Services / Water Management System",
+      "dataset_name": "Dwj 30 Jukskei upstream of confluence with Crocodile, station 100000782",
+      "product_version": "RQIS/WMS regional station listing; page metadata displays 124 river samples from 2005-01-12 to 2010-02-23; confirm current station identity and raw record revision with DWS.",
+      "landing_page": "https://www.dwa.gov.za/IWQS/wms/data/A_reg_WMS_nobor.htm",
+      "metadata_page": "https://www.dwa.gov.za/IWQS/wms/data/A_reg_WMS_nobor.htm",
+      "source_type": "surface_water",
+      "geographic_coverage": "Jukskei River upstream of confluence with Crocodile, Gauteng, South Africa; published coordinate -25.88890, 27.93300 (latitude, longitude).",
+      "temporal_coverage": "The regional WMS listing displays 124 samples with record dates 2005-01-12 to 2010-02-23.",
+      "spatial_resolution": "One named station, ID 100000782; exact sample position and coordinate datum to be confirmed with DWS.",
+      "temporal_resolution": "The listing gives count and first/last dates only; it does not expose per-sample timestamps or sampling cadence in the index row.",
+      "update_cadence": "Static regional WMS listing crawled in 2026; displayed sample period ends in 2010. Request raw series and current station status.",
+      "primary_uses": [
+        "Concrete station-level lead for historic Jukskei water-quality observations near the Crocodile confluence",
+        "Candidate downstream integration context after matching its station identifier with current DWS records",
+        "Potential historical bridge between upstream Jukskei monitoring and the Crocodile confluence"
+      ],
+      "known_limitations": [
+        "The displayed period ends 2010-02-23; this is not evidence of current monitoring or a current water-quality condition.",
+        "The regional listing does not disclose analytes, sample-level dates, laboratory methods, detection limits, qualifiers, QA/QC or chain-of-custody information.",
+        "Do not interpret 124 samples as regular cadence or a complete time series.",
+        "Verify station identifier, sample location and coordinate datum with DWS before joining to other station inventories.",
+        "No matched discharge series or load estimate is supplied."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Confirm DWS RQIS/WMS access terms and data reuse/redistribution permissions before downloading or publishing raw records.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "nwu-inorganic-south-africa-water-chemistry-dataset-1972-2011",
+      "publisher": "North-West University Centre for Water Sciences and Management; dataset compiled with Department of Water and Sanitation source records",
+      "dataset_name": "Water Chemistry of Rivers — South African inorganic chemistry dataset",
+      "product_version": "Research dataset described as more than 500,000 samples from 2,000+ monitoring stations, 1972–2011, with six downloadable datasets including river chemistry by period and sample station/statistics indexes.",
+      "landing_page": "https://www.waterscience.co.za/waterchemistry/data.html",
+      "metadata_page": "https://www.waterscience.co.za/waterchemistry/data.html",
+      "source_type": "surface_water",
+      "geographic_coverage": "South African rivers, dams and lakes; Jukskei station coverage must be confirmed by joining the published station index to raw sample exports.",
+      "temporal_coverage": "1972–2011 as described by the dataset landing page; individual river files are split into up-to-1998 and 1999–2012 download groups.",
+      "spatial_resolution": "More than 2,000 monitoring stations nationally; station-specific identity, coordinates and location quality require index review.",
+      "temporal_resolution": "Individual sample records; per-station cadence and event coverage must be derived from raw timestamps.",
+      "update_cadence": "Static historical compilation; no post-2011 currency is claimed.",
+      "primary_uses": [
+        "Potential long-period Jukskei historic inorganic chemistry baseline",
+        "Cross-check historical DWS water-quality stations and analyte availability",
+        "Reproducible historical trend and sampling-coverage analysis after station matching"
+      ],
+      "known_limitations": [
+        "The landing page describes a historical compilation through 2011; it is not a current national monitoring feed.",
+        "The presence of Jukskei station names in another DWS inventory does not prove exact matching station IDs or rows in these files; perform a station-index match before claiming coverage.",
+        "Dataset parameter coverage is inorganic chemistry, not microbial indicators or a comprehensive contaminant inventory.",
+        "A chemistry dataset alone does not provide discharge, flow-weighted loads or event attribution.",
+        "The download page lists separate sample-station and sample-statistics workbooks and split river data files; pin each file's checksum, version and licence before analysis or redistribution."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Review the dataset's publication and download terms and obtain any needed permission before redistribution or commercial use; acknowledge the authors and DWS as specified by the source.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
     }
   ]
 }
