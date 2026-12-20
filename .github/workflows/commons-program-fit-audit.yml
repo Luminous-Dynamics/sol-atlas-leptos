@@ -1,0 +1,47 @@
+name: Commons Program Fit Audit
+
+on:
+  pull_request:
+    paths:
+      - "docs/research/adaptive-commons-programming/**"
+      - "tools/commons-program-fit-audit/**"
+      - ".github/workflows/commons-program-fit-audit.yml"
+  push:
+    branches:
+      - main
+      - research/commons-program-adaptability-v0.1
+    paths:
+      - "docs/research/adaptive-commons-programming/**"
+      - "tools/commons-program-fit-audit/**"
+      - ".github/workflows/commons-program-fit-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commons-program-fit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python version
+        run: python3 --version
+      - name: Unit and adversarial tests
+        run: python3 -m unittest discover -s tools/commons-program-fit-audit/tests -v
+      - name: Evaluate frozen 32-case corpus
+        run: |
+          python3 tools/commons-program-fit-audit/verify_programs.py \
+            --receipt commons-program-fit-receipt.json
+      - name: Upload exact-head receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: commons-program-fit-receipt-${{ github.sha }}
+          path: commons-program-fit-receipt.json
+          if-no-files-found: error
