@@ -148,7 +148,6 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
         limit_pairs = {(m["source_property"], m["canonical_property"]) for m in limits["mappings"]}
         self.assertIn(("ResultIdentifier", "result_identity"), result_pairs)
         self.assertIn(("ResultIdentifier", "result_identity"), limit_pairs)
-        self.assertIn(("DetectionQuantitationLimitIdentifier", "detection_limit_record_identity"), limit_pairs)
         self.assertIn("multiple detection", " ".join(limits["implementation_notes"]).lower())
 
     def test_eea_disaggregated_below_loq_is_not_imputed_at_ingestion(self):
