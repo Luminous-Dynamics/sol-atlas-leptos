@@ -1,0 +1,40 @@
+{
+  "benchmark_id": "AQUAFABRIC-SOURCE-APPLICABILITY-001",
+  "version": "0.1.0",
+  "status": "synthetic_metadata_benchmark",
+  "claim_ceiling": "SYNTHETIC_METADATA_APPLICABILITY_ONLY",
+  "fixture_path": "research/water-infrastructure/HYDROLOGICAL_SOURCE_APPLICABILITY_FIXTURE_V0_1.json",
+  "schema_path": "schemas/hydrological-source-applicability-benchmark-v0.1.schema.json",
+  "validator_path": "tools/aquafabric-source-applicability/validate.py",
+  "test_path": "tests/test_hydro_source_applicability.py",
+  "source_profile_count": 6,
+  "frozen_case_count": 16,
+  "expected_dispositions": {
+    "SCREENING_CANDIDATE": 6,
+    "INVESTIGATE": 3,
+    "REJECT": 7
+  },
+  "oracle_policy": "exact_disposition_and_reason_code_match",
+  "baselines": [
+    "registry_presence",
+    "source_type_only",
+    "nearest_spatial_resolution_only",
+    "task_specific_hsacb_v0_1"
+  ],
+  "qualification_targets": {
+    "hard_negative_false_screening_admissions": 0,
+    "frozen_oracle_disposition_accuracy": 1.0,
+    "frozen_oracle_reason_code_accuracy": 1.0,
+    "result_claim_ceiling_presence": 1.0,
+    "metadata_only_quantitative_claim_promotions": 0,
+    "unknown_to_zero_coercions": 0,
+    "monotonicity_violations": 0,
+    "deterministic_replay_mismatches": 0
+  },
+  "limitations": [
+    "The fixture contains metadata profiles, not downloaded source payloads.",
+    "Nominal raster resolution is approximate and must be replaced with exact product geometry during payload assessment.",
+    "A screening candidate is not a scientific, field, legal, engineering or operational qualification.",
+    "The frozen oracle is synthetic and does not establish real-world superiority."
+  ]
+}
