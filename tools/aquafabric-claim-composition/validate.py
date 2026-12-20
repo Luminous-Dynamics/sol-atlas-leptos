@@ -229,13 +229,15 @@ def evaluate(case: dict[str, Any]) -> dict[str, Any]:
         if not outcome["uncertainty_present"]:
             _add(reasons, "uncertainty_missing")
 
-    if claim in {"OBSERVED_PHYSICAL_OUTCOME", "ATTRIBUTABLE_INTERVENTION_EFFECT"}:
+    if claim in {"OPERATIONAL_PERFORMANCE", "OBSERVED_PHYSICAL_OUTCOME", "ATTRIBUTABLE_INTERVENTION_EFFECT"}:
         for gate in GUARDRAILS:
             status = outcome["guardrails"][gate]
             if status == "failed":
                 _add(reasons, "guardrail_failed")
             elif status == "unknown":
                 _add(reasons, "guardrail_unknown")
+
+    if claim in {"OBSERVED_PHYSICAL_OUTCOME", "ATTRIBUTABLE_INTERVENTION_EFFECT"}:
         if outcome["adjudication_status"] == "rejected":
             _add(reasons, "independent_review_rejected")
         elif outcome["adjudication_status"] != "accepted_with_limits" or not outcome["independent_reviewer_present"]:
