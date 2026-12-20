@@ -54,7 +54,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          from tools.aquafabric_outcomes.validate_fixture import validate
+          import sys\n          sys.path.insert(0, "tools/aquafabric-outcomes")\n          from validate_fixture import validate
           fixture=json.loads(Path("research/water-infrastructure/AQUAFABRIC_OUTCOME_SYNTHETIC_FIXTURE_V0_1.json").read_text())
           errors=validate(fixture)
           assert any(item.startswith("blocking_guardrail:") for item in errors), errors
