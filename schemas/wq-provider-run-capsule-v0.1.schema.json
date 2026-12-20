@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Water Quality Provider-Run Benchmark Capsule Contract v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capsule_id",
+    "version",
+    "claim_ceiling",
+    "purpose",
+    "benchmark",
+    "evaluator",
+    "input",
+    "policy",
+    "execution",
+    "output"
+  ],
+  "properties": {
+    "capsule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "claim_ceiling": {
+      "const": "SYNTHETIC_CAPSULE_POLICY_ONLY"
+    },
+    "purpose": {
+      "enum": [
+        "noncommercial_research",
+        "commercial_research",
+        "internal_quality_assurance",
+        "public_ci"
+      ]
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benchmark_id",
+        "version",
+        "fixture_sha256",
+        "oracle_sha256"
+      ],
+      "properties": {
+        "benchmark_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fixture_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "oracle_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "evaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_uri",
+        "source_sha256",
+        "build_artifact_sha256",
+        "lockfile_sha256",
+        "toolchain",
+        "build_provenance_uri"
+      ],
+      "properties": {
+        "source_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "build_artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "lockfile_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "toolchain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "build_provenance_uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider_namespace",
+        "local_snapshot_id",
+        "commitment_algorithm",
+        "provider_local_commitment",
+        "salt_retained_provider_side",
+        "raw_source_exported"
+      ],
+      "properties": {
+        "provider_namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "local_snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commitment_algorithm": {
+          "enum": [
+            "SHA-256",
+            "HMAC-SHA-256"
+          ]
+        },
+        "provider_local_commitment": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "salt_retained_provider_side": {
+          "const": true
+        },
+        "raw_source_exported": {
+          "const": false
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_id",
+        "issuer_id",
+        "approval_status",
+        "rights_classification",
+        "authorized_purpose",
+        "permitted_operations",
+        "permitted_exports",
+        "valid_from",
+        "valid_until",
+        "authority_evidence_uri",
+        "signature"
+      ],
+      "properties": {
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_status": {
+          "enum": [
+            "APPROVED",
+            "PENDING",
+            "REJECTED",
+            "REVOKED"
+          ]
+        },
+        "rights_classification": {
+          "enum": [
+            "OPEN",
+            "LIMITED",
+            "RESTRICTED",
+            "EXPLICIT_PERMISSION",
+            "UNKNOWN"
+          ]
+        },
+        "authorized_purpose": {
+          "enum": [
+            "noncommercial_research",
+            "commercial_research",
+            "internal_quality_assurance",
+            "public_ci"
+          ]
+        },
+        "permitted_operations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "read_provider_local_input",
+              "execute_benchmark",
+              "export_aggregate_report",
+              "export_software_provenance"
+            ]
+          }
+        },
+        "permitted_exports": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "aggregate_metrics",
+              "disposition_counts",
+              "confusion_matrix",
+              "software_provenance",
+              "semantic_commitment"
+            ]
+          }
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "authority_evidence_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm",
+            "key_id",
+            "value_base64"
+          ],
+          "properties": {
+            "algorithm": {
+              "const": "Ed25519"
+            },
+            "key_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value_base64": {
+              "type": "string",
+              "minLength": 40
+            }
+          }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "purpose",
+        "benchmark_fixture_sha256",
+        "evaluator_build_sha256",
+        "input_commitment",
+        "policy_receipt_id",
+        "sandbox_runtime",
+        "network_mode",
+        "allowed_network_endpoints",
+        "input_mount_read_only",
+        "host_filesystem_access",
+        "max_wall_clock_seconds",
+        "max_memory_mb",
+        "max_output_bytes",
+        "started_at",
+        "ended_at",
+        "exported_bytes"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "enum": [
+            "noncommercial_research",
+            "commercial_research",
+            "internal_quality_assurance",
+            "public_ci"
+          ]
+        },
+        "benchmark_fixture_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evaluator_build_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "input_commitment": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "policy_receipt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sandbox_runtime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "network_mode": {
+          "enum": [
+            "disabled",
+            "allowlisted"
+          ]
+        },
+        "allowed_network_endpoints": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "input_mount_read_only": {
+          "const": true
+        },
+        "host_filesystem_access": {
+          "const": false
+        },
+        "max_wall_clock_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_memory_mb": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "max_output_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "exported_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exported_output_classes",
+        "row_level_records_exported",
+        "raw_identifiers_exported",
+        "free_text_exported",
+        "suppression_threshold",
+        "cells",
+        "output_sha256",
+        "receipt_id"
+      ],
+      "properties": {
+        "exported_output_classes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "aggregate_metrics",
+              "disposition_counts",
+              "confusion_matrix",
+              "software_provenance",
+              "semantic_commitment"
+            ]
+          }
+        },
+        "row_level_records_exported": {
+          "const": false
+        },
+        "raw_identifiers_exported": {
+          "const": false
+        },
+        "free_text_exported": {
+          "const": false
+        },
+        "suppression_threshold": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cell_key",
+              "record_count",
+              "suppressed",
+              "aggregate_value"
+            ],
+            "properties": {
+              "cell_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "record_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "suppressed": {
+                "type": "boolean"
+              },
+              "aggregate_value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "output_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
