@@ -121,3 +121,10 @@ Do not claim superiority based on synthetic data. A defensible claim requires sa
 ## 8. Claim boundary
 
 This contribution supplies a synthetic method benchmark and a synthetic global regime design matrix. It does not contain a globally representative station sample, field-validated discharge, OGC/WHOS certification, operational forecast service or independently verified SOTA superiority.
+
+## 9. Global adapter conformance (machine-checkable)
+
+The adapter manifest at schemas/examples/hydrometric-adapter-manifest-synthetic-v0.1.json turns the universal contract into testable adapter obligations. It includes illustrative mappings for WaterML 2 Part 2, SensorThings, WHOS/WIS 2.0 discovery, Caravan-Qual, and a generic national-service file template. These are design examples, not connected or certified integrations.
+
+Every adapter must preserve immutable raw payloads and unknown fields; retain source URI/dataset, provider, source version, retrieval time, SHA-256, access/license class and adapter version; preserve original and normalized units; explicitly represent datum or block derivation; and retain uncertainty, rating validity, quality flags and censoring. Lossy transformations require an explicit reason; station identity, rating version and vertical datum may never be silently lossy. Missing observations remain missing; no zero imputation is accepted by this contract.
+
