@@ -1,0 +1,444 @@
+{
+  "benchmark_id": "WQ-OBSERVABLE-PROPERTY-CROSSWALK-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_SEMANTIC_ALIGNMENT_ONLY",
+  "mappings": [
+    {
+      "case_id": "same-uri-version-is-exact",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/nitrate-as-N",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Nitrate as N",
+        "definition": "Concentration of nitrate expressed as nitrogen",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/nitrate-as-N",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Nitrate as N",
+        "definition": "Concentration of nitrate expressed as nitrogen",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "declared_relation": "EXACT",
+      "expected_relation": "EXACT",
+      "measurement_context_comparison": "COMPATIBLE",
+      "query_alignment_eligible": true,
+      "incompatibility_reasons": []
+    },
+    {
+      "case_id": "cross-vocabulary-reviewed-equivalence",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/nitrate-as-N",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Nitrate as N",
+        "definition": "Concentration of nitrate expressed as nitrogen",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabB/no3-n",
+        "vocabulary_id": "VOCAB-B",
+        "vocabulary_version": "3.2",
+        "label": "NO3-N",
+        "definition": "Nitrate concentration as nitrogen",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "declared_relation": "EQUIVALENT",
+      "expected_relation": "EQUIVALENT",
+      "measurement_context_comparison": "UNIT_TRANSFORM_REQUIRED",
+      "query_alignment_eligible": true,
+      "incompatibility_reasons": [],
+      "rule": {
+        "rule_id": "IADOPT-WQ-CROSSWALK-001",
+        "rule_version": "1.0.0",
+        "review_status": "APPROVED",
+        "review_authority": "Synthetic benchmark adjudication panel",
+        "evidence_uris": [
+          "https://i-adopt.github.io/overview.html"
+        ]
+      }
+    },
+    {
+      "case_id": "nitrate-is-not-total-nitrogen",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/nitrate-as-N",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Nitrate as N",
+        "definition": "Concentration of nitrate expressed as nitrogen",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/total-n",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Total nitrogen",
+        "definition": "Total nitrogen from all measured N species",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/TotalNitrogen",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Total"
+          ]
+        }
+      },
+      "declared_relation": "NOT_EQUIVALENT",
+      "expected_relation": "NOT_EQUIVALENT",
+      "measurement_context_comparison": "NOT_COMPARABLE",
+      "query_alignment_eligible": false,
+      "incompatibility_reasons": [
+        "object_of_interest_mismatch",
+        "fraction_or_species_scope_mismatch"
+      ]
+    },
+    {
+      "case_id": "dissolved-copper-is-not-total-copper",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/copper-dissolved",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Dissolved copper",
+        "definition": "Dissolved copper concentration",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Copper",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabB/copper-total",
+        "vocabulary_id": "VOCAB-B",
+        "vocabulary_version": "2.0",
+        "label": "Total copper",
+        "definition": "Total recoverable copper concentration",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Copper",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Total"
+          ]
+        }
+      },
+      "declared_relation": "NOT_EQUIVALENT",
+      "expected_relation": "NOT_EQUIVALENT",
+      "measurement_context_comparison": "NOT_COMPARABLE",
+      "query_alignment_eligible": false,
+      "incompatibility_reasons": [
+        "fraction_scope_mismatch"
+      ]
+    },
+    {
+      "case_id": "same-label-different-meaning",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabX/orthophosphate-as-P",
+        "vocabulary_id": "LOCAL-X",
+        "vocabulary_version": "7",
+        "label": "Orthophosphate as P",
+        "definition": "Orthophosphate concentration expressed as phosphorus",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Orthophosphate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabY/total-phosphorus",
+        "vocabulary_id": "LOCAL-Y",
+        "vocabulary_version": "4",
+        "label": "Orthophosphate as P",
+        "definition": "Total phosphorus concentration",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/TotalPhosphorus",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Total"
+          ]
+        }
+      },
+      "declared_relation": "NOT_EQUIVALENT",
+      "expected_relation": "NOT_EQUIVALENT",
+      "measurement_context_comparison": "NOT_COMPARABLE",
+      "query_alignment_eligible": false,
+      "incompatibility_reasons": [
+        "object_of_interest_mismatch",
+        "fraction_scope_mismatch"
+      ]
+    },
+    {
+      "case_id": "broader-nitrogen-species-concept",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/nitrate-as-N",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Nitrate as N",
+        "definition": "Concentration of nitrate expressed as nitrogen",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabC/nitrogen-species",
+        "vocabulary_id": "VOCAB-C",
+        "vocabulary_version": "1.0",
+        "label": "Nitrogen species concentration",
+        "definition": "Concentration of nitrogen-bearing species",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/NitrogenSpecies",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Total"
+          ]
+        }
+      },
+      "declared_relation": "NARROWER",
+      "expected_relation": "NARROWER",
+      "measurement_context_comparison": "NOT_COMPARABLE",
+      "query_alignment_eligible": false,
+      "incompatibility_reasons": [],
+      "rule": {
+        "rule_id": "IADOPT-WQ-CROSSWALK-002",
+        "rule_version": "1.0.0",
+        "review_status": "PROPOSED",
+        "review_authority": "Synthetic benchmark adjudication panel",
+        "evidence_uris": [
+          "https://i-adopt.github.io/overview.html"
+        ]
+      }
+    },
+    {
+      "case_id": "groundwater-vs-surface-water-matrix",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/copper-dissolved",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Dissolved copper",
+        "definition": "Dissolved copper concentration",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Copper",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/copper-dissolved-gw",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Dissolved copper",
+        "definition": "Dissolved copper concentration in groundwater",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Copper",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Groundwater",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "declared_relation": "NOT_EQUIVALENT",
+      "expected_relation": "NOT_EQUIVALENT",
+      "measurement_context_comparison": "NOT_COMPARABLE",
+      "query_alignment_eligible": false,
+      "incompatibility_reasons": [
+        "matrix_mismatch"
+      ]
+    },
+    {
+      "case_id": "matrix-missing-is-unresolved",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/copper-dissolved",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Dissolved copper",
+        "definition": "Dissolved copper concentration",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Copper",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabX/copper-unknown",
+        "vocabulary_id": "VOCAB-X",
+        "vocabulary_version": "1",
+        "label": "Copper",
+        "definition": "Copper concentration, matrix unavailable",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Copper",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": null,
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "declared_relation": "UNRESOLVED",
+      "expected_relation": "UNRESOLVED",
+      "measurement_context_comparison": "NOT_ASSESSED",
+      "query_alignment_eligible": false,
+      "incompatibility_reasons": []
+    },
+    {
+      "case_id": "unit-and-method-remain-independent",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/nitrate-as-N",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Nitrate as N",
+        "definition": "Concentration of nitrate expressed as nitrogen",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/nitrate-as-N",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Nitrate as N",
+        "definition": "Concentration of nitrate expressed as nitrogen",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "declared_relation": "EXACT",
+      "expected_relation": "EXACT",
+      "measurement_context_comparison": "METHOD_REVIEW_REQUIRED",
+      "query_alignment_eligible": true,
+      "incompatibility_reasons": []
+    },
+    {
+      "case_id": "unreviewed-cross-vocabulary-map-stays-unresolved",
+      "source": {
+        "concept_uri": "http://example.org/wq/vocab/vocabA/nitrate-as-N",
+        "vocabulary_id": "VOCAB-A",
+        "vocabulary_version": "1.0",
+        "label": "Nitrate as N",
+        "definition": "Concentration of nitrate expressed as nitrogen",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "target": {
+        "concept_uri": "http://example.org/wq/vocab/vocabC/no3",
+        "vocabulary_id": "VOCAB-C",
+        "vocabulary_version": "1",
+        "label": "Nitrate",
+        "definition": "Nitrate measurement",
+        "components": {
+          "object_of_interest_uri": "http://example.org/wq/vocab/chemical/Nitrate",
+          "property_uri": "http://qudt.org/vocab/quantitykind/Concentration",
+          "context_object_uri": null,
+          "matrix_uri": "http://example.org/wq/vocab/matrix/Water",
+          "constraints": [
+            "http://example.org/wq/vocab/fraction/Dissolved"
+          ]
+        }
+      },
+      "declared_relation": "UNRESOLVED",
+      "expected_relation": "UNRESOLVED",
+      "measurement_context_comparison": "NOT_ASSESSED",
+      "query_alignment_eligible": false,
+      "incompatibility_reasons": [],
+      "rule": {
+        "rule_id": "IADOPT-WQ-CROSSWALK-002",
+        "rule_version": "1.0.0",
+        "review_status": "PROPOSED",
+        "review_authority": "Synthetic benchmark adjudication panel",
+        "evidence_uris": [
+          "https://i-adopt.github.io/overview.html"
+        ]
+      }
+    }
+  ]
+}
