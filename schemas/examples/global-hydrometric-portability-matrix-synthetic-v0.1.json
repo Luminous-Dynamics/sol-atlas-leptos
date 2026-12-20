@@ -1,0 +1,444 @@
+{
+  "schema_version": "global-hydrometric-portability-matrix-v0.1",
+  "matrix_id": "GHPM-DESIGN-001",
+  "evidence_class": "synthetic_design_profile",
+  "claim_ceiling": "This is a designed coverage matrix, not a global station sample, field validation, or evidence that every listed regime has been represented by observations.",
+  "minimum_global_claim_coverage": {
+    "minimum_continents": 5,
+    "continents_to_recruit": [
+      "Africa",
+      "Asia",
+      "Europe",
+      "North America",
+      "South America",
+      "Oceania"
+    ],
+    "climate_families": [
+      "tropical_humid",
+      "tropical_monsoonal",
+      "arid_semiarid",
+      "temperate",
+      "boreal_polar",
+      "alpine_glacial",
+      "coastal_marine"
+    ],
+    "underrepresented_sampling_strata": [
+      "Sub-Saharan Africa",
+      "Middle East and North Africa",
+      "Central Asia",
+      "South Asia",
+      "Central America and Caribbean",
+      "Small Island Developing States"
+    ],
+    "minimum_distinct_hydrologic_regimes": 8,
+    "minimum_instrument_families": 3,
+    "rule": "Do not label a benchmark global until independent, permissioned station-level observations satisfy these coverage minima; design profiles do not count as observations."
+  },
+  "profiles": [
+    {
+      "profile_id": "tropical_humid_perennial",
+      "climate_family": "tropical_humid",
+      "hydrologic_regime": "perennial_stable",
+      "channel_morphology": "single_thread_alluvial",
+      "control_context": "natural_mobile",
+      "stresses": [
+        "seasonal sediment movement",
+        "vegetation growth",
+        "high suspended sediment",
+        "intense rainfall events"
+      ],
+      "candidate_measurement_modes": [
+        "stage_rating",
+        "index_velocity",
+        "direct_discharge_gauging",
+        "acoustic_doppler"
+      ],
+      "required_challenges": [
+        "rating_shift",
+        "high_flow",
+        "low_flow",
+        "uncertainty_coverage",
+        "event_load",
+        "datum_integrity"
+      ],
+      "risk_notes": "Do not assume stable control across wet seasons or after large floods."
+    },
+    {
+      "profile_id": "monsoonal_flashy",
+      "climate_family": "tropical_monsoonal",
+      "hydrologic_regime": "flashy_storm",
+      "channel_morphology": "confined_or_alluvial",
+      "control_context": "natural_mobile",
+      "stresses": [
+        "rapid stage rise",
+        "short-lived peaks",
+        "sediment pulses",
+        "long dry-season gaps"
+      ],
+      "candidate_measurement_modes": [
+        "stage_rating",
+        "index_velocity",
+        "direct_discharge_gauging",
+        "acoustic_doppler",
+        "satellite_wse_width"
+      ],
+      "required_challenges": [
+        "peak_magnitude",
+        "peak_timing",
+        "event_blocked_holdout",
+        "rating_shift",
+        "high_flow",
+        "data_latency"
+      ],
+      "risk_notes": "Random time splits leak adjacent hydrograph samples; isolate whole storm events."
+    },
+    {
+      "profile_id": "arid_ephemeral",
+      "climate_family": "arid_semiarid",
+      "hydrologic_regime": "ephemeral_intermittent",
+      "channel_morphology": "wadi_ephemeral_channel",
+      "control_context": "natural_mobile",
+      "stresses": [
+        "zero-flow periods",
+        "transmission losses",
+        "flash floods",
+        "mobile sediment controls",
+        "sensor exposure"
+      ],
+      "candidate_measurement_modes": [
+        "stage_rating",
+        "direct_discharge_gauging",
+        "acoustic_doppler",
+        "satellite_wse_width",
+        "hydraulic_model"
+      ],
+      "required_challenges": [
+        "zero_flow_state",
+        "event_capture",
+        "high_flow",
+        "missingness",
+        "out_of_domain",
+        "uncertainty_coverage"
+      ],
+      "risk_notes": "Observed zero flow differs from missing data; missing observations must never be converted to zero."
+    },
+    {
+      "profile_id": "snowmelt_ice_affected",
+      "climate_family": "boreal_polar",
+      "hydrologic_regime": "snowmelt_ice_affected",
+      "channel_morphology": "single_or_multi_thread",
+      "control_context": "seasonal_ice_and_mobile_bed",
+      "stresses": [
+        "ice cover",
+        "ice jams",
+        "freeze-thaw",
+        "snowmelt pulses",
+        "seasonal vegetation"
+      ],
+      "candidate_measurement_modes": [
+        "stage_rating",
+        "index_velocity",
+        "direct_discharge_gauging",
+        "acoustic_doppler",
+        "hydraulic_model"
+      ],
+      "required_challenges": [
+        "ice_backwater",
+        "seasonal_rating",
+        "hysteresis",
+        "high_flow",
+        "uncertainty_coverage",
+        "out_of_domain"
+      ],
+      "risk_notes": "Ice-affected stage may not map to discharge through an open-water rating."
+    },
+    {
+      "profile_id": "alpine_glacial_braided",
+      "climate_family": "alpine_glacial",
+      "hydrologic_regime": "glacial_braided",
+      "channel_morphology": "braided_multichannel",
+      "control_context": "mobile_bed_high_sediment",
+      "stresses": [
+        "diurnal melt cycles",
+        "bedload movement",
+        "braided channel migration",
+        "turbidity",
+        "high-elevation access"
+      ],
+      "candidate_measurement_modes": [
+        "direct_discharge_gauging",
+        "acoustic_doppler",
+        "satellite_wse_width",
+        "hydraulic_model"
+      ],
+      "required_challenges": [
+        "multi_channel_representation",
+        "cross_section_change",
+        "high_flow",
+        "seasonal_transfer",
+        "uncertainty_coverage",
+        "spatial_resolution"
+      ],
+      "risk_notes": "One cross-section or coarse satellite pixel may not represent discharge across all active threads."
+    },
+    {
+      "profile_id": "urban_regulated_flashy",
+      "climate_family": "temperate",
+      "hydrologic_regime": "urban_regulated",
+      "channel_morphology": "engineered_or_confined",
+      "control_context": "regulated_mobile",
+      "stresses": [
+        "storm sewer inflows",
+        "gate operations",
+        "debris blockage",
+        "backwater",
+        "rapid land-use change"
+      ],
+      "candidate_measurement_modes": [
+        "stage_rating",
+        "index_velocity",
+        "direct_discharge_gauging",
+        "acoustic_doppler",
+        "hydraulic_model"
+      ],
+      "required_challenges": [
+        "control_state_lineage",
+        "rating_shift",
+        "backwater",
+        "peak_timing",
+        "event_load",
+        "network_conservation"
+      ],
+      "risk_notes": "Record gate, pump, abstraction and return-flow states; urban flashiness changes event sampling needs."
+    },
+    {
+      "profile_id": "tidal_backwater",
+      "climate_family": "coastal_marine",
+      "hydrologic_regime": "tidal_backwater",
+      "channel_morphology": "estuarine_or_tidal_river",
+      "control_context": "bidirectional_tidal",
+      "stresses": [
+        "flow reversals",
+        "tidal backwater",
+        "salinity gradients",
+        "storm surge",
+        "compound flood"
+      ],
+      "candidate_measurement_modes": [
+        "index_velocity",
+        "direct_discharge_gauging",
+        "acoustic_doppler",
+        "hydraulic_model"
+      ],
+      "required_challenges": [
+        "flow_reversal",
+        "backwater",
+        "hysteresis",
+        "compound_flood",
+        "datum_integrity",
+        "uncertainty_coverage"
+      ],
+      "risk_notes": "Do not assume a stage-only single-valued rating under reversible tidal flow; velocity direction and boundary conditions matter."
+    },
+    {
+      "profile_id": "braided_multichannel_monsoonal",
+      "climate_family": "tropical_monsoonal",
+      "hydrologic_regime": "braided_multichannel",
+      "channel_morphology": "braided_multichannel",
+      "control_context": "natural_mobile",
+      "stresses": [
+        "channel avulsion",
+        "multiple active threads",
+        "sediment deposition",
+        "changing wetted width",
+        "floodplain exchange"
+      ],
+      "candidate_measurement_modes": [
+        "direct_discharge_gauging",
+        "acoustic_doppler",
+        "satellite_wse_width",
+        "hydraulic_model"
+      ],
+      "required_challenges": [
+        "multi_channel_representation",
+        "cross_section_change",
+        "network_conservation",
+        "high_flow",
+        "spatial_resolution",
+        "uncertainty_coverage"
+      ],
+      "risk_notes": "Reach discharge must aggregate active threads and exchanges; one station section may not capture the reach."
+    },
+    {
+      "profile_id": "low_gradient_floodplain",
+      "climate_family": "temperate",
+      "hydrologic_regime": "low_gradient_floodplain",
+      "channel_morphology": "low_gradient_meandering_floodplain",
+      "control_context": "backwater_prone",
+      "stresses": [
+        "floodplain storage",
+        "backwater",
+        "looped stage-discharge response",
+        "vegetation",
+        "confluences"
+      ],
+      "candidate_measurement_modes": [
+        "stage_rating",
+        "index_velocity",
+        "direct_discharge_gauging",
+        "acoustic_doppler",
+        "hydraulic_model"
+      ],
+      "required_challenges": [
+        "hysteresis",
+        "backwater",
+        "floodplain_storage",
+        "network_conservation",
+        "high_flow",
+        "event_blocked_holdout"
+      ],
+      "risk_notes": "Local stage may respond to downstream boundaries and floodplain storage; use loop or index-velocity methods where justified."
+    },
+    {
+      "profile_id": "karst_spring_baseflow",
+      "climate_family": "temperate",
+      "hydrologic_regime": "karst_spring",
+      "channel_morphology": "spring_fed_channel",
+      "control_context": "geologic_control_with_abstraction",
+      "stresses": [
+        "groundwater-surface-water exchange",
+        "spring response lag",
+        "abstraction",
+        "low-flow sensitivity",
+        "thermal and chemical seasonality"
+      ],
+      "candidate_measurement_modes": [
+        "stage_rating",
+        "direct_discharge_gauging",
+        "acoustic_doppler",
+        "hydraulic_model"
+      ],
+      "required_challenges": [
+        "low_flow",
+        "baseflow_sensitivity",
+        "groundwater_exchange",
+        "abstraction_lineage",
+        "uncertainty_coverage",
+        "seasonal_transfer"
+      ],
+      "risk_notes": "Do not attribute changes solely to rainfall-runoff if groundwater exchange or abstraction is unresolved."
+    }
+  ],
+  "source_landscape": [
+    {
+      "source_id": "WMO_WHOS",
+      "source_type": "interoperability_broker",
+      "role": "Discover, access and broker national and regional hydrological observations through standardized services.",
+      "what_it_can_support": "Provider discovery, data exchange patterns, WIS 2.0 and WHOS interoperability pilots.",
+      "what_it_cannot_prove": "Does not imply a uniform global open archive or that station ratings and gaugings are public.",
+      "maturity": "operational_framework",
+      "url": "https://wmo.int/activities/wmo-hydrological-observing-system-whos"
+    },
+    {
+      "source_id": "OGC_WaterML2_Part2",
+      "source_type": "international_data_standard",
+      "role": "Exchange rating conversions, gauging observations and river cross-sections.",
+      "what_it_can_support": "Rating lineage, conversion periods, vertical datum, gauging evidence and interoperable exchange.",
+      "what_it_cannot_prove": "Schema conformance does not prove measurement accuracy; the standard is point-table oriented and does not define every operational processing workflow.",
+      "maturity": "approved_standard",
+      "url": "https://docs.ogc.org/is/15-018r2/15-018r2.html"
+    },
+    {
+      "source_id": "Caravan_Qual_2026",
+      "source_type": "global_hydrology_water_quality_dataset",
+      "role": "Large-sample stream-water-quality observations linked to streamflow, meteorology and catchment and river attributes.",
+      "what_it_can_support": "Cross-region water-quality modelling, constituent harmonization, censored-value handling and candidate concentration/flow pair discovery.",
+      "what_it_cannot_prove": "Not a complete global rating-history archive; contains spatial and temporal sampling bias and underrepresentation in some regions.",
+      "maturity": "published_open_dataset",
+      "url": "https://doi.org/10.1038/s41597-026-07352-7"
+    },
+    {
+      "source_id": "Caravan",
+      "source_type": "global_large_sample_hydrology_dataset",
+      "role": "Harmonized streamflow, meteorological forcing and catchment attributes across 6,830 catchments in its 2023 description.",
+      "what_it_can_support": "Catchment transfer experiments and large-sample hydrology baselines.",
+      "what_it_cannot_prove": "Not a universal rating-curve archive; water-quality coverage requires companion datasets.",
+      "maturity": "published_dataset",
+      "url": "https://doi.org/10.1038/s41597-023-01975-w"
+    },
+    {
+      "source_id": "GRDC_GSIM",
+      "source_type": "global_streamflow_archives",
+      "role": "Global station and streamflow-index context for station discovery and coverage diagnostics.",
+      "what_it_can_support": "Candidate gauge discovery and broad record coverage checks subject to access and licensing.",
+      "what_it_cannot_prove": "Daily raw records, rating histories, rating gaugings and redistribution rights cannot be assumed uniformly available.",
+      "maturity": "established_archives",
+      "url": "https://www.bafg.de/GRDC"
+    },
+    {
+      "source_id": "WMO_First_Mile_Draft_2026",
+      "source_type": "draft_data_exchange_standard",
+      "role": "Emerging first-mile interoperability between observing systems, telemetry platforms and WIS 2.0.",
+      "what_it_can_support": "Forward-looking adapter design and consultation tracking.",
+      "what_it_cannot_prove": "Not an approved final standard as of 20 December 2026; do not make it a mandatory dependency.",
+      "maturity": "draft_0_0_1_2026_10_22",
+      "url": "https://wmo-im.github.io/fmde/standard/fmde-DRAFT.html"
+    }
+  ],
+  "universal_contract_axes": [
+    "persistent_station_identity_and_provider_namespace",
+    "phenomenon_time_and_result_time",
+    "original_unit_and_normalized_unit_with_reversible_transform",
+    "horizontal_crs_and_vertical_datum",
+    "rating_version_and_validity_interval",
+    "raw_gauging_and_method",
+    "measurement_and_rating_uncertainty",
+    "hydraulic_control_and_operating_state",
+    "quality_flags_and_detection_limits",
+    "source_rights_and_access_class",
+    "raw_payload_checksum_and_processing_lineage",
+    "observed_estimated_modelled_synthetic_state"
+  ],
+  "benchmark_protocol": {
+    "split_policy": [
+      "chronological_holdout",
+      "whole_event_holdout",
+      "leave_one_station_out",
+      "leave_one_basin_out",
+      "leave_one_region_out"
+    ],
+    "scoring_aggregation": [
+      "per_station",
+      "per_basin",
+      "per_hydrologic_regime",
+      "per_climate_family",
+      "per_instrument_family",
+      "macro_average",
+      "worst_group",
+      "coverage_gap"
+    ],
+    "required_metrics": [
+      "median_absolute_relative_error",
+      "p95_absolute_relative_error",
+      "signed_bias",
+      "peak_magnitude_error",
+      "peak_timing_error",
+      "low_flow_error",
+      "high_flow_error",
+      "prediction_interval_coverage",
+      "interval_width_or_proper_score",
+      "shift_detection_delay",
+      "false_alarm_rate",
+      "datum_and_extrapolation_block_rate",
+      "network_conservation_residual_with_uncertainty",
+      "load_bias_and_uncertainty",
+      "data_availability_and_latency"
+    ],
+    "anti_leakage_rules": [
+      "Never randomly split adjacent observations from the same hydrograph across train and test.",
+      "Do not let downstream or future observations leak into historical predictions.",
+      "Freeze station, rating, datum, event and dataset versions for each benchmark release.",
+      "Keep region and instrument family held out for portability claims."
+    ]
+  }
+}
