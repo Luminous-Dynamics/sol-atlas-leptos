@@ -71,7 +71,7 @@ A profile is not the source payload. This PR does not download, ingest, reprojec
 
 ## 5. Frozen source profiles and examples
 
-The v0.1 fixture defines six profiles drawn from the #1049 catalogue:
+The v0.1 fixture defines eight profiles drawn from the #1049 catalogue:
 
 | Product profile | Permitted screening scope | Important non-equivalence |
 |---|---|---|
@@ -81,6 +81,8 @@ The v0.1 fixture defines six profiles drawn from the #1049 catalogue:
 | BGS Africa Groundwater Atlas | Regional hydrogeology context | Not site aquifer testing or borehole-yield certification |
 | HydroBASINS v1 | Nested catchment topology | Not measured flow, abstraction, availability or yield |
 | FAO AQUASTAT country statistics | National water-statistics context | Not local availability, statutory authority or household service compliance |
+| Upper Jukskei headwaters monitoring station | Station-metadata discovery only | Public description does not pin coordinates/CRS, instrument identity, cadence, data continuity, latest valid observation or sample chain of custody |
+| DWS RQIS surface-water quality | National monitoring-network discovery | Network presence does not establish a Jukskei station/parameter match, extract version, sampling cadence, currentness or redistribution permission |
 
 These are metadata-level profiles. The nominal 5.5 km CHIRPS resolution is an approximation of a 0.05-degree grid, not an invariant physical cell width; exact footprint and area must be calculated from the product CRS, latitude and pixel geometry during a future payload assessment. Similar care is required for all raster, regional-map and gridded products.
 
@@ -90,7 +92,8 @@ The frozen cases include:
 - admissible screening examples for precipitation, surface-water extent, regional storage context, regional hydrogeology, catchment topology and country statistics;
 - category-error negatives for rainfall-to-flood-warning, surface-extent-to-discharge, GRACE-to-local-groundwater-yield, regional-atlas-to-borehole-yield and static-topology-to-discharge;
 - investigation cases for unresolved version, minimum source state, product-specific licence review and an unverified end date for an ongoing series;
-- hard negatives for inadequate spatial resolution, geographic non-coverage and a requested period beyond a product's known observation extent.
+- hard negatives for inadequate spatial resolution, geographic non-coverage and a requested period beyond a product's known observation extent;
+- South African investigation cases where a Jukskei station description or national RQIS network listing is insufficient to qualify site/reach water-quality time series.
 
 ## 6. Reference decision procedure
 
@@ -149,7 +152,7 @@ The competitive opportunity is a reliable seam across existing tools: preserving
 
 HSACB v0.1 is intentionally metadata-only. Graduation to stronger evidence requires distinct milestones:
 
-1. **Catalogue binding:** consume an immutable registry snapshot and verify every profile's catalogue ID, product, publisher and licence fields.
+1. **Catalogue binding:** consume an immutable registry snapshot and verify every profile's catalogue ID, product, publisher and licence fields. The Jukskei and DWS cases must graduate only after custodians provide station coordinates/datum, parameter/station identity, instrument/method, sampling and observation dates, calibration/quality flags, data digest and applicable terms.
 2. **Payload acquisition:** record exact URL, retrieval time, byte digest, licence, product edition, tile/layer, CRS, datum, dimensions, timestamps, missingness and transformation history.
 3. **Spatial/temporal validation:** verify actual footprint intersection, pixel support, representativeness, exact observation start/end, within-period gaps, release latency and time-zone semantics.
 4. **Measurement fitness:** evaluate calibration, instrument identity, uncertainty, quality flags, station representativeness, parameter-specific sampling and data custody.
