@@ -45,7 +45,7 @@ No strength in one dimension compensates for a categorical mismatch in another. 
 
 ### 2.3 Interoperability is not applicability
 
-OGC SensorThings API 2.0 and WaterML 2.0 are important exchange foundations. SensorThings provides an interoperable model for sensors, observations and geospatial data; WaterML 2.0 represents hydrological observations and time series. These standards improve structured exchange. They do not decide whether monthly rainfall can support a sub-hourly flood warning, whether a surface-water classification represents discharge, or whether a regional gravity anomaly establishes borehole yield.
+OGC SensorThings API 2.0 (approved 14 September and published 4 November 2026) and WaterML 2.0 are important exchange foundations. SensorThings provides an interoperable model for sensors, observations and geospatial data; WaterML 2.0 represents hydrological observations and time series. These standards improve structured exchange. They do not decide whether monthly rainfall can support a sub-hourly flood warning, whether a surface-water classification represents discharge, or whether a regional gravity anomaly establishes borehole yield.
 
 HydroShare's resource and metadata/versioning model is useful for preserving reproducible hydrology resources. HydroBASINS is useful for nested catchment topology and connectivity. Neither is a substitute for task-specific measurement, calibration or scientific validation.
 
@@ -172,7 +172,7 @@ A later measured-source evaluator should add unit/datum/CRS/time-zone integrity,
 ## 12. References
 
 - OGC SensorThings API: https://docs.ogc.org/is/23-019/23-019.html
-- OGC WaterML 2.0: https://www.ogc.org/standard/waterml/
+- OGC WaterML 2.0: https://www.ogc.org/standards/waterml/
 - HydroShare resource and metadata guidance: https://help.hydroshare.org/hydroshare-resources/
 - HydroBASINS: https://www.hydrosheds.org/products/hydrobasins
 - Seibert, J., Vis, M. J. P., and Pool, S. (2026), “Setting the bar: benchmarks for model performances in large-sample hydrology,” Hydrology and Earth System Sciences 30, 5857–5871: https://doi.org/10.5194/hess-30-5857-2026
