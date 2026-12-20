@@ -105,7 +105,7 @@ jobs:
       - name: Upload reproducible synthetic result
         uses: actions/upload-artifact@v4
         with:
-          name: rpfb-synthetic-result-\${{ github.sha }}
+          name: rpfb-synthetic-result
           path: /tmp/rpfb-result.json
           if-no-files-found: error
           retention-days: 30
