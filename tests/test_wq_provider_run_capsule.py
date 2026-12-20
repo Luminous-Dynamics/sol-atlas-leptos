@@ -19,6 +19,23 @@ class ProviderRunCapsuleTests(unittest.TestCase):
     def test_frozen_limited_local_run_is_valid(self) -> None:
         self.assertEqual(validate_capsule(SCHEMA, CAPSULE), [])
 
+    def test_policy_must_bind_exact_provider_local_snapshot(self) -> None:
+        capsule = copy.deepcopy(CAPSULE)
+        capsule["policy"]["resource_scope_subject_id"] = "different-snapshot"
+        self.assertTrue(any("must match the exact provider-local snapshot" in error for error in validate_capsule(SCHEMA, capsule)))
+
+    def test_limited_rights_cannot_authorize_commercial_research(self) -> None:
+        capsule = copy.deepcopy(CAPSULE)
+        capsule["purpose"] = "commercial_research"
+        capsule["execution"]["purpose"] = "commercial_research"
+        capsule["policy"]["authorized_purpose"] = "commercial_research"
+        self.assertTrue(any("LIMITED data are restricted to noncommercial research" in error for error in validate_capsule(SCHEMA, capsule)))
+
+    def test_signature_envelope_must_have_ed25519_signature_length(self) -> None:
+        capsule = copy.deepcopy(CAPSULE)
+        capsule["policy"]["signature"]["value_base64"] = "A" * 88
+        self.assertTrue(any("must decode to 64 bytes" in error for error in validate_capsule(SCHEMA, capsule)))
+
     def test_policy_purpose_downgrade_blocks_export(self) -> None:
         capsule = copy.deepcopy(CAPSULE)
         capsule["purpose"] = "commercial_research"
