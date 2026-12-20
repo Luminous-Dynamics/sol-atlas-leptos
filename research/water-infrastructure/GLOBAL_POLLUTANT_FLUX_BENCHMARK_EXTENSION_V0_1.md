@@ -176,3 +176,16 @@ The likelihood comparator estimates a marginal lognormal concentration distribut
 
 A key fail-closed condition is implemented: when every sample is censored and there are fewer than two detected values, the likelihood method abstains instead of manufacturing a distribution. The substitution baselines still return point values but are accompanied by deterministic lower/upper censoring bounds. These tests validate method behaviour on known synthetic truth only; they do not establish best performance or empirical field validity.
 
+## 12. Provider-specific data contracts for flux work
+
+The global provider adapter work defines how source observations should enter the flux benchmark without losing observation support or censoring semantics:
+
+- **EPA WQP/WQX result records** are sample/activity-level results. Keep ActivityIdentifier and ResultIdentifier; preserve ResultMeasureValue with its result unit; preserve ResultDetectionConditionText; and retain every linked detection/quantitation limit type, value, unit and comment through ResultIdentifier. A blank numeric result plus a detection condition is censored evidence, not zero. Do not flatten multiple limits to one scalar without a preregistered rule. Provider/API profile version matters.
+- **EEA Waterbase WISE SoE DisaggregatedData** is sample-level and can support time-stamped concentration analyses where sampling and flow temporal support are sufficiently aligned. Below-LOQ samples use a distinct Boolean flag and LOQ; retain the observation value as empty when censored, and do not substitute at ingestion.
+- **EEA annual AggregatedData and AggregatedDataByWaterBody** are annual statistics, not individual samples. Their mean/median/minimum/maximum and each endpoint's below-LOQ flag must remain separate; the annual mean can incorporate half-LOQ replacement under the EEA aggregation methodology. Annual site/water-body means cannot be distributed across hours or days to fabricate a time series and must not be fed to the event-load integration benchmark as if they were sample measurements.
+- **Caravan-Qual sample CSV versus daily Zarr** are also distinct representations. The sample-level CSV retains raw and processed values, per-sample flags, detection limits and imputation method. The Zarr daily product is a lossy aggregation and cannot recover per-sample raw_obs or censor states. Prefer sample-level data for censored inferential comparisons where permissioned and available.
+
+Before a record enters RPFB, the adapter must emit its evidence class, temporal support, aggregation state, source profile/version, original unit, detection-limit semantics, censoring state and full provenance. Then the benchmark checks whether the data are admissible for sample-level, daily, seasonal or annual flux endpoints. A syntactically valid record can still be inadmissible for event-load inference.
+
+Relevant source specifications: WQP user guide https://www.waterqualitydata.us/portal_userguide/ ; EEA DisaggregatedData https://dd.eionet.europa.eu/datasets/latest/WISE-SoE_WaterQualityICM/tables/DisaggregatedData ; EEA annual site aggregates https://dd.eionet.europa.eu/datasets/latest/WISE-SoE_WaterQualityICM/tables/AggregatedData ; EEA annual water-body aggregates https://dd.eionet.europa.eu/datasets/latest/WISE-SoE_WaterQualityICM/tables/AggregatedDataByWaterBody .
+
