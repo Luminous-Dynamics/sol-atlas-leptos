@@ -101,11 +101,33 @@ class FluxBenchmarkTests(unittest.TestCase):
         first = sample_flow_plus_random_sentinels(series, 13, seed=20261220)
         second = sample_flow_plus_random_sentinels(series, 13, seed=20261220)
         concentration_mutated = sample_flow_plus_random_sentinels(mutated, 13, seed=20261220)
+        hydro_only = [
+            {"time_minutes": p["time_minutes"], "q_m3_s": p["q_m3_s"]}
+            for p in series
+        ]
+        no_concentration_field = sample_flow_plus_random_sentinels(
+            hydro_only, 13, seed=20261220
+        )
         self.assertEqual(first, second)
         self.assertEqual(first, concentration_mutated)
+        self.assertEqual(first, no_concentration_field)
         self.assertEqual(len(first), 13)
         self.assertEqual(first[0], 0)
         self.assertEqual(first[-1], len(series) - 1)
+
+    def test_sampling_policies_require_only_time_and_discharge(self):
+        hydrograph = [
+            {"time_minutes": i * 10, "q_m3_s": 0.5 + i / 30}
+            for i in range(40)
+        ]
+        for plan in (
+            sample_equal_budget(hydrograph, 8),
+            sample_flow_stratified(hydrograph, 8),
+            sample_flow_plus_random_sentinels(hydrograph, 8),
+        ):
+            self.assertEqual(len(plan), 8)
+            self.assertEqual(plan[0], 0)
+            self.assertEqual(plan[-1], len(hydrograph) - 1)
 
     def test_hybrid_sampler_rejects_invalid_budget_and_seed(self):
         series = points([(i, 1.0, 1.0) for i in range(20)])
