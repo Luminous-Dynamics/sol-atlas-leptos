@@ -745,7 +745,7 @@
         {
           "mapping_id": "usgs-cont-last-modified",
           "source_property": "last_modified",
-          "canonical_property": "result_time",
+          "canonical_property": "source_record_modified_time",
           "transform": "timezone_or_date_semantics",
           "reversible": true,
           "lossy": false
@@ -863,11 +863,11 @@
         {
           "mapping_id": "usgs-daily-value",
           "source_property": "value",
-          "canonical_property": "processed_value",
+          "canonical_property": "daily_statistic_value",
           "transform": "semantic_mapping",
           "reversible": false,
           "lossy": true,
-          "loss_reason": "This is a daily summary statistic. It is not a raw continuous sample and cannot be inverted to recover intra-day observations."
+          "loss_reason": "The source value is a daily statistic and cannot reconstruct the continuous within-day series."
         },
         {
           "mapping_id": "usgs-daily-approval",
@@ -896,7 +896,7 @@
         {
           "mapping_id": "usgs-daily-last-modified",
           "source_property": "last_modified",
-          "canonical_property": "result_time",
+          "canonical_property": "source_record_modified_time",
           "transform": "timezone_or_date_semantics",
           "reversible": true,
           "lossy": false
