@@ -119,6 +119,9 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
         self.assertEqual(continuous["representation_profile"]["temporal_support"], "continuous_time_series")
         self.assertEqual(daily["representation_profile"]["aggregation_state"], "daily_statistic")
         self.assertTrue(daily["representation_profile"]["lossy"])
+        daily_pairs = {(m["source_property"], m["canonical_property"]) for m in daily["mappings"]}
+        self.assertIn(("value", "daily_statistic_value"), daily_pairs)
+        self.assertNotIn(("value", "original_value"), daily_pairs)
 
     def test_usgs_time_series_and_statistic_vocabulary_are_retained(self):
         for adapter_id in ("usgs_waterdata_continuous_v1", "usgs_waterdata_daily_v1"):
