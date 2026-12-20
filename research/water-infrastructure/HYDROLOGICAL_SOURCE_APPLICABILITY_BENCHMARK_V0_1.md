@@ -59,7 +59,7 @@ For every source/task pair the evaluator emits:
 | `INVESTIGATE` | A required property is unknown, incomplete, unpinned, below the requested evidence state, or requires licence/attribution follow-up. |
 | `REJECT` | A known categorical mismatch or prohibited claim scope makes the source unsuitable for the requested task. |
 
-Known hard incompatibilities take precedence over investigable omissions. For example, an unpinned GRACE product requested for a local borehole-yield claim is rejected because the claim itself is outside the product's permitted scope; the missing pin is still retained as a reason code.
+Known hard incompatibilities take precedence over investigable omissions. For example, an unpinned GRACE product requested for a local borehole-yield claim is rejected because the claim is explicitly prohibited; the missing pin is still retained as a reason code. By contrast, where a source has not declared support for a proposed local monitoring claim but has not explicitly prohibited it, the result is INVESTIGATE.
 
 Every result has claim ceiling `SOURCE_METADATA_SCREENING_ONLY`. The benchmark cannot emit a numerical water availability estimate, rainfall total, streamflow, recharge, sustainable yield, water quality result, service compliance result, causal effect, legal entitlement, design approval or operational permission.
 
@@ -99,7 +99,7 @@ The frozen cases include:
 
 The reference evaluator uses deterministic reason codes and three ordered outcomes:
 
-1. **REJECT:** prohibited or unpermitted claim scope; known region not covered; incompatible target scale; spatial or temporal support known to be too coarse/incompatible.
+1. **REJECT:** explicitly prohibited claim scope; known region not covered; incompatible target scale; spatial or temporal support known to be too coarse/incompatible. An unlisted claim scope is not presumed impossible; it is investigable unless another hard incompatibility applies.
 2. **INVESTIGATE:** unknown or partial coverage; unknown support/resolution/interval; source state below the task minimum; missing required version pin; unresolved licence or attribution.
 3. **SCREENING_CANDIDATE:** all declared screening conditions satisfied and no reason code present.
 
