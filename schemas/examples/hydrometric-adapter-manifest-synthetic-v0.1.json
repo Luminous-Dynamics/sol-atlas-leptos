@@ -741,6 +741,14 @@
           "transform": "identity",
           "reversible": true,
           "lossy": false
+        },
+        {
+          "mapping_id": "usgs-cont-last-modified",
+          "source_property": "last_modified",
+          "canonical_property": "result_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
         }
       ],
       "conformance_tests": [
@@ -782,7 +790,9 @@
         "USGS documentation states continuous collection queries are limited to three years per request; paginate and partition time ranges without dropping next links.",
         "USGS API v1 requires explicit version pinning; preserve the exact request URL, response metadata and retrieval time.",
         "The USGS API v1 response uses the exact field names time_series_id, approval_status, and statistic_id; preserve the statistic identifier and its controlled definition.",
-        "The OGC API exposes point geometry in GeoJSON; preserve its CRS semantics with the original payload instead of deriving an unverified vertical datum from horizontal coordinates."
+        "The OGC API exposes point geometry in GeoJSON; preserve its CRS semantics with the original payload instead of deriving an unverified vertical datum from horizontal coordinates.",
+        "time_series_id joins to the /time-series-metadata collection; statistic_id is defined using the /statistic-codes vocabulary and must not be mistaken for a parameter code.",
+        "The continuous collection is automated high-frequency sensor data, typically at sub-hourly cadence; the endpoint permits at most three years of data per query, so clients must paginate/partition time ranges and preserve query receipts."
       ]
     },
     {
@@ -874,6 +884,22 @@
           "transform": "identity",
           "reversible": true,
           "lossy": false
+        },
+        {
+          "mapping_id": "usgs-daily-unit",
+          "source_property": "unit_of_measure",
+          "canonical_property": "original_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-daily-last-modified",
+          "source_property": "last_modified",
+          "canonical_property": "result_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
         }
       ],
       "conformance_tests": [
@@ -916,7 +942,9 @@
         "Keep statistic_id distinct from parameter_code; statistic_id is essential to interpret daily values.",
         "Do not join a daily value into a continuous time-series table without declaring temporal support and statistic semantics.",
         "The USGS API v1 response uses the exact field names time_series_id, approval_status, and statistic_id; preserve the statistic identifier and its controlled definition.",
-        "The daily collection is a statistic keyed by statistic_id; it is not equivalent to a continuous sensor observation."
+        "The daily collection is a statistic keyed by statistic_id; it is not equivalent to a continuous sensor observation.",
+        "time_series_id joins to the /time-series-metadata collection; statistic_id is defined using the /statistic-codes vocabulary and must not be mistaken for a parameter code.",
+        "Daily records are statistic-coded daily values. They are not raw continuous measurements and do not preserve intra-day peaks or variability."
       ]
     },
     {
@@ -930,7 +958,9 @@
         "chemical_observations",
         "microbial_observations",
         "sample_metadata",
-        "analytical_methods"
+        "analytical_methods",
+        "wqx_2_2_legacy_profile",
+        "wqx_3_0_beta_profile"
       ],
       "raw_payload_preserved": true,
       "unknown_fields_policy": "preserve_unmapped",
@@ -987,7 +1017,7 @@
         },
         {
           "mapping_id": "wqp-result-unit",
-          "source_property": "MeasureUnitCode",
+          "source_property": "ResultMeasure/MeasureUnitCode",
           "canonical_property": "original_unit",
           "transform": "identity",
           "reversible": true,
@@ -1048,6 +1078,38 @@
           "transform": "semantic_mapping",
           "reversible": true,
           "lossy": false
+        },
+        {
+          "mapping_id": "wqp-activity-id",
+          "source_property": "ActivityIdentifier",
+          "canonical_property": "activity_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-result-id",
+          "source_property": "ResultIdentifier",
+          "canonical_property": "result_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-measure-qualifier",
+          "source_property": "MeasureQualifierCode",
+          "canonical_property": "result_qualifier",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-result-status",
+          "source_property": "ResultStatusIdentifier",
+          "canonical_property": "result_acceptability_status",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
         }
       ],
       "conformance_tests": [
@@ -1089,7 +1151,10 @@
       "implementation_notes": [
         "The Water Quality Portal exposes water-quality results reported through WQX and partner data providers; record provider and source version for each download.",
         "ResultDetectionConditionText and DetectionQuantitationLimit fields are result-level metadata; do not move them to station-level metadata or lose the units.",
-        "Do not infer a numeric result from a detection condition alone; a blank ResultMeasureValue with a valid censor flag remains censored evidence."
+        "Do not infer a numeric result from a detection condition alone; a blank ResultMeasureValue with a valid censor flag remains censored evidence.",
+        "The WQP has both WQX and NWIS source contributions; legacy WQX2.2 profiles do not contain USGS data added since 11 March 2024, while beta WQX 3.0 profiles expose newer USGS data. Keep source database/profile version explicit.",
+        "Detection-limit records are one-to-many: the user guide allows multiple detection/quantitation limits per result and links them with ResultIdentifier. Do not flatten multiple limits into one scalar without a declared selection policy.",
+        "WQP may return a blank ResultMeasureValue alongside a result detection condition; preserve the blank as censored/qualified evidence, never convert it to zero."
       ]
     },
     {
@@ -1567,7 +1632,8 @@
           "resultStandardDeviationValue is a sample standard deviation, not the measurement uncertainty of an individual observation.",
           "The table should be used as annual aggregate evidence only; it cannot reconstruct the sample-level distribution.",
           "Mean, median, minimum and maximum have separate reported values and separate below-LOQ flags.",
-          "EEA requires separate Boolean below-LOQ flags for minimum, mean, maximum and median; each statistic is evaluated under its own LOQ rule."
+          "EEA requires separate Boolean below-LOQ flags for minimum, mean, maximum and median; each statistic is evaluated under its own LOQ rule.",
+          "These annual aggregates cannot reconstruct individual sample values or the within-year censored distribution."
         ]
       },
       "implementation_notes": [
@@ -1578,7 +1644,8 @@
         "The EEA QA/QC methodology requires half-LOQ substitution only for calculating an annual mean from samples below LOQ; the annual aggregate has its own LOQ and a separate resultQualityMeanBelowLOQ flag.",
         "Preserve each statistic and its own below-LOQ status; do not treat sample standard deviation as individual measurement uncertainty.",
         "Each annual statistic has a separate below-LOQ Boolean flag for mean, median, minimum and maximum; retain all four flags independently.",
-        "The annual site record is uniquely keyed by monitoringSiteIdentifier + scheme, determinand, matrix, reference year and parameterSampleDepth."
+        "The annual site record is uniquely keyed by monitoringSiteIdentifier + scheme, determinand, matrix, reference year and parameterSampleDepth.",
+        "Mean, median, minimum and maximum each have a distinct below-LOQ quality flag. Do not collapse them into a single censored Boolean."
       ]
     },
     {
@@ -1685,14 +1752,6 @@
           "reversible": false,
           "lossy": true,
           "loss_reason": "Water-body annual mean is calculated in two stages: site annual means, then water-body mean."
-        },
-        {
-          "mapping_id": "eea-wb-mean-below",
-          "source_property": "resultQualityMeanBelowLOQ",
-          "canonical_property": "reported_value_below_loq_flag",
-          "transform": "identity",
-          "reversible": true,
-          "lossy": false
         },
         {
           "mapping_id": "eea-wb-min",
@@ -1865,7 +1924,8 @@
           "resultNumberOfSamples and resultQualityNumberOfSamplesBelowLOQ remain part of the aggregate evidence.",
           "Mean, median, minimum and maximum have separate reported values and separate below-LOQ flags.",
           "The water-body aggregate is not station-level and is not equivalent to an individual site or sample record.",
-          "Water-body aggregation is accepted only for selected groundwater determinands in this reporting table; check the current reporting obligation before ingestion."
+          "Water-body aggregation is accepted only for selected groundwater determinands in this reporting table; check the current reporting obligation before ingestion.",
+          "Water-body annual statistics must not be represented as monitoring-site measurements or as individual samples."
         ]
       },
       "implementation_notes": [
@@ -1877,7 +1937,121 @@
         "The EEA table applies specific below-LOQ handling to site and water-body aggregation. Preserve the aggregate endpoint flags, LOQ and sample counts.",
         "Each annual statistic has a separate below-LOQ Boolean flag for mean, median, minimum and maximum; retain all four flags independently.",
         "EEA accepts groundwater-body aggregates only for selected determinands (nitrate, nitrite, ammonium and dissolved oxygen); disaggregated sample records remain preferred.",
-        "Water-body annual mean and median are two-stage: calculate site-level annual means/medians first, then combine sites, preventing sites with more samples from dominating."
+        "Water-body annual mean and median are two-stage: calculate site-level annual means/medians first, then combine sites, preventing sites with more samples from dominating.",
+        "Mean, median, minimum and maximum each have a distinct below-LOQ quality flag. Do not collapse them into a single censored Boolean."
+      ]
+    },
+    {
+      "adapter_id": "epa_wqp_result_detection_quantitation_limits",
+      "source_class": "provider_api",
+      "source_name": "US EPA Water Quality Portal / WQX result detection quantitation limits",
+      "source_reference": "https://www.waterqualitydata.us/portal_userguide/",
+      "maturity": "operational_data_portal",
+      "data_domains": [
+        "result_detection_limits",
+        "multiple_detection_quantitation_limits_per_result"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "wqp-dql-result-id",
+          "source_property": "ResultIdentifier",
+          "canonical_property": "result_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-dql-id",
+          "source_property": "DetectionQuantitationLimitIdentifier",
+          "canonical_property": "detection_limit_record_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-dql-type",
+          "source_property": "DetectionQuantitationLimitTypeName",
+          "canonical_property": "detection_limit_type",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-dql-value",
+          "source_property": "DetectionQuantitationLimitMeasure/MeasureValue",
+          "canonical_property": "detection_limit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-dql-unit",
+          "source_property": "DetectionQuantitationLimitMeasure/MeasureUnitCode",
+          "canonical_property": "detection_limit_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-dql-comment",
+          "source_property": "DetectionQuantitationLimitCommentText",
+          "canonical_property": "detection_limit_comment",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained",
+        "raw_observation_preserved_separately_from_processed_value",
+        "left_censoring_flag_and_detection_limit_preserved",
+        "imputation_method_preserved_and_not_relabelled_as_observed",
+        "outlier_flag_preserved_without_silent_deletion",
+        "one_to_many_detection_limits_are_preserved",
+        "detection_limit_records_join_to_result_identifier",
+        "detection_limit_unit_is_not_inferred_from_result_unit",
+        "multiple_limit_types_are_not_silently_collapsed"
+      ],
+      "representation_profile": {
+        "temporal_support": "sample_event",
+        "aggregation_state": "raw_sample",
+        "sample_rows_retained": true,
+        "lossy": false,
+        "aggregation_operator": "none",
+        "limitations": [
+          "A single ResultIdentifier may have multiple linked detection or quantitation limits.",
+          "Each limit type, numeric value and unit must remain attached to its own limit record.",
+          "A selected limit for an estimator must be governed by an explicit pre-registered policy."
+        ]
+      },
+      "implementation_notes": [
+        "The WQP user guide states that multiple Result Detection Quantitation Limits can be associated with a result and linked through ResultIdentifier.",
+        "The WQP Result Profile may return a limited subset of submitted detection limits; record retrieval profile and API version, and do not assume it includes every submitted limit."
       ]
     }
   ]
