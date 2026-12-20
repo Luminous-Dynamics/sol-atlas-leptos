@@ -78,6 +78,12 @@ class ClaimCeilingCompositionTests(unittest.TestCase):
         self.assertEqual(result["disposition"], "INVESTIGATE")
         self.assertIn("guardrail_unknown", result["reason_codes"])
 
+    def test_unknown_guardrail_also_blocks_operational_eligibility(self) -> None:
+        result = evaluate(self.case("unknown-guardrail-operational-performance"))
+        self.assertEqual(result["disposition"], "INVESTIGATE")
+        self.assertIn("guardrail_unknown", result["reason_codes"])
+        self.assertIn("outcome_stage_blocked", result["reason_codes"])
+
     def test_low_tier_effect_estimate_is_blocked(self) -> None:
         result = evaluate(self.case("e1-effect-estimate-is-invalid"))
         self.assertEqual(result["disposition"], "BLOCKED")
