@@ -32,11 +32,13 @@ def _node_index(graph: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
 
 def _ids(value: Any) -> set[str]:
     if isinstance(value, dict):
-        if "@id" in value and isinstance(value["@id"], str):
-            return {value["@id"]}
         result: set[str] = set()
-        for nested in value.values():
-            result.update(_ids(nested))
+        identifier = value.get("@id")
+        if isinstance(identifier, str):
+            result.add(identifier)
+        for key, nested in value.items():
+            if key != "@id":
+                result.update(_ids(nested))
         return result
     if isinstance(value, list):
         result: set[str] = set()
