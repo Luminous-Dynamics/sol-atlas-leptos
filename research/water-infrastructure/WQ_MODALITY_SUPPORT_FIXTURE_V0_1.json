@@ -841,7 +841,7 @@
         "holdout_partition_ids": [
           "holdout-rs"
         ],
-        "quality_flags_complete": false,
+        "quality_flags_complete": true,
         "quality_flags": []
       },
       "biological": {
@@ -855,7 +855,6 @@
       },
       "expected_disposition": "INVESTIGATE",
       "expected_reason_codes": [
-        "remote_quality_flags_missing",
         "support_unknown"
       ]
     },
