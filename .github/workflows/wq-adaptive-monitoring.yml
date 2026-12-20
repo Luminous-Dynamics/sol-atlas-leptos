@@ -1,0 +1,42 @@
+name: Water Quality adaptive monitoring benchmark
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/wq-adaptive-monitoring.yml"
+      - "schemas/wq-adaptive-monitoring-v0.1.schema.json"
+      - "research/water-infrastructure/WQ_ADAPTIVE_MONITORING_FIXTURE_V0_1.json"
+      - "research/water-infrastructure/WQ_ADAPTIVE_MONITORING_BENCHMARK_V0_1.md"
+      - "tools/wq-adaptive-monitoring/**"
+      - "tests/test_wq_adaptive_monitoring.py"
+  push:
+    branches:
+      - "research/wq-adaptive-monitoring-benchmark-v0-1"
+    paths:
+      - ".github/workflows/wq-adaptive-monitoring.yml"
+      - "schemas/wq-adaptive-monitoring-v0.1.schema.json"
+      - "research/water-infrastructure/WQ_ADAPTIVE_MONITORING_FIXTURE_V0_1.json"
+      - "research/water-infrastructure/WQ_ADAPTIVE_MONITORING_BENCHMARK_V0_1.md"
+      - "tools/wq-adaptive-monitoring/**"
+      - "tests/test_wq_adaptive_monitoring.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact ref
+        uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validator dependency
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate exact adaptive policy oracle
+        run: python tools/wq-adaptive-monitoring/validate.py
+      - name: Run adversarial adaptive-policy tests
+        run: python -m unittest discover -s tests -p "test_wq_adaptive_monitoring.py" -v
