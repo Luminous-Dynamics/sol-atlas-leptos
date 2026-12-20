@@ -80,6 +80,10 @@ jobs:
           ):
               assert 0.0 <= detection[key] <= 1.0
           assert detection["incremental_detected_seed_count"] <= detection["sentinel_detected_seed_count"]
+          assert detection["flow_core_detected_seed_count"] == 100
+          assert detection["combined_detected_seed_count"] == 100
+          assert detection["sentinel_detected_seed_count"] == 5
+          assert detection["incremental_detected_seed_count"] == 0
 
           fixture = Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json")
           engine = Path("tools/river-pollutant-flux/benchmark.py")
