@@ -1,0 +1,42 @@
+name: Hydrometric adapter manifest conformance
+on:
+  pull_request:
+    paths:
+      - 'schemas/hydrometric-adapter-manifest-v0.1.schema.json'
+      - 'schemas/caravan-qual-censoring-processing-v0.1.schema.json'
+      - 'schemas/examples/caravan-qual-censoring-processing-synthetic-v0.1.json'
+      - 'schemas/examples/hydrometric-adapter-manifest-synthetic-v0.1.json'
+      - 'tools/validate_hydrometric_adapter_manifest.py'
+      - 'tests/test_hydrometric_adapter_manifest.py'
+      - 'research/water-infrastructure/GLOBAL_HYDROMETRIC_PORTABILITY_AND_INTEROPERABILITY_V0_1.md'
+      - '.github/workflows/hydrometric-adapter-manifest.yml'
+  push:
+    paths:
+      - 'schemas/hydrometric-adapter-manifest-v0.1.schema.json'
+      - 'schemas/caravan-qual-censoring-processing-v0.1.schema.json'
+      - 'schemas/examples/caravan-qual-censoring-processing-synthetic-v0.1.json'
+      - 'schemas/examples/hydrometric-adapter-manifest-synthetic-v0.1.json'
+      - 'tools/validate_hydrometric_adapter_manifest.py'
+      - 'tests/test_hydrometric_adapter_manifest.py'
+      - 'research/water-infrastructure/GLOBAL_HYDROMETRIC_PORTABILITY_AND_INTEROPERABILITY_V0_1.md'
+      - '.github/workflows/hydrometric-adapter-manifest.yml'
+permissions:
+  contents: read
+jobs:
+  adapter-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate adapter manifest
+        run: python tools/validate_hydrometric_adapter_manifest.py
+      - name: Run adapter invariants and mutation tests
+        run: python -m unittest discover -s tests -p 'test_hydrometric_adapter_manifest.py' -v

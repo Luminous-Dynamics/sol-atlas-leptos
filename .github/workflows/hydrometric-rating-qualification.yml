@@ -1,0 +1,92 @@
+name: Hydrometric rating qualification benchmark
+on:
+  pull_request:
+    paths:
+      - 'schemas/hydrometric-rating-qualification-v0.1.schema.json'
+      - 'schemas/examples/hydrometric-rating-qualification-synthetic-v0.1.json'
+      - 'tools/hydrometric_rating_benchmark.py'
+      - 'tests/test_hydrometric_rating_benchmark.py'
+      - 'research/water-infrastructure/HYDROMETRIC_RATING_QUALIFICATION_BENCHMARK_V0_1.md'
+      - '.github/workflows/hydrometric-rating-qualification.yml'
+  push:
+    paths:
+      - 'schemas/hydrometric-rating-qualification-v0.1.schema.json'
+      - 'schemas/examples/hydrometric-rating-qualification-synthetic-v0.1.json'
+      - 'tools/hydrometric_rating_benchmark.py'
+      - 'tests/test_hydrometric_rating_benchmark.py'
+      - 'research/water-infrastructure/HYDROMETRIC_RATING_QUALIFICATION_BENCHMARK_V0_1.md'
+      - '.github/workflows/hydrometric-rating-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  hydrometric-rating-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate synthetic fixture and execute benchmark
+        run: python tools/hydrometric_rating_benchmark.py > /tmp/hrqb-result.json
+      - name: Run analytical and adversarial tests
+        run: python -m unittest discover -s tests -p 'test_hydrometric_rating_benchmark.py' -v
+      - name: Enforce benchmark claim ceiling and publish receipt
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          result=json.loads(Path("/tmp/hrqb-result.json").read_text())
+          assert result["status"] == "SYNTHETIC_ONLY"
+          assert len(result["results"]) == 5
+          by_type={item["scenario_type"]:item for item in result["results"]}
+          assert by_type["stable"]["median_absolute_relative_error_pct"] < 5.0
+          assert by_type["persistent_shift"]["shift_diagnostic"]["detected"]
+          assert by_type["hysteresis"]["hysteresis_diagnostic"]["detected"]
+          assert by_type["out_of_domain"]["prediction_count"] == 0
+          assert by_type["datum_mismatch"]["prediction_count"] == 0
+          summary=[
+              "## Hydrometric rating qualification benchmark",
+              "",
+              "**Claim ceiling:** synthetic method/contract test only; no field rating or discharge is validated.",
+              "",
+              "| Scenario | Status | Predictions | Blocked domain | Blocked datum | Median abs error | P95 abs error | 95% PI coverage |",
+              "|---|---|---:|---:|---:|---:|---:|---:|",
+          ]
+          for item in result["results"]:
+              fmt=lambda value: "n/a" if value is None else f"{value:.2f}%"
+              summary.append(
+                  f"| {item['scenario_type']} | {item['status']} | {item['prediction_count']} | "
+                  f"{item['blocked_extrapolation_count']} | {item['blocked_datum_count']} | "
+                  f"{fmt(item['median_absolute_relative_error_pct'])} | "
+                  f"{fmt(item['p95_absolute_relative_error_pct'])} | "
+                  f"{fmt(item['nominal_95_interval_coverage_pct'])} |"
+              )
+          summary.extend(["", "### SHA-256 receipts", ""])
+          files=[
+              ("schema",Path("schemas/hydrometric-rating-qualification-v0.1.schema.json")),
+              ("fixture",Path("schemas/examples/hydrometric-rating-qualification-synthetic-v0.1.json")),
+              ("engine",Path("tools/hydrometric_rating_benchmark.py")),
+              ("tests",Path("tests/test_hydrometric_rating_benchmark.py")),
+              ("protocol",Path("research/water-infrastructure/HYDROMETRIC_RATING_QUALIFICATION_BENCHMARK_V0_1.md")),
+              ("workflow",Path(".github/workflows/hydrometric-rating-qualification.yml")),
+          ]
+          for name,path in files:
+              summary.append(f"- {name}: {hashlib.sha256(path.read_bytes()).hexdigest()}")
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(summary)+"\n")
+          print("EXPECTED_SYNTHETIC_ONLY: five hydrometric failure modes qualified")
+          PY
+      - name: Upload machine-readable result
+        uses: actions/upload-artifact@v4
+        with:
+          name: hrqb-synthetic-result
+          path: /tmp/hrqb-result.json
+          if-no-files-found: error
+          retention-days: 30

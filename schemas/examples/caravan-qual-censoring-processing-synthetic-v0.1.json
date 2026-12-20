@@ -1,0 +1,55 @@
+{
+  "schema_version": "caravan-qual-censoring-processing-v0.1",
+  "evidence_class": "synthetic",
+  "claim_ceiling": "Synthetic semantic fixtures only. They do not reproduce any actual Caravan-Qual station record, laboratory result, censoring distribution or imputation output.",
+  "processing_policy": {
+    "left_censored_flag": "<",
+    "outlier_flag": "*",
+    "ros_min_detects": 5,
+    "ros_min_detect_fraction": 0.5,
+    "fallback_method": "LOD/2",
+    "raw_processed_separation": true
+  },
+  "records": [
+    {
+      "record_id": "CQ-DETECTED-01",
+      "semantic_state": "detected",
+      "raw_observation_value": 2.4,
+      "processed_value": 2.4,
+      "source_flag": "",
+      "processed_flag": "",
+      "detection_limit": null,
+      "imputation_method": null
+    },
+    {
+      "record_id": "CQ-CENSORED-ROS-01",
+      "semantic_state": "left_censored_ros",
+      "raw_observation_value": null,
+      "processed_value": 0.42,
+      "source_flag": "<",
+      "processed_flag": "<",
+      "detection_limit": 0.8,
+      "imputation_method": "ROS"
+    },
+    {
+      "record_id": "CQ-CENSORED-LOD2-01",
+      "semantic_state": "left_censored_lod2",
+      "raw_observation_value": null,
+      "processed_value": 0.3,
+      "source_flag": "<",
+      "processed_flag": "<",
+      "detection_limit": 0.6,
+      "imputation_method": "LOD/2"
+    },
+    {
+      "record_id": "CQ-OUTLIER-01",
+      "semantic_state": "outlier_flagged",
+      "raw_observation_value": 95,
+      "processed_value": 95,
+      "source_flag": "*",
+      "processed_flag": "*",
+      "detection_limit": null,
+      "imputation_method": null
+    }
+  ]
+}

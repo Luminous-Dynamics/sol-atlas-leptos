@@ -1,0 +1,2208 @@
+{
+  "schema_version": "hydrometric-rating-qualification-v0.1",
+  "benchmark_id": "HRQB-SYNTHETIC-001",
+  "evidence_class": "synthetic",
+  "claim_ceiling": "Synthetic rating-qualification benchmark only. No real station, DWS rating curve, Jukskei discharge or field calibration is represented.",
+  "scenarios": [
+    {
+      "scenario_id": "stable_rating_in_domain",
+      "scenario_type": "stable",
+      "description": "Stable single-valued synthetic power-law stage-discharge relation with noisy calibration gaugings.",
+      "datum_id": "D1",
+      "h0_m": 0.2,
+      "calibration_gaugings": [
+        {
+          "record_id": "CAL-STABLE-01",
+          "time_index": 0,
+          "stage_m": 0.4,
+          "discharge_m3_s": 0.52172177,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-02",
+          "time_index": 1,
+          "stage_m": 0.486957,
+          "discharge_m3_s": 0.96844689,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-03",
+          "time_index": 2,
+          "stage_m": 0.573913,
+          "discharge_m3_s": 1.49567993,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-04",
+          "time_index": 3,
+          "stage_m": 0.66087,
+          "discharge_m3_s": 2.12446419,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-05",
+          "time_index": 4,
+          "stage_m": 0.747826,
+          "discharge_m3_s": 2.88045243,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-06",
+          "time_index": 5,
+          "stage_m": 0.834783,
+          "discharge_m3_s": 3.74943638,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-07",
+          "time_index": 6,
+          "stage_m": 0.921739,
+          "discharge_m3_s": 4.55641569,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-08",
+          "time_index": 7,
+          "stage_m": 1.008696,
+          "discharge_m3_s": 5.49340533,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-09",
+          "time_index": 8,
+          "stage_m": 1.095652,
+          "discharge_m3_s": 6.75458949,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-10",
+          "time_index": 9,
+          "stage_m": 1.182609,
+          "discharge_m3_s": 7.79827086,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-11",
+          "time_index": 10,
+          "stage_m": 1.269565,
+          "discharge_m3_s": 8.81095051,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-12",
+          "time_index": 11,
+          "stage_m": 1.356522,
+          "discharge_m3_s": 10.28128205,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-13",
+          "time_index": 12,
+          "stage_m": 1.443478,
+          "discharge_m3_s": 11.7065693,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-14",
+          "time_index": 13,
+          "stage_m": 1.530435,
+          "discharge_m3_s": 12.98117262,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-15",
+          "time_index": 14,
+          "stage_m": 1.617391,
+          "discharge_m3_s": 14.32562417,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-16",
+          "time_index": 15,
+          "stage_m": 1.704348,
+          "discharge_m3_s": 16.00735412,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-17",
+          "time_index": 16,
+          "stage_m": 1.791304,
+          "discharge_m3_s": 17.92084776,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-18",
+          "time_index": 17,
+          "stage_m": 1.878261,
+          "discharge_m3_s": 19.14094756,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-19",
+          "time_index": 18,
+          "stage_m": 1.965217,
+          "discharge_m3_s": 20.68412169,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-20",
+          "time_index": 19,
+          "stage_m": 2.052174,
+          "discharge_m3_s": 23.20730332,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-21",
+          "time_index": 20,
+          "stage_m": 2.13913,
+          "discharge_m3_s": 24.79340979,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-22",
+          "time_index": 21,
+          "stage_m": 2.226087,
+          "discharge_m3_s": 26.14718612,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-23",
+          "time_index": 22,
+          "stage_m": 2.313043,
+          "discharge_m3_s": 28.57430647,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-STABLE-24",
+          "time_index": 23,
+          "stage_m": 2.4,
+          "discharge_m3_s": 30.85543278,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        }
+      ],
+      "evaluation_samples": [
+        {
+          "record_id": "STA-01",
+          "time_index": 0,
+          "stage_m": 0.43,
+          "discharge_m3_s": 0.65801066,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-02",
+          "time_index": 1,
+          "stage_m": 0.495172,
+          "discharge_m3_s": 1.02440835,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-03",
+          "time_index": 2,
+          "stage_m": 0.560345,
+          "discharge_m3_s": 1.39434766,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-04",
+          "time_index": 3,
+          "stage_m": 0.625517,
+          "discharge_m3_s": 1.84783863,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-05",
+          "time_index": 4,
+          "stage_m": 0.69069,
+          "discharge_m3_s": 2.42516702,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-06",
+          "time_index": 5,
+          "stage_m": 0.755862,
+          "discharge_m3_s": 2.95566215,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-07",
+          "time_index": 6,
+          "stage_m": 0.821034,
+          "discharge_m3_s": 3.51806163,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-08",
+          "time_index": 7,
+          "stage_m": 0.886207,
+          "discharge_m3_s": 4.21060506,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-09",
+          "time_index": 8,
+          "stage_m": 0.951379,
+          "discharge_m3_s": 4.96469813,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-10",
+          "time_index": 9,
+          "stage_m": 1.016552,
+          "discharge_m3_s": 5.7005429,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-11",
+          "time_index": 10,
+          "stage_m": 1.081724,
+          "discharge_m3_s": 6.3583097,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-12",
+          "time_index": 11,
+          "stage_m": 1.146897,
+          "discharge_m3_s": 7.28400071,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-13",
+          "time_index": 12,
+          "stage_m": 1.212069,
+          "discharge_m3_s": 8.3295354,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-14",
+          "time_index": 13,
+          "stage_m": 1.277241,
+          "discharge_m3_s": 8.98200293,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-15",
+          "time_index": 14,
+          "stage_m": 1.342414,
+          "discharge_m3_s": 9.89980054,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-16",
+          "time_index": 15,
+          "stage_m": 1.407586,
+          "discharge_m3_s": 11.18784911,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-17",
+          "time_index": 16,
+          "stage_m": 1.472759,
+          "discharge_m3_s": 12.10369407,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-18",
+          "time_index": 17,
+          "stage_m": 1.537931,
+          "discharge_m3_s": 12.99670583,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-19",
+          "time_index": 18,
+          "stage_m": 1.603103,
+          "discharge_m3_s": 14.16193145,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-20",
+          "time_index": 19,
+          "stage_m": 1.668276,
+          "discharge_m3_s": 15.50192581,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-21",
+          "time_index": 20,
+          "stage_m": 1.733448,
+          "discharge_m3_s": 16.68643914,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-22",
+          "time_index": 21,
+          "stage_m": 1.798621,
+          "discharge_m3_s": 17.46658335,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-23",
+          "time_index": 22,
+          "stage_m": 1.863793,
+          "discharge_m3_s": 18.96283139,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-24",
+          "time_index": 23,
+          "stage_m": 1.928966,
+          "discharge_m3_s": 20.71158852,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-25",
+          "time_index": 24,
+          "stage_m": 1.994138,
+          "discharge_m3_s": 21.40919601,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-26",
+          "time_index": 25,
+          "stage_m": 2.05931,
+          "discharge_m3_s": 22.65571834,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-27",
+          "time_index": 26,
+          "stage_m": 2.124483,
+          "discharge_m3_s": 24.64789088,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-28",
+          "time_index": 27,
+          "stage_m": 2.189655,
+          "discharge_m3_s": 25.90506971,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-29",
+          "time_index": 28,
+          "stage_m": 2.254828,
+          "discharge_m3_s": 27.01397252,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "STA-30",
+          "time_index": 29,
+          "stage_m": 2.32,
+          "discharge_m3_s": 28.4823974,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        }
+      ],
+      "known_shift_time_index": null
+    },
+    {
+      "scenario_id": "persistent_control_shift",
+      "scenario_type": "persistent_shift",
+      "description": "Synthetic control change raises discharge by 18 percent at comparable stage after the eighth validation sample.",
+      "datum_id": "D1",
+      "h0_m": 0.2,
+      "calibration_gaugings": [
+        {
+          "record_id": "CAL-SHIFT-01",
+          "time_index": 0,
+          "stage_m": 0.4,
+          "discharge_m3_s": 0.52172177,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-02",
+          "time_index": 1,
+          "stage_m": 0.486957,
+          "discharge_m3_s": 0.96844689,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-03",
+          "time_index": 2,
+          "stage_m": 0.573913,
+          "discharge_m3_s": 1.49567993,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-04",
+          "time_index": 3,
+          "stage_m": 0.66087,
+          "discharge_m3_s": 2.12446419,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-05",
+          "time_index": 4,
+          "stage_m": 0.747826,
+          "discharge_m3_s": 2.88045243,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-06",
+          "time_index": 5,
+          "stage_m": 0.834783,
+          "discharge_m3_s": 3.74943638,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-07",
+          "time_index": 6,
+          "stage_m": 0.921739,
+          "discharge_m3_s": 4.55641569,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-08",
+          "time_index": 7,
+          "stage_m": 1.008696,
+          "discharge_m3_s": 5.49340533,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-09",
+          "time_index": 8,
+          "stage_m": 1.095652,
+          "discharge_m3_s": 6.75458949,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-10",
+          "time_index": 9,
+          "stage_m": 1.182609,
+          "discharge_m3_s": 7.79827086,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-11",
+          "time_index": 10,
+          "stage_m": 1.269565,
+          "discharge_m3_s": 8.81095051,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-12",
+          "time_index": 11,
+          "stage_m": 1.356522,
+          "discharge_m3_s": 10.28128205,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-13",
+          "time_index": 12,
+          "stage_m": 1.443478,
+          "discharge_m3_s": 11.7065693,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-14",
+          "time_index": 13,
+          "stage_m": 1.530435,
+          "discharge_m3_s": 12.98117262,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-15",
+          "time_index": 14,
+          "stage_m": 1.617391,
+          "discharge_m3_s": 14.32562417,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-16",
+          "time_index": 15,
+          "stage_m": 1.704348,
+          "discharge_m3_s": 16.00735412,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-17",
+          "time_index": 16,
+          "stage_m": 1.791304,
+          "discharge_m3_s": 17.92084776,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-18",
+          "time_index": 17,
+          "stage_m": 1.878261,
+          "discharge_m3_s": 19.14094756,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-19",
+          "time_index": 18,
+          "stage_m": 1.965217,
+          "discharge_m3_s": 20.68412169,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-20",
+          "time_index": 19,
+          "stage_m": 2.052174,
+          "discharge_m3_s": 23.20730332,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-21",
+          "time_index": 20,
+          "stage_m": 2.13913,
+          "discharge_m3_s": 24.79340979,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-22",
+          "time_index": 21,
+          "stage_m": 2.226087,
+          "discharge_m3_s": 26.14718612,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-23",
+          "time_index": 22,
+          "stage_m": 2.313043,
+          "discharge_m3_s": 28.57430647,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-SHIFT-24",
+          "time_index": 23,
+          "stage_m": 2.4,
+          "discharge_m3_s": 30.85543278,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        }
+      ],
+      "evaluation_samples": [
+        {
+          "record_id": "SHF-01",
+          "time_index": 0,
+          "stage_m": 0.46,
+          "discharge_m3_s": 0.81918472,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "SHF-02",
+          "time_index": 1,
+          "stage_m": 0.607692,
+          "discharge_m3_s": 1.74867029,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "SHF-03",
+          "time_index": 2,
+          "stage_m": 0.755385,
+          "discharge_m3_s": 2.92396359,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "SHF-04",
+          "time_index": 3,
+          "stage_m": 0.903077,
+          "discharge_m3_s": 4.35557759,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "SHF-05",
+          "time_index": 4,
+          "stage_m": 1.050769,
+          "discharge_m3_s": 6.14744499,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "SHF-06",
+          "time_index": 5,
+          "stage_m": 1.198462,
+          "discharge_m3_s": 8.05108346,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "SHF-07",
+          "time_index": 6,
+          "stage_m": 1.346154,
+          "discharge_m3_s": 9.88659837,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "SHF-08",
+          "time_index": 7,
+          "stage_m": 1.493846,
+          "discharge_m3_s": 12.41501165,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "SHF-09",
+          "time_index": 8,
+          "stage_m": 1.641538,
+          "discharge_m3_s": 17.9054945,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-10",
+          "time_index": 9,
+          "stage_m": 1.789231,
+          "discharge_m3_s": 20.53225609,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-11",
+          "time_index": 10,
+          "stage_m": 1.936923,
+          "discharge_m3_s": 23.9034982,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-12",
+          "time_index": 11,
+          "stage_m": 2.084615,
+          "discharge_m3_s": 27.956651,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-13",
+          "time_index": 12,
+          "stage_m": 2.232308,
+          "discharge_m3_s": 31.7328108,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-14",
+          "time_index": 13,
+          "stage_m": 2.38,
+          "discharge_m3_s": 35.33077675,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-15",
+          "time_index": 14,
+          "stage_m": 0.46,
+          "discharge_m3_s": 0.94459199,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-16",
+          "time_index": 15,
+          "stage_m": 0.607692,
+          "discharge_m3_s": 2.07714982,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-17",
+          "time_index": 16,
+          "stage_m": 0.755385,
+          "discharge_m3_s": 3.51123618,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-18",
+          "time_index": 17,
+          "stage_m": 0.903077,
+          "discharge_m3_s": 5.08240867,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-19",
+          "time_index": 18,
+          "stage_m": 1.050769,
+          "discharge_m3_s": 7.17397663,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-20",
+          "time_index": 19,
+          "stage_m": 1.198462,
+          "discharge_m3_s": 9.58486682,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-21",
+          "time_index": 20,
+          "stage_m": 1.346154,
+          "discharge_m3_s": 11.80706703,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-22",
+          "time_index": 21,
+          "stage_m": 1.493846,
+          "discharge_m3_s": 14.4871922,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-23",
+          "time_index": 22,
+          "stage_m": 1.641538,
+          "discharge_m3_s": 17.67351635,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-24",
+          "time_index": 23,
+          "stage_m": 1.789231,
+          "discharge_m3_s": 20.93100503,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-25",
+          "time_index": 24,
+          "stage_m": 1.936923,
+          "discharge_m3_s": 24.05305918,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-26",
+          "time_index": 25,
+          "stage_m": 2.084615,
+          "discharge_m3_s": 27.3247154,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-27",
+          "time_index": 26,
+          "stage_m": 2.232308,
+          "discharge_m3_s": 31.87023958,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "SHF-28",
+          "time_index": 27,
+          "stage_m": 2.38,
+          "discharge_m3_s": 35.94891698,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "SHIFTED"
+        }
+      ],
+      "known_shift_time_index": 8
+    },
+    {
+      "scenario_id": "rising_falling_hysteresis",
+      "scenario_type": "hysteresis",
+      "description": "Same-stage discharge differs on rising and falling limbs; a single-valued stage-only rating is structurally inadequate.",
+      "datum_id": "D1",
+      "h0_m": 0.2,
+      "calibration_gaugings": [
+        {
+          "record_id": "CAL-HYST-01",
+          "time_index": 0,
+          "stage_m": 0.4,
+          "discharge_m3_s": 0.52172177,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-02",
+          "time_index": 1,
+          "stage_m": 0.486957,
+          "discharge_m3_s": 0.96844689,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-03",
+          "time_index": 2,
+          "stage_m": 0.573913,
+          "discharge_m3_s": 1.49567993,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-04",
+          "time_index": 3,
+          "stage_m": 0.66087,
+          "discharge_m3_s": 2.12446419,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-05",
+          "time_index": 4,
+          "stage_m": 0.747826,
+          "discharge_m3_s": 2.88045243,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-06",
+          "time_index": 5,
+          "stage_m": 0.834783,
+          "discharge_m3_s": 3.74943638,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-07",
+          "time_index": 6,
+          "stage_m": 0.921739,
+          "discharge_m3_s": 4.55641569,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-08",
+          "time_index": 7,
+          "stage_m": 1.008696,
+          "discharge_m3_s": 5.49340533,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-09",
+          "time_index": 8,
+          "stage_m": 1.095652,
+          "discharge_m3_s": 6.75458949,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-10",
+          "time_index": 9,
+          "stage_m": 1.182609,
+          "discharge_m3_s": 7.79827086,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-11",
+          "time_index": 10,
+          "stage_m": 1.269565,
+          "discharge_m3_s": 8.81095051,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-12",
+          "time_index": 11,
+          "stage_m": 1.356522,
+          "discharge_m3_s": 10.28128205,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-13",
+          "time_index": 12,
+          "stage_m": 1.443478,
+          "discharge_m3_s": 11.7065693,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-14",
+          "time_index": 13,
+          "stage_m": 1.530435,
+          "discharge_m3_s": 12.98117262,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-15",
+          "time_index": 14,
+          "stage_m": 1.617391,
+          "discharge_m3_s": 14.32562417,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-16",
+          "time_index": 15,
+          "stage_m": 1.704348,
+          "discharge_m3_s": 16.00735412,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-17",
+          "time_index": 16,
+          "stage_m": 1.791304,
+          "discharge_m3_s": 17.92084776,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-18",
+          "time_index": 17,
+          "stage_m": 1.878261,
+          "discharge_m3_s": 19.14094756,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-19",
+          "time_index": 18,
+          "stage_m": 1.965217,
+          "discharge_m3_s": 20.68412169,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-20",
+          "time_index": 19,
+          "stage_m": 2.052174,
+          "discharge_m3_s": 23.20730332,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-21",
+          "time_index": 20,
+          "stage_m": 2.13913,
+          "discharge_m3_s": 24.79340979,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-22",
+          "time_index": 21,
+          "stage_m": 2.226087,
+          "discharge_m3_s": 26.14718612,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-23",
+          "time_index": 22,
+          "stage_m": 2.313043,
+          "discharge_m3_s": 28.57430647,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-HYST-24",
+          "time_index": 23,
+          "stage_m": 2.4,
+          "discharge_m3_s": 30.85543278,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        }
+      ],
+      "evaluation_samples": [
+        {
+          "record_id": "HYS-R-01",
+          "time_index": 0,
+          "stage_m": 0.5,
+          "discharge_m3_s": 1.17520845,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-01",
+          "time_index": 1,
+          "stage_m": 0.5,
+          "discharge_m3_s": 0.91789395,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-R-02",
+          "time_index": 2,
+          "stage_m": 0.7,
+          "discharge_m3_s": 2.77985675,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-02",
+          "time_index": 3,
+          "stage_m": 0.7,
+          "discharge_m3_s": 2.17076894,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-R-03",
+          "time_index": 4,
+          "stage_m": 0.9,
+          "discharge_m3_s": 4.78729327,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-03",
+          "time_index": 5,
+          "stage_m": 0.9,
+          "discharge_m3_s": 3.79489677,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-R-04",
+          "time_index": 6,
+          "stage_m": 1.1,
+          "discharge_m3_s": 7.51577576,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-04",
+          "time_index": 7,
+          "stage_m": 1.1,
+          "discharge_m3_s": 5.870874,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-R-05",
+          "time_index": 8,
+          "stage_m": 1.3,
+          "discharge_m3_s": 10.68174182,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-05",
+          "time_index": 9,
+          "stage_m": 1.3,
+          "discharge_m3_s": 8.43202987,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-R-06",
+          "time_index": 10,
+          "stage_m": 1.5,
+          "discharge_m3_s": 13.91698262,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-06",
+          "time_index": 11,
+          "stage_m": 1.5,
+          "discharge_m3_s": 10.91807266,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-R-07",
+          "time_index": 12,
+          "stage_m": 1.7,
+          "discharge_m3_s": 17.69944111,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-07",
+          "time_index": 13,
+          "stage_m": 1.7,
+          "discharge_m3_s": 13.79287803,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-R-08",
+          "time_index": 14,
+          "stage_m": 1.9,
+          "discharge_m3_s": 22.11513235,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-08",
+          "time_index": 15,
+          "stage_m": 1.9,
+          "discharge_m3_s": 17.63243344,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-R-09",
+          "time_index": 16,
+          "stage_m": 2.1,
+          "discharge_m3_s": 27.02187919,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-09",
+          "time_index": 17,
+          "stage_m": 2.1,
+          "discharge_m3_s": 21.08908423,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-R-10",
+          "time_index": 18,
+          "stage_m": 2.3,
+          "discharge_m3_s": 31.48516246,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "rising",
+          "rating_period_id": "SHIFTED"
+        },
+        {
+          "record_id": "HYS-F-10",
+          "time_index": 19,
+          "stage_m": 2.3,
+          "discharge_m3_s": 24.505168,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "falling",
+          "rating_period_id": "SHIFTED"
+        }
+      ],
+      "known_shift_time_index": null
+    },
+    {
+      "scenario_id": "out_of_calibration_domain",
+      "scenario_type": "out_of_domain",
+      "description": "All validation stages exceed the calibrated stage range; silent extrapolation must be blocked.",
+      "datum_id": "D1",
+      "h0_m": 0.2,
+      "calibration_gaugings": [
+        {
+          "record_id": "CAL-EXTRA-01",
+          "time_index": 0,
+          "stage_m": 0.4,
+          "discharge_m3_s": 0.52172177,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-02",
+          "time_index": 1,
+          "stage_m": 0.486957,
+          "discharge_m3_s": 0.96844689,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-03",
+          "time_index": 2,
+          "stage_m": 0.573913,
+          "discharge_m3_s": 1.49567993,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-04",
+          "time_index": 3,
+          "stage_m": 0.66087,
+          "discharge_m3_s": 2.12446419,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-05",
+          "time_index": 4,
+          "stage_m": 0.747826,
+          "discharge_m3_s": 2.88045243,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-06",
+          "time_index": 5,
+          "stage_m": 0.834783,
+          "discharge_m3_s": 3.74943638,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-07",
+          "time_index": 6,
+          "stage_m": 0.921739,
+          "discharge_m3_s": 4.55641569,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-08",
+          "time_index": 7,
+          "stage_m": 1.008696,
+          "discharge_m3_s": 5.49340533,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-09",
+          "time_index": 8,
+          "stage_m": 1.095652,
+          "discharge_m3_s": 6.75458949,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-10",
+          "time_index": 9,
+          "stage_m": 1.182609,
+          "discharge_m3_s": 7.79827086,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-11",
+          "time_index": 10,
+          "stage_m": 1.269565,
+          "discharge_m3_s": 8.81095051,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-12",
+          "time_index": 11,
+          "stage_m": 1.356522,
+          "discharge_m3_s": 10.28128205,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-13",
+          "time_index": 12,
+          "stage_m": 1.443478,
+          "discharge_m3_s": 11.7065693,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-14",
+          "time_index": 13,
+          "stage_m": 1.530435,
+          "discharge_m3_s": 12.98117262,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-15",
+          "time_index": 14,
+          "stage_m": 1.617391,
+          "discharge_m3_s": 14.32562417,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-16",
+          "time_index": 15,
+          "stage_m": 1.704348,
+          "discharge_m3_s": 16.00735412,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-17",
+          "time_index": 16,
+          "stage_m": 1.791304,
+          "discharge_m3_s": 17.92084776,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-18",
+          "time_index": 17,
+          "stage_m": 1.878261,
+          "discharge_m3_s": 19.14094756,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-19",
+          "time_index": 18,
+          "stage_m": 1.965217,
+          "discharge_m3_s": 20.68412169,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-20",
+          "time_index": 19,
+          "stage_m": 2.052174,
+          "discharge_m3_s": 23.20730332,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-21",
+          "time_index": 20,
+          "stage_m": 2.13913,
+          "discharge_m3_s": 24.79340979,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-22",
+          "time_index": 21,
+          "stage_m": 2.226087,
+          "discharge_m3_s": 26.14718612,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-23",
+          "time_index": 22,
+          "stage_m": 2.313043,
+          "discharge_m3_s": 28.57430647,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-EXTRA-24",
+          "time_index": 23,
+          "stage_m": 2.4,
+          "discharge_m3_s": 30.85543278,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        }
+      ],
+      "evaluation_samples": [
+        {
+          "record_id": "EXT-01",
+          "time_index": 0,
+          "stage_m": 2.5,
+          "discharge_m3_s": 33.64239835,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "EXT-02",
+          "time_index": 1,
+          "stage_m": 2.6,
+          "discharge_m3_s": 35.09754736,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "EXT-03",
+          "time_index": 2,
+          "stage_m": 2.7,
+          "discharge_m3_s": 37.48649738,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "EXT-04",
+          "time_index": 3,
+          "stage_m": 2.8,
+          "discharge_m3_s": 41.10974671,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "EXT-05",
+          "time_index": 4,
+          "stage_m": 2.9,
+          "discharge_m3_s": 43.52253275,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "EXT-06",
+          "time_index": 5,
+          "stage_m": 3,
+          "discharge_m3_s": 45.71035822,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "EXT-07",
+          "time_index": 6,
+          "stage_m": 3.1,
+          "discharge_m3_s": 48.51889376,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "EXT-08",
+          "time_index": 7,
+          "stage_m": 3.2,
+          "discharge_m3_s": 52.21585739,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        }
+      ],
+      "known_shift_time_index": null
+    },
+    {
+      "scenario_id": "vertical_datum_mismatch",
+      "scenario_type": "datum_mismatch",
+      "description": "Evaluation observations use a different vertical datum from the calibration gaugings.",
+      "datum_id": "D1",
+      "h0_m": 0.2,
+      "calibration_gaugings": [
+        {
+          "record_id": "CAL-DATUM-01",
+          "time_index": 0,
+          "stage_m": 0.4,
+          "discharge_m3_s": 0.52172177,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-02",
+          "time_index": 1,
+          "stage_m": 0.486957,
+          "discharge_m3_s": 0.96844689,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-03",
+          "time_index": 2,
+          "stage_m": 0.573913,
+          "discharge_m3_s": 1.49567993,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-04",
+          "time_index": 3,
+          "stage_m": 0.66087,
+          "discharge_m3_s": 2.12446419,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-05",
+          "time_index": 4,
+          "stage_m": 0.747826,
+          "discharge_m3_s": 2.88045243,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-06",
+          "time_index": 5,
+          "stage_m": 0.834783,
+          "discharge_m3_s": 3.74943638,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-07",
+          "time_index": 6,
+          "stage_m": 0.921739,
+          "discharge_m3_s": 4.55641569,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-08",
+          "time_index": 7,
+          "stage_m": 1.008696,
+          "discharge_m3_s": 5.49340533,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-09",
+          "time_index": 8,
+          "stage_m": 1.095652,
+          "discharge_m3_s": 6.75458949,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-10",
+          "time_index": 9,
+          "stage_m": 1.182609,
+          "discharge_m3_s": 7.79827086,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-11",
+          "time_index": 10,
+          "stage_m": 1.269565,
+          "discharge_m3_s": 8.81095051,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-12",
+          "time_index": 11,
+          "stage_m": 1.356522,
+          "discharge_m3_s": 10.28128205,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-13",
+          "time_index": 12,
+          "stage_m": 1.443478,
+          "discharge_m3_s": 11.7065693,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-14",
+          "time_index": 13,
+          "stage_m": 1.530435,
+          "discharge_m3_s": 12.98117262,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-15",
+          "time_index": 14,
+          "stage_m": 1.617391,
+          "discharge_m3_s": 14.32562417,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-16",
+          "time_index": 15,
+          "stage_m": 1.704348,
+          "discharge_m3_s": 16.00735412,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-17",
+          "time_index": 16,
+          "stage_m": 1.791304,
+          "discharge_m3_s": 17.92084776,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-18",
+          "time_index": 17,
+          "stage_m": 1.878261,
+          "discharge_m3_s": 19.14094756,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-19",
+          "time_index": 18,
+          "stage_m": 1.965217,
+          "discharge_m3_s": 20.68412169,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-20",
+          "time_index": 19,
+          "stage_m": 2.052174,
+          "discharge_m3_s": 23.20730332,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-21",
+          "time_index": 20,
+          "stage_m": 2.13913,
+          "discharge_m3_s": 24.79340979,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-22",
+          "time_index": 21,
+          "stage_m": 2.226087,
+          "discharge_m3_s": 26.14718612,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-23",
+          "time_index": 22,
+          "stage_m": 2.313043,
+          "discharge_m3_s": 28.57430647,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "CAL-DATUM-24",
+          "time_index": 23,
+          "stage_m": 2.4,
+          "discharge_m3_s": 30.85543278,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D1",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        }
+      ],
+      "evaluation_samples": [
+        {
+          "record_id": "DAT-01",
+          "time_index": 0,
+          "stage_m": 0.5,
+          "discharge_m3_s": 1.04228077,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D2",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "DAT-02",
+          "time_index": 1,
+          "stage_m": 0.75,
+          "discharge_m3_s": 2.88536937,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D2",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "DAT-03",
+          "time_index": 2,
+          "stage_m": 1,
+          "discharge_m3_s": 5.39608989,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D2",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "DAT-04",
+          "time_index": 3,
+          "stage_m": 1.25,
+          "discharge_m3_s": 8.7913014,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D2",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "DAT-05",
+          "time_index": 4,
+          "stage_m": 1.5,
+          "discharge_m3_s": 12.64784797,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D2",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "DAT-06",
+          "time_index": 5,
+          "stage_m": 1.75,
+          "discharge_m3_s": 16.51801342,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D2",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "DAT-07",
+          "time_index": 6,
+          "stage_m": 2,
+          "discharge_m3_s": 21.71436585,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D2",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        },
+        {
+          "record_id": "DAT-08",
+          "time_index": 7,
+          "stage_m": 2.25,
+          "discharge_m3_s": 27.56429675,
+          "measurement_uncertainty_pct": 3,
+          "datum_id": "D2",
+          "phase": "steady",
+          "rating_period_id": "BASE"
+        }
+      ],
+      "known_shift_time_index": null
+    }
+  ]
+}
