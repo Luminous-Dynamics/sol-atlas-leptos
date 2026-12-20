@@ -291,6 +291,86 @@ def verify_fixture(fixture: dict[str, Any]) -> tuple[list[dict[str, Any]], list[
     return results, failures
 
 
+
+def validate_schema_instance(instance: Any, schema: dict[str, Any]) -> list[str]:
+    """Validate the benchmark's closed Draft 2020-12 subset, including local $defs refs."""
+    errors: list[str] = []
+
+    def resolve_ref(ref: str) -> dict[str, Any]:
+        if not ref.startswith("#/"):
+            raise ValueError(f"unsupported external schema reference: {ref}")
+        node: Any = schema
+        for part in ref[2:].split("/"):
+            part = part.replace("~1", "/").replace("~0", "~")
+            node = node[part]
+        if not isinstance(node, dict):
+            raise ValueError(f"schema reference is not an object: {ref}")
+        return node
+
+    def visit(value: Any, rule: dict[str, Any], path: str) -> None:
+        if "$ref" in rule:
+            visit(value, resolve_ref(rule["$ref"]), path)
+            return
+        if "const" in rule and value != rule["const"]:
+            errors.append(f"{path}: expected const {rule['const']!r}")
+        if "enum" in rule and value not in rule["enum"]:
+            errors.append(f"{path}: value {value!r} not in enum")
+        typ = rule.get("type")
+        if typ == "object":
+            if not isinstance(value, dict):
+                errors.append(f"{path}: expected object")
+                return
+            for key in rule.get("required", []):
+                if key not in value:
+                    errors.append(f"{path}: missing required key {key!r}")
+            props = rule.get("properties", {})
+            if rule.get("additionalProperties") is False:
+                extras = set(value) - set(props)
+                for key in sorted(extras):
+                    errors.append(f"{path}: unexpected property {key!r}")
+            for key, child_rule in props.items():
+                if key in value:
+                    visit(value[key], child_rule, f"{path}.{key}")
+        elif typ == "array":
+            if not isinstance(value, list):
+                errors.append(f"{path}: expected array")
+                return
+            if len(value) < rule.get("minItems", 0):
+                errors.append(f"{path}: fewer than minItems")
+            if "maxItems" in rule and len(value) > rule["maxItems"]:
+                errors.append(f"{path}: more than maxItems")
+            if rule.get("uniqueItems"):
+                canonical = [json.dumps(x, sort_keys=True, separators=(",", ":")) for x in value]
+                if len(canonical) != len(set(canonical)):
+                    errors.append(f"{path}: duplicate array item")
+            item_rule = rule.get("items")
+            if isinstance(item_rule, dict):
+                for index, item in enumerate(value):
+                    visit(item, item_rule, f"{path}[{index}]")
+        elif typ == "string":
+            if not isinstance(value, str):
+                errors.append(f"{path}: expected string")
+                return
+            if len(value) < rule.get("minLength", 0):
+                errors.append(f"{path}: shorter than minLength")
+        elif typ == "integer":
+            if isinstance(value, bool) or not isinstance(value, int):
+                errors.append(f"{path}: expected integer")
+                return
+            if value < rule.get("minimum", value):
+                errors.append(f"{path}: below minimum")
+        elif typ == "number":
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                errors.append(f"{path}: expected number")
+                return
+            if value < rule.get("minimum", value):
+                errors.append(f"{path}: below minimum")
+        elif typ is not None:
+            errors.append(f"{path}: unsupported schema type {typ!r}")
+
+    visit(instance, schema, "$")
+    return errors
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fixture", type=Path, default=Path(__file__).resolve().parents[2] /
@@ -302,7 +382,9 @@ def main() -> int:
     try:
         fixture = load_strict(args.fixture)
         schema = load_strict(args.schema)
+        schema_failures = validate_schema_instance(fixture, schema)
         results, failures = verify_fixture(fixture)
+        failures.extend(f"SCHEMA:{x}" for x in schema_failures)
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
