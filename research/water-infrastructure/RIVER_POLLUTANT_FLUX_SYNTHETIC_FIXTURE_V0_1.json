@@ -1121,6 +1121,10 @@
           "q_m3_s": 0.450045,
           "c_mg_l": 0.8
         }
+      ],
+      "diagnostic_event_window_minutes": [
+        540,
+        560
       ]
     }
   ],
