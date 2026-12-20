@@ -168,3 +168,11 @@ A 2026 review of fifteen years of WRTDS development identifies incorporation of 
 
 The improvement target is not to discard LOADEST, WRTDS or AMLE. It is to build an auditable comparison harness and then improve specific weaknesses—censoring, event pulses, changing rating controls, antecedent hydrology and spatial transfer—under matched information budgets.
 
+## 11. Executable censored-load benchmark subtask
+
+The new CPFB subtask adds five synthetic censoring regimes—uncensored control, low fixed limit, moderate multiple limits, high censoring and no detected results—and five comparisons: zero substitution, LOD/2, LOD, ROS-style imputation with the upstream fallback condition, and a censored-lognormal likelihood fit using an EM algorithm. It evaluates the methods on the same sample and flow budget (25 scenario-method comparisons). It also reports deterministic censoring-identification bounds: the lower mass bound assigns zero to left-censored values, and the upper bound assigns each censored value its detection limit. These are bounds implied by censoring, not 95% confidence or prediction intervals.
+
+The likelihood comparator estimates a marginal lognormal concentration distribution and uses conditional expectations below each detection limit. It does **not** yet model temporal dependence, concentration-discharge relationships, seasonal covariates or rating uncertainty, and it is not Cohn's river-load AMLE. Cohn AMLE remains a required specialized load-estimation comparator in the research plan. The ROS implementation is a transparent ROS-style comparator with the Caravan-Qual minimum-detect and detect-fraction fallback; it is not claimed to be a byte-for-byte reproduction of the entire upstream data-processing pipeline.
+
+A key fail-closed condition is implemented: when every sample is censored and there are fewer than two detected values, the likelihood method abstains instead of manufacturing a distribution. The substitution baselines still return point values but are accompanied by deterministic lower/upper censoring bounds. These tests validate method behaviour on known synthetic truth only; they do not establish best performance or empirical field validity.
+
