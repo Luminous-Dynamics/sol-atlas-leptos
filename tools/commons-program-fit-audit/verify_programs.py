@@ -46,7 +46,7 @@ def _evidence_problem(evidence: dict[str, Any] | None, scope_id: str) -> str | N
         return "EVIDENCE_MISSING"
     if evidence.get("scope_id") != scope_id:
         return "EVIDENCE_SCOPE_MISMATCH"
-    if evidence.get("state") != CURRENT:
+    if evidence.get("state") not in (CURRENT, "PASS", "BLOCKED"):
         return "EVIDENCE_NOT_CURRENT"
     return None
 
@@ -275,6 +275,11 @@ def verify_fixture(fixture: dict[str, Any]) -> tuple[list[dict[str, Any]], list[
             failures.append(
                 f'{case.get("case_id")}:expected={case.get("expected_disposition")}'
                 f':actual={result["disposition"]}'
+            )
+        if sorted(result["reason_codes"]) != sorted(case.get("expected_reason_codes", [])):
+            failures.append(
+                f'{case.get("case_id")}:reason-codes-expected='
+                f'{case.get("expected_reason_codes", [])}:actual={result["reason_codes"]}'
             )
         results.append(result)
     if not any(x["disposition"] == "ACCEPT" for x in results):
