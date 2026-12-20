@@ -29,7 +29,7 @@ python3 tools/commons-program-fit-audit/verify_programs.py \
   --receipt commons-program-fit-receipt.json
 ```
 
-The receipt binds the fixture, schema and verifier SHA-256 digests and uses `GITHUB_SHA` when run in GitHub Actions; outside Actions, the source revision is reported as `UNBOUND`.
+The receipt binds the fixture, schema and verifier SHA-256 digests and uses `COMMONS_SOURCE_SHA` (the PR head SHA on pull requests, or the pushed SHA on branch pushes); outside Actions, the source revision is reported as `UNBOUND`.
 
 ## Semantics
 
