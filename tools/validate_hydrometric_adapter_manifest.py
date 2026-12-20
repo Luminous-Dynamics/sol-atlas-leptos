@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate provider adapter manifests for global evidence invariants."""
 from __future__ import annotations
-import json, sys
+import json, math, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
