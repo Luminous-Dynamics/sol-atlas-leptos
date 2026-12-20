@@ -1,0 +1,285 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    {
+      "prov": "http://www.w3.org/ns/prov#",
+      "odrl": "http://www.w3.org/ns/odrl/2/",
+      "sosa": "http://www.w3.org/ns/sosa/",
+      "sol": "https://w3id.org/sol-atlas/evidence#",
+      "sls": "https://slsa.dev/provenance/v1"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "AquaFabric synthetic evidence crate",
+      "description": "Synthetic-only interoperable evidence bundle showing RO-Crate, PROV-O, ODRL, SOSA and SLSA references without field-data claims.",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "hasPart": [
+        {
+          "@id": "ro-crate-metadata.json"
+        },
+        {
+          "@id": "source/snapshot.json"
+        },
+        {
+          "@id": "receipts/rights-policy.json"
+        },
+        {
+          "@id": "receipts/lineage.json"
+        },
+        {
+          "@id": "receipts/observable-property.json"
+        },
+        {
+          "@id": "receipts/measurement.json"
+        }
+      ],
+      "sol:claimCeiling": "SYNTHETIC_ONLY",
+      "sol:bundleId": "aquafabric-demo-001",
+      "sol:gateVector": {
+        "sol:sourceApplicability": "PASS",
+        "sol:rightsAndPurpose": "PASS",
+        "sol:sampleLineage": "PASS",
+        "sol:observableProperty": "PASS",
+        "sol:measurement": "PASS",
+        "sol:physicalAccounting": "NOT_REQUIRED",
+        "sol:outcomeIdentification": "NOT_ASSESSED"
+      }
+    },
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "name": "RO-Crate Metadata Descriptor"
+    },
+    {
+      "@id": "source/snapshot.json",
+      "@type": [
+        "File",
+        "prov:Entity"
+      ],
+      "name": "Synthetic source snapshot",
+      "encodingFormat": "application/json",
+      "contentSize": 256,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sol:sourceSnapshotId": "snapshot-demo-001",
+      "sol:synthetic": true
+    },
+    {
+      "@id": "receipts/rights-policy.json",
+      "@type": [
+        "File",
+        "prov:Entity"
+      ],
+      "name": "Rights decision receipt",
+      "encodingFormat": "application/json",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sol:receiptRole": "rights"
+    },
+    {
+      "@id": "receipts/lineage.json",
+      "@type": [
+        "File",
+        "prov:Entity"
+      ],
+      "name": "Sample lineage receipt",
+      "encodingFormat": "application/json",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "sol:receiptRole": "sample-lineage"
+    },
+    {
+      "@id": "receipts/observable-property.json",
+      "@type": [
+        "File",
+        "prov:Entity"
+      ],
+      "name": "Observable-property mapping receipt",
+      "encodingFormat": "application/json",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "sol:receiptRole": "observable-property"
+    },
+    {
+      "@id": "receipts/measurement.json",
+      "@type": [
+        "File",
+        "prov:Entity"
+      ],
+      "name": "Measurement qualification receipt",
+      "encodingFormat": "application/json",
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "sol:receiptRole": "measurement"
+    },
+    {
+      "@id": "#provider",
+      "@type": [
+        "Organization",
+        "prov:Agent"
+      ],
+      "name": "Synthetic dataset provider"
+    },
+    {
+      "@id": "#sol-atlas",
+      "@type": [
+        "Organization",
+        "prov:Agent"
+      ],
+      "name": "Sol-Atlas evaluator"
+    },
+    {
+      "@id": "#adapter",
+      "@type": [
+        "SoftwareApplication",
+        "prov:SoftwareAgent"
+      ],
+      "name": "Sol-Atlas synthetic adapter",
+      "softwareVersion": "0.1.0"
+    },
+    {
+      "@id": "#ingest-activity",
+      "@type": "prov:Activity",
+      "name": "Synthetic source normalization",
+      "prov:used": {
+        "@id": "source/snapshot.json"
+      },
+      "prov:wasAssociatedWith": {
+        "@id": "#adapter"
+      },
+      "prov:startedAtTime": "2026-12-20T10:00:00Z",
+      "prov:endedAtTime": "2026-12-20T10:00:01Z"
+    },
+    {
+      "@id": "#normalized-observation",
+      "@type": [
+        "prov:Entity",
+        "sosa:Observation"
+      ],
+      "name": "Synthetic nitrate observation",
+      "prov:wasGeneratedBy": {
+        "@id": "#ingest-activity"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "source/snapshot.json"
+      },
+      "sosa:observedProperty": {
+        "@id": "https://example.org/property/nitrate"
+      },
+      "sosa:usedProcedure": {
+        "@id": "https://example.org/method/ion-chromatography"
+      },
+      "sosa:hasFeatureOfInterest": {
+        "@id": "#sample-1"
+      },
+      "sol:modality": "EX_SITU_LAB",
+      "sol:claimCeiling": "SYNTHETIC_ONLY"
+    },
+    {
+      "@id": "#sample-1",
+      "@type": [
+        "prov:Entity",
+        "sosa:Sample"
+      ],
+      "name": "Synthetic water sample",
+      "prov:wasDerivedFrom": {
+        "@id": "source/snapshot.json"
+      },
+      "sol:providerNamespace": "synthetic-provider",
+      "sol:externalSampleId": "SAMPLE-001"
+    },
+    {
+      "@id": "#rights-policy",
+      "@type": "odrl:Policy",
+      "odrl:uid": {
+        "@id": "https://example.org/policy/synthetic-001"
+      },
+      "odrl:profile": {
+        "@id": "https://w3id.org/sol-atlas/profile/water-evidence/0.1"
+      },
+      "odrl:permission": [
+        {
+          "@type": "odrl:Permission",
+          "odrl:target": {
+            "@id": "source/snapshot.json"
+          },
+          "odrl:assigner": {
+            "@id": "#provider"
+          },
+          "odrl:assignee": {
+            "@id": "#sol-atlas"
+          },
+          "odrl:action": {
+            "@id": "odrl:use"
+          },
+          "odrl:constraint": [
+            {
+              "odrl:leftOperand": {
+                "@id": "odrl:purpose"
+              },
+              "odrl:operator": {
+                "@id": "odrl:eq"
+              },
+              "odrl:rightOperand": {
+                "@id": "https://w3id.org/sol-atlas/purpose/synthetic-method-validation"
+              }
+            }
+          ]
+        }
+      ],
+      "odrl:prohibition": [
+        {
+          "@type": "odrl:Prohibition",
+          "odrl:target": {
+            "@id": "source/snapshot.json"
+          },
+          "odrl:assignee": {
+            "@id": "#sol-atlas"
+          },
+          "odrl:action": {
+            "@id": "odrl:distribute"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "#build-attestation",
+      "@type": [
+        "CreativeWork",
+        "prov:Entity"
+      ],
+      "name": "SLSA v1.2 build provenance reference",
+      "url": "https://slsa.dev/spec/v1.2/build-provenance",
+      "sls:predicateType": "https://slsa.dev/provenance/v1",
+      "sol:attestationStatus": "REFERENCE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "@id": "#evidence-bundle",
+      "@type": "sol:EvidenceBundle",
+      "sol:sourceSnapshot": {
+        "@id": "source/snapshot.json"
+      },
+      "sol:rightsPolicy": {
+        "@id": "#rights-policy"
+      },
+      "sol:sampleLineage": {
+        "@id": "receipts/lineage.json"
+      },
+      "sol:observableProperty": {
+        "@id": "receipts/observable-property.json"
+      },
+      "sol:measurement": {
+        "@id": "receipts/measurement.json"
+      },
+      "sol:provenanceActivity": {
+        "@id": "#ingest-activity"
+      },
+      "sol:claimCeiling": "SYNTHETIC_ONLY",
+      "sol:claimStatus": "NOT_ESTABLISHED"
+    }
+  ]
+}
