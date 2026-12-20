@@ -20,6 +20,7 @@ on:
       - "sol-atlas-core/Cargo.toml"
       - "sol-atlas-core/src/lib.rs"
       - "sol-atlas-core/src/claim_ceiling.rs"
+      - "sol-atlas-core/src/evidence_bundle.rs"
       - "research/water-infrastructure/AQUAFABRIC_CLAIM_CEILING_COMPOSITION_FIXTURE_V0_1.json"
 
 permissions:
