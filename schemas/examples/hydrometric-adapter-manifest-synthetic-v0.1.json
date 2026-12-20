@@ -717,6 +717,22 @@
           "transform": "identity",
           "reversible": true,
           "lossy": false
+        },
+        {
+          "mapping_id": "usgs-cont-approval",
+          "source_property": "approvals_status",
+          "canonical_property": "approval_status",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-cont-qualifier",
+          "source_property": "qualifier",
+          "canonical_property": "qualifier_code",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
         }
       ],
       "conformance_tests": [
@@ -832,6 +848,22 @@
           "reversible": false,
           "lossy": true,
           "loss_reason": "This is a daily summary statistic. It is not a raw continuous sample and cannot be inverted to recover intra-day observations."
+        },
+        {
+          "mapping_id": "usgs-daily-approval",
+          "source_property": "approvals_status",
+          "canonical_property": "approval_status",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-daily-qualifier",
+          "source_property": "qualifier",
+          "canonical_property": "qualifier_code",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
         }
       ],
       "conformance_tests": [
@@ -1084,8 +1116,8 @@
         {
           "mapping_id": "eea-disagg-category",
           "source_property": "parameterWaterBodyCategory",
-          "canonical_property": "water_body_identity",
-          "transform": "semantic_mapping",
+          "canonical_property": "water_body_category",
+          "transform": "identity",
           "reversible": true,
           "lossy": false
         },
@@ -1157,6 +1189,22 @@
           "mapping_id": "eea-disagg-status",
           "source_property": "resultObservationStatus",
           "canonical_property": "quality_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-period",
+          "source_property": "parameterSamplingPeriod",
+          "canonical_property": "sampling_period",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-depth",
+          "source_property": "parameterSampleDepth",
+          "canonical_property": "sample_depth",
           "transform": "identity",
           "reversible": true,
           "lossy": false
@@ -1362,6 +1410,98 @@
           "transform": "identity",
           "reversible": true,
           "lossy": false
+        },
+        {
+          "mapping_id": "eea-site-category",
+          "source_property": "parameterWaterBodyCategory",
+          "canonical_property": "water_body_category",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-site-period",
+          "source_property": "parameterSamplingPeriod",
+          "canonical_property": "sampling_period",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-site-depth",
+          "source_property": "parameterSampleDepth",
+          "canonical_property": "sample_depth",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-site-min",
+          "source_property": "resultMinimumValue",
+          "canonical_property": "aggregate_minimum_value",
+          "transform": "identity",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Annual minimum is an aggregate endpoint, not a sample row."
+        },
+        {
+          "mapping_id": "eea-site-min-flag",
+          "source_property": "resultQualityMinimumBelowLOQ",
+          "canonical_property": "aggregate_minimum_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-site-mean",
+          "source_property": "resultMeanValue",
+          "canonical_property": "aggregate_mean_value",
+          "transform": "identity",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Annual mean may include half-LOQ replacement during the mean calculation and is not a sample row."
+        },
+        {
+          "mapping_id": "eea-site-mean-flag",
+          "source_property": "resultQualityMeanBelowLOQ",
+          "canonical_property": "aggregate_mean_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-site-max",
+          "source_property": "resultMaximumValue",
+          "canonical_property": "aggregate_maximum_value",
+          "transform": "identity",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Annual maximum is an aggregate endpoint, not a sample row."
+        },
+        {
+          "mapping_id": "eea-site-max-flag",
+          "source_property": "resultQualityMaximumBelowLOQ",
+          "canonical_property": "aggregate_maximum_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-site-median",
+          "source_property": "resultMedianValue",
+          "canonical_property": "aggregate_median_value",
+          "transform": "identity",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Annual median is an aggregate endpoint, not a sample row."
+        },
+        {
+          "mapping_id": "eea-site-median-flag",
+          "source_property": "resultQualityMedianBelowLOQ",
+          "canonical_property": "aggregate_median_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
         }
       ],
       "conformance_tests": [
@@ -1399,7 +1539,8 @@
           "The annual mean may use half-LOQ substitution for samples below LOQ during aggregation; resultQualityMeanBelowLOQ separately flags an aggregate mean below the stated LOQ.",
           "Minimum, maximum and median each have separate below-LOQ flags; do not collapse them to one censor flag.",
           "resultStandardDeviationValue is a sample standard deviation, not the measurement uncertainty of an individual observation.",
-          "The table should be used as annual aggregate evidence only; it cannot reconstruct the sample-level distribution."
+          "The table should be used as annual aggregate evidence only; it cannot reconstruct the sample-level distribution.",
+          "Mean, median, minimum and maximum have separate reported values and separate below-LOQ flags."
         ]
       },
       "implementation_notes": [
@@ -1408,7 +1549,8 @@
         "Determinand code, analysed matrix, unit of measure and sampling date/year are distinct semantics; preserve vocabulary identifiers and source labels.",
         "EEA permits annual aggregates by monitoring site when disaggregated data are unavailable; disaggregated data are strongly preferred for single-sample evaluation.",
         "The EEA QA/QC methodology requires half-LOQ substitution only for calculating an annual mean from samples below LOQ; the annual aggregate has its own LOQ and a separate resultQualityMeanBelowLOQ flag.",
-        "Preserve each statistic and its own below-LOQ status; do not treat sample standard deviation as individual measurement uncertainty."
+        "Preserve each statistic and its own below-LOQ status; do not treat sample standard deviation as individual measurement uncertainty.",
+        "Each annual statistic has a separate below-LOQ Boolean flag for mean, median, minimum and maximum; retain all four flags independently."
       ]
     },
     {
@@ -1446,8 +1588,8 @@
         {
           "mapping_id": "eea-wb-category",
           "source_property": "parameterWaterBodyCategory",
-          "canonical_property": "water_body_identity",
-          "transform": "semantic_mapping",
+          "canonical_property": "water_body_category",
+          "transform": "identity",
           "reversible": true,
           "lossy": false
         },
@@ -1510,11 +1652,11 @@
         {
           "mapping_id": "eea-wb-mean",
           "source_property": "resultMeanValue",
-          "canonical_property": "processed_value",
-          "transform": "semantic_mapping",
+          "canonical_property": "aggregate_mean_value",
+          "transform": "identity",
           "reversible": false,
           "lossy": true,
-          "loss_reason": "Water-body mean is an annual second-stage aggregate over site-level annual means."
+          "loss_reason": "Water-body mean is a second-stage annual aggregate over monitoring-site annual means."
         },
         {
           "mapping_id": "eea-wb-mean-below",
@@ -1527,29 +1669,29 @@
         {
           "mapping_id": "eea-wb-min",
           "source_property": "resultMinimumValue",
-          "canonical_property": "aggregate_statistic",
-          "transform": "semantic_mapping",
+          "canonical_property": "aggregate_minimum_value",
+          "transform": "identity",
           "reversible": false,
           "lossy": true,
-          "loss_reason": "Water-body annual minimum is aggregated across samples and sites, not a raw observation."
+          "loss_reason": "Water-body annual minimum spans samples across all sites and is not a sample row."
         },
         {
           "mapping_id": "eea-wb-max",
           "source_property": "resultMaximumValue",
-          "canonical_property": "aggregate_statistic",
-          "transform": "semantic_mapping",
+          "canonical_property": "aggregate_maximum_value",
+          "transform": "identity",
           "reversible": false,
           "lossy": true,
-          "loss_reason": "Water-body annual maximum is aggregated across samples and sites, not a raw observation."
+          "loss_reason": "Water-body annual maximum spans samples across all sites and is not a sample row."
         },
         {
           "mapping_id": "eea-wb-median",
           "source_property": "resultMedianValue",
-          "canonical_property": "aggregate_statistic",
-          "transform": "semantic_mapping",
+          "canonical_property": "aggregate_median_value",
+          "transform": "identity",
           "reversible": false,
           "lossy": true,
-          "loss_reason": "Water-body median is a second-stage aggregate based on site-level medians."
+          "loss_reason": "Water-body median is a second-stage annual aggregate over site-level medians."
         },
         {
           "mapping_id": "eea-wb-sd",
@@ -1563,6 +1705,54 @@
           "mapping_id": "eea-wb-status",
           "source_property": "resultObservationStatus",
           "canonical_property": "quality_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-period",
+          "source_property": "parameterSamplingPeriod",
+          "canonical_property": "sampling_period",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-mean-flag",
+          "source_property": "resultQualityMeanBelowLOQ",
+          "canonical_property": "aggregate_mean_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-min-flag",
+          "source_property": "resultQualityMinimumBelowLOQ",
+          "canonical_property": "aggregate_minimum_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-max-flag",
+          "source_property": "resultQualityMaximumBelowLOQ",
+          "canonical_property": "aggregate_maximum_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-median-flag",
+          "source_property": "resultQualityMedianBelowLOQ",
+          "canonical_property": "aggregate_median_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-depth",
+          "source_property": "parameterSampleDepth",
+          "canonical_property": "sample_depth",
           "transform": "identity",
           "reversible": true,
           "lossy": false
@@ -1604,7 +1794,8 @@
           "EEA computes site-level annual mean/median first and then water-body mean/median; preserve that two-stage methodology.",
           "Minimum and maximum are across all sample values from all monitoring sites in the water body for the year.",
           "Below-LOQ processing and aggregate endpoint flags follow EEA's specified rules; do not flatten to a single flag.",
-          "resultNumberOfSamples and resultQualityNumberOfSamplesBelowLOQ remain part of the aggregate evidence."
+          "resultNumberOfSamples and resultQualityNumberOfSamplesBelowLOQ remain part of the aggregate evidence.",
+          "Mean, median, minimum and maximum have separate reported values and separate below-LOQ flags."
         ]
       },
       "implementation_notes": [
@@ -1613,7 +1804,8 @@
         "Determinand code, analysed matrix, unit of measure and sampling date/year are distinct semantics; preserve vocabulary identifiers and source labels.",
         "The EEA AggregatedDataByWaterBody table is distinct from annual site AggregatedData and sample-level DisaggregatedData.",
         "Water-body mean/median uses a two-stage procedure: calculate annual mean/median per monitoring site, then combine site-level values; this avoids weighting sites by differing sample counts.",
-        "The EEA table applies specific below-LOQ handling to site and water-body aggregation. Preserve the aggregate endpoint flags, LOQ and sample counts."
+        "The EEA table applies specific below-LOQ handling to site and water-body aggregation. Preserve the aggregate endpoint flags, LOQ and sample counts.",
+        "Each annual statistic has a separate below-LOQ Boolean flag for mean, median, minimum and maximum; retain all four flags independently."
       ]
     }
   ]
