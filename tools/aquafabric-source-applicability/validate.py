@@ -29,6 +29,7 @@ HARD_REJECTIONS = {
     "spatial_resolution_too_coarse",
     "temporal_support_incompatible",
     "temporal_support_too_coarse",
+    "requested_period_outside_source_extent",
 }
 
 class ContractError(ValueError):
@@ -95,6 +96,22 @@ def evaluate(source: dict[str, Any], task: dict[str, Any]) -> dict[str, Any]:
             elif max_interval is not None and source_interval > max_interval:
                 reasons.add("temporal_support_too_coarse")
 
+    period_start = task["requested_period_start"]
+    period_end = task["requested_period_end"]
+    if (period_start is None) != (period_end is None):
+        reasons.add("requested_period_incomplete")
+    elif period_start is not None and period_end is not None:
+        extent_status = source["temporal_extent_status"]
+        if extent_status == "known":
+            source_start = source["temporal_extent_start"]
+            source_end = source["temporal_extent_end"]
+            if period_start < source_start or period_end > source_end:
+                reasons.add("requested_period_outside_source_extent")
+        elif extent_status == "static_reference":
+            reasons.add("temporal_support_incompatible")
+        else:
+            reasons.add("temporal_extent_unknown")
+
     if STATE_RANK[source["source_state"]] < STATE_RANK[task["minimum_source_state"]]:
         reasons.add("source_state_below_minimum")
     if task["requires_version_pin"] and not source["version_pinned"]:
@@ -134,6 +151,21 @@ def validate_benchmark(schema: dict[str, Any], fixture: dict[str, Any]) -> list[
         for part in error.absolute_path:
             location += f"[{part}]" if isinstance(part, int) else f".{part}"
         messages.append(f"{location}: {error.message}")
+    if messages:
+        return messages
+
+    for index, source in enumerate(fixture["sources"]):
+        status = source["temporal_extent_status"]
+        start = source["temporal_extent_start"]
+        end = source["temporal_extent_end"]
+        if status == "known":
+            if start is None or end is None or end < start:
+                messages.append(f"$.sources[{index}]: known temporal extent requires ordered start/end dates")
+        elif status == "ongoing_unverified":
+            if start is None or end is not None:
+                messages.append(f"$.sources[{index}]: ongoing_unverified extent requires start and null end")
+        elif start is not None or end is not None:
+            messages.append(f"$.sources[{index}]: unknown/static extent must not invent start/end dates")
     if messages:
         return messages
 
