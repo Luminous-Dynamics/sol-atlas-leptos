@@ -116,31 +116,9 @@ def evaluate_envelope(envelope: dict[str, Any]) -> dict[str, Any]:
 
 
 def validate_case(envelope: dict[str, Any]) -> list[str]:
-    errors: list[str] = []
-    partition = envelope["partition"]
-    categories = {
-        "training": set(partition["training_ids"]),
-        "calibration": set(partition["calibration_ids"]),
-        "assimilation": set(partition["assimilation_ids"]),
-        "holdout": set(partition["holdout_ids"]),
-    }
-    all_ids = [
-        value
-        for values in categories.values()
-        for value in values
-    ]
-    if len(all_ids) != len(set((category, value) for category, values in categories.items() for value in values)):
-        # Duplicates within one partition are schema-rejected; same ID across roles is a leakage test.
-        pass
-    role_names = list(categories)
-    for i, left in enumerate(role_names):
-        for right in role_names[i + 1:]:
-            overlap = categories[left].intersection(categories[right])
-            if overlap and (left == "holdout" or right == "holdout"):
-                errors.append(
-                    f"partition: {left}/{right} overlap includes {', '.join(sorted(overlap))}"
-                )
-    return errors
+    # Partition overlap is an evaluation disposition (BLOCKED), not a schema
+    # validation error. The oracle emits the reason code deterministically.
+    return []
 
 
 def validate_fixture(schema: dict[str, Any], fixture: dict[str, Any]) -> list[str]:
