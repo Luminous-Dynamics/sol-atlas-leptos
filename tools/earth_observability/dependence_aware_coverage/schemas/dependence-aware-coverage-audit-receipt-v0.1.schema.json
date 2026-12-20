@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/tools/earth_observability/dependence_aware_coverage/schemas/dependence-aware-coverage-audit-receipt-v0.1.schema.json",
+  "title": "Sol Atlas dependence-aware coverage audit receipt v0.1",
+  "description": "Integrity-bound diagnostic for an ordered sequence of predeclared block-level coverage outcomes. The receipt does not establish independence, stationarity, exchangeability, coverage validity, or physical truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile", "n_blocks", "successes", "empirical_block_coverage", "target_coverage",
+    "confidence", "minimum_effective_sample_size", "iid_wilson_reference",
+    "hac_bartlett_diagnostic", "autocorrelation_descriptive_only",
+    "effective_sample_size_is_diagnostic_only", "statistical_independence_established",
+    "stationarity_established", "exchangeability_established", "moving_block_bootstrap",
+    "block_length_disposition", "split_screen", "lineage_status", "lineage_receipt_digest",
+    "lineage_interpretation", "block_ids_digest", "sequence_digest", "policy",
+    "assumption_boundary", "policy_digest", "receipt_digest"
+  ],
+  "properties": {
+    "profile": {"const": "sol-atlas-dependent-coverage-audit-v0.1"},
+    "n_blocks": {"type": "integer", "minimum": 3},
+    "successes": {"type": "integer", "minimum": 0},
+    "empirical_block_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+    "target_coverage": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+    "confidence": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+    "minimum_effective_sample_size": {"type": "number", "minimum": 1},
+    "iid_wilson_reference": {
+      "type": "object", "additionalProperties": false, "required": ["lower", "upper"],
+      "properties": {
+        "lower": {"type": "number", "minimum": 0, "maximum": 1},
+        "upper": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "hac_bartlett_diagnostic": {
+      "type": "object", "additionalProperties": false,
+      "required": ["n", "mean", "gamma0", "long_run_variance", "variance_degenerate", "standard_error", "lower", "upper", "effective_sample_size_diagnostic", "max_lag"],
+      "properties": {
+        "n": {"type": "integer", "minimum": 2},
+        "mean": {"type": "number", "minimum": 0, "maximum": 1},
+        "gamma0": {"type": "number", "minimum": 0},
+        "long_run_variance": {"type": "number", "minimum": 0},
+        "variance_degenerate": {"type": "boolean"},
+        "standard_error": {"type": ["number", "null"], "minimum": 0},
+        "lower": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "upper": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "effective_sample_size_diagnostic": {"type": ["number", "null"], "minimum": 1},
+        "max_lag": {"type": "integer", "minimum": 0}
+      }
+    },
+    "autocorrelation_descriptive_only": {
+      "type": "array", "minItems": 1,
+      "items": {"type": ["number", "null"], "minimum": -1, "maximum": 1}
+    },
+    "effective_sample_size_is_diagnostic_only": {"const": true},
+    "statistical_independence_established": {"const": false},
+    "stationarity_established": {"const": false},
+    "exchangeability_established": {"const": false},
+    "moving_block_bootstrap": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["block_length", "replicates", "seed", "mean", "lower", "upper", "median_bootstrap_mean"],
+        "properties": {
+          "block_length": {"type": "integer", "minimum": 1},
+          "replicates": {"type": "integer", "minimum": 50},
+          "seed": {"type": "integer"},
+          "mean": {"type": "number", "minimum": 0, "maximum": 1},
+          "lower": {"type": "number", "minimum": 0, "maximum": 1},
+          "upper": {"type": "number", "minimum": 0, "maximum": 1},
+          "median_bootstrap_mean": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "block_length_disposition": {
+      "enum": [
+        "UNDERCOVERAGE_SIGNAL_ACROSS_TESTED_BLOCK_LENGTHS",
+        "NO_UNDERCOVERAGE_SIGNAL_ACROSS_TESTED_BLOCK_LENGTHS",
+        "BLOCK_LENGTH_SENSITIVE",
+        "INCONCLUSIVE_HAC_VARIANCE_OR_EFFECTIVE_SAMPLE_SIZE_INADEQUATE",
+        "INCONCLUSIVE"
+      ]
+    },
+    "split_screen": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_standardized_gap", "split_index", "absolute_rate_gap", "overall_rate", "threshold", "triggered", "interpretation"],
+      "properties": {
+        "max_standardized_gap": {"type": ["number", "null"], "minimum": 0},
+        "split_index": {"type": ["integer", "null"], "minimum": 1},
+        "absolute_rate_gap": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "overall_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "threshold": {"type": "number", "exclusiveMinimum": 0},
+        "triggered": {"type": "boolean"},
+        "interpretation": {"const": "SCREENING_ONLY_NOT_A_P_VALUE_OR_STATIONARITY_TEST"}
+      }
+    },
+    "lineage_status": {"enum": ["not_supplied", "complete_for_declared_scope", "incomplete", "unknown"]},
+    "lineage_receipt_digest": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "lineage_interpretation": {"enum": ["LINEAGE_INDETERMINATE", "DECLARED_LINEAGE_SCOPE_COMPLETE_NOT_STATISTICAL_INDEPENDENCE", "LINEAGE_NOT_SUPPLIED"]},
+    "block_ids_digest": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "sequence_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["target_coverage", "confidence", "hac_max_lag", "bootstrap_block_lengths", "bootstrap_replicates", "seed", "min_segment_size", "split_screen_threshold", "min_effective_sample_size", "lineage_status", "lineage_receipt_digest"],
+      "properties": {
+        "target_coverage": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+        "confidence": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+        "hac_max_lag": {"type": "integer", "minimum": 0},
+        "bootstrap_block_lengths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "bootstrap_replicates": {"type": "integer", "minimum": 50},
+        "seed": {"type": "integer"},
+        "min_segment_size": {"type": "integer", "minimum": 2},
+        "split_screen_threshold": {"type": "number", "exclusiveMinimum": 0},
+        "min_effective_sample_size": {"type": "number", "minimum": 1},
+        "lineage_status": {"enum": ["not_supplied", "complete_for_declared_scope", "incomplete", "unknown"]},
+        "lineage_receipt_digest": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "assumption_boundary": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "policy_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "receipt_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}
