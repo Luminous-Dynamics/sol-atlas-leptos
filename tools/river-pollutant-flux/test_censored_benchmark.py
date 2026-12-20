@@ -11,6 +11,7 @@ from censored_benchmark import (
     fit_censored_lognormal,
     prepare_observations,
     validate_fixture,
+    validate_payload,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -141,7 +142,7 @@ class CensoredPollutantFluxTests(unittest.TestCase):
         bad["observations"][4]["time_index"] = bad["observations"][3]["time_index"]
         temp = {"schema_version": self.fixture["schema_version"], "benchmark_id": self.fixture["benchmark_id"], "evidence_class": self.fixture["evidence_class"], "sample_duration_seconds": self.fixture["sample_duration_seconds"], "claim_ceiling": self.fixture["claim_ceiling"], "scenarios": [bad]}
         with self.assertRaisesRegex(ValueError, "time indices"):
-            validate_fixture_from_payload(temp)
+            validate_payload(temp)
 
     def test_boolean_truth_is_rejected_by_runtime_guard(self):
         bad = self.scenario("uncensored_control")
