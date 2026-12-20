@@ -32,7 +32,11 @@
       "quality_and_censoring_flags_preserved",
       "unknown_fields_preserved",
       "missing_values_not_zero_filled",
-      "license_and_access_policy_retained"
+      "license_and_access_policy_retained",
+      "raw_observation_preserved_separately_from_processed_value",
+      "left_censoring_flag_and_detection_limit_preserved",
+      "imputation_method_preserved_and_not_relabelled_as_observed",
+      "outlier_flag_preserved_without_silent_deletion"
     ]
   },
   "adapters": [
@@ -293,7 +297,7 @@
         },
         {
           "mapping_id": "cq-detection-limit",
-          "source_property": "constituent detection-limit and flags",
+          "source_property": "detection_limit (left-censoring threshold; preserve per record)",
           "canonical_property": "detection_limit",
           "transform": "semantic_mapping",
           "reversible": true,
@@ -304,6 +308,62 @@
           "source_property": "Linked streamflow gauge_id identifier",
           "canonical_property": "linked_gauge_identity",
           "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-raw-observation",
+          "source_property": "raw_obs (original imported observation value)",
+          "canonical_property": "raw_observation_value",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-processed-observation",
+          "source_property": "obs (processed observation value after censoring/outlier handling)",
+          "canonical_property": "processed_value",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-source-quality-flag",
+          "source_property": "limit_flag (renamed to flag in processed tables; '<' censored, '*' outlier)",
+          "canonical_property": "quality_flag",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-censoring-state",
+          "source_property": "flag ('<' denotes left-censored observation)",
+          "canonical_property": "censoring_status",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-outlier-state",
+          "source_property": "flag ('*' denotes outlier-flagged observation)",
+          "canonical_property": "outlier_status",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-imputation-method",
+          "source_property": "imputation_method ('ROS' or 'LOD/2' where imputed)",
+          "canonical_property": "imputation_method",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-raw-unit",
+          "source_property": "raw_unit (source analyte unit)",
+          "canonical_property": "original_unit",
+          "transform": "identity",
           "reversible": true,
           "lossy": false
         }
@@ -322,8 +382,26 @@
         "quality_and_censoring_flags_preserved",
         "unknown_fields_preserved",
         "missing_values_not_zero_filled",
-        "license_and_access_policy_retained"
-      ]
+        "license_and_access_policy_retained",
+        "raw_observation_preserved_separately_from_processed_value",
+        "left_censoring_flag_and_detection_limit_preserved",
+        "imputation_method_preserved_and_not_relabelled_as_observed",
+        "outlier_flag_preserved_without_silent_deletion"
+      ],
+      "censoring_and_processing": {
+        "raw_observation_field": "raw_obs",
+        "processed_observation_field": "obs",
+        "source_flag_field": "limit_flag",
+        "processed_flag_field": "flag",
+        "detection_limit_field": "detection_limit",
+        "imputation_method_field": "imputation_method",
+        "left_censored_flag": "<",
+        "outlier_flag": "*",
+        "ros_min_detects": 5,
+        "ros_min_detect_fraction": 0.5,
+        "substitution_method": "LOD/2",
+        "processed_values_are_raw_observations": false
+      }
     },
     {
       "adapter_id": "national_hydro_service_file_template",
