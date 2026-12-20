@@ -134,11 +134,18 @@ def validate_bundle(payload):
 
 
 def main():
-    payload = json.loads(FIXTURE.read_text(encoding="utf-8"))
-    errors = validate_bundle(payload)
-    if errors:
-        raise SystemExit("BLOCKED: " + "; ".join(errors))
-    print(json.dumps(validate_bundle(payload), indent=2, sort_keys=True))
+    try:
+        payload = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        result = validate_bundle(payload)
+    except (OSError, json.JSONDecodeError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit(f"BLOCKED: {exc}")
+    if isinstance(result, list):
+        if result:
+            raise SystemExit("BLOCKED: " + "; ".join(result))
+        raise SystemExit("BLOCKED: validator returned no report and no errors")
+    if not isinstance(result, dict):
+        raise SystemExit("BLOCKED: unexpected validator result type")
+    print(json.dumps(result, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
