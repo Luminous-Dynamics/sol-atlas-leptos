@@ -158,7 +158,9 @@ class FluxBenchmarkTests(unittest.TestCase):
         result = benchmark_fixture(fixture_path)
         self.assertEqual(result["status"], "SYNTHETIC_ONLY")
         self.assertEqual(result["sentinel_seed"], 20261220)
-        self.assertEqual(result["sentinel_fraction"], 0.25)
+        self.assertEqual(result["sentinel_fraction_target"], 0.25)
+        self.assertEqual(result["sentinel_count"], 3)
+        self.assertAlmostEqual(result["sentinel_fraction_actual"], 3 / 13)
         self.assertEqual(len(result["results"]), 27)
         self.assertTrue(all(r["sample_count"] == 13 for r in result["results"]))
         self.assertTrue(all(
