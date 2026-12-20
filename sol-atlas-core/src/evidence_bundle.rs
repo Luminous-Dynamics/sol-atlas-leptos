@@ -1335,7 +1335,7 @@ mod tests {
             .receipt_id
             .clone();
         let source_id = bundle.source_snapshot.envelope.receipt_id.clone();
-        let mut execution = ProviderExecutionReceipt {
+        bundle.provider_execution = Some(ProviderExecutionReceipt {
             envelope: envelope(
                 "receipt-provider-run",
                 "snapshot-r1",
@@ -1351,9 +1351,7 @@ mod tests {
             assurance: ProviderExecutionAssurance::SignatureVerified,
             raw_source_exported: false,
             verification_seal: None,
-        };
-        execution.attach_verified_execution("test-trusted-keyring".to_owned());
-        bundle.provider_execution = Some(execution);
+        });
         let result =
             evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Investigate);
@@ -1375,7 +1373,7 @@ mod tests {
             .receipt_id
             .clone();
         let source_id = bundle.source_snapshot.envelope.receipt_id.clone();
-        bundle.provider_execution = Some(ProviderExecutionReceipt {
+        let mut execution = ProviderExecutionReceipt {
             envelope: envelope(
                 "receipt-provider-run",
                 "snapshot-r1",
@@ -1391,7 +1389,9 @@ mod tests {
             assurance: ProviderExecutionAssurance::SignatureVerified,
             raw_source_exported: false,
             verification_seal: None,
-        });
+        };
+        execution.attach_verified_execution("test-trusted-keyring".to_owned());
+        bundle.provider_execution = Some(execution);
         let result =
             evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(
