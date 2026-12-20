@@ -15,21 +15,29 @@ def _number(value, field):
     return float(value)
 
 
-def validate_series(points):
+def validate_hydrograph(points):
+    """Validate only time and discharge; sampling policies must not require pollutant values."""
     if not isinstance(points, list) or len(points) < 2:
-        raise ValueError("series: at least two observations required")
+        raise ValueError("hydrograph: at least two observations required")
     previous = None
     for i, point in enumerate(points):
         if not isinstance(point, dict):
             raise ValueError(f"observation[{i}]: expected object")
         t = _number(point.get("time_minutes"), f"observation[{i}].time_minutes")
         q = _number(point.get("q_m3_s"), f"observation[{i}].q_m3_s")
-        c = _number(point.get("c_mg_l"), f"observation[{i}].c_mg_l")
-        if q < 0 or c < 0:
-            raise ValueError(f"observation[{i}]: negative discharge or concentration")
+        if q < 0:
+            raise ValueError(f"observation[{i}]: negative discharge")
         if previous is not None and t <= previous:
             raise ValueError("timestamps must be strictly increasing")
         previous = t
+
+
+def validate_series(points):
+    validate_hydrograph(points)
+    for i, point in enumerate(points):
+        concentration = _number(point.get("c_mg_l"), f"observation[{i}].c_mg_l")
+        if concentration < 0:
+            raise ValueError(f"observation[{i}]: negative concentration")
 
 
 def integrate_load_kg(points, concentrations=None):
@@ -57,7 +65,7 @@ def integrate_load_kg(points, concentrations=None):
 
 
 def integrate_discharge_volume_m3(points):
-    validate_series(points)
+    validate_hydrograph(points)
     volume = 0.0
     for left, right in zip(points, points[1:]):
         dt_seconds = (right["time_minutes"] - left["time_minutes"]) * 60.0
@@ -95,7 +103,7 @@ def interpolate_sparse_concentration(points, sample_indices):
 
 
 def sample_equal_budget(points, budget):
-    validate_series(points)
+    validate_hydrograph(points)
     n = len(points)
     if isinstance(budget, bool) or not isinstance(budget, int) or not 2 <= budget <= n:
         raise ValueError("budget must be an integer between 2 and the series length")
@@ -104,7 +112,7 @@ def sample_equal_budget(points, budget):
 
 def sample_flow_stratified(points, budget):
     """Equal-budget sampling using Q level and |dQ/dt|, never pollutant concentration."""
-    validate_series(points)
+    validate_hydrograph(points)
     n = len(points)
     if isinstance(budget, bool) or not isinstance(budget, int) or not 2 <= budget <= n:
         raise ValueError("budget must be an integer between 2 and the series length")
@@ -134,7 +142,7 @@ def sample_flow_stratified(points, budget):
 
 def sample_flow_plus_random_sentinels(points, budget, seed=20261220):
     """Flow-selected core plus time-stratified random sentinels; never uses concentration values."""
-    validate_series(points)
+    validate_hydrograph(points)
     n = len(points)
     if isinstance(budget, bool) or not isinstance(budget, int) or not 4 <= budget <= n:
         raise ValueError("hybrid budget must be an integer between 4 and the series length")
