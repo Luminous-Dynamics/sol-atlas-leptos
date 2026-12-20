@@ -76,6 +76,10 @@ def validate_fixture(schema: dict[str, Any], fixture: dict[str, Any]) -> list[st
                 messages.append(f"{prefix}: EXACT requires identical component signatures")
 
         if relation == "EQUIVALENT":
+            if _signature(source) != _signature(target):
+                messages.append(
+                    f"{prefix}: EQUIVALENT requires identical decomposed observable-property components"
+                )
             if rule is None or rule["review_status"] != "APPROVED":
                 messages.append(
                     f"{prefix}.rule: EQUIVALENT requires an approved, evidenced rule"
