@@ -974,6 +974,63 @@
         "outcome_evidence_class_mismatch",
         "calibration_not_verified"
       ]
+    },
+    {
+      "case_id": "unknown-guardrail-operational-performance",
+      "description": "An otherwise complete E3 operational-performance record remains investigable while environmental-flow evidence is unknown.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "OPERATIONAL_PERFORMANCE",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "NOT_REQUIRED",
+        "result_status": "NOT_REQUIRED",
+        "evidence_class": "not_required",
+        "claim_ceiling": "NOT_REQUIRED",
+        "receipt_digest_present": false
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "BLOCKED",
+        "evidence_tier": "E3",
+        "evidence_class": "observed",
+        "counterfactual_design": "matched_control",
+        "pre_registered": true,
+        "effect_estimate_present": false,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "unknown",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "guardrail_unknown",
+        "outcome_stage_blocked"
+      ]
     }
   ]
 }
