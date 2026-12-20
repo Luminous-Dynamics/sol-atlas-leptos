@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Water Quality Adaptive Monitoring and Decision-Value Benchmark v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmark_id",
+    "version",
+    "claim_ceiling",
+    "cases"
+  ],
+  "properties": {
+    "benchmark_id": {
+      "const": "WQ-ADAPTIVE-MONITORING-001"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "claim_ceiling": {
+      "const": "SYNTHETIC_ADAPTIVE_DECISION_ONLY"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state_id",
+        "probability"
+      ],
+      "properties": {
+        "state_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "stakeholder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stakeholder_id",
+        "weight",
+        "minimum_expected_utility"
+      ],
+      "properties": {
+        "stakeholder_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minimum_expected_utility": {
+          "type": "number"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "utility_by_stakeholder"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "utility_by_stakeholder": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome_id",
+        "likelihood_by_state"
+      ],
+      "properties": {
+        "outcome_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "likelihood_by_state": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "acquisition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "acquisition_id",
+        "evidence_status",
+        "rights_status",
+        "measurement_status",
+        "modality_status",
+        "missingness_modelled",
+        "cost",
+        "delay_cost",
+        "signals"
+      ],
+      "properties": {
+        "acquisition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_status": {
+          "enum": [
+            "PASS",
+            "UNKNOWN",
+            "FAIL"
+          ]
+        },
+        "rights_status": {
+          "enum": [
+            "PASS",
+            "UNKNOWN",
+            "FAIL"
+          ]
+        },
+        "measurement_status": {
+          "enum": [
+            "PASS",
+            "UNKNOWN",
+            "FAIL"
+          ]
+        },
+        "modality_status": {
+          "enum": [
+            "PASS",
+            "UNKNOWN",
+            "FAIL"
+          ]
+        },
+        "missingness_modelled": {
+          "type": "boolean"
+        },
+        "cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "delay_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "signals": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/signal"
+          }
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "states",
+        "stakeholders",
+        "actions",
+        "acquisitions",
+        "max_acquisitions",
+        "expected_baseline_value",
+        "expected_adaptive_value",
+        "expected_net_gain",
+        "expected_selected_acquisitions",
+        "expected_excluded_acquisitions"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "states": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/state"
+          }
+        },
+        "stakeholders": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/stakeholder"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "acquisitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/acquisition"
+          }
+        },
+        "max_acquisitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expected_baseline_value": {
+          "type": "number"
+        },
+        "expected_adaptive_value": {
+          "type": "number"
+        },
+        "expected_net_gain": {
+          "type": "number"
+        },
+        "expected_selected_acquisitions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_excluded_acquisitions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
