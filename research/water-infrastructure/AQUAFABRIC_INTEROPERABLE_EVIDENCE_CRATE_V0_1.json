@@ -5,8 +5,7 @@
       "prov": "http://www.w3.org/ns/prov#",
       "odrl": "http://www.w3.org/ns/odrl/2/",
       "sosa": "http://www.w3.org/ns/sosa/",
-      "sol": "https://w3id.org/sol-atlas/evidence#",
-      "sls": "https://slsa.dev/provenance/v1"
+      "sol": "https://w3id.org/sol-atlas/evidence#"
     }
   ],
   "@graph": [
@@ -254,8 +253,8 @@
       ],
       "name": "SLSA v1.2 build provenance reference",
       "url": "https://slsa.dev/spec/v1.2/build-provenance",
-      "sls:predicateType": "https://slsa.dev/provenance/v1",
-      "sol:attestationStatus": "REFERENCE_ONLY_NOT_VERIFIED"
+      "sol:attestationStatus": "REFERENCE_ONLY_NOT_VERIFIED",
+      "sol:supplyChainPredicateType": "https://slsa.dev/provenance/v1"
     },
     {
       "@id": "#evidence-bundle",
