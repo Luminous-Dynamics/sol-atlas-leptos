@@ -50,7 +50,8 @@
         "raw_data_retained_locally": true,
         "station_identifiers_disclosed": false,
         "precise_coordinates_disclosed": false,
-        "personal_data_included": false
+        "personal_data_included": false,
+        "provider_token_generation": "random_256_bit"
       },
       "evaluation": {
         "holdout_type": "leave_region_out",
@@ -122,7 +123,8 @@
         "raw_data_retained_locally": true,
         "station_identifiers_disclosed": false,
         "precise_coordinates_disclosed": false,
-        "personal_data_included": false
+        "personal_data_included": false,
+        "provider_token_generation": "random_256_bit"
       },
       "evaluation": {
         "holdout_type": "leave_region_out",
@@ -194,7 +196,8 @@
         "raw_data_retained_locally": true,
         "station_identifiers_disclosed": false,
         "precise_coordinates_disclosed": false,
-        "personal_data_included": false
+        "personal_data_included": false,
+        "provider_token_generation": "random_256_bit"
       },
       "evaluation": {
         "holdout_type": "leave_region_out",
@@ -266,7 +269,8 @@
         "raw_data_retained_locally": true,
         "station_identifiers_disclosed": false,
         "precise_coordinates_disclosed": false,
-        "personal_data_included": false
+        "personal_data_included": false,
+        "provider_token_generation": "random_256_bit"
       },
       "evaluation": {
         "holdout_type": "leave_region_out",
@@ -338,7 +342,8 @@
         "raw_data_retained_locally": true,
         "station_identifiers_disclosed": false,
         "precise_coordinates_disclosed": false,
-        "personal_data_included": false
+        "personal_data_included": false,
+        "provider_token_generation": "random_256_bit"
       },
       "evaluation": {
         "holdout_type": "leave_region_out",
@@ -410,7 +415,8 @@
         "raw_data_retained_locally": true,
         "station_identifiers_disclosed": false,
         "precise_coordinates_disclosed": false,
-        "personal_data_included": false
+        "personal_data_included": false,
+        "provider_token_generation": "random_256_bit"
       },
       "evaluation": {
         "holdout_type": "leave_region_out",
@@ -482,7 +488,8 @@
         "raw_data_retained_locally": true,
         "station_identifiers_disclosed": false,
         "precise_coordinates_disclosed": false,
-        "personal_data_included": false
+        "personal_data_included": false,
+        "provider_token_generation": "random_256_bit"
       },
       "evaluation": {
         "holdout_type": "leave_region_out",
@@ -554,7 +561,8 @@
         "raw_data_retained_locally": true,
         "station_identifiers_disclosed": false,
         "precise_coordinates_disclosed": false,
-        "personal_data_included": false
+        "personal_data_included": false,
+        "provider_token_generation": "random_256_bit"
       },
       "evaluation": {
         "holdout_type": "leave_region_out",
