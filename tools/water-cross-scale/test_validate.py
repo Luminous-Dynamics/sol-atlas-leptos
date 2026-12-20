@@ -84,6 +84,22 @@ class CrossScaleWaterTests(unittest.TestCase):
         d = copy.deepcopy(BASE); d["system_boundary"]["external_outflow_interface_ids"].remove("reuse_export")
         with self.assertRaises(ValidationError): validate(d)
 
+    def test_sub_tolerance_storage_perturbation_is_accepted(self):
+        d = copy.deepcopy(BASE)
+        d["control_volumes"][0]["storage_observed_final_m3"] += 0.0005
+        result = validate(d)
+        self.assertEqual(result["status"], "PASS_SYNTHETIC_COMPOSITION_ONLY")
+
+    def test_just_over_tolerance_storage_perturbation_blocks(self):
+        d = copy.deepcopy(BASE)
+        d["control_volumes"][0]["storage_observed_final_m3"] += 0.01
+        with self.assertRaises(Blocked): validate(d)
+
+    def test_caller_cannot_inflate_tolerance_to_hide_error(self):
+        d = copy.deepcopy(BASE)
+        d["tolerances"]["absolute_m3"] = 1e9
+        with self.assertRaises(Blocked): validate(d)
+
     def test_negative_volume_rejected(self):
         d = copy.deepcopy(BASE); d["interfaces"][0]["volume_m3"] = -1
         with self.assertRaises(ValidationError): validate(d)
