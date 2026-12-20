@@ -63,6 +63,7 @@
         "artifact_id",
         "repository",
         "commit_sha",
+        "fetch_ref",
         "owner_issue_or_pr",
         "files"
       ],
@@ -91,6 +92,10 @@
           "items": {
             "$ref": "#/$defs/artifact_file"
           }
+        },
+        "fetch_ref": {
+          "type": "string",
+          "pattern": "^refs/pull/[1-9][0-9]*/head$"
         }
       }
     },
