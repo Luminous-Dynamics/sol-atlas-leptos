@@ -18,7 +18,7 @@ FIXTURE = json.loads((ROOT / "research/water-infrastructure/WQ_OBSERVABLE_PROPER
 
 
 class ObservablePropertyCrosswalkTests(unittest.TestCase):
-    def test_frozen_ten_case_corpus_passes(self) -> None:
+    def test_frozen_eleven_case_corpus_passes(self) -> None:
         self.assertEqual(len(FIXTURE["mappings"]), 11)
         self.assertEqual(validate_fixture(SCHEMA, FIXTURE), [])
 
@@ -88,7 +88,7 @@ class ObservablePropertyCrosswalkTests(unittest.TestCase):
         fixture = copy.deepcopy(FIXTURE)
         mapping = next(x for x in fixture["mappings"] if x["case_id"] == "nitrate-is-not-total-nitrogen")
         mapping["incompatibility_reasons"] = []
-        self.assertTrue(any("NOT_EQUIVALENT requires" in e for e in validate_fixture(SCHEMA, fixture)))
+        self.assertTrue(any("incompatibility_reasons" in e for e in validate_fixture(SCHEMA, fixture)))
 
 
 if __name__ == "__main__":
