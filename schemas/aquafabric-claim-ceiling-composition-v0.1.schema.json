@@ -4,46 +4,93 @@
   "title": "AquaFabric Claim-Ceiling Composition Benchmark v0.1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["benchmark_id", "version", "claim_ceiling_policy", "upstream_artifacts", "cases"],
+  "required": [
+    "benchmark_id",
+    "version",
+    "claim_ceiling_policy",
+    "upstream_artifacts",
+    "cases"
+  ],
   "properties": {
-    "benchmark_id": {"const": "AQUAFABRIC-CLAIM-CEILING-COMPOSITION-001"},
-    "version": {"const": "0.1.0"},
-    "claim_ceiling_policy": {"const": "NON_COMPENSATORY_VECTOR"},
+    "benchmark_id": {
+      "const": "AQUAFABRIC-CLAIM-CEILING-COMPOSITION-001"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "claim_ceiling_policy": {
+      "const": "NON_COMPENSATORY_VECTOR"
+    },
     "upstream_artifacts": {
       "type": "array",
       "minItems": 3,
       "maxItems": 3,
-      "items": {"$ref": "#/$defs/artifact_bundle"}
+      "items": {
+        "$ref": "#/$defs/artifact_bundle"
+      }
     },
     "cases": {
       "type": "array",
       "minItems": 1,
-      "items": {"$ref": "#/$defs/case"}
+      "items": {
+        "$ref": "#/$defs/case"
+      }
     }
   },
   "$defs": {
     "artifact_file": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path", "blob_sha"],
+      "required": [
+        "path",
+        "blob_sha"
+      ],
       "properties": {
-        "path": {"type": "string", "minLength": 1},
-        "blob_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"}
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        }
       }
     },
     "artifact_bundle": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["artifact_id", "repository", "commit_sha", "owner_issue_or_pr", "files"],
+      "required": [
+        "artifact_id",
+        "repository",
+        "commit_sha",
+        "owner_issue_or_pr",
+        "files"
+      ],
       "properties": {
-        "artifact_id": {"enum": ["hsacb", "xswc", "aiob"]},
-        "repository": {"const": "Luminous-Dynamics/sol-atlas-leptos"},
-        "commit_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
-        "owner_issue_or_pr": {"type": "string", "minLength": 2},
+        "artifact_id": {
+          "enum": [
+            "hsacb",
+            "xswc",
+            "aiob"
+          ]
+        },
+        "repository": {
+          "const": "Luminous-Dynamics/sol-atlas-leptos"
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "owner_issue_or_pr": {
+          "type": "string",
+          "minLength": 2
+        },
         "files": {
           "type": "array",
           "minItems": 3,
-          "items": {"$ref": "#/$defs/artifact_file"}
+          "items": {
+            "$ref": "#/$defs/artifact_file"
+          }
         }
       }
     },
@@ -51,35 +98,100 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "artifact_id", "validation_status", "applicability_disposition", "claim_scope_status",
-        "source_state", "rights_status", "measurement_qualification_status",
-        "measurement_receipt_present", "source_record_digest_present", "implementation_record_present"
+        "artifact_id",
+        "validation_status",
+        "applicability_disposition",
+        "claim_scope_status",
+        "source_state",
+        "rights_status",
+        "measurement_qualification_status",
+        "measurement_receipt_present",
+        "source_record_digest_present",
+        "implementation_record_present"
       ],
       "properties": {
-        "artifact_id": {"const": "hsacb"},
-        "validation_status": {"enum": ["PASS", "BLOCKED", "UNKNOWN"]},
-        "applicability_disposition": {"enum": ["SCREENING_CANDIDATE", "INVESTIGATE", "REJECT"]},
-        "claim_scope_status": {"enum": ["permitted", "unlisted", "prohibited"]},
-        "source_state": {
-          "enum": ["metadata_only", "sample_downloaded", "ingested_not_validated", "independently_validated"]
+        "artifact_id": {
+          "const": "hsacb"
         },
-        "rights_status": {"enum": ["passed", "failed", "unknown", "revoked"]},
-        "measurement_qualification_status": {"enum": ["passed", "failed", "unknown", "not_assessed"]},
-        "measurement_receipt_present": {"type": "boolean"},
-        "source_record_digest_present": {"type": "boolean"},
-        "implementation_record_present": {"type": "boolean"}
+        "validation_status": {
+          "enum": [
+            "PASS",
+            "BLOCKED",
+            "UNKNOWN"
+          ]
+        },
+        "applicability_disposition": {
+          "enum": [
+            "SCREENING_CANDIDATE",
+            "INVESTIGATE",
+            "REJECT"
+          ]
+        },
+        "claim_scope_status": {
+          "enum": [
+            "permitted",
+            "unlisted",
+            "prohibited"
+          ]
+        },
+        "source_state": {
+          "enum": [
+            "metadata_only",
+            "sample_downloaded",
+            "ingested_not_validated",
+            "independently_validated"
+          ]
+        },
+        "rights_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown",
+            "revoked"
+          ]
+        },
+        "measurement_qualification_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown",
+            "not_assessed"
+          ]
+        },
+        "measurement_receipt_present": {
+          "type": "boolean"
+        },
+        "source_record_digest_present": {
+          "type": "boolean"
+        },
+        "implementation_record_present": {
+          "type": "boolean"
+        }
       }
     },
     "physical_stage": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "artifact_id", "validation_status", "result_status", "evidence_class",
-        "claim_ceiling", "receipt_digest_present"
+        "artifact_id",
+        "validation_status",
+        "result_status",
+        "evidence_class",
+        "claim_ceiling",
+        "receipt_digest_present"
       ],
       "properties": {
-        "artifact_id": {"const": "xswc"},
-        "validation_status": {"enum": ["PASS", "BLOCKED", "UNKNOWN", "NOT_REQUIRED"]},
+        "artifact_id": {
+          "const": "xswc"
+        },
+        "validation_status": {
+          "enum": [
+            "PASS",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_REQUIRED"
+          ]
+        },
         "result_status": {
           "enum": [
             "PASS_SYNTHETIC_COMPOSITION_ONLY",
@@ -90,7 +202,16 @@
             "NOT_REQUIRED"
           ]
         },
-        "evidence_class": {"enum": ["synthetic", "observed", "field_verified", "modelled", "unknown", "not_required"]},
+        "evidence_class": {
+          "enum": [
+            "synthetic",
+            "observed",
+            "field_verified",
+            "modelled",
+            "unknown",
+            "not_required"
+          ]
+        },
         "claim_ceiling": {
           "enum": [
             "SYNTHETIC_COMPOSITION_ONLY",
@@ -100,25 +221,66 @@
             "NOT_REQUIRED"
           ]
         },
-        "receipt_digest_present": {"type": "boolean"}
+        "receipt_digest_present": {
+          "type": "boolean"
+        }
       }
     },
     "outcome_stage": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "artifact_id", "validation_status", "evidence_tier", "evidence_class",
-        "counterfactual_design", "pre_registered", "effect_estimate_present",
-        "guardrails", "calibration_status", "uncertainty_present",
-        "model_validation_status", "assumptions_declared", "adjudication_status",
-        "independent_reviewer_present", "intervention_record_present", "receipt_digest_present"
+        "artifact_id",
+        "validation_status",
+        "evidence_tier",
+        "evidence_class",
+        "counterfactual_design",
+        "pre_registered",
+        "effect_estimate_present",
+        "guardrails",
+        "calibration_status",
+        "uncertainty_present",
+        "model_validation_status",
+        "assumptions_declared",
+        "adjudication_status",
+        "independent_reviewer_present",
+        "intervention_record_present",
+        "receipt_digest_present"
       ],
       "properties": {
-        "artifact_id": {"const": "aiob"},
-        "validation_status": {"enum": ["PASS", "BLOCKED", "UNKNOWN", "NOT_REQUIRED"]},
-        "evidence_tier": {"enum": ["E0", "E1", "E2", "E3", "E4", "E5", "NOT_REQUIRED"]},
+        "artifact_id": {
+          "const": "aiob"
+        },
+        "validation_status": {
+          "enum": [
+            "PASS",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_REQUIRED"
+          ]
+        },
+        "evidence_tier": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "NOT_REQUIRED"
+          ]
+        },
         "evidence_class": {
-          "enum": ["synthetic", "desk", "modelled", "observed", "quasi_experimental", "experimental", "replicated", "not_required"]
+          "enum": [
+            "synthetic",
+            "desk",
+            "modelled",
+            "observed",
+            "quasi_experimental",
+            "experimental",
+            "replicated",
+            "not_required"
+          ]
         },
         "counterfactual_design": {
           "enum": [
@@ -132,47 +294,130 @@
             "not_required"
           ]
         },
-        "pre_registered": {"type": ["boolean", "null"]},
-        "effect_estimate_present": {"type": "boolean"},
+        "pre_registered": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "effect_estimate_present": {
+          "type": "boolean"
+        },
         "guardrails": {
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "authority_status", "environmental_flow_status", "water_quality_status",
-            "rights_status", "service_floor_status", "lifecycle_funding_status"
+            "authority_status",
+            "environmental_flow_status",
+            "water_quality_status",
+            "rights_status",
+            "service_floor_status",
+            "lifecycle_funding_status"
           ],
           "properties": {
-            "authority_status": {"$ref": "#/$defs/gate_status"},
-            "environmental_flow_status": {"$ref": "#/$defs/gate_status"},
-            "water_quality_status": {"$ref": "#/$defs/gate_status"},
-            "rights_status": {"$ref": "#/$defs/gate_status"},
-            "service_floor_status": {"$ref": "#/$defs/gate_status"},
-            "lifecycle_funding_status": {"$ref": "#/$defs/gate_status"}
+            "authority_status": {
+              "$ref": "#/$defs/gate_status"
+            },
+            "environmental_flow_status": {
+              "$ref": "#/$defs/gate_status"
+            },
+            "water_quality_status": {
+              "$ref": "#/$defs/gate_status"
+            },
+            "rights_status": {
+              "$ref": "#/$defs/gate_status"
+            },
+            "service_floor_status": {
+              "$ref": "#/$defs/gate_status"
+            },
+            "lifecycle_funding_status": {
+              "$ref": "#/$defs/gate_status"
+            }
           }
         },
-        "calibration_status": {"enum": ["verified", "partial", "unknown", "not_applicable", "not_required"]},
-        "uncertainty_present": {"type": "boolean"},
-        "model_validation_status": {"enum": ["passed", "failed", "unknown", "not_applicable", "not_required"]},
-        "assumptions_declared": {"type": "boolean"},
-        "adjudication_status": {"enum": ["not_reviewed", "in_review", "accepted_with_limits", "rejected", "not_required"]},
-        "independent_reviewer_present": {"type": "boolean"},
-        "intervention_record_present": {"type": "boolean"},
-        "receipt_digest_present": {"type": "boolean"}
+        "calibration_status": {
+          "enum": [
+            "verified",
+            "partial",
+            "unknown",
+            "not_applicable",
+            "not_required"
+          ]
+        },
+        "uncertainty_present": {
+          "type": "boolean"
+        },
+        "model_validation_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown",
+            "not_applicable",
+            "not_required"
+          ]
+        },
+        "assumptions_declared": {
+          "type": "boolean"
+        },
+        "adjudication_status": {
+          "enum": [
+            "not_reviewed",
+            "in_review",
+            "accepted_with_limits",
+            "rejected",
+            "not_required"
+          ]
+        },
+        "independent_reviewer_present": {
+          "type": "boolean"
+        },
+        "intervention_record_present": {
+          "type": "boolean"
+        },
+        "receipt_digest_present": {
+          "type": "boolean"
+        }
       }
     },
-    "gate_status": {"enum": ["passed", "failed", "unknown", "not_applicable"]},
+    "gate_status": {
+      "enum": [
+        "passed",
+        "failed",
+        "unknown",
+        "not_applicable"
+      ]
+    },
     "case": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "case_id", "description", "scenario_class", "requested_claim_class",
-        "source_stage", "physical_stage", "outcome_stage", "expected_disposition",
-        "expected_claim_status", "expected_reason_codes"
+        "case_id",
+        "description",
+        "scenario_class",
+        "requested_claim_class",
+        "source_stage",
+        "physical_stage",
+        "outcome_stage",
+        "expected_disposition",
+        "expected_claim_status",
+        "expected_reason_codes"
       ],
       "properties": {
-        "case_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
-        "description": {"type": "string", "minLength": 8},
-        "scenario_class": {"enum": ["synthetic_method_test", "synthetic_adversarial", "synthetic_positive_control"]},
+        "case_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 8
+        },
+        "scenario_class": {
+          "enum": [
+            "synthetic_method_test",
+            "synthetic_adversarial",
+            "synthetic_positive_control"
+          ]
+        },
         "requested_claim_class": {
           "enum": [
             "METHOD_VALIDATION_ONLY",
@@ -183,35 +428,76 @@
             "MODELLED_BENEFIT_PROJECTION"
           ]
         },
-        "source_stage": {"$ref": "#/$defs/source_stage"},
-        "physical_stage": {"$ref": "#/$defs/physical_stage"},
-        "outcome_stage": {"$ref": "#/$defs/outcome_stage"},
+        "source_stage": {
+          "$ref": "#/$defs/source_stage"
+        },
+        "physical_stage": {
+          "$ref": "#/$defs/physical_stage"
+        },
+        "outcome_stage": {
+          "$ref": "#/$defs/outcome_stage"
+        },
         "expected_disposition": {
-          "enum": ["METHOD_TEST_ONLY", "ELIGIBLE_FOR_INDEPENDENT_REVIEW", "INVESTIGATE", "BLOCKED"]
+          "enum": [
+            "METHOD_TEST_ONLY",
+            "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
+            "INVESTIGATE",
+            "BLOCKED"
+          ]
         },
         "expected_claim_status": {
-          "enum": ["METHOD_BEHAVIOR_TESTED", "NOT_ESTABLISHED", "ELIGIBLE_NOT_ESTABLISHED"]
+          "enum": [
+            "METHOD_BEHAVIOR_TESTED",
+            "NOT_ESTABLISHED",
+            "ELIGIBLE_NOT_ESTABLISHED"
+          ]
         },
         "expected_reason_codes": {
           "type": "array",
           "uniqueItems": true,
           "items": {
             "enum": [
-              "source_stage_failed", "source_rejected", "source_requires_investigation",
-              "claim_scope_prohibited", "claim_scope_unlisted", "rights_failed", "rights_unknown",
-              "source_payload_not_downloaded", "source_not_independently_validated",
-              "source_record_missing", "implementation_record_missing",
-              "measurement_failed", "measurement_not_qualified", "measurement_receipt_missing",
-              "physical_stage_blocked", "physical_stage_unknown", "physical_evidence_synthetic",
-              "physical_evidence_class_mismatch", "physical_receipt_missing",
-              "outcome_stage_blocked", "outcome_stage_unknown", "outcome_validation_not_passed",
-              "outcome_record_missing", "outcome_evidence_tier_insufficient",
-              "outcome_evidence_class_mismatch", "calibration_not_verified",
-              "uncertainty_missing", "guardrail_failed", "guardrail_unknown",
-              "counterfactual_missing", "preregistration_missing", "effect_estimate_missing",
-              "effect_estimate_not_permitted_at_tier", "independent_review_missing",
-              "model_not_validated", "model_assumptions_missing", "modelled_evidence_required",
-              "observed_evidence_required", "intervention_record_missing"
+              "source_stage_failed",
+              "source_rejected",
+              "source_requires_investigation",
+              "claim_scope_prohibited",
+              "claim_scope_unlisted",
+              "rights_failed",
+              "rights_unknown",
+              "source_payload_not_downloaded",
+              "source_not_independently_validated",
+              "source_record_missing",
+              "implementation_record_missing",
+              "measurement_failed",
+              "measurement_not_qualified",
+              "measurement_receipt_missing",
+              "physical_stage_blocked",
+              "physical_stage_unknown",
+              "physical_evidence_synthetic",
+              "physical_evidence_class_mismatch",
+              "physical_receipt_missing",
+              "outcome_stage_blocked",
+              "outcome_stage_unknown",
+              "outcome_validation_not_passed",
+              "outcome_record_missing",
+              "outcome_evidence_tier_insufficient",
+              "outcome_evidence_class_mismatch",
+              "calibration_not_verified",
+              "uncertainty_missing",
+              "guardrail_failed",
+              "guardrail_unknown",
+              "counterfactual_missing",
+              "preregistration_missing",
+              "effect_estimate_missing",
+              "effect_estimate_not_permitted_at_tier",
+              "independent_review_missing",
+              "model_not_validated",
+              "model_assumptions_missing",
+              "modelled_evidence_required",
+              "observed_evidence_required",
+              "intervention_record_missing",
+              "model_validation_unknown",
+              "independent_review_rejected"
             ]
           }
         }
