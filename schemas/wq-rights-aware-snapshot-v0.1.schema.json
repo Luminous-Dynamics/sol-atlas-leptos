@@ -258,6 +258,43 @@
         "artifact_size_bytes": {
           "type": "integer",
           "minimum": 0
+        },
+        "query_receipt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "request_id",
+            "receipt_uri",
+            "captured_at",
+            "reported_total_results",
+            "reported_provider_results"
+          ],
+          "properties": {
+            "request_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "receipt_uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "captured_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "reported_total_results": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reported_provider_results": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
         }
       }
     }
