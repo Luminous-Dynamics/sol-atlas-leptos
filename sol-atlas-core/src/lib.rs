@@ -10,6 +10,7 @@
 
 pub mod aesthetics;
 pub mod claim_ceiling;
+pub mod evidence_bundle;
 pub mod confluence;
 pub mod constants;
 pub mod data;
