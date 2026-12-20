@@ -169,3 +169,81 @@ The adapter manifest now makes these properties machine-checkable. It explicitly
 Implementation reference: https://github.com/SustainableWaterSystems/Caravan-Qual/blob/main/code/Caravan-Qual/create_Caravan-Qual_zarr.py
 CSV preprocessing reference: https://github.com/SustainableWaterSystems/Caravan-Qual/blob/main/code/Caravan-Qual/create_Caravan-Qual_csvs.py
 
+## 13. USGS, EPA WQX and EEA Waterbase: provider-specific adapters
+
+The global adapter catalogue now includes concrete North American and European source products in addition to the international exchange standards. These are mapping contracts and source reviews, not live integrations or certifications.
+
+### United States Geological Survey (USGS) Water Data API v1
+
+USGS is migrating from the legacy Water Services/NWIS web-service family to the modern Water Data APIs. The v1 OGC API uses endpoints under `https://api.waterdata.usgs.gov/ogcapi/v1/`. The legacy Water Services endpoints are scheduled to be taken offline on **22 February 2027**. New integrations must use the modern versioned API, preserve exact request URLs/response metadata, and must not silently fall back to legacy services.
+
+The manifest has two separate adapters:
+
+- **Continuous**: automated sensor observations with sub-hourly/high-frequency time-series support. Preserve `monitoring_location_id`, `time_series_id`, `parameter_code`, `statistic_id`, `time`, `value`, `unit_of_measure`, `approval_status` and `qualifier`. Link `time_series_id` to time-series metadata and `statistic_id` to the statistic-code vocabulary. The documented API limits continuous collection requests to three years; partition/paginate long periods and retain every page/request receipt.
+- **Daily**: statistic-coded daily values are a different temporal product. Preserve `statistic_id` as a separate dimension from `parameter_code`. Daily values cannot reconstruct within-day peaks, variation or concentration-flow covariance; the adapter marks the daily representation as lossy and does not treat it as a continuous observation.
+
+References: USGS Water Data API v1 documentation: https://api.waterdata.usgs.gov/ogcapi/v1/ ; USGS transition/migration guidance: https://waterdata.usgs.gov/blog/modernizing-water-data/ ; Water Data API collections: https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous and https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily .
+
+### EPA Water Quality Portal / Water Quality Exchange (WQP/WQX)
+
+The Water Quality Portal exposes result records from WQX and partner systems. A result's detection condition and detection/quantitation limit are part of the individual result evidence, not station-level metadata. The adapter retains:
+- `ResultIdentifier` and `ActivityIdentifier` to preserve result and sampling-activity identity;
+- `ResultMeasureValue` and its unit;
+- `ResultDetectionConditionText`;
+- `DetectionQuantitationLimitTypeName`;
+- detection/quantitation limit value and unit;
+- analytical method, sample fraction, result-value type, qualifier and result status.
+
+A blank numeric result paired with a valid detection condition remains censored/qualified evidence; it is never imputed to zero by the provider adapter. Detection/quantitation limits can be one-to-many for a result, so the manifest now has a separate linked DQ-limit adapter using `ResultIdentifier`. Do not flatten multiple limit types to one scalar without a pre-registered selection policy. Preserve the specific WQX profile/version: legacy WQX 2.2 and beta WQX 3.0 do not have identical USGS/NWIS coverage.
+
+References: Water Quality Portal: https://www.waterqualitydata.us/ ; WQP user guide: https://www.waterqualitydata.us/portal_userguide/ ; EPA WQX documentation: https://www.epa.gov/waterdata/water-quality-data-wqx .
+
+### European Environment Agency (EEA) Waterbase — WISE SoE Water Quality ICM
+
+The 2026 Waterbase release separates individual sample records from annual site and annual water-body aggregates. Those are different evidence types and must remain different adapters.
+
+**DisaggregatedData (sample level)** retains composite monitoring-site ID and scheme, water-body category, determinand code, matrix, result unit, sampling date, sample ID, observed result, below-LOQ flag, procedure LOQ, sample depth and sediment/biota-specific fields where applicable. If a result is below LOQ, the source representation uses an empty observed value with `resultQualityObservedValueBelowLOQ=true` and the relevant LOQ. The ingestion layer does not replace it with LOQ/2.
+
+**AggregatedData (annual site level)** retains separate annual minimum, mean, maximum and median, separate below-LOQ flags for each statistic, sample count, below-LOQ sample count, LOQ, analytical method and sample standard deviation. The annual mean calculation applies EEA's specified half-LOQ replacement for below-LOQ sample values; the aggregate mean has its own below-LOQ flag. The sample standard deviation is a dispersion statistic, not uncertainty of an individual measurement.
+
+**AggregatedDataByWaterBody (annual water-body level)** is not a monitoring-site record. It uses the composite water-body ID and scheme, distinct from the water-body category code. EEA's mean and median follow a two-stage procedure: annual site means/medians are computed first, then site-level summaries are combined so sites with more samples do not dominate by sample count. Minimum/maximum are calculated across sample values over sites. The water-body table also reports site counts in quality classes. The accepted reporting scope is narrower than general surface-water sample data; check determinand and groundwater-body reporting restrictions before use.
+
+The source schema's separate statistics and flags must not be collapsed: one annual mean below LOQ does not imply the annual minimum, maximum or median are below LOQ. Annual aggregates cannot reconstruct the underlying individual sample distribution and are marked lossy.
+
+References: EEA Waterbase WISE-SoE Water Quality ICM — DisaggregatedData: https://dd.eionet.europa.eu/datasets/latest/WISE-SoE_WaterQualityICM/tables/DisaggregatedData ; AggregatedData: https://dd.eionet.europa.eu/datasets/latest/WISE-SoE_WaterQualityICM/tables/AggregatedData ; AggregatedDataByWaterBody: https://dd.eionet.europa.eu/datasets/latest/WISE-SoE_WaterQualityICM/tables/AggregatedDataByWaterBody .
+
+### Conformance rules added
+
+The provider-adapter validator now enforces:
+- modern USGS API v1 endpoint and distinct continuous/daily temporal semantics;
+- USGS time-series identity, statistic vocabulary, approval and qualifier lineage;
+- WQP row-level censoring metadata and a separate one-to-many DQ-limit record model;
+- EEA sample-level below-LOQ preservation without ingestion-time substitution;
+- separate EEA annual mean/median/minimum/maximum values and separate flags;
+- explicit distinction among water-body identity, water-body category and monitoring-site identity;
+- annual site and water-body aggregations marked lossy; sample SD cannot be relabelled as measurement uncertainty.
+
+No live endpoint retrieval, authentication, service conformance, legal reuse review or empirical measurement-quality certification is claimed by these adapter examples.
+
+## 14. Global identity taxonomy: provider, station, time series, activity, result, reach and water body
+
+Interoperability failures often begin by coercing identifiers from different domains into a generic `station_id`. The canonical evidence model now treats these as distinct types:
+
+- **provider identity** — agency, data custodian, broker or source catalogue namespace;
+- **station identity** — physical monitoring site, including the provider's identifier scheme;
+- **time-series identity** — a specific parameter/statistic series at a site (for example USGS `time_series_id`), not the site itself;
+- **activity identity** — a sampling event or field/lab activity (for example WQX `ActivityIdentifier`);
+- **result identity** — one analytical/observational result (for example WQX `ResultIdentifier`);
+- **detection-limit entry** — a linked limit record/value with its own type, unit and comment, one-to-many under a result;
+- **reach identity** — a routed river-network reach or hydrographic segment;
+- **water-body identity** — a reporting water body with its own identifier and identifier scheme;
+- **water-body category** — a classification code (such as river, lake or groundwater), not the water-body identity itself.
+
+The WHOS adapter now maps broker/catalogue IDs to `provider_identity`, never `station_identity`. The USGS adapters keep `time_series_id` distinct from `monitoring_location_id`; WQX keeps activities, results and detection limits linked by their actual identifiers; EEA keeps the water-body category distinct from the composite water-body identity. The manifest validator has explicit checks for these non-equivalences.
+
+Do not join records on a name or a reused numeric code alone. Every identifier must retain its issuing namespace/scheme, temporal validity where applicable, and source record lineage. A station may host multiple time series; one activity can generate multiple results; a result can have multiple limit entries; a river reach can intersect more than one monitoring site; and a water body can contain many sites. The data model must represent these cardinalities instead of flattening them.
+
+#### WQX detection-limit cardinality and identifier boundary
+
+The WQX adapter does not invent a separate `DetectionQuantitationLimitIdentifier`. A result can have multiple linked detection/quantitation-limit entries; those entries are retained as a one-to-many collection associated through the actual `ResultIdentifier`, with limit type, measure value, measure unit and comment preserved per entry. A consumer may select a limit for a particular statistical method only through an explicit, preregistered policy. This avoids silently choosing one of several limits or fabricating source identity.
+
