@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Water Quality Concentration-Discharge Load Integration Benchmark v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmark_id",
+    "version",
+    "claim_ceiling",
+    "cases"
+  ],
+  "properties": {
+    "benchmark_id": {
+      "const": "WQ-LOAD-INTEGRATION-001"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "claim_ceiling": {
+      "const": "SYNTHETIC_LOAD_ACCOUNTING_ONLY"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "truth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "times_s",
+        "concentration_mg_l",
+        "discharge_m3_s"
+      ],
+      "properties": {
+        "times_s": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "concentration_mg_l": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "discharge_m3_s": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "concentration_sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_s",
+        "value",
+        "unit",
+        "qualifier",
+        "lod_mg_l",
+        "loq_mg_l"
+      ],
+      "properties": {
+        "time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "mg/L",
+            "mg/m3",
+            "ug/L"
+          ]
+        },
+        "qualifier": {
+          "enum": [
+            "NONE",
+            "BELOW_LOD",
+            "BELOW_LOQ",
+            "INTERVAL_CENSORED",
+            "INVALID"
+          ]
+        },
+        "lod_mg_l": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "loq_mg_l": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "discharge_sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_s",
+        "value",
+        "unit",
+        "quality_status"
+      ],
+      "properties": {
+        "time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "m3/s",
+            "L/s"
+          ]
+        },
+        "quality_status": {
+          "enum": [
+            "VALID",
+            "ESTIMATED_RATING_CURVE",
+            "UNKNOWN",
+            "INVALID"
+          ]
+        },
+        "rating_curve_receipt_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "alignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "rule_id",
+        "uncertainty_propagated"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "rule_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty_propagated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "estimator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "concentration_samples",
+        "discharge_samples",
+        "alignment",
+        "censoring_model",
+        "unit_conversion_receipt",
+        "integration_method"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "LINEAR_CQ_INTEGRATION",
+            "FLOW_WEIGHTED_MEAN_CONCENTRATION",
+            "REGRESSION_CQ",
+            "NAIVE_ASYNCHRONOUS_PRODUCT"
+          ]
+        },
+        "concentration_samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/concentration_sample"
+          }
+        },
+        "discharge_samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/discharge_sample"
+          }
+        },
+        "alignment": {
+          "$ref": "#/$defs/alignment"
+        },
+        "censoring_model": {
+          "enum": [
+            "NONE",
+            "LEFT_CENSORED_LIKELIHOOD",
+            "INTERVAL_CENSORED_LIKELIHOOD",
+            "UNKNOWN"
+          ]
+        },
+        "unit_conversion_receipt": {
+          "type": "boolean"
+        },
+        "integration_method": {
+          "enum": [
+            "EXACT_LINEAR_PRODUCT",
+            "TRAPEZOID",
+            "FLOW_WEIGHTED_MEAN",
+            "UNDECLARED"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disposition",
+        "reason_codes",
+        "true_load_kg",
+        "estimated_load_kg",
+        "relative_error",
+        "bias_kg"
+      ],
+      "properties": {
+        "disposition": {
+          "enum": [
+            "EVALUATED",
+            "INVESTIGATE",
+            "BLOCKED"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "true_load_kg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "estimated_load_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "relative_error": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bias_kg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "truth",
+        "estimator",
+        "expected"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "truth": {
+          "$ref": "#/$defs/truth"
+        },
+        "estimator": {
+          "$ref": "#/$defs/estimator"
+        },
+        "expected": {
+          "$ref": "#/$defs/expected"
+        }
+      }
+    }
+  }
+}
