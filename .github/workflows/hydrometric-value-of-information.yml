@@ -1,0 +1,87 @@
+name: Hydrometric value-of-information gauging design
+on:
+  pull_request:
+    paths:
+      - 'schemas/hydrometric-value-of-information-v0.1.schema.json'
+      - 'research/water-infrastructure/HYDROMETRIC_VALUE_OF_INFORMATION_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'research/water-infrastructure/HYDROMETRIC_VALUE_OF_INFORMATION_BENCHMARK_V0_1.md'
+      - 'tools/hydrometric-value-of-information/**'
+      - '.github/workflows/hydrometric-value-of-information.yml'
+  push:
+    paths:
+      - 'schemas/hydrometric-value-of-information-v0.1.schema.json'
+      - 'research/water-infrastructure/HYDROMETRIC_VALUE_OF_INFORMATION_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'research/water-infrastructure/HYDROMETRIC_VALUE_OF_INFORMATION_BENCHMARK_V0_1.md'
+      - 'tools/hydrometric-value-of-information/**'
+      - '.github/workflows/hydrometric-value-of-information.yml'
+permissions:
+  contents: read
+jobs:
+  voi-gauging-design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate fixture and execute five gauging policies
+        run: python tools/hydrometric-value-of-information/benchmark.py > /tmp/hvib-result.json
+      - name: Run no-leakage, budget and safety tests
+        run: python -m unittest discover -s tools/hydrometric-value-of-information -p 'test_*.py' -v
+      - name: Enforce design claim ceiling and publish receipt
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          result=json.loads(Path('/tmp/hvib-result.json').read_text())
+          assert result['status'] == 'SYNTHETIC_ONLY'
+          assert result['scenario_count'] == 4
+          assert result['policy_count'] == 5
+          assert len(result['results']) == 20
+          for item in result['results']:
+              assert item['cost_units'] <= item['design_budget_units']
+              assert item['selected_count'] <= 3
+              assert item['expected_variance_reduction_fraction'] >= -1e-12
+          paths=[
+            Path('schemas/hydrometric-value-of-information-v0.1.schema.json'),
+            Path('research/water-infrastructure/HYDROMETRIC_VALUE_OF_INFORMATION_SYNTHETIC_FIXTURE_V0_1.json'),
+            Path('research/water-infrastructure/HYDROMETRIC_VALUE_OF_INFORMATION_BENCHMARK_V0_1.md'),
+            Path('tools/hydrometric-value-of-information/benchmark.py'),
+            Path('tools/hydrometric-value-of-information/test_benchmark.py'),
+            Path('.github/workflows/hydrometric-value-of-information.yml'),
+          ]
+          lines=[
+            '## Hydrometric value-of-information design benchmark',
+            '',
+            '**Claim ceiling:** synthetic gauging-design benchmark only; no field safety or operational recommendation.',
+            '',
+            '| Scenario | Policy | Selected | Cost | Expected variance reduction | Median abs error | P95 abs error |',
+            '|---|---|---:|---:|---:|---:|---:|',
+          ]
+          for item in result['results']:
+              lines.append(
+                f"| {item['scenario_id']} | {item['policy']} | {item['selected_count']} | "
+                f"{item['cost_units']:.2f}/{item['design_budget_units']:.2f} | "
+                f"{item['expected_variance_reduction_fraction']*100:.2f}% | "
+                f"{item['evaluation']['median_absolute_relative_error_pct']:.3f}% | "
+                f"{item['evaluation']['p95_absolute_relative_error_pct']:.3f}% |"
+              )
+          lines.extend(['','### SHA-256 receipts'])
+          for path in paths:
+              lines.append(f'- {path}: {hashlib.sha256(path.read_bytes()).hexdigest()}')
+          Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n'.join(lines)+'\n')
+          print('SYNTHETIC_ONLY: 20 policy/scenario outcomes with safety, access and cost constraints')
+          PY
+      - name: Upload machine-readable result
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydrometric-voi-synthetic-result
+          path: /tmp/hvib-result.json
+          if-no-files-found: error
+          retention-days: 30
