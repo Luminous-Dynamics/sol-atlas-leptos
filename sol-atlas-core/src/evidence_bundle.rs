@@ -231,7 +231,8 @@ impl ProviderExecutionReceipt {
     /// Callers must perform signature verification against a pinned trusted-key
     /// registry before invoking this method. The v0.1 crate does not ship that
     /// verifier, so deserialized receipts always remain unverified.
-    pub(crate) fn attach_verified_execution(&mut self, verifier_id: String) {
+    #[cfg(test)]
+    fn attach_verified_execution(&mut self, verifier_id: String) {
         self.verification_seal = Some(ProviderExecutionVerificationSeal { verifier_id });
     }
 
