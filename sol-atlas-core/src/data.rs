@@ -160,21 +160,31 @@ pub fn load_all(inputs: DatasetJsonInputs<'_>) -> LoadedData {
     let (geothermal_nodes, maglev_corridors) =
         parse_or_log("maglev-network", parse_maglev_network(inputs.maglev_json));
     let resontia_vaults = parse_or_log("resontia-vaults", parse_vaults(inputs.vaults_json));
-    let terra_lumina_sites =
-        parse_or_log("terra-lumina-sites", parse_terra_lumina(inputs.terra_lumina_json));
+    let terra_lumina_sites = parse_or_log(
+        "terra-lumina-sites",
+        parse_terra_lumina(inputs.terra_lumina_json),
+    );
     let earth_regions = parse_or_log("earth-regions", parse_regions(inputs.regions_json));
-    let supply_routes =
-        parse_or_log("supply-routes", parse_supply_routes(inputs.supply_routes_json));
-    let climate_projects =
-        parse_or_log("climate-projects", parse_climate_projects(inputs.climate_json));
-    let (emergency_shelters, health_facilities, robotics_dispatch) =
-        parse_or_log("infrastructure", parse_infrastructure(inputs.infrastructure_json));
+    let supply_routes = parse_or_log(
+        "supply-routes",
+        parse_supply_routes(inputs.supply_routes_json),
+    );
+    let climate_projects = parse_or_log(
+        "climate-projects",
+        parse_climate_projects(inputs.climate_json),
+    );
+    let (emergency_shelters, health_facilities, robotics_dispatch) = parse_or_log(
+        "infrastructure",
+        parse_infrastructure(inputs.infrastructure_json),
+    );
     let fossil_deposits = parse_or_log(
         "fossil-deposits",
         parse_fossil_deposits(inputs.fossil_deposits_json),
     );
-    let nuclear_sites =
-        parse_or_log("nuclear-sites", parse_nuclear_sites(inputs.nuclear_sites_json));
+    let nuclear_sites = parse_or_log(
+        "nuclear-sites",
+        parse_nuclear_sites(inputs.nuclear_sites_json),
+    );
 
     LoadedData {
         sites,
@@ -197,10 +207,7 @@ pub fn load_all(inputs: DatasetJsonInputs<'_>) -> LoadedData {
             inputs.volcanoes_json,
         ),
         major_cities: parse_or_log("major-cities", serde_json::from_str(inputs.cities_json)),
-        chokepoints: parse_or_log(
-            "chokepoints",
-            serde_json::from_str(inputs.chokepoints_json),
-        ),
+        chokepoints: parse_or_log("chokepoints", serde_json::from_str(inputs.chokepoints_json)),
         critical_infrastructure: parse_or_log(
             "critical-infrastructure",
             serde_json::from_str(inputs.critical_infra_json),
