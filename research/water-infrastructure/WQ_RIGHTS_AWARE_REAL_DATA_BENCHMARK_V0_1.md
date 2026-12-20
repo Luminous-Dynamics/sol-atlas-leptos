@@ -32,7 +32,7 @@ Each captured artifact must record:
 
 - unique snapshot ID, provider and source system;
 - canonical landing page, exact artifact URL, DOI/version and filename;
-- retrieval timestamp, complete query/export parameters, record count and media type;
+- retrieval timestamp, complete query/export parameters, record count and media type; when a source supplies a query receipt, preserve its request ID, URI, timestamp, total count and per-provider counts, then reconcile them with the snapshot count;
 - SHA-256 and byte length of the exact raw bytes, computed from the local file by the capture utility; the operator cannot supply/override the digest. Do not substitute a mutable URL for a digest;
 - source schema/profile and version;
 - rights classification and scope (artifact, batch, record, provider, unknown);
