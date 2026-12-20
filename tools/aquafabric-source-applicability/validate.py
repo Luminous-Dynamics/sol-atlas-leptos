@@ -107,6 +107,11 @@ def evaluate(source: dict[str, Any], task: dict[str, Any]) -> dict[str, Any]:
             source_end = source["temporal_extent_end"]
             if period_start < source_start or period_end > source_end:
                 reasons.add("requested_period_outside_source_extent")
+        elif extent_status == "ongoing_unverified":
+            if period_start < source["temporal_extent_start"]:
+                reasons.add("requested_period_outside_source_extent")
+            else:
+                reasons.add("temporal_extent_unknown")
         elif extent_status == "static_reference":
             reasons.add("temporal_support_incompatible")
         else:
@@ -180,6 +185,11 @@ def validate_benchmark(schema: dict[str, Any], fixture: dict[str, Any]) -> list[
         source = source_by_id.get(case["source_profile_id"])
         if source is None:
             messages.append(f"$.cases[{case['case_id']}]: unknown source_profile_id")
+            continue
+        period_start = case["task"]["requested_period_start"]
+        period_end = case["task"]["requested_period_end"]
+        if period_start is not None and period_end is not None and period_end < period_start:
+            messages.append(f"$.cases[{case['case_id']}]: requested period end precedes start")
             continue
         actual = evaluate(source, case["task"])
         if actual["disposition"] != case["expected_disposition"]:
