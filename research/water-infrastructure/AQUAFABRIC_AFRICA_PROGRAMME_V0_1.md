@@ -316,7 +316,7 @@ A screenshot, plotted time-series image, sample count or lab report alone is not
 - **Gate E — analytical fitness:** only after A–D, estimate pollutant loads with an appropriate method and uncertainty; compare LOADEST/WRTDS or other methods on matched inputs and held-out events.
 - **Gate F — claims:** separate concentration, mass load, source attribution, compliance and intervention-effect claims. None implies another.
 
-The present registry marks all three leads as `metadata_only`. No Jukskei data have been ingested or independently validated in this programme branch.
+The present registry marks every newly added Jukskei source and dataset lead as `metadata_only`. No Jukskei observations have been ingested or independently validated in this programme branch.
 
 ### 16.4 Installed monitoring concept: useful, but verify the as-built system
 
@@ -363,7 +363,37 @@ These entries are useful for historical reach topology and for querying DWS stat
 
 The 2016 document is: https://www.dws.gov.za/Projects/NWRM/doc/Main%20Scientific%20Review%20Report%20Annexure%20%20-%20Final%20August%202016.pdf
 
-### 16.7 Consequences for the next benchmark phase
+A separate DWS 2013 Ecological Water Requirements Report appendix lists historical **water-quality** station records. The table provides sample counts, coordinates and record periods for these Jukskei locations:
+
+| DWS station / code | Published description | Samples | Listed period |
+|---|---|---:|---|
+| 88648 / DWJ12 | Jukskei upstream of Modderfontein/Marlboro confluence | 158 | 2002-12-11 to 2012-02-09 |
+| A2H023 / DWJ26 | Nietgedacht 535 JQ on Jukskei | 1,440 | 1979-05-02 to 2012-02-06 |
+| A2H040 Q01 / DWJ37 | Waterval downstream of R101 on Jukskei | 1,419 | 1971-12-06 to 2012-03-26 |
+| A2H047 | Klipfontein/Randburg on Klein Jukskei | 554 | 1971-12-06 to 2012-02-06 |
+| 185640 | Jukskei 150 m downstream of Bruma Lake | 257 | 2002-12-11 to 2012-04-12 |
+| 185641 / DWJ42 | Jukskei at northern end of Eastbank Road | 73 | 2002-12-11 to 2007-06-19 |
+| 185688 | Jukskei upstream of Klein Jukskei/Braamfontein Spruit confluence | 156 | 2002-12-11 to 2012-02-09 |
+
+The appendix is a station-inventory discovery source, not a release of the raw sample table. It does not identify each sample's analyte, exact collection timestamp, units, analytical method, detection limit or QA/QC in this station list. Counts are therefore not interpreted as a monthly cadence or as evidence of a continuous series. Request the station-level raw values and laboratory metadata from DWS RQIS. Source: DWS, *Ecological Water Requirements Report*, final June 2013, Appendix C, pp. 71 onward: https://www.dws.gov.za/wem/WRCS/doc/mma/Main%20EWR%20report%20_Final.pdf#page=71.
+
+### 16.7 DWS verified hydrology catalogue: level records to September 2025
+
+A separate DWS Hydrology/Verified station catalogue, with a document output date of 16 November 2025, lists these Jukskei-related gauges:
+
+| Station | Reach | Catchment area | Catalogue-listed level coverage |
+|---|---|---:|---|
+| A2H023 | Jukskei River at Nietgedacht | 686 km² | 100.00 level: 1965-10-23 to 2025-09-15; 108.00 downstream level: 1971-04-15 to 2025-09-15 (1% missing reported for this series) |
+| A2H044 | Jukskei River at Vlakfontein | 798 km² | 100.00 level: 1971-07-18 to 2025-09-16; 108.00 downstream level: 1980-09-24 to 2025-09-16 |
+| A2H047 | Little Jukskei River at Klipfontein | 65 km² | 100.00 level: 1971-07-21 to 2025-09-15; 108.00 downstream level: 1980-09-24 to 2025-07-15 |
+
+The same catalogue lists A2H040 (Jukskei at Waterval) level series only through 1993. These 2025 catalogue entries materially qualify the old 2016 network-review note: **A2H023 and A2H044 are both present in the later catalogue with level-data periods through September 2025.** The old redundancy recommendation should not be repeated as a current station-status conclusion.
+
+However, these catalogued series are **water levels, not automatically discharge**. A stage value cannot be multiplied by concentration to estimate pollutant load. We still need raw stage timestamps, station datum, current station status, rating curves and their validity periods, flow measurements, uncertainty, backwater/flood qualification and any station relocation or control changes. The catalogue is not proof of active telemetry in December 2026.
+
+Source: DWS Hydrology/Verified, *WMA1 Limpopo–Olifants River*, SAFPUB V02 output dated 16 November 2025, page 5 onward: https://www.dws.gov.za/Hydrology/Verified/dwafapp2_wma/WMA1_Limpopo-Olifants_River.pdf#page=5.
+
+### 16.8 Consequences for the next benchmark phase
 
 The next RPFB extension should add a **field-protocol adapter**, not pretend the synthetic generator is a Jukskei calibration:
 
