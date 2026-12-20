@@ -54,6 +54,50 @@ REQUIRED_CARAVAN_ZARR_TESTS = {
     "missing_original_unit_blocks_unverified_unit_conversion",
     "first_non_empty_imputation_method_is_not_treated_as_exact_daily_method",
 }
+REQUIRED_USGS_MAPPINGS = {
+    ("monitoring_location_id", "station_identity"),
+    ("time_series_id", "timeseries_identity"),
+    ("parameter_code", "observed_property"),
+    ("statistic_id", "statistic_definition"),
+    ("time", "phenomenon_time"),
+    ("value", "original_value"),
+    ("unit_of_measure", "original_unit"),
+    ("approval_status", "approval_status"),
+    ("qualifier", "qualifier_code"),
+}
+REQUIRED_WQP_RESULT_MAPPINGS = {
+    ("MonitoringLocationIdentifier", "station_identity"),
+    ("ActivityIdentifier", "activity_identity"),
+    ("ResultIdentifier", "result_identity"),
+    ("ActivityStartDate", "phenomenon_time"),
+    ("CharacteristicName", "observed_property"),
+    ("ResultMeasureValue", "raw_observation_value"),
+    ("ResultMeasure/MeasureUnitCode", "original_unit"),
+    ("ResultDetectionConditionText", "censoring_status"),
+    ("DetectionQuantitationLimitTypeName", "detection_limit_type"),
+    ("DetectionQuantitationLimitMeasure/MeasureValue", "detection_limit"),
+    ("DetectionQuantitationLimitMeasure/MeasureUnitCode", "detection_limit_unit"),
+    ("ResultAnalyticalMethod/MethodIdentifier", "analytical_method"),
+    ("ResultSampleFractionText", "sample_fraction"),
+    ("ResultValueTypeName", "result_value_type"),
+}
+REQUIRED_WQP_DQL_MAPPINGS = {
+    ("ResultIdentifier", "result_identity"),
+    ("DetectionQuantitationLimitIdentifier", "detection_limit_record_identity"),
+    ("DetectionQuantitationLimitTypeName", "detection_limit_type"),
+    ("DetectionQuantitationLimitMeasure/MeasureValue", "detection_limit"),
+    ("DetectionQuantitationLimitMeasure/MeasureUnitCode", "detection_limit_unit"),
+}
+EEA_ENDPOINT_MAPPINGS = {
+    ("resultMinimumValue", "aggregate_minimum_value"),
+    ("resultMeanValue", "aggregate_mean_value"),
+    ("resultMaximumValue", "aggregate_maximum_value"),
+    ("resultMedianValue", "aggregate_median_value"),
+    ("resultQualityMinimumBelowLOQ", "aggregate_minimum_below_loq_flag"),
+    ("resultQualityMeanBelowLOQ", "aggregate_mean_below_loq_flag"),
+    ("resultQualityMaximumBelowLOQ", "aggregate_maximum_below_loq_flag"),
+    ("resultQualityMedianBelowLOQ", "aggregate_median_below_loq_flag"),
+}
 
 def validate(payload: dict) -> list[str]:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -72,6 +116,128 @@ def validate(payload: dict) -> list[str]:
     for required_class in {"approved_standard", "operational_broker", "published_dataset", "provider_file_template"}:
         if required_class not in classes:
             errors.append(f"adapters: required source class missing: {required_class}")
+    adapter_by_id = {item["adapter_id"]: item for item in adapters}
+
+    def mapping_pairs(item):
+        return {
+            (mapping["source_property"], mapping["canonical_property"])
+            for mapping in item["mappings"]
+        }
+
+    def require_mappings(adapter_id, required_pairs):
+        item = adapter_by_id.get(adapter_id)
+        if item is None:
+            errors.append(f"providers: required adapter missing: {adapter_id}")
+            return
+        actual = mapping_pairs(item)
+        for pair in required_pairs:
+            if pair not in actual:
+                errors.append(f"{adapter_id}: required source mapping missing: {pair}")
+
+    # USGS Water Data API v1: continuous time series and daily statistics are
+    # distinct temporal products, not interchangeable point observations.
+    for adapter_id in ("usgs_waterdata_continuous_v1", "usgs_waterdata_daily_v1"):
+        item = adapter_by_id.get(adapter_id)
+        if item is None:
+            errors.append(f"providers: required adapter missing: {adapter_id}")
+            continue
+        if "api.waterdata.usgs.gov/ogcapi/v1/" not in item["source_reference"]:
+            errors.append(f"{adapter_id}: source must pin the modern USGS Water Data OGC API v1")
+        if "waterservices.usgs.gov" in item["source_reference"]:
+            errors.append(f"{adapter_id}: retired legacy Water Services endpoint is prohibited")
+        require_mappings(adapter_id, REQUIRED_USGS_MAPPINGS)
+        profile = item.get("representation_profile", {})
+        if adapter_id.endswith("_continuous_v1"):
+            if profile.get("temporal_support") != "continuous_time_series":
+                errors.append(f"{adapter_id}: continuous observation temporal support is required")
+            if profile.get("aggregation_state") != "continuous_observation" or profile.get("lossy") is not False:
+                errors.append(f"{adapter_id}: continuous measurements must not be relabelled as daily aggregates")
+        else:
+            if profile.get("temporal_support") != "daily" or profile.get("aggregation_state") != "daily_statistic":
+                errors.append(f"{adapter_id}: daily values must be represented as daily statistics")
+            if profile.get("sample_rows_retained") is not False or profile.get("lossy") is not True:
+                errors.append(f"{adapter_id}: daily aggregation must be declared lossy")
+            value_maps = [m for m in item["mappings"] if m["source_property"] == "value"]
+            if not value_maps or not all(m["lossy"] for m in value_maps):
+                errors.append(f"{adapter_id}: daily value must be marked as a lossy statistic")
+        notes = " ".join(item.get("implementation_notes", [])).lower()
+        if "statistic_id" not in notes or "time_series_id" not in notes:
+            errors.append(f"{adapter_id}: statistic and time-series vocabulary linkage must be documented")
+
+    # EPA/WQX sample results and one-to-many detection-limit records remain
+    # separate so multiple limits and row-level censor conditions are retained.
+    require_mappings("epa_wqp_wqx_result_records", REQUIRED_WQP_RESULT_MAPPINGS)
+    require_mappings("epa_wqp_result_detection_quantitation_limits", REQUIRED_WQP_DQL_MAPPINGS)
+    wqp = adapter_by_id.get("epa_wqp_wqx_result_records")
+    if wqp is not None:
+        profile = wqp.get("representation_profile", {})
+        if profile.get("aggregation_state") != "raw_sample" or profile.get("sample_rows_retained") is not True:
+            errors.append("epa_wqp_wqx_result_records: WQX results must remain sample-level")
+        notes = " ".join(wqp.get("implementation_notes", [])).lower()
+        if "wqx2.2" not in notes or "3.0" not in notes:
+            errors.append("epa_wqp_wqx_result_records: WQX 2.2 versus 3.0 source coverage must be documented")
+        if "multiple" not in notes or "resultidentifier" not in notes:
+            errors.append("epa_wqp_wqx_result_records: one-to-many result detection limits must be documented")
+    dql = adapter_by_id.get("epa_wqp_result_detection_quantitation_limits")
+    if dql is not None:
+        dql_notes = " ".join(dql.get("implementation_notes", [])).lower()
+        if "multiple" not in dql_notes or "resultidentifier" not in dql_notes:
+            errors.append("epa_wqp_result_detection_quantitation_limits: multiple limit records must retain result linkage")
+
+    # EEA Waterbase sample data and annual aggregates are different evidence
+    # products; aggregate endpoint values and below-LOQ flags remain distinct.
+    eea_disaggregated = adapter_by_id.get("eea_waterbase_wise6_disaggregated")
+    if eea_disaggregated is None:
+        errors.append("providers: required adapter missing: eea_waterbase_wise6_disaggregated")
+    else:
+        pairs = mapping_pairs(eea_disaggregated)
+        for pair in {
+            ("resultObservedValue", "raw_observation_value"),
+            ("resultQualityObservedValueBelowLOQ", "reported_value_below_loq_flag"),
+            ("procedureLOQValue", "detection_limit"),
+            ("parameterWaterBodyCategory", "water_body_category"),
+        }:
+            if pair not in pairs:
+                errors.append(f"eea_waterbase_wise6_disaggregated: required raw sample mapping missing: {pair}")
+        if ("parameterWaterBodyCategory", "water_body_identity") in pairs:
+            errors.append("eea_waterbase_wise6_disaggregated: water-body category is not water-body identity")
+        profile = eea_disaggregated.get("representation_profile", {})
+        if profile.get("aggregation_state") != "raw_sample" or profile.get("sample_rows_retained") is not True or profile.get("lossy") is not False:
+            errors.append("eea_waterbase_wise6_disaggregated: raw sample representation is required")
+        notes = " ".join(eea_disaggregated.get("implementation_notes", [])).lower()
+        if "resultobservedvalue" not in notes and "below loq" not in notes:
+            errors.append("eea_waterbase_wise6_disaggregated: below-LOQ blank/value semantics must be documented")
+
+    for adapter_id in ("eea_waterbase_wise6_annual_site_aggregates", "eea_waterbase_wise6_annual_waterbody_aggregates"):
+        item = adapter_by_id.get(adapter_id)
+        if item is None:
+            errors.append(f"providers: required adapter missing: {adapter_id}")
+            continue
+        pairs = mapping_pairs(item)
+        for pair in EEA_ENDPOINT_MAPPINGS:
+            if pair not in pairs:
+                errors.append(f"{adapter_id}: endpoint value/flag mapping missing: {pair}")
+        profile = item.get("representation_profile", {})
+        expected_state = "annual_site_statistic" if adapter_id.endswith("_site_aggregates") else "annual_water_body_statistic"
+        if profile.get("aggregation_state") != expected_state or profile.get("sample_rows_retained") is not False or profile.get("lossy") is not True:
+            errors.append(f"{adapter_id}: annual aggregate must be represented as lossy {expected_state}")
+        # Sample SD is not an individual observation uncertainty.
+        if ("resultStandardDeviationValue", "within_group_standard_deviation") not in pairs:
+            errors.append(f"{adapter_id}: sample standard deviation must be retained distinctly")
+        if ("resultStandardDeviationValue", "measurement_uncertainty") in pairs:
+            errors.append(f"{adapter_id}: within-group SD cannot be relabelled as gauging uncertainty")
+
+    waterbody = adapter_by_id.get("eea_waterbase_wise6_annual_waterbody_aggregates")
+    if waterbody is not None:
+        pairs = mapping_pairs(waterbody)
+        if ("waterBodyIdentifier + waterBodyIdentifierScheme", "water_body_identity") not in pairs:
+            errors.append("eea_waterbase_wise6_annual_waterbody_aggregates: composite water-body identity is required")
+        if ("parameterWaterBodyCategory", "water_body_identity") in pairs:
+            errors.append("eea_waterbase_wise6_annual_waterbody_aggregates: category code cannot substitute for water-body identity")
+        notes = " ".join(waterbody.get("implementation_notes", [])).lower()
+        if "two-stage" not in notes or "site-level annual means" not in notes:
+            errors.append("eea_waterbase_wise6_annual_waterbody_aggregates: two-stage mean/median method must be explicit")
+
     for item in adapters:
         name = item["adapter_id"]
         if not REQUIRED_LINEAGE.issubset(set(item["lineage_fields"])):
