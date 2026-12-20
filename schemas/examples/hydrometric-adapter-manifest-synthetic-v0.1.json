@@ -1973,14 +1973,6 @@
           "lossy": false
         },
         {
-          "mapping_id": "wqp-dql-id",
-          "source_property": "DetectionQuantitationLimitIdentifier",
-          "canonical_property": "detection_limit_record_identity",
-          "transform": "identity",
-          "reversible": true,
-          "lossy": false
-        },
-        {
           "mapping_id": "wqp-dql-type",
           "source_property": "DetectionQuantitationLimitTypeName",
           "canonical_property": "detection_limit_type",
@@ -2001,6 +1993,14 @@
           "source_property": "DetectionQuantitationLimitMeasure/MeasureUnitCode",
           "canonical_property": "detection_limit_unit",
           "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-dql-comment",
+          "source_property": "DetectionQuantitationLimitCommentText",
+          "canonical_property": "detection_limit_comment",
+          "transform": "semantic_mapping",
           "reversible": true,
           "lossy": false
         },
@@ -2051,7 +2051,8 @@
       },
       "implementation_notes": [
         "The WQP user guide states that multiple Result Detection Quantitation Limits can be associated with a result and linked through ResultIdentifier.",
-        "The WQP Result Profile may return a limited subset of submitted detection limits; record retrieval profile and API version, and do not assume it includes every submitted limit."
+        "The WQP Result Profile may return a limited subset of submitted detection limits; record retrieval profile and API version, and do not assume it includes every submitted limit.",
+        "The WQX model does not provide an assumed per-limit identifier in this adapter; preserve the source limit entries as an ordered one-to-many collection linked by ResultIdentifier and do not invent a provider identifier."
       ]
     }
   ]
