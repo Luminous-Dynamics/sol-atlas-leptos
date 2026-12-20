@@ -26,11 +26,16 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-24.04
+    env:
+      COMMONS_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.COMMONS_SOURCE_SHA }}
           persist-credentials: false
+      - name: Assert exact source head
+        run: test "$(git rev-parse HEAD)" = "$COMMONS_SOURCE_SHA"
       - name: Python version
         run: python3 --version
       - name: Unit and adversarial tests
