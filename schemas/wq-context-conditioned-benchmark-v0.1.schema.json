@@ -224,7 +224,9 @@
         "parameter_ensemble_size",
         "score",
         "calibration_receipt_id",
-        "provenance_sha256"
+        "provenance_sha256",
+        "stratum_sha256",
+        "partition_sha256"
       ],
       "properties": {
         "anchor_id": {
@@ -259,6 +261,14 @@
           ]
         },
         "provenance_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "stratum_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "partition_sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
         }
