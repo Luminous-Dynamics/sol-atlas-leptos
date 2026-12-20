@@ -1,0 +1,44 @@
+name: Earth Observability Dependence-Aware Coverage Audit
+
+on:
+  pull_request:
+    paths:
+      - 'tools/earth_observability/dependence_aware_coverage/**'
+      - 'research/earth-observability/DEPENDENCE_AWARE_COVERAGE_AUDIT_V0_1.md'
+      - '.github/workflows/earth-observability-dependent-coverage-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/earth_observability/dependence_aware_coverage/**'
+      - 'research/earth-observability/DEPENDENCE_AWARE_COVERAGE_AUDIT_V0_1.md'
+      - '.github/workflows/earth-observability-dependent-coverage-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reference-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run unit and negative-control suite
+        env:
+          PYTHONPATH: tools/earth_observability/dependence_aware_coverage
+        run: >-
+          python -m unittest discover
+          -s tools/earth_observability/dependence_aware_coverage/tests
+          -v
+      - name: Reproduce frozen synthetic campaign
+        env:
+          PYTHONPATH: tools/earth_observability/dependence_aware_coverage
+        run: >-
+          python -m coverage_audit.run_campaign
+          tools/earth_observability/dependence_aware_coverage/reports/dependence-coverage-campaign.json
+      - name: Require deterministic report reproduction
+        run: |
+          git diff --exit-code -- tools/earth_observability/dependence_aware_coverage/reports/dependence-coverage-campaign.json
