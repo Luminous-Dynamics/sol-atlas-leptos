@@ -1,0 +1,42 @@
+name: AquaFabric interoperable evidence crate profile
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/aquafabric-interoperable-evidence-crate.yml"
+      - "schemas/aquafabric-interoperable-evidence-crate-v0.1.schema.json"
+      - "research/water-infrastructure/AQUAFABRIC_INTEROPERABLE_EVIDENCE_CRATE_V0_1.json"
+      - "research/water-infrastructure/AQUAFABRIC_INTEROPERABLE_EVIDENCE_CRATE_V0_1.md"
+      - "tools/aquafabric-interoperable-evidence-crate/**"
+      - "tests/test_aquafabric_interoperable_evidence_crate.py"
+  push:
+    branches:
+      - "research/aquafabric-interoperable-evidence-crate-v0-1"
+    paths:
+      - ".github/workflows/aquafabric-interoperable-evidence-crate.yml"
+      - "schemas/aquafabric-interoperable-evidence-crate-v0.1.schema.json"
+      - "research/water-infrastructure/AQUAFABRIC_INTEROPERABLE_EVIDENCE_CRATE_V0_1.json"
+      - "research/water-infrastructure/AQUAFABRIC_INTEROPERABLE_EVIDENCE_CRATE_V0_1.md"
+      - "tools/aquafabric-interoperable-evidence-crate/**"
+      - "tests/test_aquafabric_interoperable_evidence_crate.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact ref
+        uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validator dependency
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate JSON-LD evidence crate profile
+        run: python tools/aquafabric-interoperable-evidence-crate/validate.py
+      - name: Run profile adversarial tests
+        run: python -m unittest discover -s tests -p "test_aquafabric_interoperable_evidence_crate.py" -v
