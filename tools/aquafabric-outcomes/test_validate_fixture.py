@@ -19,7 +19,14 @@ class OutcomeGateTests(unittest.TestCase):
 
     def test_E4_requires_preregistration(self):
         self.record["evidence_tier"]="E4"
-        self.assertIn("E4_E5_requires_preregistration", validate(self.record))
+        self.assertIn("E3_E5_requires_preregistration", validate(self.record))
+
+    def test_effect_estimate_must_be_inside_interval(self):
+        self.record["evidence_tier"]="E3"
+        self.record["counterfactual"]["design"]="matched_control"
+        self.record["counterfactual"]["pre_registered"]=True
+        self.record["effect_estimate"]={"estimate":2.0,"lower":3.0,"upper":4.0,"confidence_level":0.95,"method":"synthetic"}
+        self.assertIn("effect_estimate_outside_interval", validate(self.record))
 
     def test_positive_claim_requires_independent_reviewer(self):
         for gate in self.record["guardrails"]:
