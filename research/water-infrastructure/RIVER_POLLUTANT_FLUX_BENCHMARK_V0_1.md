@@ -21,7 +21,7 @@ RPFB v0.1 tests whether a monitoring/estimation method reconstructs a known poll
 - **Reference truth:** full synthetic high-resolution concentration and discharge series, integrated using the exact integral of the product of linearly varying Q and C on each interval.
 - **Sparse observations:** a subset of concentration observations. Discharge remains available on the high-resolution time grid in this first benchmark. Sampling policies accept only timestamp and discharge records; they do not require a concentration field.
 - **Estimators:** piecewise-linear concentration interpolation, last-observation-carried-forward, and arithmetic sampled-mean concentration multiplied by total discharge volume.
-- **Sampling designs:** equal-budget time-stratified sampling; flow-stratified sampling using discharge level and absolute discharge change only; and a hybrid that reserves one-quarter of the same sample budget for seeded, time-stratified random sentinels while using the remaining samples for flow stratification. The v0.1 fixture records seed `20261220`; the seed and 0.25 sentinel fraction are embedded in each result artifact. The hybrid's sentinel schedule is deterministic for a declared seed and does not inspect concentration values.
+- **Sampling designs:** equal-budget time-stratified sampling; flow-stratified sampling using discharge level and absolute discharge change only; and a hybrid that reserves one-quarter of the same sample budget for seeded, time-stratified random sentinels while using the remaining samples for flow stratification. The primary v0.1 run records seed `20261220`; the seed and 0.25 sentinel fraction are embedded in each result artifact. In addition, a pre-registered 100-seed sweep over seeds 0–99 reports the distribution of load errors and the event-capture rate. The point-source fixture explicitly declares its diagnostic event window as 540–560 minutes. The hybrid's sentinel schedule is deterministic for a declared seed and does not inspect concentration values.
 
 This is a deliberately bounded v0.1. It does not implement LOADEST, WRTDS, WRTDS-Kalman, or data-driven sparse sensing. Those are comparator methods for a later adapter/benchmark phase, not methods this harness claims to outperform.
 
@@ -62,7 +62,9 @@ Every method is compared against the same synthetic reference mass and the same 
 - total estimated and reference mass (kg);
 - number and exact timestamps of concentration samples;
 - scenario-specific and worst-scenario performance;
-- estimator and sampling design as separate dimensions.
+- estimator and sampling design as separate dimensions;
+- sentinel seed-sweep mean, median, p95 and worst absolute relative error;
+- event-capture rate for the declared synthetic event window, separate from load-estimation accuracy.
 
 Never rank models only by pooled mean error. Report worst-case and event-regime strata; a method may perform well for storm-mobilised nutrients and fail for point-source pulses. Concentration RMSE is a diagnostic, not a substitute for mass-load error.
 
@@ -86,6 +88,8 @@ The benchmark's contribution is not a new universal load estimator. It is a repr
 - No extrapolation or silent missing-to-zero conversion.
 - All three sampling plans have exactly the declared sample budget and include both temporal endpoints.
 - Sampling policies must run with no concentration field present. Sentinel selections are deterministic for a recorded seed and invariant to changes in concentration values; they must not leak target concentration into the sampling policy.
+- The sentinel result is evaluated over the complete pre-registered 100-seed range; no best-seed selection or post hoc seed changes.
+- Event capture is scored separately from mass-load error; a sampled event is not automatically a well-estimated event.
 - Synthetic fixture schema and semantic tests pass on the exact commit.
 
 **Research targets (not v0.1 claims)**
