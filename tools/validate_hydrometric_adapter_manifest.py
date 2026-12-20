@@ -110,11 +110,74 @@ def validate(payload: dict) -> list[str]:
         errors.append("claim_ceiling: must distinguish design manifest from live integration")
     return errors
 
+def validate_censoring_examples(payload: dict | None = None) -> list[str]:
+    """Validate raw, censored, imputed and outlier states as distinct evidence."""
+    schema_path = ROOT / "schemas/caravan-qual-censoring-processing-v0.1.schema.json"
+    fixture_path = ROOT / "schemas/examples/caravan-qual-censoring-processing-synthetic-v0.1.json"
+    try:
+        if payload is None:
+            payload = json.loads(fixture_path.read_text(encoding="utf-8"))
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        errors = [
+            f"censoring_fixture: {'/'.join(str(p) for p in err.absolute_path)}: {err.message}"
+            for err in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(payload)
+        ]
+    except (OSError, json.JSONDecodeError, ValueError, KeyError, TypeError) as exc:
+        return [f"censoring_fixture: {exc}"]
+    if errors:
+        return errors
+
+    records = payload["records"]
+    ids = [record["record_id"] for record in records]
+    if len(ids) != len(set(ids)):
+        errors.append("censoring_fixture: duplicate record_id")
+    by_state = {record["semantic_state"]: record for record in records}
+    expected_states = {"detected", "left_censored_ros", "left_censored_lod2", "outlier_flagged"}
+    if set(by_state) != expected_states:
+        errors.append("censoring_fixture: all four semantic states must be represented")
+        return errors
+
+    detected = by_state["detected"]
+    if detected["raw_observation_value"] is None or detected["processed_value"] != detected["raw_observation_value"]:
+        errors.append("detected: raw and processed values must match for an unmodified detection")
+    if detected["source_flag"] != "" or detected["imputation_method"] is not None:
+        errors.append("detected: unflagged detections cannot carry a censor or imputation marker")
+
+    for state in ("left_censored_ros", "left_censored_lod2"):
+        record = by_state[state]
+        if record["source_flag"] != "<" or record["processed_flag"] != "<":
+            errors.append(f"{state}: left-censored flags must be retained")
+        if record["raw_observation_value"] is not None:
+            errors.append(f"{state}: censored value must not be presented as an original detected result")
+        if record["detection_limit"] is None or record["imputation_method"] is None:
+            errors.append(f"{state}: detection limit and imputation method are required")
+        if record["processed_value"] is None:
+            errors.append(f"{state}: a synthetic processed value is required for this example")
+    lod2 = by_state["left_censored_lod2"]
+    if lod2["detection_limit"] is not None and lod2["processed_value"] is not None:
+        if not math.isclose(lod2["processed_value"], lod2["detection_limit"] * 0.5, rel_tol=0, abs_tol=1e-12):
+            errors.append("left_censored_lod2: processed value must equal one-half of the detection limit")
+    ros = by_state["left_censored_ros"]
+    if ros["imputation_method"] != "ROS":
+        errors.append("left_censored_ros: imputation_method must remain ROS")
+    if lod2["imputation_method"] != "LOD/2":
+        errors.append("left_censored_lod2: imputation_method must remain LOD/2")
+
+    outlier = by_state["outlier_flagged"]
+    if outlier["source_flag"] != "*" or outlier["processed_flag"] != "*":
+        errors.append("outlier_flagged: outlier flag must be retained")
+    if outlier["raw_observation_value"] is None or outlier["imputation_method"] is not None:
+        errors.append("outlier_flagged: retain the source value and do not invent an imputation")
+    return errors
+
+
 def main() -> int:
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else FIXTURE
     try:
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
         errors = validate(payload)
+        errors.extend(validate_censoring_examples())
     except (OSError, json.JSONDecodeError, ValueError, KeyError, TypeError) as exc:
         print(f"BLOCKED: {exc}", file=sys.stderr)
         return 1
