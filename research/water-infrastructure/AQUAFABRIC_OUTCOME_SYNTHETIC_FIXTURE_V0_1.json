@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1.0",
+  "claim_id": "AIOB-SYNTHETIC-001",
+  "evidence_tier": "E1",
+  "evidence_class": "synthetic",
+  "intervention": {
+    "id": "wetland-demo-01",
+    "type": "constructed_wetland",
+    "status": "proposed"
+  },
+  "estimand": {
+    "id": "freshwater_abstraction_avoided",
+    "description": "Synthetic example of a declared outcome quantity; no effect is asserted.",
+    "unit": "m3/month",
+    "direction": "lower_is_better"
+  },
+  "boundary": {
+    "spatial_ref": "SYNTHETIC-LOCAL-CONTROL-VOLUME",
+    "control_volume_ids": [
+      "upstream",
+      "treatment",
+      "receiving_reach"
+    ],
+    "included_interfaces": [
+      "inflow-1",
+      "outflow-1"
+    ],
+    "excluded_interfaces": [
+      "unmeasured-groundwater-exchange"
+    ]
+  },
+  "period": {
+    "baseline_start": "2026-01-01T00:00:00Z",
+    "baseline_end": "2026-04-01T00:00:00Z",
+    "followup_start": "2026-04-01T00:00:00Z",
+    "followup_end": "2026-07-01T00:00:00Z",
+    "time_basis": "UTC"
+  },
+  "counterfactual": {
+    "design": "none_descriptive_only",
+    "pre_registered": false,
+    "control_description": "Synthetic fixture only; no counterfactual or causal effect.",
+    "pretrend_check": null,
+    "placebo_check": null
+  },
+  "measurement": {
+    "sources": [],
+    "calibration_status": "unknown",
+    "uncertainty_method": "not estimated",
+    "missing_data_policy": "unknown values remain unknown and block causal interpretation",
+    "input_digest": null
+  },
+  "guardrails": {
+    "authority_status": "unknown",
+    "environmental_flow_status": "unknown",
+    "water_quality_status": "unknown",
+    "rights_status": "unknown",
+    "service_floor_status": "unknown",
+    "lifecycle_funding_status": "unknown"
+  },
+  "adjudication": {
+    "review_status": "not_reviewed",
+    "independent_reviewer": null,
+    "review_date": null
+  },
+  "claim_ceiling": "Synthetic schema fixture only. No South African field observation, intervention effect, water saving, ecological benefit, legal permission or investment return is claimed.",
+  "effect_estimate": null
+}
