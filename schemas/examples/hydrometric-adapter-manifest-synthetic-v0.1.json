@@ -643,6 +643,978 @@
         "Outlier-flagged values remain in the daily observation mean because obs aggregation includes all non-missing obs values.",
         "Original per-sample source units and per-sample method lineage are unavailable in this Zarr representation."
       ]
+    },
+    {
+      "adapter_id": "usgs_waterdata_continuous_v1",
+      "source_class": "provider_api",
+      "source_name": "USGS Water Data OGC API v1 - Continuous",
+      "source_reference": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous",
+      "maturity": "operational_v1_api",
+      "data_domains": [
+        "continuous_sensor_observations",
+        "stream_stage",
+        "stream_discharge",
+        "water_temperature",
+        "time_series_metadata"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "usgs-cont-location",
+          "source_property": "monitoring_location_id",
+          "canonical_property": "station_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-cont-series",
+          "source_property": "timeseries_id",
+          "canonical_property": "timeseries_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-cont-parameter",
+          "source_property": "parameter_code",
+          "canonical_property": "observed_property",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-cont-time",
+          "source_property": "time",
+          "canonical_property": "phenomenon_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-cont-value",
+          "source_property": "value",
+          "canonical_property": "original_value",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-cont-unit",
+          "source_property": "unit_of_measure",
+          "canonical_property": "original_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained",
+        "raw_observation_preserved_separately_from_processed_value",
+        "left_censoring_flag_and_detection_limit_preserved",
+        "imputation_method_preserved_and_not_relabelled_as_observed",
+        "outlier_flag_preserved_without_silent_deletion",
+        "api_version_is_pinned",
+        "legacy_water_services_endpoint_is_not_used",
+        "continuous_and_daily_support_are_not_conflated"
+      ],
+      "representation_profile": {
+        "temporal_support": "continuous_time_series",
+        "aggregation_state": "continuous_observation",
+        "sample_rows_retained": true,
+        "lossy": false,
+        "aggregation_operator": "none",
+        "limitations": [
+          "Time-series records are not automatically qualified discharge; parameter semantics, method, units, station and quality metadata must be retained."
+        ]
+      },
+      "implementation_notes": [
+        "Use the versioned OGC API v1 endpoint under api.waterdata.usgs.gov, not the legacy waterservices.usgs.gov family.",
+        "Continuous collection contains high-frequency automated sensor values; latest-continuous is a distinct latest-value collection.",
+        "USGS documentation states continuous collection queries are limited to three years per request; paginate and partition time ranges without dropping next links.",
+        "USGS API v1 requires explicit version pinning; preserve the exact request URL, response metadata and retrieval time."
+      ]
+    },
+    {
+      "adapter_id": "usgs_waterdata_daily_v1",
+      "source_class": "provider_api",
+      "source_name": "USGS Water Data OGC API v1 - Daily Values",
+      "source_reference": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily",
+      "maturity": "operational_v1_api",
+      "data_domains": [
+        "daily_hydrologic_statistics",
+        "daily_stage",
+        "daily_discharge",
+        "daily_water_temperature"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "usgs-daily-location",
+          "source_property": "monitoring_location_id",
+          "canonical_property": "station_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-daily-series",
+          "source_property": "timeseries_id",
+          "canonical_property": "timeseries_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-daily-parameter",
+          "source_property": "parameter_code",
+          "canonical_property": "observed_property",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-daily-statistic",
+          "source_property": "statistic_id",
+          "canonical_property": "statistic_definition",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-daily-time",
+          "source_property": "time",
+          "canonical_property": "phenomenon_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "usgs-daily-value",
+          "source_property": "value",
+          "canonical_property": "processed_value",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "This is a daily summary statistic. It is not a raw continuous sample and cannot be inverted to recover intra-day observations."
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained",
+        "raw_observation_preserved_separately_from_processed_value",
+        "left_censoring_flag_and_detection_limit_preserved",
+        "imputation_method_preserved_and_not_relabelled_as_observed",
+        "outlier_flag_preserved_without_silent_deletion",
+        "api_version_is_pinned",
+        "legacy_water_services_endpoint_is_not_used",
+        "continuous_and_daily_support_are_not_conflated"
+      ],
+      "representation_profile": {
+        "temporal_support": "daily",
+        "aggregation_state": "daily_statistic",
+        "sample_rows_retained": false,
+        "lossy": true,
+        "aggregation_operator": "unknown",
+        "limitations": [
+          "A daily value represents one statistic or metric for a day, not an instantaneous sensor sample.",
+          "The statistic_id and its code-list definition are required to interpret the value; do not assume every daily record is a daily mean.",
+          "Daily statistics cannot reconstruct within-day peaks or concentration/discharge covariance."
+        ]
+      },
+      "implementation_notes": [
+        "USGS describes daily data as one value representing water conditions for the day; modern daily data are generally a statistical summary or metric derived from continuous data.",
+        "Keep statistic_id distinct from parameter_code; statistic_id is essential to interpret daily values.",
+        "Do not join a daily value into a continuous time-series table without declaring temporal support and statistic semantics."
+      ]
+    },
+    {
+      "adapter_id": "epa_wqp_wqx_result_records",
+      "source_class": "provider_api",
+      "source_name": "US EPA Water Quality Portal / WQX result records",
+      "source_reference": "https://www.waterqualitydata.us/",
+      "maturity": "operational_data_portal",
+      "data_domains": [
+        "surface_water_quality_samples",
+        "chemical_observations",
+        "microbial_observations",
+        "sample_metadata",
+        "analytical_methods"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "wqp-monitoring-location",
+          "source_property": "MonitoringLocationIdentifier",
+          "canonical_property": "station_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-provider",
+          "source_property": "OrganizationIdentifier",
+          "canonical_property": "provider_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-activity-time",
+          "source_property": "ActivityStartDate",
+          "canonical_property": "phenomenon_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-characteristic",
+          "source_property": "CharacteristicName",
+          "canonical_property": "observed_property",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-result-value",
+          "source_property": "ResultMeasureValue",
+          "canonical_property": "raw_observation_value",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-result-unit",
+          "source_property": "MeasureUnitCode",
+          "canonical_property": "original_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-detection-condition",
+          "source_property": "ResultDetectionConditionText",
+          "canonical_property": "censoring_status",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-limit-type",
+          "source_property": "DetectionQuantitationLimitTypeName",
+          "canonical_property": "detection_limit_type",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-limit-value",
+          "source_property": "DetectionQuantitationLimitMeasure/MeasureValue",
+          "canonical_property": "detection_limit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-limit-unit",
+          "source_property": "DetectionQuantitationLimitMeasure/MeasureUnitCode",
+          "canonical_property": "detection_limit_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-analytical-method",
+          "source_property": "ResultAnalyticalMethod/MethodIdentifier",
+          "canonical_property": "analytical_method",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-sample-fraction",
+          "source_property": "ResultSampleFractionText",
+          "canonical_property": "sample_fraction",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wqp-value-type",
+          "source_property": "ResultValueTypeName",
+          "canonical_property": "result_value_type",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained",
+        "raw_observation_preserved_separately_from_processed_value",
+        "left_censoring_flag_and_detection_limit_preserved",
+        "imputation_method_preserved_and_not_relabelled_as_observed",
+        "outlier_flag_preserved_without_silent_deletion",
+        "wqx_result_censoring_fields_are_row_level",
+        "censoring_limit_type_value_and_unit_are_preserved",
+        "blank_censored_result_is_not_zero_filled"
+      ],
+      "representation_profile": {
+        "temporal_support": "sample_event",
+        "aggregation_state": "raw_sample",
+        "sample_rows_retained": true,
+        "lossy": false,
+        "aggregation_operator": "none",
+        "limitations": [
+          "The WQP result row is the result of one reported activity/characteristic; station and activity identifiers must remain linked.",
+          "For censored results, preserve result detection condition, limit type, limit value and limit unit on the same result row.",
+          "A result below detection or quantification limit is not an exact numeric concentration; do not treat a substituted value as observed.",
+          "ResultMeasureValue may be empty when a detection condition is reported; retain this state without zero filling."
+        ]
+      },
+      "implementation_notes": [
+        "The Water Quality Portal exposes water-quality results reported through WQX and partner data providers; record provider and source version for each download.",
+        "ResultDetectionConditionText and DetectionQuantitationLimit fields are result-level metadata; do not move them to station-level metadata or lose the units.",
+        "Do not infer a numeric result from a detection condition alone; a blank ResultMeasureValue with a valid censor flag remains censored evidence."
+      ]
+    },
+    {
+      "adapter_id": "eea_waterbase_wise6_disaggregated",
+      "source_class": "provider_api",
+      "source_name": "EEA Waterbase WISE SoE Water Quality ICM - DisaggregatedData",
+      "source_reference": "https://dd.eionet.europa.eu/datasets/latest/WISE-SoE_WaterQualityICM/tables/DisaggregatedData",
+      "maturity": "released_2026_schema",
+      "data_domains": [
+        "raw_water_samples",
+        "raw_sediment_samples",
+        "raw_biota_samples",
+        "chemical_determinand_observations"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "eea-disagg-site-id",
+          "source_property": "monitoringSiteIdentifier + monitoringSiteIdentifierScheme",
+          "canonical_property": "station_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-category",
+          "source_property": "parameterWaterBodyCategory",
+          "canonical_property": "water_body_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-determinand",
+          "source_property": "observedPropertyDeterminandCode",
+          "canonical_property": "observed_property",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-matrix",
+          "source_property": "procedureAnalysedMatrix",
+          "canonical_property": "sampling_matrix",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-unit",
+          "source_property": "resultUom",
+          "canonical_property": "original_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-date",
+          "source_property": "phenomenonTimeSamplingDate",
+          "canonical_property": "phenomenon_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-sample",
+          "source_property": "sampleIdentifier",
+          "canonical_property": "sample_identifier",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-value",
+          "source_property": "resultObservedValue",
+          "canonical_property": "raw_observation_value",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-below-loq",
+          "source_property": "resultQualityObservedValueBelowLOQ",
+          "canonical_property": "reported_value_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-loq",
+          "source_property": "procedureLOQValue",
+          "canonical_property": "detection_limit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-disagg-status",
+          "source_property": "resultObservationStatus",
+          "canonical_property": "quality_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained",
+        "raw_observation_preserved_separately_from_processed_value",
+        "left_censoring_flag_and_detection_limit_preserved",
+        "imputation_method_preserved_and_not_relabelled_as_observed",
+        "outlier_flag_preserved_without_silent_deletion",
+        "eea_sample_and_annual_tables_are_separate",
+        "eea_below_loq_blank_value_and_flag_are_preserved",
+        "eea_site_identifier_scheme_is_part_of_station_identity"
+      ],
+      "representation_profile": {
+        "temporal_support": "sample_event",
+        "aggregation_state": "raw_sample",
+        "sample_rows_retained": true,
+        "lossy": false,
+        "aggregation_operator": "none",
+        "limitations": [
+          "DisaggregatedData contains sample-level observations; a row represents a sample/measurement, not an annual statistic.",
+          "If resultQualityObservedValueBelowLOQ is true, resultObservedValue should be empty; preserve procedureLOQValue and the boolean flag.",
+          "Do not substitute LOQ/2 in the ingestion adapter. If later statistical processing uses a replacement, record the method as a separate derived result.",
+          "Each sample identity includes monitoring site identifier and scheme, determand, matrix, sample identifier and sampling date."
+        ]
+      },
+      "implementation_notes": [
+        "WISE SoE Water Quality ICM is the Waterbase release registered 27 March 2026.",
+        "Monitoring-site identity is the combination of monitoringSiteIdentifier and monitoringSiteIdentifierScheme; preserve both as a composite identifier.",
+        "Determinand code, analysed matrix, unit of measure and sampling date/year are distinct semantics; preserve vocabulary identifiers and source labels.",
+        "The 2026 DisaggregatedData table is explicitly defined by EEA as raw disaggregated observed sample values.",
+        "When a result is below LOQ, preserve resultObservedValue as null/empty, resultQualityObservedValueBelowLOQ=true and procedureLOQValue; do not replace the value during ingestion.",
+        "The source uniqueness key includes monitoringSiteIdentifier, monitoringSiteIdentifierScheme, observedPropertyDeterminandCode, procedureAnalysedMatrix, sampleIdentifier and phenomenonTimeSamplingDate."
+      ]
+    },
+    {
+      "adapter_id": "eea_waterbase_wise6_annual_site_aggregates",
+      "source_class": "provider_api",
+      "source_name": "EEA Waterbase WISE SoE Water Quality ICM - AggregatedData",
+      "source_reference": "https://dd.eionet.europa.eu/datasets/latest/WISE-SoE_WaterQualityICM/tables/AggregatedData",
+      "maturity": "released_2026_schema",
+      "data_domains": [
+        "annual_site_water_quality_statistics",
+        "annual_site_mean_median_minimum_maximum",
+        "site_sample_counts"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "eea-agg-site-id",
+          "source_property": "monitoringSiteIdentifier + monitoringSiteIdentifierScheme",
+          "canonical_property": "station_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-determinand",
+          "source_property": "observedPropertyDeterminandCode",
+          "canonical_property": "observed_property",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-matrix",
+          "source_property": "procedureAnalysedMatrix",
+          "canonical_property": "sampling_matrix",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-unit",
+          "source_property": "resultUom",
+          "canonical_property": "original_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-year",
+          "source_property": "phenomenonTimeReferenceYear",
+          "canonical_property": "phenomenon_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-count",
+          "source_property": "resultNumberOfSamples",
+          "canonical_property": "aggregated_sample_count",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-below-count",
+          "source_property": "resultQualityNumberOfSamplesBelowLOQ",
+          "canonical_property": "samples_below_detection_limit_count",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-loq",
+          "source_property": "procedureLOQValue",
+          "canonical_property": "detection_limit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-mean",
+          "source_property": "resultMeanValue",
+          "canonical_property": "processed_value",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Annual mean may include the mandated half-LOQ replacement during aggregation; sample-level values are not recoverable."
+        },
+        {
+          "mapping_id": "eea-agg-mean-below",
+          "source_property": "resultQualityMeanBelowLOQ",
+          "canonical_property": "reported_value_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-min",
+          "source_property": "resultMinimumValue",
+          "canonical_property": "aggregate_statistic",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Annual minimum is an aggregate endpoint, not an original sample row."
+        },
+        {
+          "mapping_id": "eea-agg-max",
+          "source_property": "resultMaximumValue",
+          "canonical_property": "aggregate_statistic",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Annual maximum is an aggregate endpoint, not an original sample row."
+        },
+        {
+          "mapping_id": "eea-agg-median",
+          "source_property": "resultMedianValue",
+          "canonical_property": "aggregate_statistic",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Annual median is an aggregate endpoint, not an original sample row."
+        },
+        {
+          "mapping_id": "eea-agg-sd",
+          "source_property": "resultStandardDeviationValue",
+          "canonical_property": "within_group_standard_deviation",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-method",
+          "source_property": "procedureAnalyticalMethod",
+          "canonical_property": "analytical_method",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-agg-status",
+          "source_property": "resultObservationStatus",
+          "canonical_property": "quality_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained",
+        "raw_observation_preserved_separately_from_processed_value",
+        "left_censoring_flag_and_detection_limit_preserved",
+        "imputation_method_preserved_and_not_relabelled_as_observed",
+        "outlier_flag_preserved_without_silent_deletion",
+        "eea_sample_and_annual_tables_are_separate",
+        "eea_annual_aggregate_is_marked_lossy",
+        "eea_below_loq_aggregate_flags_are_per_statistic"
+      ],
+      "representation_profile": {
+        "temporal_support": "annual",
+        "aggregation_state": "annual_site_statistic",
+        "sample_rows_retained": false,
+        "lossy": true,
+        "aggregation_operator": "multiple_statistics",
+        "limitations": [
+          "Annual statistic is reported for a monitoring site and reference year; it is not an individual sample.",
+          "resultNumberOfSamples and resultQualityNumberOfSamplesBelowLOQ must be retained alongside values.",
+          "The annual mean may use half-LOQ substitution for samples below LOQ during aggregation; resultQualityMeanBelowLOQ separately flags an aggregate mean below the stated LOQ.",
+          "Minimum, maximum and median each have separate below-LOQ flags; do not collapse them to one censor flag.",
+          "resultStandardDeviationValue is a sample standard deviation, not the measurement uncertainty of an individual observation.",
+          "The table should be used as annual aggregate evidence only; it cannot reconstruct the sample-level distribution."
+        ]
+      },
+      "implementation_notes": [
+        "WISE SoE Water Quality ICM is the Waterbase release registered 27 March 2026.",
+        "Monitoring-site identity is the combination of monitoringSiteIdentifier and monitoringSiteIdentifierScheme; preserve both as a composite identifier.",
+        "Determinand code, analysed matrix, unit of measure and sampling date/year are distinct semantics; preserve vocabulary identifiers and source labels.",
+        "EEA permits annual aggregates by monitoring site when disaggregated data are unavailable; disaggregated data are strongly preferred for single-sample evaluation.",
+        "The EEA QA/QC methodology requires half-LOQ substitution only for calculating an annual mean from samples below LOQ; the annual aggregate has its own LOQ and a separate resultQualityMeanBelowLOQ flag.",
+        "Preserve each statistic and its own below-LOQ status; do not treat sample standard deviation as individual measurement uncertainty."
+      ]
+    },
+    {
+      "adapter_id": "eea_waterbase_wise6_annual_waterbody_aggregates",
+      "source_class": "provider_api",
+      "source_name": "EEA Waterbase WISE SoE Water Quality ICM - AggregatedDataByWaterBody",
+      "source_reference": "https://dd.eionet.europa.eu/datasets/latest/WISE-SoE_WaterQualityICM/tables/AggregatedDataByWaterBody",
+      "maturity": "released_2026_schema",
+      "data_domains": [
+        "annual_water_body_water_quality_statistics",
+        "annual_water_body_mean_median_minimum_maximum",
+        "water_body_sample_counts"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "eea-wb-id",
+          "source_property": "waterBodyIdentifier + waterBodyIdentifierScheme",
+          "canonical_property": "water_body_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-category",
+          "source_property": "parameterWaterBodyCategory",
+          "canonical_property": "water_body_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-determinand",
+          "source_property": "observedPropertyDeterminandCode",
+          "canonical_property": "observed_property",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-matrix",
+          "source_property": "procedureAnalysedMatrix",
+          "canonical_property": "sampling_matrix",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-unit",
+          "source_property": "resultUom",
+          "canonical_property": "original_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-year",
+          "source_property": "phenomenonTimeReferenceYear",
+          "canonical_property": "phenomenon_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-count",
+          "source_property": "resultNumberOfSamples",
+          "canonical_property": "aggregated_sample_count",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-below-count",
+          "source_property": "resultQualityNumberOfSamplesBelowLOQ",
+          "canonical_property": "samples_below_detection_limit_count",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-loq",
+          "source_property": "procedureLOQValue",
+          "canonical_property": "detection_limit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-mean",
+          "source_property": "resultMeanValue",
+          "canonical_property": "processed_value",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Water-body mean is an annual second-stage aggregate over site-level annual means."
+        },
+        {
+          "mapping_id": "eea-wb-mean-below",
+          "source_property": "resultQualityMeanBelowLOQ",
+          "canonical_property": "reported_value_below_loq_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-min",
+          "source_property": "resultMinimumValue",
+          "canonical_property": "aggregate_statistic",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Water-body annual minimum is aggregated across samples and sites, not a raw observation."
+        },
+        {
+          "mapping_id": "eea-wb-max",
+          "source_property": "resultMaximumValue",
+          "canonical_property": "aggregate_statistic",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Water-body annual maximum is aggregated across samples and sites, not a raw observation."
+        },
+        {
+          "mapping_id": "eea-wb-median",
+          "source_property": "resultMedianValue",
+          "canonical_property": "aggregate_statistic",
+          "transform": "semantic_mapping",
+          "reversible": false,
+          "lossy": true,
+          "loss_reason": "Water-body median is a second-stage aggregate based on site-level medians."
+        },
+        {
+          "mapping_id": "eea-wb-sd",
+          "source_property": "resultStandardDeviationValue",
+          "canonical_property": "within_group_standard_deviation",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "eea-wb-status",
+          "source_property": "resultObservationStatus",
+          "canonical_property": "quality_flag",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained",
+        "raw_observation_preserved_separately_from_processed_value",
+        "left_censoring_flag_and_detection_limit_preserved",
+        "imputation_method_preserved_and_not_relabelled_as_observed",
+        "outlier_flag_preserved_without_silent_deletion",
+        "eea_sample_and_annual_tables_are_separate",
+        "eea_annual_aggregate_is_marked_lossy",
+        "eea_waterbody_aggregate_is_not_station_level",
+        "eea_waterbody_two_stage_aggregation_is_disclosed"
+      ],
+      "representation_profile": {
+        "temporal_support": "annual",
+        "aggregation_state": "annual_water_body_statistic",
+        "sample_rows_retained": false,
+        "lossy": true,
+        "aggregation_operator": "multiple_statistics",
+        "limitations": [
+          "Annual statistic is reported by water body, not a monitoring site and not an individual sample.",
+          "Water body identity is the combination of waterBodyIdentifier and waterBodyIdentifierScheme; do not coerce it into station identity.",
+          "EEA computes site-level annual mean/median first and then water-body mean/median; preserve that two-stage methodology.",
+          "Minimum and maximum are across all sample values from all monitoring sites in the water body for the year.",
+          "Below-LOQ processing and aggregate endpoint flags follow EEA's specified rules; do not flatten to a single flag.",
+          "resultNumberOfSamples and resultQualityNumberOfSamplesBelowLOQ remain part of the aggregate evidence."
+        ]
+      },
+      "implementation_notes": [
+        "WISE SoE Water Quality ICM is the Waterbase release registered 27 March 2026.",
+        "Monitoring-site identity is the combination of monitoringSiteIdentifier and monitoringSiteIdentifierScheme; preserve both as a composite identifier.",
+        "Determinand code, analysed matrix, unit of measure and sampling date/year are distinct semantics; preserve vocabulary identifiers and source labels.",
+        "The EEA AggregatedDataByWaterBody table is distinct from annual site AggregatedData and sample-level DisaggregatedData.",
+        "Water-body mean/median uses a two-stage procedure: calculate annual mean/median per monitoring site, then combine site-level values; this avoids weighting sites by differing sample counts.",
+        "The EEA table applies specific below-LOQ handling to site and water-body aggregation. Preserve the aggregate endpoint flags, LOQ and sample counts."
+      ]
     }
   ]
 }
