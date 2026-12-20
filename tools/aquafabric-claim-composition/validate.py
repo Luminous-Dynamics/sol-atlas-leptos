@@ -31,7 +31,6 @@ HARD_REASONS = {
     "physical_stage_blocked",
     "physical_evidence_synthetic",
     "physical_evidence_class_mismatch",
-    "outcome_stage_blocked",
     "outcome_validation_not_passed",
     "outcome_evidence_tier_insufficient",
     "outcome_evidence_class_mismatch",
@@ -40,6 +39,7 @@ HARD_REASONS = {
     "preregistration_missing",
     "effect_estimate_not_permitted_at_tier",
     "model_not_validated",
+    "independent_review_rejected",
     "modelled_evidence_required",
     "observed_evidence_required",
 }
@@ -63,7 +63,7 @@ OUTCOME_REASONS = {
     "outcome_evidence_class_mismatch", "guardrail_failed", "guardrail_unknown",
     "counterfactual_missing", "preregistration_missing", "effect_estimate_missing",
     "effect_estimate_not_permitted_at_tier", "independent_review_missing",
-    "model_not_validated", "model_assumptions_missing", "intervention_record_missing",
+    "model_not_validated", "model_validation_unknown", "model_assumptions_missing", "intervention_record_missing", "independent_review_rejected",
 }
 
 def _add(reasons: set[str], code: str) -> None:
@@ -236,12 +236,16 @@ def evaluate(case: dict[str, Any]) -> dict[str, Any]:
                 _add(reasons, "guardrail_failed")
             elif status == "unknown":
                 _add(reasons, "guardrail_unknown")
-        if outcome["adjudication_status"] != "accepted_with_limits" or not outcome["independent_reviewer_present"]:
+        if outcome["adjudication_status"] == "rejected":
+            _add(reasons, "independent_review_rejected")
+        elif outcome["adjudication_status"] != "accepted_with_limits" or not outcome["independent_reviewer_present"]:
             _add(reasons, "independent_review_missing")
 
     if claim == "ATTRIBUTABLE_INTERVENTION_EFFECT":
         if outcome["evidence_tier"] not in {"E4", "E5"}:
             _add(reasons, "outcome_evidence_tier_insufficient")
+        if outcome["evidence_class"] not in {"quasi_experimental", "experimental", "replicated"}:
+            _add(reasons, "outcome_evidence_class_mismatch")
         if outcome["counterfactual_design"] == "none_descriptive_only":
             _add(reasons, "counterfactual_missing")
         if outcome["pre_registered"] is not True:
@@ -257,7 +261,7 @@ def evaluate(case: dict[str, Any]) -> dict[str, Any]:
         if outcome["model_validation_status"] == "failed":
             _add(reasons, "model_not_validated")
         elif outcome["model_validation_status"] != "passed":
-            _add(reasons, "model_not_validated")
+            _add(reasons, "model_validation_unknown")
         if not outcome["assumptions_declared"]:
             _add(reasons, "model_assumptions_missing")
         if not outcome["uncertainty_present"]:
