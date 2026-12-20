@@ -57,6 +57,13 @@ class ObservablePropertyCrosswalkTests(unittest.TestCase):
         errors = validate_fixture(SCHEMA, fixture)
         self.assertTrue(any("EQUIVALENT requires an approved" in e for e in errors))
 
+    def test_reviewed_equivalence_cannot_override_component_mismatch(self) -> None:
+        fixture = copy.deepcopy(FIXTURE)
+        mapping = next(x for x in fixture["mappings"] if x["case_id"] == "cross-vocabulary-reviewed-equivalence")
+        mapping["target"]["components"]["matrix_uri"] = "http://example.org/wq/vocab/matrix/Groundwater"
+        errors = validate_fixture(SCHEMA, fixture)
+        self.assertTrue(any("EQUIVALENT requires identical decomposed" in error for error in errors))
+
     def test_equivalence_downgraded_rule_does_not_remain_query_eligible(self) -> None:
         fixture = copy.deepcopy(FIXTURE)
         mapping = next(x for x in fixture["mappings"] if x["case_id"] == "cross-vocabulary-reviewed-equivalence")
