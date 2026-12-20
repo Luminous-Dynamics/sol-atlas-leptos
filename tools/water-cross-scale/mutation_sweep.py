@@ -12,7 +12,7 @@ BASE = json.loads(FIXTURE.read_text(encoding="utf-8"))
 
 def mutate(i: int, rng: random.Random) -> dict:
     d = copy.deepcopy(BASE)
-    mode = i % 12
+    mode = i % 14
     edge_idx = (i * 7 + 3) % len(d["interfaces"])
     delta = rng.uniform(10.0, 100.0)
     if mode == 0:
@@ -37,25 +37,39 @@ def mutate(i: int, rng: random.Random) -> dict:
         d["distribution_balance"]["billed_authorised_consumption_m3"] += delta
     elif mode == 10:
         d["control_volumes"][i % len(d["control_volumes"])]["outflow_interface_ids"].append("unlisted-edge")
-    else:
+    elif mode == 11:
         d["period"]["duration_seconds"] += delta
+    elif mode == 12:
+        d["tolerances"]["absolute_m3"] = 1e9
+    else:
+        # Expected in-tolerance control: must remain admissible.
+        d["control_volumes"][0]["storage_observed_final_m3"] += 0.0005
     return d
 
 def run(count: int = 10000, seed: int = 20261218) -> dict:
     rng = random.Random(seed)
     rejected = 0
+    expected_accepts = 0
     unexpected = []
     for i in range(count):
         try:
             validate(mutate(i, rng))
-            unexpected.append(i)
-            if len(unexpected) >= 10: break
+            if i % 14 == 13:
+                expected_accepts += 1
+            else:
+                unexpected.append(i)
+                if len(unexpected) >= 10: break
         except ValidationError:
-            rejected += 1
+            if i % 14 == 13:
+                unexpected.append(i)
+                if len(unexpected) >= 10: break
+            else:
+                rejected += 1
     return {
         "seed": seed, "mutations_attempted": count, "mutations_rejected": rejected,
+        "expected_in_tolerance_accepts": expected_accepts,
         "unexpected_accept_count": len(unexpected), "unexpected_accept_indices": unexpected,
-        "status": "PASS" if rejected == count and not unexpected else "FAIL",
+        "status": "PASS" if not unexpected and rejected + expected_accepts == count else "FAIL",
         "scope": "single-fault deterministic mutations of one synthetic fixture; not field robustness"
     }
 
