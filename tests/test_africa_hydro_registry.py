@@ -34,7 +34,7 @@ class AfricaHydroRegistryTests(unittest.TestCase):
 
     def test_registry_has_at_least_seven_distinct_sources(self) -> None:
         ids = [record["source_id"] for record in self.registry["records"]]
-        self.assertGreaterEqual(len(ids), 17)
+        self.assertGreaterEqual(len(ids), 19)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_each_source_has_explicit_licence_notes(self) -> None:
@@ -141,6 +141,25 @@ class AfricaHydroRegistryTests(unittest.TestCase):
         self.assertEqual(record["ingestion_status"], "metadata_only")
         self.assertTrue(any("does not prove exact matching station IDs" in item for item in record["known_limitations"]))
         self.assertTrue(any("does not provide discharge" in item for item in record["known_limitations"]))
+
+    def test_jukskei_microbial_supplement_is_not_treated_as_ingested_or_openly_reusable(self) -> None:
+        record = next(
+            item for item in self.registry["records"]
+            if item["source_id"] == "jukskei-2023-microbial-study-supplementary-raw-counts-2025"
+        )
+        self.assertEqual(record["ingestion_status"], "metadata_only")
+        self.assertEqual(record["licence_status"], "product_specific_review_required")
+        self.assertTrue(any("has not been downloaded" in item for item in record["known_limitations"]))
+        self.assertTrue(any("Microbial counts" in item for item in record["known_limitations"]))
+
+    def test_jukskei_genomic_follow_up_does_not_claim_transmission_direction(self) -> None:
+        record = next(
+            item for item in self.registry["records"]
+            if item["source_id"] == "jukskei-2023-environmental-salmonella-typhi-genomic-surveillance-2026"
+        )
+        self.assertEqual(record["ingestion_status"], "metadata_only")
+        self.assertTrue(any("does not establish transmission direction" in item for item in record["known_limitations"]))
+        self.assertTrue(any("not a CFU time series" in item for item in record["known_limitations"]))
 
     def test_peer_reviewed_monthly_study_is_not_claimed_as_continuous_flux_data(self) -> None:
         record = next(
