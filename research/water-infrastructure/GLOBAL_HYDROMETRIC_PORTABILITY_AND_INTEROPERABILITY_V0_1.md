@@ -128,3 +128,15 @@ The adapter manifest at schemas/examples/hydrometric-adapter-manifest-synthetic-
 
 Every adapter must preserve immutable raw payloads and unknown fields; retain source URI/dataset, provider, source version, retrieval time, SHA-256, access/license class and adapter version; preserve original and normalized units; explicitly represent datum or block derivation; and retain uncertainty, rating validity, quality flags and censoring. Lossy transformations require an explicit reason; station identity, rating version and vertical datum may never be silently lossy. Missing observations remain missing; no zero imputation is accepted by this contract.
 
+## 10. Composition with the wider water programme
+
+The global evidence core is intended to connect distinct benchmark families without collapsing their claims:
+
+- [AquaFabric Africa source and evidence programme, PR #1049](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1049): regional source registry, water-observation profile and One Health evidence contract.
+- [Cross-scale conservation benchmark, PR #1048](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1048): conservation and composition checks across spatial scales.
+- [Intervention outcome and counterfactual benchmark, PR #1050](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1050): outcome attribution, counterfactual design and non-compensable guardrails.
+- [River pollutant flux benchmark, PR #1051](https://github.com/Luminous-Dynamics/sol-atlas-leptos/pull/1051): sparse concentration sampling, flow-aware scheduling, sentinel sampling and load estimation. Its [global extension protocol](https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/research/river-pollutant-flux-benchmark-v0-1/research/water-infrastructure/GLOBAL_POLLUTANT_FLUX_BENCHMARK_EXTENSION_V0_1.md) defines global data and holdout requirements.
+- This HRQB/global portability branch: rating qualification, source-adapter invariants and global regime coverage.
+
+The composition rule is strict: source discovery does not establish measurement validity; water observation validation does not establish discharge; discharge qualification does not establish pollutant load; load does not establish source attribution; and an intervention outcome does not establish causality without a defensible counterfactual. Each edge requires its own evidence and uncertainty.
+
