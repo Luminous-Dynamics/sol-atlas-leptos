@@ -4,6 +4,7 @@
 
 //! Static JSON data loading — delegates parsing to terra-atlas-core.
 
+use sol_atlas_core::data::DatasetJsonInputs;
 use sol_atlas_core::types::LoadedData;
 
 const SITES_JSON: &str = include_str!("../../assets/data/sites-clustered.json");
@@ -29,23 +30,23 @@ const CHOKEPOINTS_JSON: &str = include_str!("../../assets/data/chokepoints.json"
 const CRITICAL_INFRA_JSON: &str = include_str!("../../assets/data/critical-infrastructure.json");
 
 pub fn load_all() -> LoadedData {
-    sol_atlas_core::data::load_all(
-        SITES_JSON,
-        MAGLEV_JSON,
-        VAULTS_JSON,
-        TERRA_LUMINA_JSON,
-        REGIONS_JSON,
-        SUPPLY_ROUTES_JSON,
-        CLIMATE_JSON,
-        INFRA_JSON,
-        FOSSIL_DEPOSITS_JSON,
-        NUCLEAR_SITES_JSON,
-        EARTHQUAKES_JSON,
-        FIRES_JSON,
-        STORMS_JSON,
-        VOLCANOES_JSON,
-        CITIES_JSON,
-        CHOKEPOINTS_JSON,
-        CRITICAL_INFRA_JSON,
-    )
+    sol_atlas_core::data::load_all(DatasetJsonInputs {
+        sites_json: SITES_JSON,
+        maglev_json: MAGLEV_JSON,
+        vaults_json: VAULTS_JSON,
+        terra_lumina_json: TERRA_LUMINA_JSON,
+        regions_json: REGIONS_JSON,
+        supply_routes_json: SUPPLY_ROUTES_JSON,
+        climate_json: CLIMATE_JSON,
+        infrastructure_json: INFRA_JSON,
+        fossil_deposits_json: FOSSIL_DEPOSITS_JSON,
+        nuclear_sites_json: NUCLEAR_SITES_JSON,
+        earthquakes_json: EARTHQUAKES_JSON,
+        fires_json: FIRES_JSON,
+        storms_json: STORMS_JSON,
+        volcanoes_json: VOLCANOES_JSON,
+        cities_json: CITIES_JSON,
+        chokepoints_json: CHOKEPOINTS_JSON,
+        critical_infra_json: CRITICAL_INFRA_JSON,
+    })
 }
