@@ -200,6 +200,15 @@ pub enum ProviderExecutionAssurance {
     IndependentlyReproduced,
 }
 
+/// Internal verification token attached only after an in-process trust verifier succeeds.
+///
+/// This token is never serialized or deserialized. A provider's JSON field claiming
+/// "signature_verified" cannot create it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct ProviderExecutionVerificationSeal {
+    verifier_id: String,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ProviderExecutionReceipt {
@@ -212,6 +221,25 @@ pub struct ProviderExecutionReceipt {
     pub status: ReceiptStatus,
     pub assurance: ProviderExecutionAssurance,
     pub raw_source_exported: bool,
+    #[serde(skip)]
+    verification_seal: Option<ProviderExecutionVerificationSeal>,
+}
+
+impl ProviderExecutionReceipt {
+    /// Attach an in-process verification token after a trusted verifier succeeds.
+    ///
+    /// Callers must perform signature verification against a pinned trusted-key
+    /// registry before invoking this method. The v0.1 crate does not ship that
+    /// verifier, so deserialized receipts always remain unverified.
+    pub(crate) fn attach_verified_execution(&mut self, verifier_id: String) {
+        self.verification_seal = Some(ProviderExecutionVerificationSeal { verifier_id });
+    }
+
+    fn has_verification_seal(&self) -> bool {
+        self.verification_seal
+            .as_ref()
+            .is_some_and(|seal| !seal.verifier_id.trim().is_empty())
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -749,7 +777,8 @@ fn validate_bundle(
                         reasons.insert(EvidenceBundleReason::ProviderExecutionUnverified);
                     }
                     ReceiptStatus::Passed
-                        if execution.assurance >= ProviderExecutionAssurance::SignatureVerified =>
+                        if execution.assurance >= ProviderExecutionAssurance::SignatureVerified
+                            && execution.has_verification_seal() =>
                     {
                         provider_gate = EvidenceGateStatus::Pass;
                     }
@@ -1249,6 +1278,79 @@ mod tests {
                 .bundle_reasons
                 .contains(&EvidenceBundleReason::ProviderExecutionMissing)
         );
+    }
+
+    #[test]
+    fn serialized_signature_claim_cannot_forge_internal_verification_seal() {
+        let mut bundle = bundle(RightsClassification::Limited);
+        let rights_id = bundle
+            .rights_decision
+            .as_ref()
+            .unwrap()
+            .envelope
+            .receipt_id
+            .clone();
+        let source_id = bundle.source_snapshot.envelope.receipt_id.clone();
+        let mut execution = ProviderExecutionReceipt {
+            envelope: envelope(
+                "receipt-provider-run",
+                "snapshot-r1",
+                &"9".repeat(64),
+                &[&source_id, &rights_id],
+            ),
+            snapshot_id: "snapshot-r1".to_owned(),
+            input_artifact_sha256: "a".repeat(64),
+            purpose: IntendedPurpose::NoncommercialResearch,
+            rights_receipt_id: rights_id,
+            evaluator_build_sha256: "8".repeat(64),
+            status: ReceiptStatus::Passed,
+            assurance: ProviderExecutionAssurance::SignatureVerified,
+            raw_source_exported: false,
+            verification_seal: None,
+        };
+        execution.attach_verified_execution("test-trusted-keyring".to_owned());
+        let serialized = serde_json::to_string(&execution).unwrap();
+        assert!(!serialized.contains("verification_seal"));
+        let deserialized: ProviderExecutionReceipt =
+            serde_json::from_str(&serialized).unwrap();
+        assert!(!deserialized.has_verification_seal());
+        bundle.provider_execution = Some(deserialized);
+        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        assert_eq!(result.disposition, Disposition::Investigate);
+        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::ProviderExecutionUnverified));
+    }
+
+    #[test]
+    fn signature_verified_claim_without_internal_seal_is_not_authoritative() {
+        let mut bundle = bundle(RightsClassification::Restricted);
+        let rights_id = bundle
+            .rights_decision
+            .as_ref()
+            .unwrap()
+            .envelope
+            .receipt_id
+            .clone();
+        let source_id = bundle.source_snapshot.envelope.receipt_id.clone();
+        bundle.provider_execution = Some(ProviderExecutionReceipt {
+            envelope: envelope(
+                "receipt-provider-run",
+                "snapshot-r1",
+                &"9".repeat(64),
+                &[&source_id, &rights_id],
+            ),
+            snapshot_id: "snapshot-r1".to_owned(),
+            input_artifact_sha256: "a".repeat(64),
+            purpose: IntendedPurpose::NoncommercialResearch,
+            rights_receipt_id: rights_id,
+            evaluator_build_sha256: "8".repeat(64),
+            status: ReceiptStatus::Passed,
+            assurance: ProviderExecutionAssurance::SignatureVerified,
+            raw_source_exported: false,
+            verification_seal: None,
+        });
+        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        assert_eq!(result.disposition, Disposition::Investigate);
+        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::ProviderExecutionUnverified));
     }
 
     #[test]
