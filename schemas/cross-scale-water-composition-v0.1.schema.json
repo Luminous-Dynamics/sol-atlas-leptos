@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:luminous-dynamics:schema:cross-scale-water-composition:v0.1.0",
+  "title":"Cross-scale water conservation composition v0.1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","scenario_id","evidence_class","claim_ceiling","period","volume_unit","control_volumes","interfaces","system_boundary","allocation_and_environment","distribution_balance","tolerances"],
+  "properties":{
+    "schema_version":{"const":"0.1.0"},
+    "scenario_id":{"type":"string","minLength":1},
+    "evidence_class":{"enum":["synthetic","observed","modelled","field_verified"]},
+    "claim_ceiling":{"type":"string","minLength":1},
+    "period":{"type":"object","additionalProperties":false,"required":["start","end","time_basis","duration_seconds"],"properties":{"start":{"type":"string","format":"date-time"},"end":{"type":"string","format":"date-time"},"time_basis":{"type":"string","minLength":1},"duration_seconds":{"type":"number","exclusiveMinimum":0}}},
+    "volume_unit":{"const":"m3"},
+    "control_volumes":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["id","kind","scale","storage_initial_m3","storage_observed_final_m3","inflow_interface_ids","outflow_interface_ids"],"properties":{"id":{"type":"string","minLength":1},"kind":{"type":"string","minLength":1},"scale":{"type":"string","minLength":1},"storage_initial_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"storage_observed_final_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"inflow_interface_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}},"outflow_interface_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}}}}},
+    "interfaces":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["id","from_cv","to_cv","volume_m3","unit","period_ref","flow_class"],"properties":{"id":{"type":"string","minLength":1},"from_cv":{"type":["string","null"]},"to_cv":{"type":["string","null"]},"volume_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"unit":{"const":"m3"},"period_ref":{"const":"scenario_period"},"flow_class":{"enum":["external_input","external_output","internal_transfer"]}}}},
+    "system_boundary":{"type":"object","additionalProperties":false,"required":["initial_storage_m3","observed_final_storage_m3","external_inflow_interface_ids","external_outflow_interface_ids"],"properties":{"initial_storage_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"observed_final_storage_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"external_inflow_interface_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}},"external_outflow_interface_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}}}},
+    "allocation_and_environment":{"type":"object","additionalProperties":false,"required":["authority_evidence_state","abstraction_interface_id","abstracted_volume_m3","authorised_volume_limit_m3","environmental_release_interface_id","environmental_release_requirement_m3"],"properties":{"authority_evidence_state":{"type":"string","minLength":1},"abstraction_interface_id":{"type":"string"},"abstracted_volume_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"authorised_volume_limit_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"environmental_release_interface_id":{"type":"string"},"environmental_release_requirement_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"}}},
+    "distribution_balance":{"type":"object","additionalProperties":false,"required":["system_input_volume_m3","billed_authorised_consumption_m3","unbilled_authorised_consumption_m3","apparent_losses_m3","real_losses_m3","residual_tolerance_m3"],"properties":{"system_input_volume_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"billed_authorised_consumption_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"unbilled_authorised_consumption_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"apparent_losses_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"real_losses_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"},"residual_tolerance_m3":{"$ref":"#/$defs/nonNegativeOrUnknown"}}},
+    "tolerances":{"type":"object","additionalProperties":false,"required":["absolute_m3","relative"],"properties":{"absolute_m3":{"type":"number","minimum":0},"relative":{"type":"number","minimum":0}}}
+  },
+  "$defs":{"nonNegativeOrUnknown":{"type":["number","null"],"minimum":0}}
+}

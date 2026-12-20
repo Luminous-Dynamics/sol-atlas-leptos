@@ -1,0 +1,51 @@
+{
+  "benchmark_id": "XSWC-BENCH-001",
+  "version": "0.1.0",
+  "status": "research_proposal_with_synthetic_reference_run",
+  "reference_scenario": "cross-scale/scenario-v0.1.json",
+  "evidence_class": "synthetic",
+  "lanes": [
+    {
+      "id": "L0-STRUCTURE",
+      "target": "100% valid endpoints, units, periods and edge membership; zero null-to-zero coercion"
+    },
+    {
+      "id": "L1-CONSERVATION",
+      "target": "zero false passes in 10000 deterministic single-fault mutations of the frozen synthetic fixture"
+    },
+    {
+      "id": "L2-MODEL-COMPOSITION",
+      "target": "pinned EPANET differential fixtures within pre-registered variable-specific tolerances"
+    },
+    {
+      "id": "L3-INTEROPERABILITY",
+      "target": "SensorThings 2.0 / WaterML 2.0 round-trip; >=99.9% metadata preservation as a stretch target"
+    },
+    {
+      "id": "L4-HYDROLOGICAL-GENERALIZATION",
+      "target": "catchment-grouped/time-forward validation and catchment-specific uncertainty envelopes"
+    },
+    {
+      "id": "L5-UTILITY-SERVICE",
+      "target": "100% credited savings linked to stable-boundary reconciled balances, calibrated meters and repair provenance"
+    },
+    {
+      "id": "L6-DECISION-VALUE",
+      "target": "Pareto improvement under matched sensor, data, compute, operator and cost budgets without hard service/ecology/equity regressions"
+    },
+    {
+      "id": "L7-FIELD-CAUSAL",
+      "target": "preregistered field comparison and independent adjudication; downgrade when assumptions fail"
+    }
+  ],
+  "synthetic_run": {
+    "unit_tests_passed": 18,
+    "positive_fixtures_passed": 1,
+    "mutation_seed": 20261218,
+    "mutations_attempted": 10000,
+    "mutations_rejected": 9286,
+    "unexpected_accepts": 0,
+    "expected_in_tolerance_accepts": 714
+  },
+  "claim_ceiling": "Single synthetic fixture with 9,286 injected faults rejected and 714 explicit in-tolerance controls accepted. No field, model, utility, legal or ecological validation."
+}
