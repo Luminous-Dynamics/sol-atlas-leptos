@@ -992,8 +992,10 @@ mod tests {
                 "case {} claim status mismatch",
                 case.case_id
             );
+            let mut expected_reason_codes = case.expected_reason_codes.clone();
+            expected_reason_codes.sort_by_key(|reason| reason.as_str());
             assert_eq!(
-                actual.reason_codes, case.expected_reason_codes,
+                actual.reason_codes, expected_reason_codes,
                 "case {} reason code mismatch",
                 case.case_id
             );
