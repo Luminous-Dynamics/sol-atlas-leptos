@@ -1,0 +1,51 @@
+name: AquaFabric intervention outcome contract
+on:
+  pull_request:
+    paths:
+      - 'research/water-infrastructure/AQUAFABRIC_INTERVENTION_OUTCOME_BENCHMARK_V0_1.md'
+      - 'research/water-infrastructure/AQUAFABRIC_OUTCOME_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/aquafabric-intervention-outcome-v0.1.schema.json'
+      - 'tools/aquafabric-outcomes/**'
+      - '.github/workflows/aquafabric-outcome-contract.yml'
+  push:
+    paths:
+      - 'research/water-infrastructure/AQUAFABRIC_INTERVENTION_OUTCOME_BENCHMARK_V0_1.md'
+      - 'research/water-infrastructure/AQUAFABRIC_OUTCOME_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/aquafabric-intervention-outcome-v0.1.schema.json'
+      - 'tools/aquafabric-outcomes/**'
+      - '.github/workflows/aquafabric-outcome-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aquafabric-outcome-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate JSON and Draft 2020-12 schema
+        run: |
+          python -m json.tool schemas/aquafabric-intervention-outcome-v0.1.schema.json >/dev/null
+          python -m json.tool research/water-infrastructure/AQUAFABRIC_OUTCOME_SYNTHETIC_FIXTURE_V0_1.json >/dev/null
+          python -m pip install --disable-pip-version-check jsonschema==4.26.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          schema=json.loads(Path("schemas/aquafabric-intervention-outcome-v0.1.schema.json").read_text())
+          fixture=json.loads(Path("research/water-infrastructure/AQUAFABRIC_OUTCOME_SYNTHETIC_FIXTURE_V0_1.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          errors=list(Draft202012Validator(schema).iter_errors(fixture))
+          assert not errors, errors
+          PY
+      - name: Run fail-closed semantic validator
+        run: python tools/aquafabric-outcomes/validate_fixture.py
