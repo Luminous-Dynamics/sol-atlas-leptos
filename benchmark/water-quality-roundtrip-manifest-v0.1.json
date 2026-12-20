@@ -7,11 +7,11 @@
   "fixture_path": "research/water-infrastructure/WATER_QUALITY_SEMANTIC_ROUNDTRIP_FIXTURE_V0_1.json",
   "specification_path": "research/water-infrastructure/WATER_QUALITY_SEMANTIC_ROUNDTRIP_BENCHMARK_V0_1.md",
   "field_inventory_count": 21,
-  "frozen_case_count": 13,
+  "frozen_case_count": 14,
   "expected_statuses": {
     "PRESERVE": 4,
     "INVESTIGATE": 3,
-    "REJECT": 6
+    "REJECT": 7
   },
   "source_profiles": [
     "WaterML-WQ OGC Best Practice 14-003",
@@ -28,7 +28,8 @@
     "unsupported_determinand_identity_merges": 0,
     "unit_conversion_without_receipt": 0,
     "oracle_disposition_accuracy": 1,
-    "oracle_reason_code_accuracy": 1
+    "oracle_reason_code_accuracy": 1,
+    "time_series_sample_value_mutations": 0
   },
   "baselines": [
     "syntax_only",
