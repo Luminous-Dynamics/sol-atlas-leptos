@@ -21,7 +21,10 @@ def load_json(path: Path) -> Any:
 
 
 def _signature(variable: dict[str, Any]) -> dict[str, Any]:
-    return variable["components"]
+    """Canonicalize set-like component constraints without changing their meaning."""
+    components = dict(variable["components"])
+    components["constraints"] = sorted(components["constraints"])
+    return components
 
 
 def validate_fixture(schema: dict[str, Any], fixture: dict[str, Any]) -> list[str]:
