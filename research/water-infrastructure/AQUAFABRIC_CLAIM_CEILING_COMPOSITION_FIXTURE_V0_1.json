@@ -22,7 +22,8 @@
           "blob_sha": "d226eb16fddde2206073e0cdd70899cd9621ba9a"
         }
       ],
-      "fetch_ref": "refs/pull/1053/head"
+      "fetch_ref": "refs/pull/1053/head",
+      "pull_request_number": 1053
     },
     {
       "artifact_id": "xswc",
@@ -43,7 +44,8 @@
           "blob_sha": "e551513dfeeb6d6af1ad893a91b037415a3c95c9"
         }
       ],
-      "fetch_ref": "refs/pull/1048/head"
+      "fetch_ref": "refs/pull/1048/head",
+      "pull_request_number": 1048
     },
     {
       "artifact_id": "aiob",
@@ -64,7 +66,8 @@
           "blob_sha": "588f6c35965940e849e2c4a52552be22a9e38dc7"
         }
       ],
-      "fetch_ref": "refs/pull/1050/head"
+      "fetch_ref": "refs/pull/1050/head",
+      "pull_request_number": 1050
     }
   ],
   "cases": [
