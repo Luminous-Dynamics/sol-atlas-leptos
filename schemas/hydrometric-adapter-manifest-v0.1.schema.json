@@ -216,7 +216,20 @@
                     "sampling_matrix",
                     "sampling_period",
                     "reported_value_below_loq_flag",
-                    "spatial_reference_scheme"
+                    "spatial_reference_scheme",
+                    "timeseries_identity",
+                    "approval_status",
+                    "qualifier_code",
+                    "water_body_category",
+                    "aggregate_minimum_value",
+                    "aggregate_mean_value",
+                    "aggregate_maximum_value",
+                    "aggregate_median_value",
+                    "aggregate_minimum_below_loq_flag",
+                    "aggregate_mean_below_loq_flag",
+                    "aggregate_maximum_below_loq_flag",
+                    "aggregate_median_below_loq_flag",
+                    "sample_depth"
                   ]
                 },
                 "transform": {
