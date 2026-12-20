@@ -1,14 +1,15 @@
 # AquaFabric claim-ceiling composition reference
 
-This is a cross-stage integration contract. It consumes pinned result semantics from HSACB, XSWC and AIOB; it does not rerun or replace those validators.
+This is a cross-stage integration contract. It consumes pinned result semantics from HSACB, XSWC and AIOB; it does not rerun or replace those validators. The artifact-verification step fetches each advertised PR head and proves that its current commit equals the frozen SHA and each listed path resolves to the exact pinned Git blob.
 
 ## Run
 
-\`\`\`sh
+```sh
 python -m pip install jsonschema==4.26.0
+python tools/aquafabric-claim-composition/verify_upstream_artifacts.py
 python tools/aquafabric-claim-composition/validate.py
 python -m unittest discover -s tests -p "test_aquafabric_claim_composition.py" -v
-\`\`\`
+```
 
 ## Dispositions
 
