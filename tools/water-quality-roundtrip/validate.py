@@ -215,6 +215,62 @@ def validate_fixture(schema: dict[str, Any], fixture: dict[str, Any]) -> list[st
     return messages
 
 
+def validate_manifest(manifest: dict[str, Any], fixture: dict[str, Any]) -> list[str]:
+    """Reject drift between the human-facing manifest and frozen executable corpus."""
+    errors: list[str] = []
+    if manifest.get("benchmark_id") != fixture.get("benchmark_id"):
+        errors.append("$.manifest.benchmark_id: does not match fixture")
+    if manifest.get("version") != fixture.get("version"):
+        errors.append("$.manifest.version: does not match fixture")
+    if manifest.get("claim_ceiling") != fixture.get("claim_ceiling"):
+        errors.append("$.manifest.claim_ceiling: does not match fixture")
+
+    inventory_count = len(fixture["field_inventory"])
+    if manifest.get("field_inventory_count") != inventory_count:
+        errors.append(
+            f"$.manifest.field_inventory_count: expected {inventory_count} got "
+            f"{manifest.get('field_inventory_count')}"
+        )
+
+    case_count = len(fixture["cases"])
+    if manifest.get("frozen_case_count") != case_count:
+        errors.append(
+            f"$.manifest.frozen_case_count: expected {case_count} got "
+            f"{manifest.get('frozen_case_count')}"
+        )
+
+    actual_statuses: dict[str, int] = {"PRESERVE": 0, "INVESTIGATE": 0, "REJECT": 0}
+    for case in fixture["cases"]:
+        actual_statuses[case["expected_status"]] = actual_statuses.get(case["expected_status"], 0) + 1
+    if manifest.get("expected_statuses") != actual_statuses:
+        errors.append(
+            f"$.manifest.expected_statuses: expected {actual_statuses} got "
+            f"{manifest.get('expected_statuses')}"
+        )
+
+    targets = manifest.get("qualification_targets", {})
+    required_zero_targets = (
+        "critical_field_loss_acceptance",
+        "non_detect_to_zero_coercions",
+        "discrete_sample_to_timeseries_promotions",
+        "timezone_default_without_evidence",
+        "concentration_to_load_without_flow_and_method",
+        "unsupported_determinand_identity_merges",
+        "unit_conversion_without_receipt",
+        "time_series_sample_value_mutations",
+    )
+    for target in required_zero_targets:
+        if targets.get(target) != 0:
+            errors.append(f"$.manifest.qualification_targets.{target}: must be 0")
+    if targets.get("field_inventory_coverage") != 1:
+        errors.append("$.manifest.qualification_targets.field_inventory_coverage: must be 1")
+    if targets.get("oracle_disposition_accuracy") != 1:
+        errors.append("$.manifest.qualification_targets.oracle_disposition_accuracy: must be 1")
+    if targets.get("oracle_reason_code_accuracy") != 1:
+        errors.append("$.manifest.qualification_targets.oracle_reason_code_accuracy: must be 1")
+    return errors
+
+
 def main() -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
@@ -228,18 +284,24 @@ def main() -> int:
         type=Path,
         default=root / "research/water-infrastructure/WATER_QUALITY_SEMANTIC_ROUNDTRIP_FIXTURE_V0_1.json",
     )
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=root / "benchmark/water-quality-roundtrip-manifest-v0.1.json",
+    )
     args = parser.parse_args()
 
     try:
         schema = load_json(args.schema)
         fixture = load_json(args.fixture)
-        errors = validate_fixture(schema, fixture)
+        manifest = load_json(args.manifest)
+        errors = validate_fixture(schema, fixture) + validate_manifest(manifest, fixture)
     except (OSError, ValueError) as exc:
-        print(f"WQ-STRB fixture validation: ERROR: {exc}", file=sys.stderr)
+        print(f"WQ-STRB contract validation: ERROR: {exc}", file=sys.stderr)
         return 2
 
     if errors:
-        print("WQ-STRB fixture validation: FAIL", file=sys.stderr)
+        print("WQ-STRB contract validation: FAIL", file=sys.stderr)
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
@@ -248,7 +310,7 @@ def main() -> int:
     for case in fixture["cases"]:
         counts[case["expected_status"]] += 1
     print(
-        "WQ-STRB fixture validation: PASS "
+        "WQ-STRB contract validation: PASS "
         f"({len(fixture['field_inventory'])} fields; {len(fixture['cases'])} cases; {counts}; "
         "claim ceiling=SYNTHETIC_INTEROPERABILITY_ONLY)"
     )
