@@ -2322,6 +2322,195 @@
       "expected_reason_codes": [
         "critical_field_loss"
       ]
+    },
+    {
+      "case_id": "sensor-time-series-samples-lost",
+      "description": "The target preserves a sensor-series label and station but drops the actual timestamped observation values.",
+      "record": {
+        "record_id": "sensor-series-001",
+        "source_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "sensor_time_series",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "station-44",
+        "sampling_feature_kind": "monitoring_station",
+        "determinand_uri": "https://example.org/determinands/electrical-conductivity",
+        "determinand_label": "Electrical conductivity",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/in-situ-probe",
+        "instrument_id": "probe-44",
+        "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM",
+        "result_value": null,
+        "result_qualifier": "missing",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": null,
+        "result_time": null,
+        "sampling_time": null,
+        "ingest_time": "2026-11-10T09:06:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [
+          {
+            "phenomenon_time": "2026-11-10T09:00:00+02:00",
+            "result_time": "2026-11-10T09:00:01+02:00",
+            "value": 420,
+            "qualifier": "measured",
+            "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM"
+          },
+          {
+            "phenomenon_time": "2026-11-10T09:05:00+02:00",
+            "result_time": "2026-11-10T09:05:01+02:00",
+            "value": 422,
+            "qualifier": "measured",
+            "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM"
+          }
+        ],
+        "provenance": {
+          "source_record_id": "station-44-series",
+          "data_origin_kind": "sensor_stream",
+          "lab_id": null,
+          "lab_report_id": null,
+          "calibration_record_id": "cal-44-2026",
+          "chain_of_custody_id": null,
+          "rights_status": "passed",
+          "payload_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "sensor_time_series",
+        "determinand_uri": "https://example.org/determinands/electrical-conductivity",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM",
+        "result_value": null,
+        "result_qualifier": "missing",
+        "phenomenon_time": null,
+        "result_time": null,
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
+      },
+      "claim_request": {
+        "quantity": "water_quality_time_series",
+        "period_start": "2026-11-10T00:00:00+02:00",
+        "period_end": "2026-11-11T00:00:00+02:00"
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "lossy",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "time_series_samples_lost"
+      ]
     }
   ]
 }
