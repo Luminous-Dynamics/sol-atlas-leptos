@@ -1,0 +1,347 @@
+{
+  "benchmark_id": "WQ-ADAPTIVE-MONITORING-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_ADAPTIVE_DECISION_ONLY",
+  "cases": [
+    {
+      "case_id": "adaptive-screen-then-lab-only-after-alert",
+      "states": [
+        {
+          "state_id": "incident",
+          "probability": 0.2
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.8
+        }
+      ],
+      "stakeholders": [
+        {
+          "stakeholder_id": "public",
+          "weight": 1,
+          "minimum_expected_utility": 0
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "intervene",
+          "utility_by_stakeholder": {
+            "public": {
+              "incident": 10,
+              "normal": -10
+            }
+          }
+        },
+        {
+          "action_id": "wait",
+          "utility_by_stakeholder": {
+            "public": {
+              "incident": 0,
+              "normal": 0
+            }
+          }
+        }
+      ],
+      "acquisitions": [
+        {
+          "acquisition_id": "screen",
+          "evidence_status": "PASS",
+          "rights_status": "PASS",
+          "measurement_status": "PASS",
+          "modality_status": "PASS",
+          "missingness_modelled": true,
+          "cost": 0.15,
+          "delay_cost": 0.05,
+          "signals": [
+            {
+              "outcome_id": "alert",
+              "likelihood_by_state": {
+                "incident": 0.8,
+                "normal": 0.2
+              }
+            },
+            {
+              "outcome_id": "no-alert",
+              "likelihood_by_state": {
+                "incident": 0.2,
+                "normal": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "acquisition_id": "lab-panel",
+          "evidence_status": "PASS",
+          "rights_status": "PASS",
+          "measurement_status": "PASS",
+          "modality_status": "PASS",
+          "missingness_modelled": true,
+          "cost": 2,
+          "delay_cost": 0.1,
+          "signals": [
+            {
+              "outcome_id": "positive",
+              "likelihood_by_state": {
+                "incident": 0.95,
+                "normal": 0.05
+              }
+            },
+            {
+              "outcome_id": "negative",
+              "likelihood_by_state": {
+                "incident": 0.05,
+                "normal": 0.95
+              }
+            }
+          ]
+        }
+      ],
+      "max_acquisitions": 2,
+      "expected_baseline_value": 0,
+      "expected_adaptive_value": 0.568,
+      "expected_net_gain": 0.568,
+      "expected_selected_acquisitions": [
+        "lab-panel",
+        "screen"
+      ],
+      "expected_excluded_acquisitions": []
+    },
+    {
+      "case_id": "perfect-signal-with-no-decision-value-is-never-purchased",
+      "states": [
+        {
+          "state_id": "incident",
+          "probability": 0.2
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.8
+        }
+      ],
+      "stakeholders": [
+        {
+          "stakeholder_id": "public",
+          "weight": 1,
+          "minimum_expected_utility": 0
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "always-best",
+          "utility_by_stakeholder": {
+            "public": {
+              "incident": 8,
+              "normal": 8
+            }
+          }
+        },
+        {
+          "action_id": "alternative",
+          "utility_by_stakeholder": {
+            "public": {
+              "incident": 0,
+              "normal": 0
+            }
+          }
+        }
+      ],
+      "acquisitions": [
+        {
+          "acquisition_id": "redundant-sensor",
+          "evidence_status": "PASS",
+          "rights_status": "PASS",
+          "measurement_status": "PASS",
+          "modality_status": "PASS",
+          "missingness_modelled": true,
+          "cost": 0.1,
+          "delay_cost": 0.05,
+          "signals": [
+            {
+              "outcome_id": "incident",
+              "likelihood_by_state": {
+                "incident": 1,
+                "normal": 0
+              }
+            },
+            {
+              "outcome_id": "normal",
+              "likelihood_by_state": {
+                "incident": 0,
+                "normal": 1
+              }
+            }
+          ]
+        }
+      ],
+      "max_acquisitions": 1,
+      "expected_baseline_value": 8,
+      "expected_adaptive_value": 8,
+      "expected_net_gain": 0,
+      "expected_selected_acquisitions": [],
+      "expected_excluded_acquisitions": []
+    },
+    {
+      "case_id": "rights-failed-acquisition-is-excluded",
+      "states": [
+        {
+          "state_id": "incident",
+          "probability": 0.2
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.8
+        }
+      ],
+      "stakeholders": [
+        {
+          "stakeholder_id": "public",
+          "weight": 1,
+          "minimum_expected_utility": 0
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "respond",
+          "utility_by_stakeholder": {
+            "public": {
+              "incident": 10,
+              "normal": -10
+            }
+          }
+        },
+        {
+          "action_id": "wait",
+          "utility_by_stakeholder": {
+            "public": {
+              "incident": 0,
+              "normal": 0
+            }
+          }
+        }
+      ],
+      "acquisitions": [
+        {
+          "acquisition_id": "limited-unapproved",
+          "evidence_status": "FAIL",
+          "rights_status": "FAIL",
+          "measurement_status": "PASS",
+          "modality_status": "PASS",
+          "missingness_modelled": true,
+          "cost": 0.15,
+          "delay_cost": 0.05,
+          "signals": [
+            {
+              "outcome_id": "alert",
+              "likelihood_by_state": {
+                "incident": 0.8,
+                "normal": 0.2
+              }
+            },
+            {
+              "outcome_id": "no-alert",
+              "likelihood_by_state": {
+                "incident": 0.2,
+                "normal": 0.8
+              }
+            }
+          ]
+        }
+      ],
+      "max_acquisitions": 1,
+      "expected_baseline_value": 0,
+      "expected_adaptive_value": 0,
+      "expected_net_gain": 0,
+      "expected_selected_acquisitions": [],
+      "expected_excluded_acquisitions": [
+        "limited-unapproved"
+      ]
+    },
+    {
+      "case_id": "hard-stakeholder-floor-excludes-high-aggregate-action",
+      "states": [
+        {
+          "state_id": "incident",
+          "probability": 0.2
+        },
+        {
+          "state_id": "normal",
+          "probability": 0.8
+        }
+      ],
+      "stakeholders": [
+        {
+          "stakeholder_id": "environment",
+          "weight": 1,
+          "minimum_expected_utility": 0
+        },
+        {
+          "stakeholder_id": "community",
+          "weight": 1,
+          "minimum_expected_utility": -2
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "high-total-harm-shift",
+          "utility_by_stakeholder": {
+            "environment": {
+              "incident": 20,
+              "normal": 20
+            },
+            "community": {
+              "incident": -10,
+              "normal": -10
+            }
+          }
+        },
+        {
+          "action_id": "balanced",
+          "utility_by_stakeholder": {
+            "environment": {
+              "incident": 5,
+              "normal": 5
+            },
+            "community": {
+              "incident": 0,
+              "normal": 0
+            }
+          }
+        }
+      ],
+      "acquisitions": [
+        {
+          "acquisition_id": "perfect-but-irrelevant",
+          "evidence_status": "PASS",
+          "rights_status": "PASS",
+          "measurement_status": "PASS",
+          "modality_status": "PASS",
+          "missingness_modelled": true,
+          "cost": 0.2,
+          "delay_cost": 0.1,
+          "signals": [
+            {
+              "outcome_id": "incident",
+              "likelihood_by_state": {
+                "incident": 1,
+                "normal": 0
+              }
+            },
+            {
+              "outcome_id": "normal",
+              "likelihood_by_state": {
+                "incident": 0,
+                "normal": 1
+              }
+            }
+          ]
+        }
+      ],
+      "max_acquisitions": 1,
+      "expected_baseline_value": 5,
+      "expected_adaptive_value": 5,
+      "expected_net_gain": 0,
+      "expected_selected_acquisitions": [],
+      "expected_excluded_acquisitions": []
+    }
+  ]
+}
