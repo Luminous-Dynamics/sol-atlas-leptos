@@ -1,7 +1,7 @@
 from __future__ import annotations
 import copy, json, unittest
 from pathlib import Path
-from tools.validate_hydrometric_adapter_manifest import validate
+from tools.validate_hydrometric_adapter_manifest import validate, validate_censoring_examples
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "schemas/examples/hydrometric-adapter-manifest-synthetic-v0.1.json"
@@ -37,6 +37,40 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
         adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "caravan_qual_bulk_dataset")
         mapping = next(m for m in adapter["mappings"] if m["mapping_id"] == "cq-flow-link")
         self.assertEqual(mapping["canonical_property"], "linked_gauge_identity")
+
+
+    def test_caravan_qual_keeps_raw_and_processed_observations_separate(self):
+        adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "caravan_qual_bulk_dataset")
+        mappings = {m["mapping_id"]: (m["source_property"], m["canonical_property"]) for m in adapter["mappings"]}
+        self.assertEqual(mappings["cq-raw-observation"][1], "raw_observation_value")
+        self.assertEqual(mappings["cq-processed-observation"][1], "processed_value")
+        self.assertNotEqual(mappings["cq-raw-observation"][1], mappings["cq-processed-observation"][1])
+        self.assertFalse(adapter["censoring_and_processing"]["processed_values_are_raw_observations"])
+
+    def test_caravan_qual_censoring_and_imputation_policy_is_explicit(self):
+        adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "caravan_qual_bulk_dataset")
+        semantics = adapter["censoring_and_processing"]
+        self.assertEqual(semantics["left_censored_flag"], "<")
+        self.assertEqual(semantics["outlier_flag"], "*")
+        self.assertEqual(semantics["ros_min_detects"], 5)
+        self.assertEqual(semantics["ros_min_detect_fraction"], 0.5)
+        self.assertEqual(semantics["substitution_method"], "LOD/2")
+
+    def test_caravan_qual_censoring_fixture_covers_four_distinct_states(self):
+        self.assertEqual(validate_censoring_examples(), [])
+
+    def test_caravan_qual_processed_obs_cannot_be_relabelled_as_raw(self):
+        payload = copy.deepcopy(self.payload)
+        adapter = next(a for a in payload["adapters"] if a["adapter_id"] == "caravan_qual_bulk_dataset")
+        mapping = next(m for m in adapter["mappings"] if m["mapping_id"] == "cq-processed-observation")
+        mapping["canonical_property"] = "raw_observation_value"
+        self.assertTrue(any("required censoring/provenance mapping missing" in e for e in validate(payload)))
+
+    def test_missing_caravan_qual_imputation_lineage_fails(self):
+        payload = copy.deepcopy(self.payload)
+        adapter = next(a for a in payload["adapters"] if a["adapter_id"] == "caravan_qual_bulk_dataset")
+        adapter["mappings"] = [m for m in adapter["mappings"] if m["mapping_id"] != "cq-imputation-method"]
+        self.assertTrue(any("required censoring/provenance mapping missing" in e for e in validate(payload)))
 
     def test_provider_types_cover_standards_brokers_datasets_and_files(self):
         classes = {item["source_class"] for item in self.payload["adapters"]}
