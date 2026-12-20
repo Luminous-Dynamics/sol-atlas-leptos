@@ -14,16 +14,34 @@
       "modality": "satellite_gauge_merged",
       "spatial_support_class": "raster_grid",
       "nominal_spatial_resolution_m": 5500,
-      "supported_target_scales": ["catchment", "regional", "country", "continental"],
+      "supported_target_scales": [
+        "catchment",
+        "regional",
+        "country",
+        "continental"
+      ],
       "temporal_support_kind": "time_series",
       "temporal_support_seconds": 2592000,
       "coverage_status": "known",
-      "coverage_regions": ["africa"],
-      "permitted_claim_scopes": ["basin_precipitation_context"],
-      "prohibited_claim_scopes": ["subdaily_flood_warning", "reach_discharge", "groundwater_recharge", "sustainable_groundwater_yield", "local_rainfall_observation"],
+      "coverage_regions": [
+        "africa"
+      ],
+      "permitted_claim_scopes": [
+        "basin_precipitation_context"
+      ],
+      "prohibited_claim_scopes": [
+        "subdaily_flood_warning",
+        "reach_discharge",
+        "groundwater_recharge",
+        "sustainable_groundwater_yield",
+        "local_rainfall_observation"
+      ],
       "source_state": "metadata_only",
       "version_pinned": true,
-      "licence_state": "product_specific_review_required"
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "ongoing_unverified",
+      "temporal_extent_start": "1981-01-01",
+      "temporal_extent_end": null
     },
     {
       "profile_id": "jrc-global-surface-water-v1-5",
@@ -36,16 +54,34 @@
       "modality": "satellite_derived",
       "spatial_support_class": "raster_grid",
       "nominal_spatial_resolution_m": 30,
-      "supported_target_scales": ["reach", "catchment", "regional", "country", "continental"],
+      "supported_target_scales": [
+        "reach",
+        "catchment",
+        "regional",
+        "country",
+        "continental"
+      ],
       "temporal_support_kind": "time_series",
       "temporal_support_seconds": 2592000,
       "coverage_status": "known",
-      "coverage_regions": ["global"],
-      "permitted_claim_scopes": ["historical_surface_water_extent"],
-      "prohibited_claim_scopes": ["reach_discharge", "water_depth", "water_quality", "legal_water_availability"],
+      "coverage_regions": [
+        "global"
+      ],
+      "permitted_claim_scopes": [
+        "historical_surface_water_extent"
+      ],
+      "prohibited_claim_scopes": [
+        "reach_discharge",
+        "water_depth",
+        "water_quality",
+        "legal_water_availability"
+      ],
       "source_state": "metadata_only",
       "version_pinned": true,
-      "licence_state": "open_attribution_required"
+      "licence_state": "open_attribution_required",
+      "temporal_extent_status": "known",
+      "temporal_extent_start": "1984-01-01",
+      "temporal_extent_end": "2024-12-31"
     },
     {
       "profile_id": "grace-terrestrial-water-storage-monthly",
@@ -58,16 +94,32 @@
       "modality": "satellite_derived",
       "spatial_support_class": "coarse_gravity_grid",
       "nominal_spatial_resolution_m": 300000,
-      "supported_target_scales": ["regional", "continental"],
+      "supported_target_scales": [
+        "regional",
+        "continental"
+      ],
       "temporal_support_kind": "time_series",
       "temporal_support_seconds": 2592000,
       "coverage_status": "known",
-      "coverage_regions": ["global"],
-      "permitted_claim_scopes": ["regional_total_water_storage_context"],
-      "prohibited_claim_scopes": ["local_groundwater_level", "local_groundwater_yield", "groundwater_recharge", "borehole_yield", "sustainable_groundwater_yield"],
+      "coverage_regions": [
+        "global"
+      ],
+      "permitted_claim_scopes": [
+        "regional_total_water_storage_context"
+      ],
+      "prohibited_claim_scopes": [
+        "local_groundwater_level",
+        "local_groundwater_yield",
+        "groundwater_recharge",
+        "borehole_yield",
+        "sustainable_groundwater_yield"
+      ],
       "source_state": "metadata_only",
       "version_pinned": false,
-      "licence_state": "product_specific_review_required"
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "unknown",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null
     },
     {
       "profile_id": "bgs-africa-groundwater-atlas",
@@ -80,16 +132,32 @@
       "modality": "static_reference",
       "spatial_support_class": "regional_map",
       "nominal_spatial_resolution_m": null,
-      "supported_target_scales": ["regional", "country", "continental"],
+      "supported_target_scales": [
+        "regional",
+        "country",
+        "continental"
+      ],
       "temporal_support_kind": "static",
       "temporal_support_seconds": null,
       "coverage_status": "known",
-      "coverage_regions": ["africa"],
-      "permitted_claim_scopes": ["regional_groundwater_hydrogeology_context"],
-      "prohibited_claim_scopes": ["local_groundwater_yield", "borehole_yield", "site_aquifer_properties", "sustainable_groundwater_yield"],
+      "coverage_regions": [
+        "africa"
+      ],
+      "permitted_claim_scopes": [
+        "regional_groundwater_hydrogeology_context"
+      ],
+      "prohibited_claim_scopes": [
+        "local_groundwater_yield",
+        "borehole_yield",
+        "site_aquifer_properties",
+        "sustainable_groundwater_yield"
+      ],
       "source_state": "metadata_only",
       "version_pinned": false,
-      "licence_state": "product_specific_review_required"
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "static_reference",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null
     },
     {
       "profile_id": "hydrobasins-v1",
@@ -102,16 +170,33 @@
       "modality": "static_reference",
       "spatial_support_class": "nested_basin_vectors",
       "nominal_spatial_resolution_m": null,
-      "supported_target_scales": ["catchment", "regional", "country", "continental"],
+      "supported_target_scales": [
+        "catchment",
+        "regional",
+        "country",
+        "continental"
+      ],
       "temporal_support_kind": "static",
       "temporal_support_seconds": null,
       "coverage_status": "known",
-      "coverage_regions": ["global"],
-      "permitted_claim_scopes": ["catchment_topology"],
-      "prohibited_claim_scopes": ["reach_discharge", "streamflow_volume", "water_availability", "sustainable_yield"],
+      "coverage_regions": [
+        "global"
+      ],
+      "permitted_claim_scopes": [
+        "catchment_topology"
+      ],
+      "prohibited_claim_scopes": [
+        "reach_discharge",
+        "streamflow_volume",
+        "water_availability",
+        "sustainable_yield"
+      ],
       "source_state": "metadata_only",
       "version_pinned": false,
-      "licence_state": "product_specific_review_required"
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "static_reference",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null
     },
     {
       "profile_id": "fao-aquastat-country-statistics",
@@ -124,16 +209,30 @@
       "modality": "administrative_statistic",
       "spatial_support_class": "country_statistics",
       "nominal_spatial_resolution_m": null,
-      "supported_target_scales": ["country", "continental"],
+      "supported_target_scales": [
+        "country",
+        "continental"
+      ],
       "temporal_support_kind": "time_series",
       "temporal_support_seconds": 31536000,
       "coverage_status": "known",
-      "coverage_regions": ["global"],
-      "permitted_claim_scopes": ["national_water_statistics_context"],
-      "prohibited_claim_scopes": ["local_water_availability", "site_abstraction_authority", "household_service_compliance"],
+      "coverage_regions": [
+        "global"
+      ],
+      "permitted_claim_scopes": [
+        "national_water_statistics_context"
+      ],
+      "prohibited_claim_scopes": [
+        "local_water_availability",
+        "site_abstraction_authority",
+        "household_service_compliance"
+      ],
       "source_state": "metadata_only",
       "version_pinned": false,
-      "licence_state": "product_specific_review_required"
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "unknown",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null
     }
   ],
   "cases": [
@@ -151,7 +250,9 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": true,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "SCREENING_CANDIDATE",
       "expected_reason_codes": []
@@ -170,10 +271,17 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": true,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "REJECT",
-      "expected_reason_codes": ["scope_prohibited", "spatial_support_incompatible", "spatial_resolution_too_coarse", "temporal_support_too_coarse"]
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "spatial_support_incompatible",
+        "spatial_resolution_too_coarse",
+        "temporal_support_too_coarse"
+      ]
     },
     {
       "case_id": "jrc-historical-surface-water-extent",
@@ -189,7 +297,9 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": true,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": "2000-01-01",
+        "requested_period_end": "2024-12-31"
       },
       "expected_disposition": "SCREENING_CANDIDATE",
       "expected_reason_codes": []
@@ -208,10 +318,15 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": true,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "REJECT",
-      "expected_reason_codes": ["scope_prohibited", "temporal_support_too_coarse"]
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "temporal_support_too_coarse"
+      ]
     },
     {
       "case_id": "grace-regional-storage-context",
@@ -227,7 +342,9 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": false,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "SCREENING_CANDIDATE",
       "expected_reason_codes": []
@@ -246,10 +363,18 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": true,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "REJECT",
-      "expected_reason_codes": ["scope_prohibited", "spatial_support_incompatible", "spatial_resolution_too_coarse", "temporal_support_too_coarse", "product_version_unpinned"]
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "spatial_support_incompatible",
+        "spatial_resolution_too_coarse",
+        "temporal_support_too_coarse",
+        "product_version_unpinned"
+      ]
     },
     {
       "case_id": "bgs-regional-groundwater-context",
@@ -265,7 +390,9 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": false,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "SCREENING_CANDIDATE",
       "expected_reason_codes": []
@@ -284,10 +411,17 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": true,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "REJECT",
-      "expected_reason_codes": ["scope_prohibited", "spatial_support_incompatible", "spatial_resolution_unknown", "product_version_unpinned"]
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "spatial_support_incompatible",
+        "spatial_resolution_unknown",
+        "product_version_unpinned"
+      ]
     },
     {
       "case_id": "hydrobasins-catchment-topology",
@@ -303,7 +437,9 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": false,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "SCREENING_CANDIDATE",
       "expected_reason_codes": []
@@ -322,10 +458,16 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": false,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "REJECT",
-      "expected_reason_codes": ["scope_prohibited", "spatial_support_incompatible", "temporal_support_incompatible"]
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "spatial_support_incompatible",
+        "temporal_support_incompatible"
+      ]
     },
     {
       "case_id": "fao-country-water-statistics",
@@ -341,7 +483,9 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": false,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "SCREENING_CANDIDATE",
       "expected_reason_codes": []
@@ -360,10 +504,14 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": true,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "INVESTIGATE",
-      "expected_reason_codes": ["product_version_unpinned"]
+      "expected_reason_codes": [
+        "product_version_unpinned"
+      ]
     },
     {
       "case_id": "source-state-below-minimum",
@@ -379,10 +527,14 @@
         "minimum_source_state": "sample_downloaded",
         "requires_version_pin": true,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "INVESTIGATE",
-      "expected_reason_codes": ["source_state_below_minimum"]
+      "expected_reason_codes": [
+        "source_state_below_minimum"
+      ]
     },
     {
       "case_id": "payload-access-needs-licence-review",
@@ -398,10 +550,14 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": true,
         "payload_access_requested": true,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "INVESTIGATE",
-      "expected_reason_codes": ["licence_review_required"]
+      "expected_reason_codes": [
+        "licence_review_required"
+      ]
     },
     {
       "case_id": "spatial-resolution-too-coarse",
@@ -417,10 +573,14 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": true,
         "payload_access_requested": false,
-        "attribution_acknowledged": false
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
       },
       "expected_disposition": "REJECT",
-      "expected_reason_codes": ["spatial_resolution_too_coarse"]
+      "expected_reason_codes": [
+        "spatial_resolution_too_coarse"
+      ]
     },
     {
       "case_id": "region-outside-source-coverage",
@@ -436,10 +596,60 @@
         "minimum_source_state": "metadata_only",
         "requires_version_pin": false,
         "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "region_not_covered"
+      ]
+    },
+    {
+      "case_id": "jrc-current-period-outside-product",
+      "description": "JRC Global Surface Water v1.5 ends in 2024 and cannot support a requested 2025-2026 extent observation period.",
+      "source_profile_id": "jrc-global-surface-water-v1-5",
+      "task": {
+        "claim_scope": "historical_surface_water_extent",
+        "target_region": "south_africa",
+        "target_scale": "catchment",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 100,
+        "max_temporal_interval_seconds": 2592000,
+        "requested_period_start": "2025-01-01",
+        "requested_period_end": "2026-12-20",
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
         "attribution_acknowledged": false
       },
       "expected_disposition": "REJECT",
-      "expected_reason_codes": ["region_not_covered"]
+      "expected_reason_codes": [
+        "requested_period_outside_source_extent"
+      ]
+    },
+    {
+      "case_id": "chirps-current-period-end-unverified",
+      "description": "CHIRPS metadata describes an ongoing series but does not pin the exact last available date for this task period.",
+      "source_profile_id": "chirps-v3-final-monthly",
+      "task": {
+        "claim_scope": "basin_precipitation_context",
+        "target_region": "gauteng",
+        "target_scale": "catchment",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 10000,
+        "max_temporal_interval_seconds": 2592000,
+        "requested_period_start": "2026-01-01",
+        "requested_period_end": "2026-11-30",
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "temporal_extent_unknown"
+      ]
     }
   ]
 }
