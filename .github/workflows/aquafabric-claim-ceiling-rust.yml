@@ -9,9 +9,10 @@ on:
       - "sol-atlas-core/Cargo.toml"
       - "sol-atlas-core/src/lib.rs"
       - "sol-atlas-core/src/claim_ceiling.rs"
+      - "sol-atlas-core/src/evidence_bundle.rs"
       - "research/water-infrastructure/AQUAFABRIC_CLAIM_CEILING_COMPOSITION_FIXTURE_V0_1.json"
   push:
-    branches: [main]
+    branches: [main, feat/aquafabric-evidence-bundle-v0-1]
     paths:
       - ".github/workflows/aquafabric-claim-ceiling-rust.yml"
       - "Cargo.toml"
@@ -37,7 +38,7 @@ jobs:
           toolchain: 1.96.0
           components: clippy, rustfmt
       - name: Check formatting of the new core module
-        run: rustfmt --edition 2024 --check sol-atlas-core/src/claim_ceiling.rs sol-atlas-core/src/lib.rs
+        run: rustfmt --edition 2024 --check sol-atlas-core/src/claim_ceiling.rs sol-atlas-core/src/evidence_bundle.rs sol-atlas-core/src/lib.rs
       - name: Bootstrap Cargo workspace lockfile
         id: lockfile
         env:
