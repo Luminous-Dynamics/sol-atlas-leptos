@@ -151,6 +151,22 @@ class SourceApplicabilityTests(unittest.TestCase):
         self.assertEqual(result["disposition"], "INVESTIGATE")
         self.assertIn("spatial_resolution_unknown", result["reason_codes"])
 
+    def test_jukskei_station_metadata_does_not_qualify_site_time_series(self) -> None:
+        case = self.cases["jukskei-site-current-water-quality-not-yet-qualified"]
+        source = self.source(case["source_profile_id"])
+        result = evaluate(source, case["task"])
+        self.assertEqual(result["disposition"], "INVESTIGATE")
+        self.assertIn("spatial_support_unknown", result["reason_codes"])
+        self.assertIn("temporal_extent_unknown", result["reason_codes"])
+
+    def test_national_dws_network_does_not_imply_jukskei_station_coverage(self) -> None:
+        case = self.cases["dws-jukskei-parameter-time-series-not-yet-qualified"]
+        source = self.source(case["source_profile_id"])
+        result = evaluate(source, case["task"])
+        self.assertEqual(result["disposition"], "INVESTIGATE")
+        self.assertIn("region_coverage_partial", result["reason_codes"])
+        self.assertIn("product_version_unpinned", result["reason_codes"])
+
     def test_unknown_support_is_investigate(self) -> None:
         source = self.source("hydrobasins-v1")
         task = self.task("hydrobasins-catchment-topology")
