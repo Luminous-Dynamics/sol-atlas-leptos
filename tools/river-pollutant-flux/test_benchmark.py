@@ -200,6 +200,7 @@ class FluxBenchmarkTests(unittest.TestCase):
             self.assertLessEqual(detection[key], 1.0)
         self.assertEqual(detection["combined_detected_seed_count"], 100)
         self.assertEqual(detection["flow_core_detected_seed_count"], 100)
+        self.assertEqual(detection["sentinel_detected_seed_count"], 5)
         self.assertEqual(detection["incremental_detected_seed_count"], 0)
 
 
