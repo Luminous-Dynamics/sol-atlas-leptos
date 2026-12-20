@@ -1,0 +1,42 @@
+name: AquaFabric Rust claim-ceiling core
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/aquafabric-claim-ceiling-rust.yml"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "sol-atlas-core/Cargo.toml"
+      - "sol-atlas-core/src/lib.rs"
+      - "sol-atlas-core/src/claim_ceiling.rs"
+      - "research/water-infrastructure/AQUAFABRIC_CLAIM_CEILING_COMPOSITION_FIXTURE_V0_1.json"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/aquafabric-claim-ceiling-rust.yml"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "sol-atlas-core/Cargo.toml"
+      - "sol-atlas-core/src/lib.rs"
+      - "sol-atlas-core/src/claim_ceiling.rs"
+      - "research/water-infrastructure/AQUAFABRIC_CLAIM_CEILING_COMPOSITION_FIXTURE_V0_1.json"
+
+permissions:
+  contents: read
+
+jobs:
+  rust-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.96.0
+          components: clippy, rustfmt
+      - name: Check formatting of the new core module
+        run: rustfmt --edition 2024 --check sol-atlas-core/src/claim_ceiling.rs sol-atlas-core/src/lib.rs
+      - name: Run frozen ACCC parity and mutation tests
+        run: cargo test --locked -p sol-atlas-core --lib
+      - name: Run strict Clippy for sol-atlas-core
+        run: cargo clippy --locked -p sol-atlas-core --all-targets -- -D warnings
