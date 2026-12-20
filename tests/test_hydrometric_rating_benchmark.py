@@ -110,7 +110,7 @@ class HydrometricRatingQualificationTests(unittest.TestCase):
         model = fit_rating_curve(
             scenario["calibration_gaugings"], scenario["h0_m"], scenario["datum_id"]
         )
-        with self.assertRaisesRegex(ValueError, "exceed h0"):
+        with self.assertRaisesRegex(ValueError, "gauge-zero offset"):
             predict_discharge(scenario["h0_m"], model, scenario["datum_id"])
 
     def test_nonfinite_and_boolean_inputs_are_rejected(self):
