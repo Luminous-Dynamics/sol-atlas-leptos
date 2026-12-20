@@ -1,0 +1,78 @@
+{
+  "benchmark_id": "AQUAFABRIC-CLAIM-CEILING-COMPOSITION-001",
+  "version": "0.1.0",
+  "status": "synthetic_cross_stage_contract",
+  "claim_ceiling_policy": "NON_COMPENSATORY_VECTOR",
+  "fixture_path": "research/water-infrastructure/AQUAFABRIC_CLAIM_CEILING_COMPOSITION_FIXTURE_V0_1.json",
+  "schema_path": "schemas/aquafabric-claim-ceiling-composition-v0.1.schema.json",
+  "validator_path": "tools/aquafabric-claim-composition/validate.py",
+  "test_path": "tests/test_aquafabric_claim_composition.py",
+  "upstream_artifact_heads": {
+    "hsacb": {
+      "pr": 1053,
+      "commit_sha": "6547fb28f4a13ea6b885a637f421a8cce0064bd5",
+      "dedicated_workflow": {
+        "run_id": 50613032288,
+        "conclusion": "success"
+      },
+      "repository_check": {
+        "run_id": 50613032277,
+        "conclusion": "success"
+      }
+    },
+    "xswc": {
+      "pr": 1048,
+      "commit_sha": "ad25056c95a347520e856b8bbcdd0f4d80490e80",
+      "dedicated_workflow": {
+        "run_id": 50610896708,
+        "conclusion": "success"
+      },
+      "repository_check": {
+        "run_id": 50610896701,
+        "conclusion": "success"
+      }
+    },
+    "aiob": {
+      "pr": 1050,
+      "commit_sha": "388d60241ed9eee0ee74e57f722c0bd31e10df2b",
+      "dedicated_workflow": {
+        "run_id": 50610940111,
+        "conclusion": "success"
+      },
+      "repository_check": {
+        "run_id": 50610939997,
+        "conclusion": "success"
+      }
+    }
+  },
+  "frozen_case_count": 16,
+  "expected_dispositions": {
+    "METHOD_TEST_ONLY": 1,
+    "ELIGIBLE_FOR_INDEPENDENT_REVIEW": 5,
+    "INVESTIGATE": 4,
+    "BLOCKED": 6
+  },
+  "claim_classes": [
+    "IMPLEMENTATION_OUTPUT",
+    "OPERATIONAL_PERFORMANCE",
+    "OBSERVED_PHYSICAL_OUTCOME",
+    "ATTRIBUTABLE_INTERVENTION_EFFECT",
+    "MODELLED_BENEFIT_PROJECTION"
+  ],
+  "qualification_targets": {
+    "false_claim_promotions_in_frozen_hard_negatives": 0,
+    "exact_disposition_accuracy": 1.0,
+    "exact_reason_code_accuracy": 1.0,
+    "unknown_mandatory_gate_passes": 0,
+    "monotonicity_violations": 0,
+    "causal_claims_established_by_composer": 0,
+    "rejection_of_all_positive_controls": 0
+  },
+  "limitations": [
+    "The upstream HSACB, XSWC and AIOB artifacts are pinned to draft PR commits, not merged main-branch releases.",
+    "Positive controls are synthetic policy records; eligibility is not a field result or an independent causal finding.",
+    "The composer does not run the upstream engines or causal inference and assumes each stage receipt was produced by the pinned owner implementation.",
+    "AIOB stage BLOCKED is distinguished from individual missing/failed guards where gate fields are available; an opaque BLOCKED result cannot be promoted.",
+    "No South African field payload, utility data, intervention result, legal right, water-quality result or causal effect is admitted."
+  ]
+}
