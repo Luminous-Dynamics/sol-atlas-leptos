@@ -43,7 +43,7 @@ Each observation preserves source locator and encoding/version, retrieval timest
 | Rainfall | mm |
 | Water temperature | °C |
 | pH | pH |
-| Electrical conductivity | µS/cm, mS/cm |
+| Electrical conductivity | uS/cm, mS/cm |
 | Turbidity | NTU |
 | Total dissolved solids | mg/L |
 | Chemical concentration | mg/L, µg/L |
