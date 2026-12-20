@@ -1,0 +1,46 @@
+{
+  "benchmark_id": "WATER-QUALITY-SEMANTIC-ROUNDTRIP-001",
+  "version": "0.1.0",
+  "status": "synthetic_semantic_interoperability_benchmark",
+  "claim_ceiling": "SYNTHETIC_INTEROPERABILITY_ONLY",
+  "schema_path": "schemas/water-quality-roundtrip-benchmark-v0.1.schema.json",
+  "fixture_path": "research/water-infrastructure/WATER_QUALITY_SEMANTIC_ROUNDTRIP_FIXTURE_V0_1.json",
+  "specification_path": "research/water-infrastructure/WATER_QUALITY_SEMANTIC_ROUNDTRIP_BENCHMARK_V0_1.md",
+  "field_inventory_count": 21,
+  "frozen_case_count": 13,
+  "expected_statuses": {
+    "PRESERVE": 4,
+    "INVESTIGATE": 3,
+    "REJECT": 6
+  },
+  "source_profiles": [
+    "WaterML-WQ OGC Best Practice 14-003",
+    "OGC SensorThings API 2.0 / OMS",
+    "Sol-Atlas evidence-preserving JSON projection"
+  ],
+  "qualification_targets": {
+    "field_inventory_coverage": 1,
+    "critical_field_loss_acceptance": 0,
+    "non_detect_to_zero_coercions": 0,
+    "discrete_sample_to_timeseries_promotions": 0,
+    "timezone_default_without_evidence": 0,
+    "concentration_to_load_without_flow_and_method": 0,
+    "unsupported_determinand_identity_merges": 0,
+    "unit_conversion_without_receipt": 0,
+    "oracle_disposition_accuracy": 1,
+    "oracle_reason_code_accuracy": 1
+  },
+  "baselines": [
+    "syntax_only",
+    "waterml_wq_schema_schematron",
+    "label_only_mapping",
+    "nearest_field_mapping",
+    "wq_strb_semantic_gate"
+  ],
+  "limitations": [
+    "Fixtures are synthetic and are not actual DWS, Jukskei, laboratory, or utility records.",
+    "WaterML-WQ is an OGC Best Practice/profile, not a formal OGC Standard.",
+    "The contract does not define a universal determinand vocabulary or laboratory accreditation authority.",
+    "Passing the benchmark does not establish calibration, currentness, representativeness, legal reuse, water quality compliance, or pollutant load."
+  ]
+}
