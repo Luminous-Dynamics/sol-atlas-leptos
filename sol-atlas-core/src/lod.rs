@@ -49,11 +49,7 @@ pub struct SpatialCell {
 pub type Marker = (f64, f64, f64, [f32; 3]);
 
 /// Cluster a set of markers into spatial cells using a simple latitude/longitude grid.
-pub fn cluster_markers(
-    markers: &[Marker],
-    lat_cells: usize,
-    lon_cells: usize,
-) -> Vec<SpatialCell> {
+pub fn cluster_markers(markers: &[Marker], lat_cells: usize, lon_cells: usize) -> Vec<SpatialCell> {
     let lat_step = 180.0 / lat_cells as f64;
     let lon_step = 360.0 / lon_cells as f64;
 
