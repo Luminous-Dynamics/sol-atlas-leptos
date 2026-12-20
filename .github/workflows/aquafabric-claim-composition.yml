@@ -34,6 +34,8 @@ jobs:
           python-version: "3.12"
       - name: Install pinned schema validator
         run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Verify pinned upstream commits and exact blob identities
+        run: python tools/aquafabric-claim-composition/verify_upstream_artifacts.py
       - name: Validate Draft 2020-12 schema and cross-stage oracle
         run: python tools/aquafabric-claim-composition/validate.py
       - name: Run adversarial and monotonicity tests
