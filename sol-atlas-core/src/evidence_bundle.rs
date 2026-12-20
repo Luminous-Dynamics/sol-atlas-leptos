@@ -1352,9 +1352,14 @@ mod tests {
             raw_source_exported: false,
             verification_seal: None,
         });
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Investigate);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::ProviderExecutionUnverified));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::ProviderExecutionUnverified)
+        );
     }
 
     #[test]
