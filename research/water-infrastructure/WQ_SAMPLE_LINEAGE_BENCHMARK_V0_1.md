@@ -21,8 +21,8 @@ Each event carries source and target entity IDs, event time, timezone evidence, 
 
 ## Frozen synthetic corpus
 
-Thirteen cases:
-- PRESERVE 6: split aliquots, composite parents, filtered aliquot, lab accession distinction, provider-local ID namespace, multiple analyses per specimen.
+Fourteen cases:
+- PRESERVE 7: split aliquots, composite parents, filtered aliquot, lab accession distinction, provider-local ID namespace, multiple analyses per specimen, transfer and lab receipt retaining specimen identity.
 - INVESTIGATE 2: required custody events missing; timezone evidence missing.
 - REJECT 5: duplicate provider-scoped identifier, result linked to station, cyclic/malformed split, assumed timezone, event chronology inversion.
 
