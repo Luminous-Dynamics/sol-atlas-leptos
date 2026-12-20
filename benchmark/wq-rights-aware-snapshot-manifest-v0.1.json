@@ -1,0 +1,39 @@
+{
+  "benchmark_id": "WQ-RIGHTS-AWARE-DIFFERENTIAL-001",
+  "version": "0.1.0",
+  "intended_use": "public_ci_and_open_research",
+  "rights_policy": {
+    "public_ci_requires": "OPEN_CC_BY_4_0",
+    "excluded_classifications": [
+      "LIMITED_CC_BY_NC_4_0",
+      "RESTRICTED",
+      "UNKNOWN",
+      "OTHER_EXPLICIT"
+    ],
+    "license_evidence_required": true,
+    "attribution_required": true
+  },
+  "candidate_sources": [
+    {
+      "source_id": "gemstat-gfqa-v3",
+      "provider": "UNEP GEMS/Water Data Centre / GEMStat",
+      "title": "UNEP GEMS/Water Global Freshwater Quality Archive",
+      "landing_page_uri": "https://zenodo.org/records/18459694",
+      "dataset_doi": "10.5281/zenodo.18459694",
+      "candidate_version": "v3",
+      "candidate_rights_basis": "GEMStat documents the Zenodo Open archive as CC BY 4.0; phase 0 must re-check the version-specific Zenodo record and embedded attribution before capture.",
+      "snapshot_status": "candidate_only_not_ingested"
+    },
+    {
+      "source_id": "wqp-wqx3-beta",
+      "provider": "USGS / US EPA / National Water Quality Monitoring Council",
+      "title": "Water Quality Portal WQX 3.0 beta",
+      "landing_page_uri": "https://waterqualitydata.us/beta/",
+      "dataset_doi": "not_applicable_api_snapshot",
+      "candidate_version": "WQX 3.0 beta",
+      "candidate_rights_basis": "API availability is not a blanket reuse licence; each provider/record attribution and terms context must be captured before inclusion.",
+      "snapshot_status": "candidate_only_not_ingested"
+    }
+  ],
+  "snapshots": []
+}
