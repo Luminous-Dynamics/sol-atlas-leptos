@@ -1097,9 +1097,10 @@
       ],
       "expected_status": "INVESTIGATE",
       "expected_reason_codes": [
+        "custody_provenance_missing",
         "discovery_metadata_promoted_to_measurement",
-        "source_payload_missing",
-        "rights_unresolved"
+        "rights_unresolved",
+        "source_payload_missing"
       ]
     },
     {
@@ -2324,7 +2325,8 @@
       ],
       "expected_status": "REJECT",
       "expected_reason_codes": [
-        "critical_field_loss"
+        "critical_field_loss",
+        "sample_matrix_unresolved"
       ]
     },
     {
