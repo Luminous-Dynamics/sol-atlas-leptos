@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/schemas/federated-hydrometric-receipt-bundle-v0.1.schema.json",
+  "title": "Federated Hydrometric Receipt Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "bundle_id",
+    "evidence_class",
+    "claim_ceiling",
+    "minimum_global_claim_coverage",
+    "receipts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "federated-hydrometric-receipt-bundle-v0.1"
+    },
+    "bundle_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]{6,64}$"
+    },
+    "evidence_class": {
+      "enum": [
+        "synthetic",
+        "empirical_federated_local"
+      ]
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 50
+    },
+    "minimum_global_claim_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_continents",
+        "min_climate_families",
+        "min_hydrologic_regimes",
+        "min_instrument_families",
+        "min_priority_region_strata",
+        "require_african_priority_stratum"
+      ],
+      "properties": {
+        "min_continents": {
+          "type": "integer",
+          "minimum": 5
+        },
+        "min_climate_families": {
+          "type": "integer",
+          "minimum": 5
+        },
+        "min_hydrologic_regimes": {
+          "type": "integer",
+          "minimum": 8
+        },
+        "min_instrument_families": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "min_priority_region_strata": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "require_african_priority_stratum": {
+          "const": true
+        }
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

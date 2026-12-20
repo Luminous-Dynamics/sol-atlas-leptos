@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/schemas/federated-hydrometric-evaluation-receipt-v0.1.schema.json",
+  "title": "Federated Hydrometric Evaluation Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "evidence_class",
+    "claim_ceiling",
+    "benchmark",
+    "method",
+    "dataset",
+    "evaluation",
+    "data_quality",
+    "attestation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "federated-hydrometric-evaluation-receipt-v0.1"
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]{6,64}$"
+    },
+    "evidence_class": {
+      "enum": [
+        "synthetic",
+        "empirical_federated_local"
+      ]
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 50
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benchmark_id",
+        "release",
+        "commit_sha"
+      ],
+      "properties": {
+        "benchmark_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "release": {
+          "type": "string",
+          "minLength": 3
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method_id",
+        "version",
+        "commit_sha"
+      ],
+      "properties": {
+        "method_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "version": {
+          "type": "string",
+          "minLength": 3
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_sha256",
+        "provider_token_sha256",
+        "access_class",
+        "continent",
+        "priority_region_stratum",
+        "climate_families",
+        "hydrologic_regimes",
+        "instrument_families",
+        "station_count",
+        "basin_count",
+        "sample_count",
+        "period_start",
+        "period_end",
+        "raw_data_retained_locally",
+        "station_identifiers_disclosed",
+        "precise_coordinates_disclosed",
+        "personal_data_included",
+        "provider_token_generation"
+      ],
+      "properties": {
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "provider_token_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "access_class": {
+          "enum": [
+            "public",
+            "restricted_local",
+            "restricted_embargoed",
+            "community_controlled"
+          ]
+        },
+        "continent": {
+          "enum": [
+            "Africa",
+            "Asia",
+            "Europe",
+            "North America",
+            "South America",
+            "Oceania"
+          ]
+        },
+        "priority_region_stratum": {
+          "enum": [
+            "sub_saharan_africa",
+            "mena",
+            "central_asia",
+            "south_asia",
+            "central_america_caribbean",
+            "sids",
+            "other"
+          ]
+        },
+        "climate_families": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "tropical_humid",
+              "tropical_monsoonal",
+              "arid_semiarid",
+              "temperate",
+              "boreal_polar",
+              "alpine_glacial",
+              "coastal_marine"
+            ]
+          }
+        },
+        "hydrologic_regimes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "perennial_stable",
+              "flashy_storm",
+              "ephemeral_intermittent",
+              "snowmelt_ice_affected",
+              "glacial_braided",
+              "urban_regulated",
+              "tidal_backwater",
+              "braided_multichannel",
+              "low_gradient_floodplain",
+              "karst_spring"
+            ]
+          }
+        },
+        "instrument_families": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "enum": [
+              "pressure_transducer",
+              "manual_gauging",
+              "radar_stage",
+              "acoustic_doppler",
+              "index_velocity",
+              "satellite_altimetry",
+              "adcp_boat",
+              "ultrasonic_stage"
+            ]
+          }
+        },
+        "station_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "basin_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date"
+        },
+        "raw_data_retained_locally": {
+          "const": true
+        },
+        "station_identifiers_disclosed": {
+          "const": false
+        },
+        "precise_coordinates_disclosed": {
+          "const": false
+        },
+        "personal_data_included": {
+          "const": false
+        },
+        "provider_token_generation": {
+          "const": "random_256_bit"
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "holdout_type",
+        "held_out_scope",
+        "evaluation_sample_count",
+        "evaluation_event_count",
+        "metrics"
+      ],
+      "properties": {
+        "holdout_type": {
+          "enum": [
+            "chronological",
+            "whole_event",
+            "leave_one_station_out",
+            "leave_one_basin_out",
+            "leave_region_out",
+            "leave_one_provider_out",
+            "leave_one_instrument_family_out"
+          ]
+        },
+        "held_out_scope": {
+          "type": "string",
+          "minLength": 3
+        },
+        "evaluation_sample_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "evaluation_event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "endpoint",
+              "unit",
+              "sample_count",
+              "median_absolute_relative_error_pct",
+              "p95_absolute_relative_error_pct",
+              "signed_bias_pct",
+              "nominal_interval_level_pct",
+              "observed_interval_coverage_pct",
+              "mean_interval_width_pct"
+            ],
+            "properties": {
+              "endpoint": {
+                "enum": [
+                  "discharge",
+                  "pollutant_load",
+                  "water_quality_concentration",
+                  "water_level"
+                ]
+              },
+              "unit": {
+                "const": "percent_relative_error"
+              },
+              "sample_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "median_absolute_relative_error_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "p95_absolute_relative_error_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "signed_bias_pct": {
+                "type": "number",
+                "minimum": -1000,
+                "maximum": 1000
+              },
+              "nominal_interval_level_pct": {
+                "type": "number",
+                "minimum": 50,
+                "maximum": 99.9
+              },
+              "observed_interval_coverage_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "mean_interval_width_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              }
+            }
+          }
+        }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "missing_fraction",
+        "left_censored_fraction",
+        "datum_qualified_station_pct",
+        "rating_lineage_coverage_pct"
+      ],
+      "properties": {
+        "missing_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "left_censored_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "datum_qualified_station_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rating_lineage_coverage_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "audit_record_sha256",
+        "signer_public_key_sha256",
+        "signature_verified"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "synthetic_fixture",
+            "self_reported_unverified",
+            "provider_signed_unverified",
+            "independently_audited_unverified"
+          ]
+        },
+        "audit_record_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signer_public_key_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signature_verified": {
+          "const": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+name: Federated hydrometric evaluation receipt
+on:
+  pull_request:
+    paths:
+      - 'schemas/federated-hydrometric-evaluation-receipt-v0.1.schema.json'
+      - 'schemas/federated-hydrometric-receipt-bundle-v0.1.schema.json'
+      - 'schemas/examples/federated-hydrometric-receipt-bundle-synthetic-v0.1.json'
+      - 'tools/validate_federated_hydrometric_receipts.py'
+      - 'tests/test_federated_hydrometric_receipts.py'
+      - 'research/water-infrastructure/FEDERATED_HYDROMETRIC_EVALUATION_PROTOCOL_V0_1.md'
+      - '.github/workflows/federated-hydrometric-receipt.yml'
+  push:
+    paths:
+      - 'schemas/federated-hydrometric-evaluation-receipt-v0.1.schema.json'
+      - 'schemas/federated-hydrometric-receipt-bundle-v0.1.schema.json'
+      - 'schemas/examples/federated-hydrometric-receipt-bundle-synthetic-v0.1.json'
+      - 'tools/validate_federated_hydrometric_receipts.py'
+      - 'tests/test_federated_hydrometric_receipts.py'
+      - 'research/water-infrastructure/FEDERATED_HYDROMETRIC_EVALUATION_PROTOCOL_V0_1.md'
+      - '.github/workflows/federated-hydrometric-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  federated-receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate receipt schemas and coverage bundle
+        run: python tools/validate_federated_hydrometric_receipts.py
+      - name: Run privacy and global-claim mutation tests
+        run: python -m unittest discover -s tests -p 'test_federated_hydrometric_receipts.py' -v
+      - name: Publish coverage-only receipt summary
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          result=json.loads(Path("schemas/examples/federated-hydrometric-receipt-bundle-synthetic-v0.1.json").read_text())
+          from tools.validate_federated_hydrometric_receipts import validate_bundle
+          report=validate_bundle(result)
+          assert report["coverage_thresholds_met"]
+          assert not report["verified_global_performance_claim_eligible"]
+          paths=[
+            Path("schemas/federated-hydrometric-evaluation-receipt-v0.1.schema.json"),
+            Path("schemas/federated-hydrometric-receipt-bundle-v0.1.schema.json"),
+            Path("schemas/examples/federated-hydrometric-receipt-bundle-synthetic-v0.1.json"),
+            Path("tools/validate_federated_hydrometric_receipts.py"),
+            Path("tests/test_federated_hydrometric_receipts.py"),
+            Path("research/water-infrastructure/FEDERATED_HYDROMETRIC_EVALUATION_PROTOCOL_V0_1.md"),
+            Path(".github/workflows/federated-hydrometric-receipt.yml"),
+          ]
+          lines=[
+            "## Federated hydrometric receipt coverage",
+            "",
+            "**Status:** synthetic coverage test only; global performance proof is not eligible.",
+            "",
+            f"- Coverage thresholds met: {report['coverage_thresholds_met']}",
+            f"- Verified global performance claim eligible: {report['verified_global_performance_claim_eligible']}",
+            f"- Coverage counts: {json.dumps(report['counts'],sort_keys=True)}",
+            "",
+            "### SHA-256 receipts",
+          ]
+          for path in paths:
+            lines.append(f"- {path}: {hashlib.sha256(path.read_bytes()).hexdigest()}")
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines)+"\n")
+          print("SYNTHETIC_COVERAGE_ONLY: receipt bundle passed, global evidence remains unverified")
+          PY
