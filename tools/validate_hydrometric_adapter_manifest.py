@@ -148,7 +148,7 @@ def validate(payload: dict) -> list[str]:
         usgs_required = set(REQUIRED_USGS_MAPPINGS)
         if adapter_id.endswith("_daily_v1"):
             usgs_required.discard(("value", "original_value"))
-            usgs_required.add(("value", "processed_value"))
+            usgs_required.add(("value", "daily_statistic_value"))
         require_mappings(adapter_id, usgs_required)
         profile = item.get("representation_profile", {})
         if adapter_id.endswith("_continuous_v1"):
@@ -162,7 +162,7 @@ def validate(payload: dict) -> list[str]:
             if profile.get("sample_rows_retained") is not False or profile.get("lossy") is not True:
                 errors.append(f"{adapter_id}: daily aggregation must be declared lossy")
             value_maps = [m for m in item["mappings"] if m["source_property"] == "value"]
-            if not value_maps or not all(m["lossy"] for m in value_maps):
+            if not value_maps or not all(m["lossy"] and m["canonical_property"] == "daily_statistic_value" for m in value_maps):
                 errors.append(f"{adapter_id}: daily value must be marked as a lossy statistic")
         notes = " ".join(item.get("implementation_notes", [])).lower()
         if "statistic_id" not in notes or "time_series_id" not in notes:
