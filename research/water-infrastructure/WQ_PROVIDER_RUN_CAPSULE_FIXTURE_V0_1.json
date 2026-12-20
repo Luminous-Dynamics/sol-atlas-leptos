@@ -1,0 +1,106 @@
+{
+  "capsule_id": "wq-capsule-synthetic-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_CAPSULE_POLICY_ONLY",
+  "purpose": "noncommercial_research",
+  "benchmark": {
+    "benchmark_id": "WQ-STRB",
+    "version": "0.1.0",
+    "fixture_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "oracle_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "evaluator": {
+    "source_uri": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/tree/main/tools/water-quality-roundtrip",
+    "source_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "build_artifact_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "lockfile_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "toolchain": "rustc 1.96.0 / Python 3.12.16",
+    "build_provenance_uri": "https://example.org/build-provenance/capsule-001"
+  },
+  "input": {
+    "provider_namespace": "provider-example",
+    "local_snapshot_id": "provider-local-snapshot-opaque-01",
+    "commitment_algorithm": "HMAC-SHA-256",
+    "provider_local_commitment": "6666666666666666666666666666666666666666666666666666666666666666",
+    "salt_retained_provider_side": true,
+    "raw_source_exported": false
+  },
+  "policy": {
+    "receipt_id": "policy-001",
+    "issuer_id": "provider-authority-01",
+    "approval_status": "APPROVED",
+    "rights_classification": "LIMITED",
+    "authorized_purpose": "noncommercial_research",
+    "permitted_operations": [
+      "read_provider_local_input",
+      "execute_benchmark",
+      "export_aggregate_report",
+      "export_software_provenance"
+    ],
+    "permitted_exports": [
+      "aggregate_metrics",
+      "disposition_counts",
+      "software_provenance"
+    ],
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_until": "2027-01-01T00:00:00Z",
+    "authority_evidence_uri": "https://example.org/policy-receipts/policy-001",
+    "signature": {
+      "algorithm": "Ed25519",
+      "key_id": "provider-key-01",
+      "value_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  "execution": {
+    "run_id": "run-001",
+    "purpose": "noncommercial_research",
+    "benchmark_fixture_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "evaluator_build_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "input_commitment": "6666666666666666666666666666666666666666666666666666666666666666",
+    "policy_receipt_id": "policy-001",
+    "sandbox_runtime": "nix-sandbox/profile-v1",
+    "network_mode": "disabled",
+    "allowed_network_endpoints": [],
+    "input_mount_read_only": true,
+    "host_filesystem_access": false,
+    "max_wall_clock_seconds": 300,
+    "max_memory_mb": 2048,
+    "max_output_bytes": 1048576,
+    "started_at": "2026-12-20T10:00:00Z",
+    "ended_at": "2026-12-20T10:00:15Z",
+    "exported_bytes": 4096
+  },
+  "output": {
+    "exported_output_classes": [
+      "aggregate_metrics",
+      "disposition_counts",
+      "software_provenance"
+    ],
+    "row_level_records_exported": false,
+    "raw_identifiers_exported": false,
+    "free_text_exported": false,
+    "suppression_threshold": 10,
+    "cells": [
+      {
+        "cell_key": "preserve",
+        "record_count": 42,
+        "suppressed": false,
+        "aggregate_value": 0.94
+      },
+      {
+        "cell_key": "reject",
+        "record_count": 16,
+        "suppressed": false,
+        "aggregate_value": 1
+      },
+      {
+        "cell_key": "rare-parameter",
+        "record_count": 3,
+        "suppressed": true,
+        "aggregate_value": null
+      }
+    ],
+    "output_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+    "receipt_id": "result-001"
+  }
+}
