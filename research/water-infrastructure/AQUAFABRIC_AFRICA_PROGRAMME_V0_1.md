@@ -425,6 +425,12 @@ Do not flatten these data into one generic “water quality” record. The progr
 
 Every isolate and genome must link back to the exact physical sample, collection time, site, method, chain of custody, lab process, and sequence-processing pipeline. Preserve original identifiers and immutable checksums. Record the reference database version and exact analysis parameters for any relatedness result. Environmental and clinical records require separate access controls, explicit lawful basis, ethics review and minimization; public map layers must not expose protected patient, household or sensitive sampling details.
 
+#### Enforced record contract
+
+The repository now includes `schemas/one-health-evidence-v0.1.schema.json`, a synthetic example fixture, `tools/validate_one_health_evidence.py`, 12 adversarial tests, and a path-scoped GitHub Actions workflow. The contract has six distinct record types: environmental sample, chemical observation, microbial observation, pathogen isolate, genome analysis, and epidemiological comparison.
+
+The validator enforces typed references (for example, a genome must reference an isolate, and a microbial observation must reference an environmental sample), unique record IDs, and synthetic-fixture consistency. The schema keeps chemical units separate from microbial units, requires chain-of-custody references for samples and isolates, requires genome pipeline/reference-version/checksum metadata, and fixes the epidemiological-comparison claim ceiling: no patient-level data, no specific-source assertion, and no transmission-direction assertion. The included fixture is explicitly synthetic and contains no Jukskei observation or sequence.
+
 **Research implication:** AquaFabric should eventually support an environmental One Health observatory alongside its hydrology and pollutant ledger. This would be a new evidence stream—not a feature added to the mg/L load equation. It can connect water infrastructure, sanitation, microbial indicators and pathogen genomic surveillance while keeping the causal claims bounded and auditable.
 
 ### 16.9 Consequences for the next benchmark phase
