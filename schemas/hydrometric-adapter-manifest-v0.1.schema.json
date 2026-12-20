@@ -229,7 +229,18 @@
                     "aggregate_mean_below_loq_flag",
                     "aggregate_maximum_below_loq_flag",
                     "aggregate_median_below_loq_flag",
-                    "sample_depth"
+                    "sample_depth",
+                    "sampled_sediment_depth",
+                    "biota_species",
+                    "result_moisture_value",
+                    "result_fat_value",
+                    "result_extractable_lipid_value",
+                    "result_lipid_value",
+                    "sites_in_quality_class_1_count",
+                    "sites_in_quality_class_2_count",
+                    "sites_in_quality_class_3_count",
+                    "sites_in_quality_class_4_count",
+                    "sites_in_quality_class_5_count"
                   ]
                 },
                 "transform": {
