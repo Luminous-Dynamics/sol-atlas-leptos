@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/schemas/wq-rights-aware-snapshot-v0.1.schema.json",
+  "title": "Water Quality Rights-Aware Snapshot Manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmark_id",
+    "version",
+    "intended_use",
+    "rights_policy",
+    "candidate_sources",
+    "snapshots"
+  ],
+  "properties": {
+    "benchmark_id": {
+      "const": "WQ-RIGHTS-AWARE-DIFFERENTIAL-001"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "intended_use": {
+      "const": "public_ci_and_open_research"
+    },
+    "rights_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public_ci_requires",
+        "excluded_classifications",
+        "license_evidence_required",
+        "attribution_required"
+      ],
+      "properties": {
+        "public_ci_requires": {
+          "const": "OPEN_CC_BY_4_0"
+        },
+        "excluded_classifications": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "LIMITED_CC_BY_NC_4_0",
+              "RESTRICTED",
+              "UNKNOWN",
+              "OTHER_EXPLICIT"
+            ]
+          }
+        },
+        "license_evidence_required": {
+          "const": true
+        },
+        "attribution_required": {
+          "const": true
+        }
+      }
+    },
+    "candidate_sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate_source"
+      }
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/snapshot"
+      }
+    }
+  },
+  "$defs": {
+    "candidate_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "provider",
+        "title",
+        "landing_page_uri",
+        "dataset_doi",
+        "candidate_version",
+        "candidate_rights_basis",
+        "snapshot_status"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "landing_page_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "dataset_doi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_rights_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot_status": {
+          "const": "candidate_only_not_ingested"
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "provider",
+        "source_system",
+        "artifact_uri",
+        "dataset_doi",
+        "version",
+        "artifact_filename",
+        "retrieved_at",
+        "query_or_export_parameters",
+        "record_count",
+        "sha256",
+        "media_type",
+        "profile_name",
+        "profile_version",
+        "rights",
+        "attribution_text"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "dataset_doi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "query_or_export_parameters": {
+          "type": "object"
+        },
+        "record_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "classification",
+            "scope",
+            "license_uri",
+            "evidence_uri",
+            "intended_uses"
+          ],
+          "properties": {
+            "classification": {
+              "enum": [
+                "OPEN_CC_BY_4_0",
+                "LIMITED_CC_BY_NC_4_0",
+                "RESTRICTED",
+                "UNKNOWN",
+                "OTHER_EXPLICIT"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "artifact",
+                "batch",
+                "record",
+                "provider",
+                "unknown"
+              ]
+            },
+            "license_uri": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "evidence_uri": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "intended_uses": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "public_ci",
+                  "commercial_research",
+                  "noncommercial_research",
+                  "internal_research"
+                ]
+              }
+            }
+          }
+        },
+        "attribution_text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
