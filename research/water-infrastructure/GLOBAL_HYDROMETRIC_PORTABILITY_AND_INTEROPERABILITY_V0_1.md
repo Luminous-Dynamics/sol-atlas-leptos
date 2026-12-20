@@ -140,3 +140,14 @@ The global evidence core is intended to connect distinct benchmark families with
 
 The composition rule is strict: source discovery does not establish measurement validity; water observation validation does not establish discharge; discharge qualification does not establish pollutant load; load does not establish source attribution; and an intervention outcome does not establish causality without a defensible counterfactual. Each edge requires its own evidence and uncertainty.
 
+## 11. Caravan-Qual censoring and preprocessing semantics
+
+Inspection of the public Caravan-Qual CSV preprocessing implementation shows that source censoring flags and processed values must not be collapsed. The code reads `raw_obs`, `detection_limit` and `limit_flag`; the working `obs` field is processed; and the flag is renamed to `flag`. Left-censored records are represented by `<`, while outlier-flagged records use `*`. Where censoring is processed, the implementation attempts regression on order statistics (ROS) if there are at least five detected values and the detected fraction is at least 0.5; otherwise it uses detection-limit/2 substitution, and it can fall back to LOD/2 when ROS fails. The resulting `imputation_method` distinguishes `ROS` from `LOD/2`.
+
+Therefore, a harmonised `obs` value must not be silently re-labelled as an original detected laboratory result. Keep `raw_obs`, processed `obs`, source/processed flags, detection limit, original unit and imputation method as separate fields. For censored records with no raw detected value, keep raw observation null; for outliers, preserve the flag and source value rather than silently deleting the row. The synthetic contract fixture has four explicit states: detected, left-censored/ROS, left-censored/LOD/2 and outlier-flagged. These are software examples, not actual Caravan-Qual records.
+
+Implementation reference: https://github.com/SustainableWaterSystems/Caravan-Qual/blob/main/code/Caravan-Qual/create_Caravan-Qual_csvs.py
+Variable dictionary: https://github.com/SustainableWaterSystems/Caravan-Qual/blob/main/Caravan-Qual_zarr_variables.csv
+
+This is a general principle for every global water-quality adapter: carry censoring and transformation provenance through the load estimator. The final mass estimate must identify whether it consumed raw detected results, censored likelihoods, imputed point values or a different qualified estimator; those are not equivalent evidence classes.
+
