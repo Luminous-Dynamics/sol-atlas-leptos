@@ -1,6 +1,6 @@
 # AquaFabric source applicability reference
 
-HSACB v0.1 is a metadata-only, task-relative applicability gate. It does not validate source payloads or estimate hydrological quantities.
+HSACB v0.1 is a metadata-only, task-relative applicability gate. It distinguishes nominal sampling cadence from the actual observation period covered by a product. It does not validate source payloads or estimate hydrological quantities.
 
 ## Run
 
