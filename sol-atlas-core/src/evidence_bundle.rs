@@ -563,7 +563,9 @@ fn validate_bundle(
                 reasons.insert(EvidenceBundleReason::SampleLineageFailed);
                 lineage_gate = EvidenceGateStatus::Fail;
             }
-            ReceiptStatus::Unknown => reasons.insert(EvidenceBundleReason::SampleLineageUnknown),
+            ReceiptStatus::Unknown => {
+                reasons.insert(EvidenceBundleReason::SampleLineageUnknown);
+            }
         }
         validate_lineage(lineage, &mut reasons);
     } else {
@@ -674,7 +676,9 @@ fn validate_bundle(
                 reasons.insert(EvidenceBundleReason::MeasurementFailed);
                 measurement_gate = EvidenceGateStatus::Fail;
             }
-            ReceiptStatus::Unknown => reasons.insert(EvidenceBundleReason::MeasurementUnknown),
+            ReceiptStatus::Unknown => {
+                reasons.insert(EvidenceBundleReason::MeasurementUnknown);
+            }
         }
     } else {
         reasons.insert(EvidenceBundleReason::RequiredReceiptMissing);
@@ -694,7 +698,9 @@ fn validate_bundle(
         EvidenceGateStatus::NotRequired
     };
     match (&bundle.provider_execution, requires_provider_execution) {
-        (None, true) => reasons.insert(EvidenceBundleReason::ProviderExecutionMissing),
+        (None, true) => {
+            reasons.insert(EvidenceBundleReason::ProviderExecutionMissing);
+        }
         (None, false) => {}
         (Some(execution), _) => {
             add_envelope(&execution.envelope, &mut receipt_ids, &mut reasons);
@@ -737,6 +743,27 @@ fn validate_bundle(
                     }
                 }
             }
+        }
+    }
+
+    let known_receipt_ids = receipt_ids.clone();
+    for envelope in [
+        Some(&source.envelope),
+        bundle.rights_decision.as_ref().map(|receipt| &receipt.envelope),
+        bundle.sample_lineage.as_ref().map(|receipt| &receipt.envelope),
+        bundle.observable_property.as_ref().map(|receipt| &receipt.envelope),
+        bundle.measurement.as_ref().map(|receipt| &receipt.envelope),
+        bundle.provider_execution.as_ref().map(|receipt| &receipt.envelope),
+    ]
+    .into_iter()
+    .flatten()
+    {
+        if envelope
+            .parent_receipt_ids
+            .iter()
+            .any(|parent| !known_receipt_ids.contains(parent))
+        {
+            reasons.insert(EvidenceBundleReason::ParentReceiptMissing);
         }
     }
 
