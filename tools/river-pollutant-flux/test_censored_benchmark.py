@@ -140,7 +140,8 @@ class CensoredPollutantFluxTests(unittest.TestCase):
     def test_duplicate_or_reordered_time_index_blocks(self):
         bad = copy.deepcopy(self.scenario("uncensored_control"))
         bad["observations"][4]["time_index"] = bad["observations"][3]["time_index"]
-        temp = {"schema_version": self.fixture["schema_version"], "benchmark_id": self.fixture["benchmark_id"], "evidence_class": self.fixture["evidence_class"], "sample_duration_seconds": self.fixture["sample_duration_seconds"], "claim_ceiling": self.fixture["claim_ceiling"], "scenarios": [bad]}
+        temp = copy.deepcopy(self.fixture)
+        temp["scenarios"][0] = bad
         with self.assertRaisesRegex(ValueError, "time indices"):
             validate_payload(temp)
 
