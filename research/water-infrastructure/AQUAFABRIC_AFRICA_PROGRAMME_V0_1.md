@@ -1,0 +1,280 @@
+# AquaFabric Africa — Hydrological Resilience Programme v0.1
+
+**Status:** research and integration proposal; screening only; no site or project is qualified  
+**Date:** 2026-12-20  
+**Programme home:** Sol-Atlas (spatial evidence, basin context and opportunity portfolio)  
+**Engineering owners:** Symtropy (physical models and qualification), Symthaea (decision support), Mycelix (authority, evidence governance and rights)  
+**Claim ceiling:** this document is a programme design. It does not establish sustainable yield, water rights, site feasibility, bankability, SOTA superiority, partner commitment, or construction/operating approval.
+
+## 1. Mission
+
+Develop a reusable, evidence-carrying engineering and coordination framework that helps African communities, utilities, basin institutions and governments improve **reliable, safe, affordable water service while maintaining the ecological and legal conditions that sustain the resource**.
+
+The optimisation objective is not maximum abstraction or maximum transferred volume. It is:
+
+> Maximise independently verified, fit-for-purpose water service and resilience per lifecycle unit of financial, energy and ecological cost, subject to non-compensatory human-rights, water-quality, legal, environmental-flow and distributional constraints.
+
+AquaFabric is not a new African water authority, a substitute for basin commissions, a universal hydrology solver, or a proposal to move water indiscriminately between basins. It is an interoperable evidence, engineering and project-preparation substrate that composes with existing institutions and specialist tools.
+
+## 2. Why this programme, why now
+
+The South African National Water Action Plan was released on 23 July 2026 and calls for reliable quality water through infrastructure investment, municipal service reform and stronger sector accountability. The National Water Resource Strategy III already establishes a hierarchy that includes water conservation and demand management, groundwater, wastewater reuse, desalination, treated acid mine drainage, rainwater harvesting and managed aquifer recharge. It states that new resource infrastructure should not proceed without effective conservation and demand-management interventions in the affected area.
+
+At the continental level, the African Water Facility's 2026–2030 strategy, launched on 29 October 2026, emphasises feasibility studies, technical designs and project preparation to move priority water and sanitation projects toward financing and implementation. The SADC Water Division identifies 15 shared river basins across 12 mainland member states, managed through 12 basin organisations or management authorities at differing levels of capacity.
+
+These policy and institutional developments establish a relevant project-preparation context. They do not, by themselves, establish that any AquaFabric project is eligible for funding or has institutional endorsement.
+
+Primary references:
+- South Africa National Water Action Plan (23 July 2026): https://www.gov.za/news/media-statements/president-cyril-ramaphosa-releases-national-water-action-plan-23-jul-2026
+- National Water Resource Strategy III (2023): https://www.dws.gov.za/documents/Other/Strategic%20Plan/2023/Approved%20National%20Water%20Resource%20Strategy%20Third%20Edition%20%28NWRS3%29%202023.pdf
+- African Water Facility 2026–2030 strategy (29 October 2026): https://www.africanwaterfacility.org/
+- SADC Water Division: https://www.sadc.int/pillars/water-0
+
+## 3. Programme boundaries and governing principles
+
+1. **Basin-first, not border-first.** Model upstream/downstream dependencies and transboundary effects; national administrative boundaries do not define hydrological systems.
+2. **Service, not gross throughput.** Distinguish source water, abstraction, treatment throughput, storage, delivered service, quality-qualified service, return flows, consumptive use and residuals.
+3. **Conservation at every scale.** Nested control volumes must conserve across catchment, river, reservoir, abstraction, conveyance, treatment, distribution, use, wastewater, reuse and aquifer interfaces. Internal transfers cancel at the enclosing boundary; unexplained residuals remain unclassified.
+4. **Rights and physics remain distinct.** Legal entitlement does not prove physical availability; modelled availability does not establish legal authority; a DHT entry does not create a statutory right.
+5. **Human and ecosystem constraints are hard gates.** Drinking-water safety, the Reserve/environmental flows, lawful authorisations, meaningful participation and material rights impacts cannot be traded away by a weighted score.
+6. **Observe before optimising.** Determine what is observable, what is identifiable and what measurement would change a decision before buying more sensors or increasing model capacity.
+7. **Abstain rather than overclaim.** Missing, stale, conflicted, unsupported or out-of-envelope evidence must reduce the claim ceiling, not become zero risk or a pass.
+8. **Lifecycle, not ribbon-cutting.** Include energy, consumables, reject streams, sludge, operator competence, spare parts, maintenance, renewal, service continuity and decommissioning.
+9. **Federated sovereignty.** Communities, utilities, regulators and countries retain their lawful authority and appropriate control of sensitive data. Shared evidence is purpose-bound and permissioned.
+10. **No automated authority.** Models and agents can propose, compare and explain. They cannot grant water rights, authorise abstraction, certify water quality, approve designs or actuate public infrastructure.
+
+## 4. First portfolio: South Africa
+
+The following is a provisional research order based on public evidence of service needs, engineering tractability, available institutional context and potential to produce measurable outcomes. It is not an empirical ranking of water yield or project economics.
+
+| Priority | Candidate system | Initial investigation | Why it is first-order | Explicit boundary |
+|---|---|---|---|---|
+| P0 | Gauteng–Vaal / Johannesburg distribution | District-metered areas, pressure, burst and meter data, real/apparent loss decomposition, service continuity, pump/reservoir operations | Existing utility systems can support bounded before/after measurement | NRW is not synonymous with physical leakage; municipal/bulk boundaries and supply interruptions must be represented |
+| P0 | Municipal wastewater systems | Plant-level influent/effluent balances, condition, compliance, energy, sludge, rehabilitation and fit-for-purpose reuse | Treatment reliability and reuse may recover service without new abstraction | Capacity/nameplate volume is not compliant effluent or qualified delivered reuse |
+| P1 | Limpopo basin and selected subcatchments | Borehole inventory, aquifer properties, abstraction, recharge, irrigation productivity, seasonal storage and cross-border impacts | Groundwater and distributed storage may support rural/agricultural resilience | No yield claims without field hydrogeology, quality testing, abstraction history and ecosystem assessment |
+| P1 | Orange–Senqu | Reservoir and catchment evidence, sediment, climate scenarios, environmental flows, allocation and operational coordination | Shared basin with established transboundary institutions | No unilateral allocation recommendations or assumption that legally allocated water is physically available |
+| P1 | uMngeni–uThukela / eThekwini | Reuse, treatment performance, flood resilience, stormwater and reservoir/catchment interactions | Urban water-recovery and flood-risk opportunities | Must compose with current utility projects and site-specific environmental constraints |
+| P2 | Inkomati–Usuthu and Eastern Cape systems | Agricultural demand, rural supply, catchment restoration, ecological flows, groundwater and municipal reliability | Distributed interventions may be more tractable than major transfers | Site and community selection require local consultation and data |
+| P2 | Western Cape | Reuse, groundwater, stormwater, desalination and catchment portfolios | Multi-source planning can reduce single-source exposure | Desalination is not presumptively preferred; include energy, marine impacts, brine and lifecycle cost |
+
+### 4.1 Gauteng–Vaal demonstrator
+
+Start with one bounded distribution district where a utility can provide an authorised topology and meter dataset. Freeze the network boundary, water-supply and demand time series, pressure envelope, meter/calibration records, burst history, service interruptions and billed-authorised consumption.
+
+Report separately:
+- system input volume;
+- authorised consumption;
+- unbilled authorised consumption;
+- apparent losses;
+- real losses;
+- unallocated water-balance residual;
+- pressure and service envelope;
+- interruption hours and affected customer cohorts;
+- intervention cost, energy and crew time;
+- post-intervention and follow-up results.
+
+Do not call the full NRW percentage "leaks". A water-balance residual is not automatically a real loss. Supply interruption can reduce measured leakage while worsening service; the evaluator must not reward this.
+
+### 4.2 Wastewater demonstrator
+
+Select a plant only after examining current Green Drop evidence, actual inflow, process configuration, condition, operator capability, effluent data and receiving-water requirements. Produce a rehabilitation and reuse option comparison. Start with fit-for-purpose non-potable applications where legally and technically appropriate; potable reuse requires its own qualified multi-barrier, regulatory and public-health pathway.
+
+### 4.3 Limpopo groundwater demonstrator
+
+Select a small subcatchment with an identifiable community/utility partner and accessible borehole, geology, water-quality and abstraction data. Establish a baseline before screening managed aquifer recharge, distributed storage or irrigation improvements. Do not equate recharge volume with sustainable yield; assess aquifer connectivity, delayed recharge, groundwater-dependent ecosystems and cumulative abstraction.
+
+## 5. Continental portfolio: basin programmes, not megaproject slogans
+
+| Basin / region | Candidate programme | First questions |
+|---|---|---|
+| Zambezi | Water–energy–food–ecosystem coordination, flood/drought operations, irrigation and sediment | How do reservoir and hydropower decisions affect downstream services, ecosystems and other states? |
+| Okavango | Wetland/flood-pulse observability, environmental flows, community water and livelihoods | Can monitoring and local services improve without exporting ecological risk? |
+| Congo | Safe water access, sanitation, flood resilience, hydropower/industrial impact assessment | Where are the service and infrastructure gaps despite high basin-scale water abundance? |
+| Nile | Shared hydrological observation, reservoir scenarios, drought/flood forecasting and irrigation productivity | Which observations and jointly governed models reduce uncertainty without pretending to decide legal allocation? |
+| Niger / Sahel | Soil-water retention, floodplain restoration, sustainable groundwater, small storage and drought-resilient agriculture | Which distributed measures improve livelihoods while maintaining downstream and groundwater functions? |
+| Volta | Reservoir coordination, irrigation productivity, urban supply and flood forecasting | Which portfolio improves reliability under climate and demand variation? |
+| Lake Chad | Groundwater, seasonal floodplain, wetland and livelihood resilience | Which local and basin-scale interventions are robust without assuming large imported-water transfers? |
+| North African coastal systems | Desalination, advanced reuse, aquifer protection and energy integration | What is the least-cost, lowest-impact reliable service portfolio over its full lifecycle? |
+
+The Congo-to-Sahel and Okavango-export concepts are not default projects. Large transfers require exceptional evidence on energy, evaporation, ecological impacts, affected peoples, law, interstate consent, lifecycle cost and alternatives. They should not advance from a continental map or a modelled "surplus" alone.
+
+## 6. Intervention hierarchy
+
+Use this order as a screening sequence, not as a universal rule that every option is viable everywhere:
+
+1. **Protect and restore existing service:** repair leaks, meters, pumps, valves, treatment plants and critical assets; improve operations and maintenance.
+2. **Reduce avoidable demand and improve allocation:** pressure management, consumption visibility, industrial process efficiency, agricultural scheduling and water-use productivity.
+3. **Recover and safely reuse water:** municipal/industrial wastewater treatment, mine-water treatment, stormwater and fit-for-purpose reuse.
+4. **Improve distributed storage and infiltration:** tanks, sand-storage dams, check dams, contour structures, floodplain reconnection and infiltration basins where geology and ecology support them.
+5. **Manage groundwater responsibly:** aquifer characterisation, monitoring, managed aquifer recharge and abstraction controls.
+6. **Restore catchments and ecosystems:** wetlands, riparian corridors, soils and erosion control, evaluated using complete water balances rather than tree counts.
+7. **Diversify supply:** desalination, reservoirs and other sources where local lifecycle and ecological comparison supports them.
+8. **Consider inter-basin transfers or major impoundments last:** only after alternatives, rights, basin-scale effects and long-run governance are qualified.
+
+A measure that increases infiltration or vegetation can improve soil resilience and water quality while reducing downstream yield through evapotranspiration. Every intervention must be assessed against its actual basin objective.
+
+## 7. Data and atlas architecture
+
+Sol-Atlas owns the spatial source registry, catchment and asset context, temporal observation linkage, evidence coverage and opportunity map. The initial machine-readable source inventory is in:
+- `research/water-infrastructure/AFRICA_HYDROLOGICAL_SOURCE_REGISTRY_V0_1.json`
+- `schemas/africa-hydrological-source-record-v0.1.schema.json`
+
+Candidate sources include HydroSHEDS HydroBASINS/HydroRIVERS, CHIRPS v3, JRC Global Surface Water v1.5, the British Geological Survey Africa Groundwater Atlas, SADC Groundwater Information Portal, FAO AQUASTAT, and GRACE/GRACE-FO products. Their coverage, epoch, version, licensing and limitations differ.
+
+Important controls:
+- HydroSHEDS v2 is being released in phases; the current published v2 release covers the Americas. Do not silently treat v2 as an African replacement for existing HydroSHEDS v1-derived layers.
+- CHIRPS v3 includes preliminary and final products; freeze which product and retrieval time is used. Gauge support varies spatially.
+- JRC Global Surface Water v1.5 extends the series to 1984–2024. It observes surface-water extent/occurrence, not river discharge, storage volume, quality or legal availability.
+- BGS and SADC groundwater maps are regional/national screening resources, not substitutes for local geophysics, borehole logs and pumping tests.
+- AQUASTAT contains country-level statistics and multiple indicators whose reference years and update cadence vary; it is not real-time utility telemetry.
+- GRACE/GRACE-FO terrestrial water-storage anomalies are coarse-scale total-storage observations; groundwater cannot be isolated without accounting for soil moisture, surface water and other stores. They are not a local borehole substitute.
+- Every dataset ingestion must preserve original bytes or stable source locator, publisher, licence, version, retrieval timestamp, checksum, CRS, units, spatial/temporal support, processing history and known limitations.
+- No dataset is considered "ingested" or "validated" merely because its landing page has been catalogued.
+
+## 8. Cross-stack ownership — compose, do not fork
+
+| System | Canonical role | Current related public work to compose |
+|---|---|---|
+| Sol-Atlas | Spatial/basin programme home, source and asset context, observability, opportunity portfolio | PR #1042 River-City leakage M&V; #1043 River-City Atlas and conduit-energy; #1048 cross-scale conservation composition |
+| Symtropy | Physical accounting, hydraulics/hydrology/energy simulation, numerical qualification and engineering lifecycle | PR #8260 SI-unit water budget; #8241 climate-robust treatment-train selection; #8141 Jonkershoek paired-catchment case; #8047 finite-volume core; #8066 conservative water-domain exchange; existing Water Service Engineering and 2026 water SOTA matrix |
+| Symthaea | Hypothesis generation, option exploration, active observation planning and human decision support | PR #14601 proof-carrying EPANET simulation proposal preflight; existing single-bucket Earth-system hydrology baseline |
+| Mycelix | Identity, evidence provenance, metrology, authority/rights claims, governance, dispute and remedy evidence | PR #7084 water-rights/environmental-flow evidence; #6790 cross-core water-service qualification; #7018 globally portable water-service assurance; #7096 South African water repair/local-enterprise outcomes |
+
+These are related open work items at the time of writing, not claims that the PRs have merged or that the functionality is deployed. The programme must retain each repository's owner boundary:
+- no second GIS or source registry in Symtropy;
+- no second physical water ledger in Sol-Atlas;
+- no second legal-rights authority in Symtropy/Symthaea;
+- no AI actuation or legal authorization in Symthaea;
+- no claim that Mycelix consensus establishes the truth of a physical observation or the validity of a statutory instrument.
+
+## 9. Paradigm shifts
+
+### 9.1 From supply expansion to verified service recovery
+
+Credit water only when it reaches a named service boundary, meets the exact intended-use profile and displaces or improves a matched baseline without degrading service elsewhere.
+
+### 9.2 From a collection of disconnected ledgers to nested conservation
+
+Represent each water interface once with canonical identity, unit, boundary and time interval. Transfers appear in both adjacent control volumes but cancel in enclosing balances. Unknowns and residuals remain visible.
+
+### 9.3 From model-first to observability-first engineering
+
+Before selecting an AI model, quantify which states are identifiable from available sensors, records and field inspection. Use value-of-information to choose the next measurement or inspection under a fixed budget.
+
+### 9.4 From one forecast to robust portfolios
+
+Compare complete intervention portfolios across climate, hydrology, power availability, operator skill, supply chains, demand, maintenance, cost and ecological scenarios. Report Pareto alternatives and worst-case/robust bounds; do not collapse hard constraints into a weighted score.
+
+### 9.5 From average performance to distributional service
+
+Measure the least-served cohorts, affordability, collection burden, distance/time to service, service interruptions and quality by settlement and income group. A basin-wide or city-wide mean can conceal people who remain unserved.
+
+### 9.6 From static compliance to evidence-carrying lifecycle
+
+Carry source, design, authorisation, construction, commissioning, operation, repair and renewal evidence through the asset lifecycle. A project should be able to show what was built, what it delivers and what it costs to maintain.
+
+### 9.7 From centralised platform to federated cooperation
+
+Authorities and communities keep control of their lawful decisions and sensitive data; shared interfaces support cross-border and cross-institutional analysis with provenance, permissions, appeals and independent review.
+
+## 10. Benchmark programme and proposed gates
+
+No universal scalar score determines water-system quality. Benchmark results must be sliced by task, region, evidence class, service boundary, season, source regime and observability.
+
+| Lane | Fair comparators | Primary measures | Proposed qualification gate |
+|---|---|---|---|
+| Basin water balance | Analytical known answers; independent gauge/remote-sensing estimates; established hydrology engines | Flux/storage residuals, uncertainty closure, partition invariance | 100% known-answer fixtures correct; measured residuals judged against documented measurement/model uncertainty, never a fixed invented percentage |
+| Rainfall–runoff and streamflow | Persistence, climatology, regional/simple process model, calibrated incumbent, open model under matched data | KGE/NSE by flow regime, bias, log-flow error, peak timing/magnitude, low-flow reliability, CRPS/interval coverage | Compare each catchment with catchment-conditioned lower and upper benchmarks; do not impose one universal NSE threshold |
+| Distribution networks | EPANET/WNTR hydraulic reference, standard pressure/flow rules, incumbent utility workflow, BattLeDIM/WaterBenchmarkHub-compatible tasks | Detection PR-AUC, severity, zone/pipe Top-1/Top-5, calibration, risk–coverage, false alarms, observability ceiling | Match or exceed the strongest reproducible comparator on the same topology/split; no unsupported pipe-level claims beyond the observability ceiling |
+| Leakage intervention | Utility/IWA/AWWA audit process, matched control DMA, independent field confirmation | Real-loss reduction, service pressure/continuity, water-balance residual, cost per verified m³, follow-up durability | No credit without boundary, meter, pressure, demand, intervention and follow-up comparability; no double-counting |
+| Wastewater reuse | Applicable regulatory standards, accredited lab, plant control baseline, process alternatives | Intended-use quality, compliance uptime, volume delivered, energy, reject/sludge, operating cost | Safety and statutory quality gates are non-compensatory; the selector never grants release authorisation |
+| Groundwater/MAR | Local hydrogeological conceptual model, MODFLOW or other qualified model, observed wells and pumping tests | Head bias/RMSE, storage/recharge balance, drawdown, prediction interval coverage, water-quality change, ecosystem response | Independent well/time holdouts; recharge is not sustainable yield; no positive allocation from uncertain or stale evidence |
+| Flood/drought resilience | Existing warning/operations baseline, independent event records, hydraulic/hydrologic engines | Event detection, lead time, inundation extent, peak timing, false alerts, avoided exposure/damage | Report event and non-event performance separately; no operational-warning claim from synthetic-only results |
+| Project and equity outcomes | Conventional feasibility case, utility practice, matched project/control evaluation | Lifecycle ZAR/m³, energy/m³, reliability, affordability, local value/jobs, worst-served cohort, additionality | No causal or economic-impact claim without a pre-registered identification design and independent outcome data |
+| Evidence/governance | Existing document/metadata workflow, signed-source workflow, human audit | Provenance completeness, stale/conflicted evidence handling, appeal/review traceability | 100% of required evidence references versioned; missing/conflicted/revoked inputs never increase authorised or usable volume |
+
+### 10.1 SOTA comparison discipline
+
+Use existing benchmark and review infrastructure rather than cherry-picking headline scores:
+- The Sol-Atlas cross-scale conservation benchmark PR #1048 owns nested water-interface accounting and its synthetic/adversarial harness.
+- Symtropy's `docs/research/water-observability/WATER_PLATFORM_2026_SOTA_GAP_AND_BENCHMARK_MATRIX_V0_1.md` documents current leak-localisation, active-observability and industry comparators.
+- BattLeDIM and WaterBenchmarkHub provide reusable water-distribution benchmark resources. Their simulated or testbed results are not field transfer evidence.
+- The 2026 HESS paper "Setting the bar: benchmarks for model performances in large-sample hydrology" (https://doi.org/10.5194/hess-30-5857-2026) argues for catchment-conditioned lower and upper model-performance benchmarks rather than universal fixed NSE/KGE cutoffs.
+- Compare against EPANET/WNTR, SWAT+, HEC-RAS, MODFLOW and AquaCrop only for the tasks and physical processes each tool actually represents. Pin exact version, configuration, input data, calibration, hardware and human effort.
+
+AquaFabric should aim to outperform the industry on **end-to-end evidence-qualified service outcomes**, not claim a universal victory over specialist solvers. A fair superiority claim requires matched tasks and budgets, replicated comparisons, held-out sites/seasons, independent field outcome measurements and complete reporting of failures and abstentions.
+
+## 11. Decision and evidence architecture
+
+1. Sol-Atlas admits source data with source/version/licence/CRS/time support and spatial coverage.
+2. Mycelix resolves permissions, legal-instrument evidence, rights-holder claims, environmental-flow evidence and review roles. Legal status comes from competent authorities, not DHT consensus.
+3. Symtropy receives a frozen geometry/model/configuration and produces deterministic physical outputs, conservation reports and uncertainty records.
+4. Symthaea explores candidate observations and intervention portfolios against explicit constraints; it must preserve indeterminate and abstention states.
+5. Human authorities, qualified professionals and affected communities review the evidence and make decisions within their lawful competence.
+6. Implementation records are bound to the approved design, work order, asset identity and commissioning evidence.
+7. Independent follow-up measures service, ecology, costs and distributional effects.
+
+Every result should identify the evidence tier: T0 synthetic/analytic, T1 controlled component/system bench, T2 independent laboratory/field measurement, T3 supervised site pilot, or T4 replicated lifecycle deployment. A higher tier requires the lower-tier evidence plus appropriate independent review; a synthetic CI pass is never a field outcome.
+
+## 12. Delivery roadmap
+
+| Stage | Work | Exit evidence |
+|---|---|---|
+| 0 — Repository integration | Compose existing PRs and owner map; freeze this programme boundary | Reviewed architecture and non-duplication audit |
+| 1 — Atlas foundation | Validate source registry, ingest one public-data slice, pin source bytes and processing | Reproducible South African basin baseline with documented gaps |
+| 2 — Synthetic engineering | Compose water ledger, XSWC, hydraulic and hydrology reference cases | Analytical known-answer and adversarial results |
+| 3 — Data access | Secure lawful utility/plant/borehole data agreements and privacy protections | Signed scope, data dictionary, access and retention rules |
+| 4 — Project preparation | Select one DMA, one wastewater plant and one groundwater subcatchment for screening | Comparable options, uncertainty, lifecycle cost and no-go conditions |
+| 5 — Field qualification | Independent survey, calibrated instruments, laboratory testing and professional review | Site-specific verified baseline and approved pilot plan |
+| 6 — Pilot | Bounded, supervised intervention with control/holdout and follow-up | Independently verified service and ecological outcome |
+| 7 — Replication | Publish reusable evidence contracts, models and deployment packages | Second-site replication, lifecycle operations and local-capacity plan |
+
+Do not attempt all three physical pilots before Stage 3. The atlas and synthetic engineering can proceed in parallel, but access to physical utility and groundwater systems requires the responsible parties' explicit approval.
+
+## 13. Institutional and financing pathway
+
+Potential institutions to investigate—not partners or endorsements already secured:
+- Department of Water and Sanitation, water boards, Catchment Management Agencies and relevant municipalities;
+- Johannesburg Water and Rand Water for a bounded Gauteng/Vaal study;
+- ORASECOM, LIMCOM, ZAMCOM and OKACOM for relevant shared-basin contexts;
+- SADC Groundwater Management Institute and the SADC Groundwater Information Portal;
+- Water Research Commission, universities and accredited laboratories;
+- African Development Bank / African Water Facility for project-preparation pathways;
+- Development Bank of Southern Africa for South African project preparation;
+- World Bank Water Forward participants and implementing partners where the country/programme scope aligns.
+
+Luminous should initially sell or partner on data integration, diagnostics, model qualification, evidence systems and project preparation—not finance major civil works or assume the role of statutory water-service authority. Every proposed financing route requires a project-specific eligibility check and current due diligence.
+
+## 14. Go/no-go conditions and explicit non-goals
+
+Stop or redesign a candidate when:
+- no competent authority or lawful pathway is identified;
+- the water source, quality or sustainable yield is materially unknown;
+- environmental flows or community/right impacts cannot be assessed;
+- baseline and intervention effects cannot be distinguished;
+- lifecycle operations, replacement parts or operator capability are unfunded;
+- the project depends on unsupported model extrapolation;
+- uncertainty is hidden in a composite score;
+- the intervention merely moves scarcity, pollution or flood risk downstream;
+- benefits depend on coercive displacement, unconsented data use or inequitable access.
+
+Non-goals for v0.1:
+- no continental water-transfer blueprint;
+- no national or basin "surplus water" figure;
+- no claimed number of litres recoverable in Johannesburg;
+- no MAR site or borehole yield certification;
+- no potable-water quality verdict;
+- no legal allocation or transboundary treaty interpretation;
+- no automated actuation;
+- no construction design or bankable financial model;
+- no SOTA superiority or field impact claim.
+
+## 15. Immediate next work
+
+1. Review and merge the existing owner PRs in dependency order; do not reimplement their engines.
+2. Validate the source registry schema and source availability; add Africa-specific download recipes only after testing the actual products and licence conditions.
+3. Choose one Johannesburg DMA for an authorised data-readiness assessment, not a live-control deployment.
+4. Assemble an independent utility/hydrology/water-quality review group before selecting the wastewater and groundwater sites.
+5. Freeze a baseline and matched comparator plan before any physical intervention.
+
+The first win is not a megaproject. It is a small, independently reproducible demonstration that converts fragmented water data into a defensible decision and a measurable service improvement.
