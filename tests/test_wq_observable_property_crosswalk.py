@@ -22,6 +22,19 @@ class ObservablePropertyCrosswalkTests(unittest.TestCase):
         self.assertEqual(len(FIXTURE["mappings"]), 11)
         self.assertEqual(validate_fixture(SCHEMA, FIXTURE), [])
 
+    def test_constraint_order_does_not_change_exact_component_signature(self) -> None:
+        fixture = copy.deepcopy(FIXTURE)
+        mapping = next(x for x in fixture["mappings"] if x["case_id"] == "same-uri-version-is-exact")
+        mapping["source"]["components"]["constraints"] = [
+            "http://example.org/wq/constraint/a",
+            "http://example.org/wq/constraint/b"
+        ]
+        mapping["target"]["components"]["constraints"] = [
+            "http://example.org/wq/constraint/b",
+            "http://example.org/wq/constraint/a"
+        ]
+        self.assertEqual(validate_fixture(SCHEMA, fixture), [])
+
     def test_same_uri_with_changed_component_signature_is_not_exact(self) -> None:
         fixture = copy.deepcopy(FIXTURE)
         mapping = next(x for x in fixture["mappings"] if x["case_id"] == "same-uri-version-is-exact")
