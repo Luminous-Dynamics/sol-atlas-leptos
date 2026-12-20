@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/schemas/wq-observable-property-crosswalk-v0.1.schema.json",
+  "title": "Water Quality Observable Property Crosswalk Benchmark v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmark_id",
+    "version",
+    "claim_ceiling",
+    "mappings"
+  ],
+  "properties": {
+    "benchmark_id": {
+      "const": "WQ-OBSERVABLE-PROPERTY-CROSSWALK-001"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "claim_ceiling": {
+      "const": "SYNTHETIC_SEMANTIC_ALIGNMENT_ONLY"
+    },
+    "mappings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/mapping"
+      }
+    }
+  },
+  "$defs": {
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_uri",
+        "vocabulary_id",
+        "vocabulary_version",
+        "label",
+        "definition",
+        "components"
+      ],
+      "properties": {
+        "concept_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "vocabulary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vocabulary_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "object_of_interest_uri",
+            "property_uri",
+            "context_object_uri",
+            "matrix_uri",
+            "constraints"
+          ],
+          "properties": {
+            "object_of_interest_uri": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "property_uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "context_object_uri": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "matrix_uri": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "constraints": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "rule_version",
+        "review_status",
+        "review_authority",
+        "evidence_uris"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_status": {
+          "enum": [
+            "APPROVED",
+            "PROPOSED",
+            "REJECTED"
+          ]
+        },
+        "review_authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_uris": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "source",
+        "target",
+        "declared_relation",
+        "expected_relation",
+        "measurement_context_comparison",
+        "query_alignment_eligible",
+        "incompatibility_reasons"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/variable"
+        },
+        "target": {
+          "$ref": "#/$defs/variable"
+        },
+        "declared_relation": {
+          "enum": [
+            "EXACT",
+            "EQUIVALENT",
+            "NARROWER",
+            "BROADER",
+            "RELATED",
+            "NOT_EQUIVALENT",
+            "UNRESOLVED",
+            "NOT_COVERED"
+          ]
+        },
+        "expected_relation": {
+          "enum": [
+            "EXACT",
+            "EQUIVALENT",
+            "NARROWER",
+            "BROADER",
+            "RELATED",
+            "NOT_EQUIVALENT",
+            "UNRESOLVED",
+            "NOT_COVERED"
+          ]
+        },
+        "measurement_context_comparison": {
+          "enum": [
+            "NOT_ASSESSED",
+            "COMPATIBLE",
+            "UNIT_TRANSFORM_REQUIRED",
+            "METHOD_REVIEW_REQUIRED",
+            "NOT_COMPARABLE"
+          ]
+        },
+        "query_alignment_eligible": {
+          "type": "boolean"
+        },
+        "incompatibility_reasons": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rule": {
+          "$ref": "#/$defs/rule"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "declared_relation": {
+                "enum": [
+                  "EQUIVALENT",
+                  "NARROWER",
+                  "BROADER",
+                  "RELATED"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rule"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "declared_relation": {
+                "const": "NOT_EQUIVALENT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "incompatibility_reasons": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
