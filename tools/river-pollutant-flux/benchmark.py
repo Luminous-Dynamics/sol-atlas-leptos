@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -131,6 +132,37 @@ def sample_flow_stratified(points, budget):
     return selected
 
 
+def sample_flow_plus_random_sentinels(points, budget, seed=20261220):
+    """Flow-selected core plus time-stratified random sentinels; never uses concentration values."""
+    validate_series(points)
+    n = len(points)
+    if isinstance(budget, bool) or not isinstance(budget, int) or not 4 <= budget <= n:
+        raise ValueError("hybrid budget must be an integer between 4 and the series length")
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise ValueError("sentinel seed must be an integer")
+
+    sentinel_count = max(1, budget // 4)
+    core_budget = budget - sentinel_count
+    selected = set(sample_flow_stratified(points, core_budget))
+    rng = random.Random(seed)
+    interior_count = n - 2
+
+    for j in range(sentinel_count):
+        lo = 1 + j * interior_count // sentinel_count
+        hi = 1 + (j + 1) * interior_count // sentinel_count
+        candidates = [i for i in range(lo, hi) if i not in selected]
+        if not candidates:
+            candidates = [i for i in range(1, n - 1) if i not in selected]
+        if not candidates:
+            raise ValueError("no unused interior points available for sentinel sampling")
+        selected.add(rng.choice(candidates))
+
+    result = sorted(selected)
+    if len(result) != budget or result[0] != 0 or result[-1] != n - 1:
+        raise RuntimeError("hybrid sampler failed its exact-budget or endpoint invariant")
+    return result
+
+
 def estimate_load_kg(points, sample_indices, method):
     validate_sample_indices(points, sample_indices)
     if method == "piecewise_linear":
@@ -169,6 +201,7 @@ def benchmark_fixture(path):
         plans = {
             "equal_time": sample_equal_budget(points, budget),
             "flow_stratified": sample_flow_stratified(points, budget),
+            "flow_plus_random_sentinels": sample_flow_plus_random_sentinels(points, budget),
         }
         for plan_name, indices in plans.items():
             for estimator in ("piecewise_linear", "last_observation_carried_forward",
