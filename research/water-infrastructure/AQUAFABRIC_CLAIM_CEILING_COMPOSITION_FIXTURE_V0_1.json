@@ -123,7 +123,14 @@
       },
       "expected_disposition": "METHOD_TEST_ONLY",
       "expected_claim_status": "METHOD_BEHAVIOR_TESTED",
-      "expected_reason_codes": []
+      "expected_reason_codes": [],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "NOT_ASSESSED_FOR_FIELD_USE",
+        "measurement": "NOT_ASSESSED",
+        "physical_accounting": "SYNTHETIC_ONLY",
+        "outcome_identification": "BLOCKED_AS_EXPECTED"
+      }
     },
     {
       "case_id": "implementation-output-eligible",
@@ -177,7 +184,14 @@
       },
       "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
       "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
-      "expected_reason_codes": []
+      "expected_reason_codes": [],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "NOT_REQUIRED",
+        "physical_accounting": "NOT_REQUIRED",
+        "outcome_identification": "NOT_REQUIRED"
+      }
     },
     {
       "case_id": "operational-performance-eligible",
@@ -231,7 +245,14 @@
       },
       "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
       "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
-      "expected_reason_codes": []
+      "expected_reason_codes": [],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "PASS",
+        "physical_accounting": "NOT_REQUIRED",
+        "outcome_identification": "PASS"
+      }
     },
     {
       "case_id": "observed-physical-outcome-eligible",
@@ -285,7 +306,14 @@
       },
       "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
       "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
-      "expected_reason_codes": []
+      "expected_reason_codes": [],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "PASS",
+        "physical_accounting": "PASS",
+        "outcome_identification": "PASS"
+      }
     },
     {
       "case_id": "causal-effect-eligible-for-review",
@@ -339,7 +367,14 @@
       },
       "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
       "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
-      "expected_reason_codes": []
+      "expected_reason_codes": [],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "PASS",
+        "physical_accounting": "PASS",
+        "outcome_identification": "PASS"
+      }
     },
     {
       "case_id": "modelled-projection-eligible",
@@ -393,7 +428,14 @@
       },
       "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
       "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
-      "expected_reason_codes": []
+      "expected_reason_codes": [],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "NOT_REQUIRED",
+        "physical_accounting": "PASS",
+        "outcome_identification": "PASS"
+      }
     },
     {
       "case_id": "rejected-source-cannot-be-rescued",
@@ -450,7 +492,14 @@
       "expected_reason_codes": [
         "source_rejected",
         "claim_scope_prohibited"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "FAIL",
+        "rights_and_purpose": "FAIL",
+        "measurement": "PASS",
+        "physical_accounting": "PASS",
+        "outcome_identification": "PASS"
+      }
     },
     {
       "case_id": "investigating-source-cannot-promote",
@@ -508,7 +557,14 @@
         "source_requires_investigation",
         "source_not_independently_validated",
         "measurement_not_qualified"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "UNKNOWN",
+        "rights_and_purpose": "PASS",
+        "measurement": "UNKNOWN",
+        "physical_accounting": "PASS",
+        "outcome_identification": "PASS"
+      }
     },
     {
       "case_id": "synthetic-physical-result-cannot-promote-to-causal",
@@ -564,7 +620,14 @@
       "expected_claim_status": "NOT_ESTABLISHED",
       "expected_reason_codes": [
         "physical_evidence_synthetic"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "PASS",
+        "physical_accounting": "FAIL",
+        "outcome_identification": "PASS"
+      }
     },
     {
       "case_id": "unknown-rights-block-observed-outcome",
@@ -620,7 +683,14 @@
       "expected_claim_status": "NOT_ESTABLISHED",
       "expected_reason_codes": [
         "rights_unknown"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "UNKNOWN",
+        "rights_and_purpose": "UNKNOWN",
+        "measurement": "PASS",
+        "physical_accounting": "PASS",
+        "outcome_identification": "PASS"
+      }
     },
     {
       "case_id": "failed-quality-guardrail-blocks-causal",
@@ -677,7 +747,14 @@
       "expected_reason_codes": [
         "outcome_stage_blocked",
         "guardrail_failed"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "PASS",
+        "physical_accounting": "PASS",
+        "outcome_identification": "FAIL"
+      }
     },
     {
       "case_id": "e1-effect-estimate-is-invalid",
@@ -742,7 +819,14 @@
         "intervention_record_missing",
         "calibration_not_verified",
         "uncertainty_missing"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "UNKNOWN",
+        "physical_accounting": "PASS",
+        "outcome_identification": "FAIL"
+      }
     },
     {
       "case_id": "missing-preregistration-blocks-causal",
@@ -800,7 +884,14 @@
         "outcome_stage_blocked",
         "counterfactual_missing",
         "preregistration_missing"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "PASS",
+        "physical_accounting": "PASS",
+        "outcome_identification": "FAIL"
+      }
     },
     {
       "case_id": "unknown-guardrail-requires-investigation",
@@ -857,7 +948,14 @@
       "expected_reason_codes": [
         "outcome_stage_blocked",
         "guardrail_unknown"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "PASS",
+        "physical_accounting": "PASS",
+        "outcome_identification": "UNKNOWN"
+      }
     },
     {
       "case_id": "uncalibrated-measurement-blocks-operational",
@@ -914,7 +1012,14 @@
       "expected_reason_codes": [
         "measurement_not_qualified",
         "calibration_not_verified"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "UNKNOWN",
+        "physical_accounting": "NOT_REQUIRED",
+        "outcome_identification": "PASS"
+      }
     },
     {
       "case_id": "modelled-evidence-cannot-be-observed-outcome",
@@ -973,7 +1078,14 @@
         "outcome_evidence_tier_insufficient",
         "outcome_evidence_class_mismatch",
         "calibration_not_verified"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "UNKNOWN",
+        "physical_accounting": "FAIL",
+        "outcome_identification": "FAIL"
+      }
     },
     {
       "case_id": "unknown-guardrail-operational-performance",
@@ -1030,7 +1142,14 @@
       "expected_reason_codes": [
         "guardrail_unknown",
         "outcome_stage_blocked"
-      ]
+      ],
+      "expected_gate_vector": {
+        "source_applicability": "PASS",
+        "rights_and_purpose": "PASS",
+        "measurement": "PASS",
+        "physical_accounting": "NOT_REQUIRED",
+        "outcome_identification": "UNKNOWN"
+      }
     }
   ]
 }
