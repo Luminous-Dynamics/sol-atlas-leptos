@@ -34,7 +34,7 @@ The contract keeps these dimensions independent:
 
 - observed variable and modality;
 - spatial support class, target scale and nominal resolution;
-- temporal support kind and interval;
+- temporal support kind and interval, separate from the actual observation-period extent;
 - target-region coverage;
 - exact product/version pinning;
 - evidence state (metadata, sample, ingestion or independent validation);
@@ -84,11 +84,13 @@ The v0.1 fixture defines six profiles drawn from the #1049 catalogue:
 
 These are metadata-level profiles. The nominal 5.5 km CHIRPS resolution is an approximation of a 0.05-degree grid, not an invariant physical cell width; exact footprint and area must be calculated from the product CRS, latitude and pixel geometry during a future payload assessment. Similar care is required for all raster, regional-map and gridded products.
 
+The source contract also distinguishes **temporal cadence** from **temporal extent**. A monthly product may have monthly cadence while its last available observation is several years old. The task may request an explicit start/end period. A known bounded extent outside the requested period is rejected; an ongoing or unknown end date is investigable, never assumed current. Static reference layers are not silently treated as observations for a requested period.
+
 The frozen cases include:
 - admissible screening examples for precipitation, surface-water extent, regional storage context, regional hydrogeology, catchment topology and country statistics;
 - category-error negatives for rainfall-to-flood-warning, surface-extent-to-discharge, GRACE-to-local-groundwater-yield, regional-atlas-to-borehole-yield and static-topology-to-discharge;
-- investigation cases for unresolved version, minimum source state and product-specific licence review;
-- hard negatives for inadequate spatial resolution and geographic non-coverage.
+- investigation cases for unresolved version, minimum source state, product-specific licence review and an unverified end date for an ongoing series;
+- hard negatives for inadequate spatial resolution, geographic non-coverage and a requested period beyond a product's known observation extent.
 
 ## 6. Reference decision procedure
 
@@ -100,7 +102,7 @@ The reference evaluator uses deterministic reason codes and three ordered outcom
 
 A partial-coverage declaration is always investigable in v0.1. Without geometry or sub-region masks, the benchmark cannot claim complete coverage of an arbitrary target region from a partially covered source. The next release may refine this with exact footprint intersection, but it must preserve missing-geometry abstention.
 
-The evaluator does not perform interpolation, resampling, spatial joins, reprojection, time aggregation, unit conversion, statistical calibration or model inference. Those operations require their own provenance, uncertainty and validation contracts.
+The evaluator does not perform interpolation, resampling, spatial joins, reprojection, time aggregation, unit conversion, statistical calibration or model inference. A temporal-extent check is a metadata boundary check, not proof that every date in the declared window contains valid observations; payload-level gap and freshness checks remain a later stage. Those operations require their own provenance, uncertainty and validation contracts.
 
 ## 7. Baselines and fair comparison
 
@@ -149,7 +151,7 @@ HSACB v0.1 is intentionally metadata-only. Graduation to stronger evidence requi
 
 1. **Catalogue binding:** consume an immutable registry snapshot and verify every profile's catalogue ID, product, publisher and licence fields.
 2. **Payload acquisition:** record exact URL, retrieval time, byte digest, licence, product edition, tile/layer, CRS, datum, dimensions, timestamps, missingness and transformation history.
-3. **Spatial/temporal validation:** verify actual footprint intersection, pixel support, representativeness, temporal intervals, gaps, latency and time-zone semantics.
+3. **Spatial/temporal validation:** verify actual footprint intersection, pixel support, representativeness, exact observation start/end, within-period gaps, release latency and time-zone semantics.
 4. **Measurement fitness:** evaluate calibration, instrument identity, uncertainty, quality flags, station representativeness, parameter-specific sampling and data custody.
 5. **Independent validation:** compare against independent gauges, wells, discharge measurements or laboratory samples, using site/time holdouts and uncertainty-aware metrics.
 6. **Downstream composition:** only then pass qualified, claim-scoped observations to XSWC (#1048), AIOB (#1050), and the relevant Symtropy physical model or Mycelix evidence/authority workflow.
