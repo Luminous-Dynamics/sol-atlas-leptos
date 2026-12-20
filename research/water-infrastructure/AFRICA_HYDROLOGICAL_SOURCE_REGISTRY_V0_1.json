@@ -1,0 +1,202 @@
+{
+  "registry_id": "AQUAFABRIC-AFRICA-SOURCE-REGISTRY-001",
+  "schema_version": "africa-hydrological-source-registry-v0.1",
+  "checked_on": "2026-12-20",
+  "records": [
+    {
+      "source_id": "hydrosheds-v1-hydrobasins",
+      "publisher": "HydroSHEDS consortium",
+      "dataset_name": "HydroBASINS / HydroRIVERS / HydroLAKES",
+      "product_version": "HydroSHEDS v1 family; exact regional product/level must be pinned at ingestion",
+      "landing_page": "https://www.hydrosheds.org/products",
+      "metadata_page": "https://www.hydrosheds.org/",
+      "source_type": "hydrography",
+      "geographic_coverage": "Global products; African availability must be confirmed for the selected product, resolution and tile before ingestion.",
+      "temporal_coverage": "Static hydrographic reference products; underlying elevation and source epochs are product-specific.",
+      "spatial_resolution": "Multi-scale vector catchments/rivers/lakes; record product, HydroBASINS level, tile and source scale per export.",
+      "temporal_resolution": "Static/versioned",
+      "update_cadence": "Versioned releases; do not assume annual updates.",
+      "primary_uses": [
+        "Basin and sub-basin topology",
+        "Upstream/downstream connectivity",
+        "Catchment context for water accounting"
+      ],
+      "known_limitations": [
+        "HydroSHEDS v1 is derived largely from SRTM-era elevation and inherits source/topography limitations.",
+        "HydroSHEDS v2 releases are phased; the current published v2 data release covers the Americas, so do not substitute it for African v1 coverage without checking availability.",
+        "A catchment polygon or river line does not provide measured flow, water volume, water quality or legal allocation."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Check licence, attribution and redistribution conditions for the exact downloaded product.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20",
+      "africa_v2_status": "No African v2 product was confirmed in the published current release inventory on 2026-12-20."
+    },
+    {
+      "source_id": "chirps-v3",
+      "publisher": "Climate Hazards Center, University of California Santa Barbara",
+      "dataset_name": "Climate Hazards Center Infrared Precipitation with Stations",
+      "product_version": "CHIRPS v3; distinguish preliminary and final products",
+      "landing_page": "https://www.chc.ucsb.edu/data/chirps3",
+      "metadata_page": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt",
+      "source_type": "precipitation",
+      "geographic_coverage": "Land areas from 60 degrees north to 60 degrees south; includes Africa.",
+      "temporal_coverage": "1981 to near-present, product-dependent.",
+      "spatial_resolution": "0.05 degree gridded precipitation.",
+      "temporal_resolution": "Pentad and monthly products; daily products and preliminary/final distinctions must be pinned per use.",
+      "update_cadence": "Preliminary products are rapidly updated; final product is generally produced monthly. Pin retrieval time and product type.",
+      "primary_uses": [
+        "Catchment precipitation forcing",
+        "Drought and rainfall variability context",
+        "Historical rainfall-runoff model inputs"
+      ],
+      "known_limitations": [
+        "Gauge support varies spatially and can be sparse; satellite/gauge estimates are not local rain-gauge observations.",
+        "Preliminary and final products can differ; they must not be mixed silently within a benchmark.",
+        "Grid-cell precipitation does not by itself establish runoff, recharge, river flow or available yield."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Review CHC product terms and citation requirements before redistribution.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jrc-global-surface-water-v1-5",
+      "publisher": "European Commission Joint Research Centre / Copernicus Programme",
+      "dataset_name": "Global Surface Water",
+      "product_version": "Global Surface Water v1.5; series to 1984-2024",
+      "landing_page": "https://global-surface-water.appspot.com/download",
+      "metadata_page": "https://storage.googleapis.com/water-world/downloads_ancillary/DataUsersGuidev2024_v.5.pdf",
+      "source_type": "surface_water",
+      "geographic_coverage": "Global; includes Africa.",
+      "temporal_coverage": "1984-2024 for the v1.5 series.",
+      "spatial_resolution": "Landsat-derived approximately 30 m products; verify layer-specific grid and projection.",
+      "temporal_resolution": "Monthly history and annual/summary layers; pin the exact layer and epoch.",
+      "update_cadence": "Versioned product releases, not a real-time stream.",
+      "primary_uses": [
+        "Historical surface-water extent and seasonality",
+        "Water-body change screening",
+        "Context for catchment and floodplain analysis"
+      ],
+      "known_limitations": [
+        "Surface-water extent/occurrence is not discharge, depth, storage volume, water quality or legal availability.",
+        "Cloud, vegetation cover, sensor transitions and classification errors can affect detections.",
+        "The v1.5 2024 extension includes a transition to Landsat Collection 2; inspect the current data-user guide and cross-epoch caveats."
+      ],
+      "licence_status": "open_attribution_required",
+      "licence_notes": "The data access page identifies Copernicus Programme data as free to use subject to attribution/citation requirements; follow the current product terms.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "bgs-africa-groundwater-atlas",
+      "publisher": "British Geological Survey",
+      "dataset_name": "Africa Groundwater Atlas",
+      "product_version": "Living national hydrogeology profiles and downloadable country maps; pin file revision at download.",
+      "landing_page": "https://www.bgs.ac.uk/geology-projects/africa-groundwater-atlas/",
+      "source_type": "groundwater",
+      "geographic_coverage": "African national profiles; the publisher identifies downloadable GIS hydrogeology maps for 38 countries.",
+      "temporal_coverage": "Country/profile information has heterogeneous source dates; record the publication date of each map and reference.",
+      "spatial_resolution": "National/overview hydrogeological maps; not borehole-scale site characterisation.",
+      "temporal_resolution": "Static maps and periodically updated profiles.",
+      "update_cadence": "Living resource; updates vary by country and source.",
+      "primary_uses": [
+        "Regional groundwater screening",
+        "National hydrogeology context",
+        "Identify local monitoring organisations and follow-up sources"
+      ],
+      "known_limitations": [
+        "Overview maps cannot establish site-specific aquifer properties, sustainable yield or a recharge design.",
+        "Country profiles and cited reports may have different reference years.",
+        "Field geology, geophysics, borehole logs, pumping tests and water-quality analysis remain necessary for site decisions."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Check the licence and terms for each GIS map or underlying source before reuse.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "sadc-groundwater-information-portal",
+      "publisher": "SADC Groundwater Management Institute; portal development supported by IGRAC",
+      "dataset_name": "SADC Groundwater Information Portal",
+      "product_version": "Portal and individual layer versions must be pinned at retrieval.",
+      "landing_page": "https://sadc-gip.quartex.co.za/",
+      "metadata_page": "https://un-igrac.org/our-work/activities/sadc-groundwater-information-portal-gip/",
+      "source_type": "groundwater",
+      "geographic_coverage": "Southern African Development Community region.",
+      "temporal_coverage": "Layer-specific; the harmonised SADC hydrogeological map originates from the 2010 mapping project, with additional layers and documents from later projects.",
+      "spatial_resolution": "Map/layer-specific; record feature scale, CRS and source date per download.",
+      "temporal_resolution": "Mostly static mapped layers and documents; source-specific.",
+      "update_cadence": "Portal content changes as contributors publish or update layers; no uniform cadence.",
+      "primary_uses": [
+        "Regional groundwater context",
+        "Borehole and hydrogeological data discovery",
+        "Cross-border aquifer screening"
+      ],
+      "known_limitations": [
+        "The portal aggregates material from different projects and dates; it is not a uniformly current monitoring network.",
+        "A portal layer does not replace local aquifer testing, metrology or lawful access approval.",
+        "Record the layer owner, licence, source date and download bytes for every use."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Check individual layer access, contributor attribution, reuse and redistribution conditions.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "fao-aquastat-2026",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "dataset_name": "AQUASTAT Global Information System on Water and Agriculture",
+      "product_version": "2026 data release; variable-level reference years must be retained.",
+      "landing_page": "https://www.fao.org/aquastat/en/databases/",
+      "metadata_page": "https://www.fao.org/statistics/events/events-detail/aquastat-data-release.-2026-update/en",
+      "source_type": "statistics",
+      "geographic_coverage": "Country and regional statistics; global coverage including African countries.",
+      "temporal_coverage": "Many time series extend from 1960; the reference year depends on the indicator and country.",
+      "spatial_resolution": "Primarily country/region statistics; complementary sub-national irrigation and spatial resources are separate products.",
+      "temporal_resolution": "Annual release schedule, but individual variable update cadence and reference years differ.",
+      "update_cadence": "FAO announced a May 2026 data release and a March 2027 next release; do not assume every variable is measured annually.",
+      "primary_uses": [
+        "National water-resource and withdrawal context",
+        "Agricultural water management comparisons",
+        "Country-level baseline and cross-checks"
+      ],
+      "known_limitations": [
+        "National statistics are not local basin measurements or real-time utility telemetry.",
+        "Some water-resource indicators are long-term averages or have older reference years.",
+        "Retain metadata, unit, country, variable, reference year and methodology; do not compare unlike periods as current values."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Check FAO dataset terms, attribution and redistribution policy for each extract.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "nasa-grace-fo-storage",
+      "publisher": "NASA / GRACE and GRACE Follow-On science data system",
+      "dataset_name": "GRACE / GRACE-FO terrestrial water-storage products",
+      "product_version": "Product centre, release number, processing level and solution must be pinned before use.",
+      "landing_page": "https://grace.jpl.nasa.gov/data/get-data/",
+      "source_type": "terrestrial_water_storage",
+      "geographic_coverage": "Global, including Africa.",
+      "temporal_coverage": "GRACE and GRACE-FO mission periods; exact data continuity and release coverage depend on product.",
+      "spatial_resolution": "Coarse regional footprint; record the exact product's effective spatial support and filtering.",
+      "temporal_resolution": "Monthly for common gravity solutions, with missing months/product-specific caveats.",
+      "update_cadence": "Product-centre and solution dependent; pin release and download date.",
+      "primary_uses": [
+        "Regional total water-storage anomaly context",
+        "Large-area drought and storage trend cross-checks",
+        "Complementary evidence for basin-scale water balance"
+      ],
+      "known_limitations": [
+        "GRACE measures total water-storage change, not groundwater alone.",
+        "Groundwater estimates require separation of soil moisture, surface water, snow where relevant and other storage components, plus in-situ validation.",
+        "Coarse spatial support and processing leakage make it unsuitable as a standalone local borehole or municipal operating measurement."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Check the selected NASA/GRACE data centre's product-specific access, citation and redistribution terms.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    }
+  ]
+}
