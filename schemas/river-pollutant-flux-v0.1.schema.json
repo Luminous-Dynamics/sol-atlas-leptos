@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/schemas/river-pollutant-flux-v0.1.schema.json",
+  "title": "River Pollutant Flux Synthetic Benchmark Fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark_id",
+    "evidence_class",
+    "time_step_minutes",
+    "units",
+    "scenarios",
+    "claim_ceiling"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "benchmark_id": {
+      "const": "RPFB-SYNTHETIC-001"
+    },
+    "evidence_class": {
+      "const": "synthetic"
+    },
+    "time_step_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time",
+        "discharge",
+        "concentration",
+        "mass"
+      ],
+      "properties": {
+        "time": {
+          "const": "minute_from_synthetic_origin"
+        },
+        "discharge": {
+          "const": "m3/s"
+        },
+        "concentration": {
+          "const": "mg/L"
+        },
+        "mass": {
+          "const": "kg"
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario_id",
+          "description",
+          "observations"
+        ],
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observations": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time_minutes",
+                "q_m3_s",
+                "c_mg_l"
+              ],
+              "properties": {
+                "time_minutes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "q_m3_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "c_mg_l": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
