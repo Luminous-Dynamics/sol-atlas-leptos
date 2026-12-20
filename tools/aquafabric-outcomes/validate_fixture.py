@@ -28,10 +28,20 @@ def validate(record):
         errors.append("E3_E5_requires_preregistration")
     effect = record.get("effect_estimate")
     if effect is not None:
-        if not (effect["lower"] <= effect["estimate"] <= effect["upper"]):
-            errors.append("effect_estimate_outside_interval")
-        if not (0 < effect["confidence_level"] < 1):
-            errors.append("invalid_effect_confidence_level")
+        if not isinstance(effect, dict):
+            errors.append("effect_estimate_must_be_object_or_null")
+        else:
+            required_effect = ("estimate", "lower", "upper", "confidence_level", "method")
+            missing_effect = [key for key in required_effect if key not in effect]
+            if missing_effect:
+                errors.append("effect_estimate_missing:" + ",".join(missing_effect))
+            elif all(isinstance(effect[key], (int, float)) and not isinstance(effect[key], bool) for key in ("estimate", "lower", "upper", "confidence_level")):
+                if not (effect["lower"] <= effect["estimate"] <= effect["upper"]):
+                    errors.append("effect_estimate_outside_interval")
+                if not (0 < effect["confidence_level"] < 1):
+                    errors.append("invalid_effect_confidence_level")
+            else:
+                errors.append("effect_estimate_values_must_be_numeric")
     for gate in BLOCKING_GATES:
         if record["guardrails"].get(gate) not in ("passed", "not_applicable"):
             errors.append(f"blocking_guardrail:{gate}:{record['guardrails'].get(gate)}")
