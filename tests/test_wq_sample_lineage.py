@@ -22,8 +22,30 @@ class SampleLineageTests(unittest.TestCase):
         return next(x for x in FIXTURE["cases"] if x["case_id"] == case_id)
 
     def test_frozen_thirteen_case_corpus_passes(self) -> None:
-        self.assertEqual(len(FIXTURE["cases"]), 13)
+        self.assertEqual(len(FIXTURE["cases"]), 14)
         self.assertEqual(validate_fixture(SCHEMA, FIXTURE), [])
+
+    def test_transfer_and_receipt_change_custody_not_sample_identity(self) -> None:
+        case = self.case("transfer-and-lab-receipt-preserve-one-physical-sample")
+        result = evaluate_case(case)
+        self.assertEqual(result["status"], "PRESERVE")
+        transfer = next(event for event in case["events"] if event["event_type"] == "TRANSFERRED")
+        receipt = next(event for event in case["events"] if event["event_type"] == "RECEIVED")
+        self.assertEqual(transfer["source_entity_ids"], transfer["target_entity_ids"])
+        self.assertEqual(receipt["source_entity_ids"], receipt["target_entity_ids"])
+
+    def test_result_link_to_different_existing_sample_is_rejected(self) -> None:
+        case = copy.deepcopy(self.case("lab-accession-is-not-field-sample-identity"))
+        case["entities"].append({
+            "entity_id": "wrong-sample",
+            "entity_type": "sample",
+            "provider_namespace": "provider-A",
+            "external_id": "different-physical-specimen"
+        })
+        case["result_links"][0]["sample_entity_id"] = "wrong-sample"
+        result = evaluate_case(case)
+        self.assertEqual(result["status"], "REJECT")
+        self.assertIn("result_sample_lineage_mismatch", result["reason_codes"])
 
     def test_provider_namespaces_prevent_false_local_id_collision(self) -> None:
         result = evaluate_case(self.case("provider-local-id-collision-is-namespaced"))
