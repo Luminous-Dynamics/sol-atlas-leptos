@@ -185,16 +185,20 @@ pub enum OutcomeEvidenceTier {
 }
 
 impl OutcomeEvidenceTier {
-    fn is_at_least(self, minimum: u8) -> bool {
+    fn rank(self) -> Option<u8> {
         match self {
-            Self::E0 => 0 >= minimum,
-            Self::E1 => 1 >= minimum,
-            Self::E2 => 2 >= minimum,
-            Self::E3 => 3 >= minimum,
-            Self::E4 => 4 >= minimum,
-            Self::E5 => 5 >= minimum,
-            Self::NotRequired => false,
+            Self::E0 => Some(0),
+            Self::E1 => Some(1),
+            Self::E2 => Some(2),
+            Self::E3 => Some(3),
+            Self::E4 => Some(4),
+            Self::E5 => Some(5),
+            Self::NotRequired => None,
         }
+    }
+
+    fn is_at_least(self, minimum: u8) -> bool {
+        self.rank().is_some_and(|rank| rank >= minimum)
     }
 
     fn is_low_for_effect(self) -> bool {
