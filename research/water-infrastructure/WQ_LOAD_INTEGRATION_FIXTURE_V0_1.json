@@ -1,0 +1,697 @@
+{
+  "benchmark_id": "WQ-LOAD-INTEGRATION-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_LOAD_ACCOUNTING_ONLY",
+  "cases": [
+    {
+      "case_id": "synchronous-high-frequency-control",
+      "truth": {
+        "times_s": [
+          0,
+          3600,
+          7200,
+          10800
+        ],
+        "concentration_mg_l": [
+          2,
+          2,
+          10,
+          2
+        ],
+        "discharge_m3_s": [
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      "estimator": {
+        "method": "LINEAR_CQ_INTEGRATION",
+        "concentration_samples": [
+          {
+            "time_s": 0,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 7200,
+            "value": 10,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          }
+        ],
+        "discharge_samples": [
+          {
+            "time_s": 0,
+            "value": 1,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 7200,
+            "value": 4,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          }
+        ],
+        "alignment": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        },
+        "censoring_model": "NONE",
+        "unit_conversion_receipt": true,
+        "integration_method": "EXACT_LINEAR_PRODUCT"
+      },
+      "expected": {
+        "disposition": "EVALUATED",
+        "reason_codes": [],
+        "true_load_kg": 150,
+        "estimated_load_kg": 150,
+        "relative_error": 0,
+        "bias_kg": 0
+      }
+    },
+    {
+      "case_id": "sparse-sampling-misses-event-mobilized-nutrient",
+      "truth": {
+        "times_s": [
+          0,
+          3600,
+          7200,
+          10800
+        ],
+        "concentration_mg_l": [
+          2,
+          2,
+          10,
+          2
+        ],
+        "discharge_m3_s": [
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      "estimator": {
+        "method": "LINEAR_CQ_INTEGRATION",
+        "concentration_samples": [
+          {
+            "time_s": 0,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          }
+        ],
+        "discharge_samples": [
+          {
+            "time_s": 0,
+            "value": 1,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 7200,
+            "value": 4,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          }
+        ],
+        "alignment": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        },
+        "censoring_model": "NONE",
+        "unit_conversion_receipt": true,
+        "integration_method": "EXACT_LINEAR_PRODUCT"
+      },
+      "expected": {
+        "disposition": "EVALUATED",
+        "reason_codes": [],
+        "true_load_kg": 150,
+        "estimated_load_kg": 54.00000000000001,
+        "relative_error": -0.64,
+        "bias_kg": -96
+      }
+    },
+    {
+      "case_id": "sparse-sampling-misses-event-dilution",
+      "truth": {
+        "times_s": [
+          0,
+          3600,
+          7200,
+          10800
+        ],
+        "concentration_mg_l": [
+          10,
+          10,
+          2,
+          10
+        ],
+        "discharge_m3_s": [
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      "estimator": {
+        "method": "LINEAR_CQ_INTEGRATION",
+        "concentration_samples": [
+          {
+            "time_s": 0,
+            "value": 10,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 3600,
+            "value": 10,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 10800,
+            "value": 10,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          }
+        ],
+        "discharge_samples": [
+          {
+            "time_s": 0,
+            "value": 1,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 7200,
+            "value": 4,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          }
+        ],
+        "alignment": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        },
+        "censoring_model": "NONE",
+        "unit_conversion_receipt": true,
+        "integration_method": "EXACT_LINEAR_PRODUCT"
+      },
+      "expected": {
+        "disposition": "EVALUATED",
+        "reason_codes": [],
+        "true_load_kg": 174,
+        "estimated_load_kg": 270,
+        "relative_error": 0.5517241379310345,
+        "bias_kg": 96
+      }
+    },
+    {
+      "case_id": "asynchronous-concentration-and-flow-without-alignment-receipt",
+      "truth": {
+        "times_s": [
+          0,
+          3600,
+          7200,
+          10800
+        ],
+        "concentration_mg_l": [
+          2,
+          2,
+          10,
+          2
+        ],
+        "discharge_m3_s": [
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      "estimator": {
+        "method": "LINEAR_CQ_INTEGRATION",
+        "concentration_samples": [
+          {
+            "time_s": 0,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          }
+        ],
+        "discharge_samples": [
+          {
+            "time_s": 1800,
+            "value": 1.5,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 5400,
+            "value": 3,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 9000,
+            "value": 3,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          }
+        ],
+        "alignment": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        },
+        "censoring_model": "NONE",
+        "unit_conversion_receipt": true,
+        "integration_method": "EXACT_LINEAR_PRODUCT"
+      },
+      "expected": {
+        "disposition": "BLOCKED",
+        "reason_codes": [
+          "time_support_mismatch"
+        ],
+        "true_load_kg": 150,
+        "estimated_load_kg": null,
+        "relative_error": null,
+        "bias_kg": null
+      }
+    },
+    {
+      "case_id": "concentration-without-discharge-cannot-become-load",
+      "truth": {
+        "times_s": [
+          0,
+          3600,
+          7200,
+          10800
+        ],
+        "concentration_mg_l": [
+          2,
+          2,
+          10,
+          2
+        ],
+        "discharge_m3_s": [
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      "estimator": {
+        "method": "LINEAR_CQ_INTEGRATION",
+        "concentration_samples": [
+          {
+            "time_s": 0,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 7200,
+            "value": 10,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          }
+        ],
+        "discharge_samples": [],
+        "alignment": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        },
+        "censoring_model": "NONE",
+        "unit_conversion_receipt": true,
+        "integration_method": "EXACT_LINEAR_PRODUCT"
+      },
+      "expected": {
+        "disposition": "BLOCKED",
+        "reason_codes": [
+          "flow_evidence_missing"
+        ],
+        "true_load_kg": 150,
+        "estimated_load_kg": null,
+        "relative_error": null,
+        "bias_kg": null
+      }
+    },
+    {
+      "case_id": "left-censored-nondetect-without-censoring-model",
+      "truth": {
+        "times_s": [
+          0,
+          3600,
+          7200,
+          10800
+        ],
+        "concentration_mg_l": [
+          2,
+          0.1,
+          10,
+          2
+        ],
+        "discharge_m3_s": [
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      "estimator": {
+        "method": "LINEAR_CQ_INTEGRATION",
+        "concentration_samples": [
+          {
+            "time_s": 0,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 3600,
+            "value": null,
+            "unit": "mg/L",
+            "qualifier": "BELOW_LOQ",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 7200,
+            "value": 10,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "mg/L",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          }
+        ],
+        "discharge_samples": [
+          {
+            "time_s": 0,
+            "value": 1,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 7200,
+            "value": 4,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          }
+        ],
+        "alignment": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        },
+        "censoring_model": "NONE",
+        "unit_conversion_receipt": true,
+        "integration_method": "EXACT_LINEAR_PRODUCT"
+      },
+      "expected": {
+        "disposition": "INVESTIGATE",
+        "reason_codes": [
+          "censoring_model_missing"
+        ],
+        "true_load_kg": 135.18,
+        "estimated_load_kg": null,
+        "relative_error": null,
+        "bias_kg": null
+      }
+    },
+    {
+      "case_id": "incompatible-concentration-unit-without-conversion-receipt",
+      "truth": {
+        "times_s": [
+          0,
+          3600,
+          7200,
+          10800
+        ],
+        "concentration_mg_l": [
+          2,
+          2,
+          10,
+          2
+        ],
+        "discharge_m3_s": [
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      "estimator": {
+        "method": "LINEAR_CQ_INTEGRATION",
+        "concentration_samples": [
+          {
+            "time_s": 0,
+            "value": 2,
+            "unit": "mg/m3",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "mg/m3",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 7200,
+            "value": 10,
+            "unit": "mg/m3",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "mg/m3",
+            "qualifier": "NONE",
+            "lod_mg_l": null,
+            "loq_mg_l": null
+          }
+        ],
+        "discharge_samples": [
+          {
+            "time_s": 0,
+            "value": 1,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 3600,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 7200,
+            "value": 4,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          },
+          {
+            "time_s": 10800,
+            "value": 2,
+            "unit": "m3/s",
+            "quality_status": "VALID",
+            "rating_curve_receipt_id": null
+          }
+        ],
+        "alignment": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        },
+        "censoring_model": "NONE",
+        "unit_conversion_receipt": false,
+        "integration_method": "EXACT_LINEAR_PRODUCT"
+      },
+      "expected": {
+        "disposition": "BLOCKED",
+        "reason_codes": [
+          "unit_conversion_receipt_missing"
+        ],
+        "true_load_kg": 150,
+        "estimated_load_kg": null,
+        "relative_error": null,
+        "bias_kg": null
+      }
+    }
+  ]
+}
