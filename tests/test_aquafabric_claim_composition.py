@@ -4,6 +4,8 @@ from __future__ import annotations
 import copy
 import json
 import sys
+import tempfile
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -12,6 +14,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/aquafabric-claim-composition"))
 from validate import evaluate, validate_benchmark  # noqa: E402
+from verify_upstream_artifacts import VerificationError, verify_manifest  # noqa: E402
 
 SCHEMA_PATH = ROOT / "schemas/aquafabric-claim-ceiling-composition-v0.1.schema.json"
 FIXTURE_PATH = ROOT / "research/water-infrastructure/AQUAFABRIC_CLAIM_CEILING_COMPOSITION_FIXTURE_V0_1.json"
@@ -149,6 +152,89 @@ class ClaimCeilingCompositionTests(unittest.TestCase):
             },
         )
         self.assertFalse(any("score" in key.lower() for key in result))
+
+
+class UpstreamArtifactBindingTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.repo = Path(self.temp_dir.name)
+        self._git("init", "--quiet")
+        self._git("config", "user.name", "AquaFabric Test")
+        self._git("config", "user.email", "aquafabric-test@example.invalid")
+        self._git("remote", "add", "origin", "https://github.com/Luminous-Dynamics/sol-atlas-leptos.git")
+
+        self.paths = [
+            "schemas/test-hsacb.json",
+            "cross-scale/test-xswc.json",
+            "outcomes/test-aiob.json",
+        ]
+        for index, path in enumerate(self.paths):
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps({"owner": index}), encoding="utf-8")
+
+        self._git("add", ".")
+        self._git("commit", "--quiet", "-m", "fixture")
+        self.commit_sha = self._git("rev-parse", "HEAD")
+        self.bundles = []
+        for artifact_id, path in zip(("hsacb", "xswc", "aiob"), self.paths):
+            blob_sha = self._git("rev-parse", f"HEAD:{path}")
+            self.bundles.append({
+                "artifact_id": artifact_id,
+                "repository": "Luminous-Dynamics/sol-atlas-leptos",
+                "commit_sha": self.commit_sha,
+                "owner_issue_or_pr": "test",
+                "files": [{"path": path, "blob_sha": blob_sha}],
+            })
+
+    def tearDown(self) -> None:
+        self.temp_dir.cleanup()
+
+    def _git(self, *args: str) -> str:
+        result = subprocess.run(
+            ["git", "-C", str(self.repo), *args],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return result.stdout.strip()
+
+    def manifest(self) -> dict:
+        return {"upstream_artifacts": copy.deepcopy(self.bundles)}
+
+    def test_exact_commit_and_blob_bindings_pass(self) -> None:
+        result = verify_manifest(self.manifest(), self.repo, fetch_missing_commits=False)
+        self.assertEqual(result, {"artifact_bundles": 3, "commits": 1, "blobs": 3})
+
+    def test_substituted_blob_sha_is_rejected(self) -> None:
+        manifest = self.manifest()
+        manifest["upstream_artifacts"][0]["files"][0]["blob_sha"] = "0" * 40
+        with self.assertRaises(VerificationError):
+            verify_manifest(manifest, self.repo, fetch_missing_commits=False)
+
+    def test_missing_path_at_pinned_commit_is_rejected(self) -> None:
+        manifest = self.manifest()
+        manifest["upstream_artifacts"][1]["files"][0]["path"] = "missing/file.json"
+        with self.assertRaises(VerificationError):
+            verify_manifest(manifest, self.repo, fetch_missing_commits=False)
+
+    def test_nonexistent_commit_is_rejected(self) -> None:
+        manifest = self.manifest()
+        manifest["upstream_artifacts"][2]["commit_sha"] = "f" * 40
+        with self.assertRaises(VerificationError):
+            verify_manifest(manifest, self.repo, fetch_missing_commits=False)
+
+    def test_wrong_remote_repository_is_rejected(self) -> None:
+        self._git("remote", "set-url", "origin", "https://github.com/other/repository.git")
+        with self.assertRaises(VerificationError):
+            verify_manifest(self.manifest(), self.repo, fetch_missing_commits=False)
+
+    def test_path_traversal_in_manifest_is_rejected(self) -> None:
+        manifest = self.manifest()
+        manifest["upstream_artifacts"][0]["files"][0]["path"] = "../outside.json"
+        with self.assertRaises(VerificationError):
+            verify_manifest(manifest, self.repo, fetch_missing_commits=False)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
