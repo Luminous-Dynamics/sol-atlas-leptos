@@ -1,0 +1,195 @@
+{
+  "schema_version": "aquafabric-water-observation-v0.1",
+  "dataset_id": "AQUAFABRIC-WATER-OBS-SYNTH-001",
+  "evidence_class": "synthetic",
+  "claim_ceiling": "Synthetic interoperability contract fixture only. No Jukskei station, measurement, calibration, discharge, concentration or field claim is represented.",
+  "observations": [
+    {
+      "record_id": "SYN.STAGE.001",
+      "evidence_class": "synthetic",
+      "source": {
+        "source_id": "synthetic-sta-fixture",
+        "source_uri": "https://example.invalid/sensorthings/synthetic",
+        "source_encoding": "synthetic-fixture",
+        "source_version": "0.1",
+        "retrieved_at": "2026-12-20T00:00:00Z",
+        "raw_payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "conformance_status": "local_profile_tested"
+      },
+      "phenomenon_time": "2026-01-01T10:00:00Z",
+      "result_time": "2026-01-01T10:00:00Z",
+      "station": {
+        "station_id": "SYN-GAUGE-01",
+        "name": "Synthetic gauge",
+        "latitude": -26.1,
+        "longitude": 28.1,
+        "crs": "EPSG:4326",
+        "vertical_datum": "SYN-DATUM-01"
+      },
+      "procedure": {
+        "procedure_id": "SYN-SENSOR-LEVEL-01",
+        "procedure_type": "sensor",
+        "name": "Synthetic level sensor",
+        "version": "0.1",
+        "calibration_status": "unknown"
+      },
+      "observed_property": "water_level",
+      "value": 1.24,
+      "unit": "m",
+      "measurement_basis": "direct_sensor",
+      "quality_flag": "unknown",
+      "used_in_estimation": false
+    },
+    {
+      "record_id": "SYN.DISCHARGE.001",
+      "evidence_class": "synthetic",
+      "source": {
+        "source_id": "synthetic-sta-fixture",
+        "source_uri": "https://example.invalid/sensorthings/synthetic",
+        "source_encoding": "synthetic-fixture",
+        "source_version": "0.1",
+        "retrieved_at": "2026-12-20T00:00:00Z",
+        "raw_payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "conformance_status": "local_profile_tested"
+      },
+      "phenomenon_time": "2026-01-01T10:00:00Z",
+      "result_time": "2026-01-01T10:01:00Z",
+      "station": {
+        "station_id": "SYN-GAUGE-01",
+        "name": "Synthetic gauge",
+        "latitude": -26.1,
+        "longitude": 28.1,
+        "crs": "EPSG:4326",
+        "vertical_datum": "SYN-DATUM-01"
+      },
+      "procedure": {
+        "procedure_id": "SYN-RATING-CURVE-01",
+        "procedure_type": "rating_curve",
+        "name": "Synthetic rating curve",
+        "version": "2",
+        "calibration_status": "unknown"
+      },
+      "observed_property": "discharge",
+      "value": 1.8,
+      "unit": "m3/s",
+      "measurement_basis": "rating_curve_derived",
+      "quality_flag": "unknown",
+      "used_in_estimation": false,
+      "derivation": {
+        "rating_curve_id": "SYN-RC-01",
+        "rating_curve_version": "2",
+        "stage_datum": "SYN-DATUM-01",
+        "valid_from": "2025-01-01T00:00:00Z",
+        "valid_to": "2027-01-01T00:00:00Z",
+        "source_stage_observation_ref": "SYN.STAGE.001",
+        "uncertainty_model": "Synthetic illustrative uncertainty model",
+        "uncertainty_pct": 10
+      }
+    },
+    {
+      "record_id": "SYN.RAIN.001",
+      "evidence_class": "synthetic",
+      "source": {
+        "source_id": "synthetic-sta-fixture",
+        "source_uri": "https://example.invalid/sensorthings/synthetic",
+        "source_encoding": "synthetic-fixture",
+        "source_version": "0.1",
+        "retrieved_at": "2026-12-20T00:00:00Z",
+        "raw_payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "conformance_status": "local_profile_tested"
+      },
+      "phenomenon_time": "2026-01-01T10:00:00Z",
+      "result_time": "2026-01-01T10:00:00Z",
+      "station": {
+        "station_id": "SYN-RAIN-01",
+        "name": "Synthetic rain gauge",
+        "latitude": -26.1,
+        "longitude": 28.1,
+        "crs": "EPSG:4326"
+      },
+      "procedure": {
+        "procedure_id": "SYN-RAIN-SENSOR-01",
+        "procedure_type": "sensor",
+        "name": "Synthetic rain gauge",
+        "version": "0.1",
+        "calibration_status": "unknown"
+      },
+      "observed_property": "rainfall",
+      "value": 4.2,
+      "unit": "mm",
+      "measurement_basis": "direct_sensor",
+      "quality_flag": "unknown",
+      "used_in_estimation": false
+    },
+    {
+      "record_id": "SYN.CHEM.001",
+      "evidence_class": "synthetic",
+      "source": {
+        "source_id": "synthetic-lab-fixture",
+        "source_uri": "https://example.invalid/lab/synthetic",
+        "source_encoding": "synthetic-fixture",
+        "source_version": "0.1",
+        "retrieved_at": "2026-12-20T00:00:00Z",
+        "raw_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "conformance_status": "local_profile_tested"
+      },
+      "phenomenon_time": "2026-01-01T10:10:00Z",
+      "result_time": "2026-01-02T09:00:00Z",
+      "station": {
+        "station_id": "SYN-GAUGE-01",
+        "name": "Synthetic gauge",
+        "latitude": -26.1,
+        "longitude": 28.1,
+        "crs": "EPSG:4326"
+      },
+      "procedure": {
+        "procedure_id": "SYN-LAB-01",
+        "procedure_type": "laboratory_method",
+        "name": "Synthetic lab assay",
+        "version": "0.1",
+        "calibration_status": "not_applicable"
+      },
+      "observed_property": "chemical_concentration",
+      "value": 0.42,
+      "unit": "mg/L",
+      "measurement_basis": "laboratory_analysis",
+      "quality_flag": "unknown",
+      "used_in_estimation": false
+    },
+    {
+      "record_id": "SYN.MICROBE.001",
+      "evidence_class": "synthetic",
+      "source": {
+        "source_id": "synthetic-lab-fixture",
+        "source_uri": "https://example.invalid/lab/synthetic",
+        "source_encoding": "synthetic-fixture",
+        "source_version": "0.1",
+        "retrieved_at": "2026-12-20T00:00:00Z",
+        "raw_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "conformance_status": "local_profile_tested"
+      },
+      "phenomenon_time": "2026-01-01T10:10:00Z",
+      "result_time": "2026-01-02T09:00:00Z",
+      "station": {
+        "station_id": "SYN-GAUGE-01",
+        "name": "Synthetic gauge",
+        "latitude": -26.1,
+        "longitude": 28.1,
+        "crs": "EPSG:4326"
+      },
+      "procedure": {
+        "procedure_id": "SYN-MICROBE-LAB-01",
+        "procedure_type": "laboratory_method",
+        "name": "Synthetic microbial assay",
+        "version": "0.1",
+        "calibration_status": "not_applicable"
+      },
+      "observed_property": "microbial_indicator",
+      "value": 2.4,
+      "unit": "log10 CFU/100 mL",
+      "measurement_basis": "laboratory_analysis",
+      "quality_flag": "unknown",
+      "used_in_estimation": false
+    }
+  ]
+}

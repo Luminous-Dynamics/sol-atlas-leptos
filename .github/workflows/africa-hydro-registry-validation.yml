@@ -1,0 +1,41 @@
+name: AquaFabric Africa source-registry validation
+
+on:
+  pull_request:
+    paths:
+      - "research/water-infrastructure/AQUAFABRIC_AFRICA_PROGRAMME_V0_1.md"
+      - "research/water-infrastructure/AFRICA_HYDROLOGICAL_SOURCE_REGISTRY_V0_1.json"
+      - "schemas/africa-hydrological-source-record-v0.1.schema.json"
+      - "tools/validate_africa_hydro_registry.py"
+      - "tests/test_africa_hydro_registry.py"
+      - ".github/workflows/africa-hydro-registry-validation.yml"
+  push:
+    paths:
+      - "research/water-infrastructure/AQUAFABRIC_AFRICA_PROGRAMME_V0_1.md"
+      - "research/water-infrastructure/AFRICA_HYDROLOGICAL_SOURCE_REGISTRY_V0_1.json"
+      - "schemas/africa-hydrological-source-record-v0.1.schema.json"
+      - "tools/validate_africa_hydro_registry.py"
+      - "tests/test_africa_hydro_registry.py"
+      - ".github/workflows/africa-hydro-registry-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  registry-contract:
+    name: Validate source registry contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validator
+        run: python -m pip install jsonschema==4.26.0
+      - name: Validate Draft 2020-12 schema and registry
+        run: python tools/validate_africa_hydro_registry.py
+      - name: Run adversarial registry tests
+        run: python -m unittest discover -s tests -p "test_africa_hydro_registry.py" -v

@@ -1,0 +1,144 @@
+{
+  "schema_version": "one-health-evidence-v0.1",
+  "dataset_id": "AQUAFABRIC-OH-SYNTH-001",
+  "evidence_class": "synthetic",
+  "claim_ceiling": "Synthetic contract fixture only. It contains no real Jukskei sample, isolate, genome, clinical record or health-risk result.",
+  "records": [
+    {
+      "record_id": "SAMPLE.SYN.001",
+      "record_type": "environmental_sample",
+      "evidence_class": "synthetic",
+      "provenance": {
+        "source_id": "synthetic-fixture-v0.1",
+        "source_uri": "https://example.invalid/aquafabric/synthetic-fixture",
+        "custodian": "AquaFabric test fixture",
+        "retrieved_on": "2026-12-20",
+        "licence_status": "synthetic_no_rights_claim"
+      },
+      "access_class": "synthetic_only",
+      "sample_id": "SYN-JKS-001",
+      "collected_at": "2026-01-01T10:00:00Z",
+      "site": {
+        "site_id": "SYN-SITE-A",
+        "name": "Synthetic river site A",
+        "latitude": -26.1,
+        "longitude": 28.1,
+        "crs": "WGS84",
+        "location_access": "generalized"
+      },
+      "matrix": "river_water",
+      "collection_method": "Synthetic grab sample",
+      "sample_volume_ml": 2000,
+      "preservation": "Synthetic fixture only",
+      "chain_of_custody_ref": "SYN-COC-001",
+      "ethics_or_access_basis": "Synthetic test record; no field collection."
+    },
+    {
+      "record_id": "CHEM.SYN.001",
+      "record_type": "chemical_observation",
+      "evidence_class": "synthetic",
+      "provenance": {
+        "source_id": "synthetic-fixture-v0.1",
+        "source_uri": "https://example.invalid/aquafabric/synthetic-fixture",
+        "custodian": "AquaFabric test fixture",
+        "retrieved_on": "2026-12-20",
+        "licence_status": "synthetic_no_rights_claim"
+      },
+      "access_class": "synthetic_only",
+      "sample_ref": "SAMPLE.SYN.001",
+      "observed_at": "2026-01-01T10:15:00Z",
+      "measurand": "Total dissolved solids",
+      "value": 160,
+      "unit": "mg/L",
+      "method": "Synthetic illustration",
+      "quality_flag": "unknown"
+    },
+    {
+      "record_id": "MICROBE.SYN.001",
+      "record_type": "microbial_observation",
+      "evidence_class": "synthetic",
+      "provenance": {
+        "source_id": "synthetic-fixture-v0.1",
+        "source_uri": "https://example.invalid/aquafabric/synthetic-fixture",
+        "custodian": "AquaFabric test fixture",
+        "retrieved_on": "2026-12-20",
+        "licence_status": "synthetic_no_rights_claim"
+      },
+      "access_class": "synthetic_only",
+      "sample_ref": "SAMPLE.SYN.001",
+      "observed_at": "2026-01-01T10:30:00Z",
+      "organism_or_indicator": "Synthetic fecal indicator",
+      "result_kind": "culture_count",
+      "value": 2.4,
+      "unit": "log10 CFU/100 mL",
+      "method": "Synthetic illustration",
+      "quality_flag": "unknown",
+      "interpretation_ceiling": "Synthetic microbial indicator value; not a field result, risk estimate or pathogen finding."
+    },
+    {
+      "record_id": "ISOLATE.SYN.001",
+      "record_type": "pathogen_isolate",
+      "evidence_class": "synthetic",
+      "provenance": {
+        "source_id": "synthetic-fixture-v0.1",
+        "source_uri": "https://example.invalid/aquafabric/synthetic-fixture",
+        "custodian": "AquaFabric test fixture",
+        "retrieved_on": "2026-12-20",
+        "licence_status": "synthetic_no_rights_claim"
+      },
+      "access_class": "synthetic_only",
+      "sample_ref": "SAMPLE.SYN.001",
+      "isolate_id": "SYN-ISOLATE-001",
+      "taxon": "Synthetic demonstration taxon",
+      "confirmation_method": "Synthetic placeholder; no organism handled",
+      "chain_of_custody_ref": "SYN-COC-001",
+      "interpretation_ceiling": "Synthetic typed record only; no organism was collected or cultured."
+    },
+    {
+      "record_id": "GENOME.SYN.001",
+      "record_type": "genome_analysis",
+      "evidence_class": "synthetic",
+      "provenance": {
+        "source_id": "synthetic-fixture-v0.1",
+        "source_uri": "https://example.invalid/aquafabric/synthetic-fixture",
+        "custodian": "AquaFabric test fixture",
+        "retrieved_on": "2026-12-20",
+        "licence_status": "synthetic_no_rights_claim"
+      },
+      "access_class": "synthetic_only",
+      "isolate_ref": "ISOLATE.SYN.001",
+      "accession": "SYNTHETIC:ASSEMBLY-001",
+      "sequence_data_type": "analysis_summary",
+      "pipeline_name": "Synthetic example",
+      "pipeline_version": "0.0.0",
+      "reference_database_version": "SYNTHETIC-NONE",
+      "quality_status": "unknown",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "interpretation_ceiling": "Synthetic genome metadata only; no nucleotide sequence or real accession."
+    },
+    {
+      "record_id": "LINK.SYN.001",
+      "record_type": "epidemiological_comparison",
+      "evidence_class": "synthetic",
+      "provenance": {
+        "source_id": "synthetic-fixture-v0.1",
+        "source_uri": "https://example.invalid/aquafabric/synthetic-fixture",
+        "custodian": "AquaFabric test fixture",
+        "retrieved_on": "2026-12-20",
+        "licence_status": "synthetic_no_rights_claim"
+      },
+      "access_class": "synthetic_only",
+      "environmental_genome_ref": "GENOME.SYN.001",
+      "comparison_method": "Synthetic relatedness comparison placeholder",
+      "clinical_comparator_dataset": "SYNTHETIC-CONTROL-PANEL",
+      "clinical_comparator_count": 10,
+      "relatedness_threshold": "Synthetic-only threshold",
+      "relatedness_result": "not_evaluated",
+      "transmission_direction_asserted": false,
+      "specific_source_asserted": false,
+      "patient_level_data_included": false,
+      "ethics_review_status": "not_applicable_synthetic",
+      "interpretation_ceiling": "Synthetic placeholder; no clinical data, epidemiological inference or transmission claim."
+    }
+  ]
+}

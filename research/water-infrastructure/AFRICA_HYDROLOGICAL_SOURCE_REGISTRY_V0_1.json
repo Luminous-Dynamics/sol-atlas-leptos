@@ -1,0 +1,558 @@
+{
+  "registry_id": "AQUAFABRIC-AFRICA-SOURCE-REGISTRY-001",
+  "schema_version": "africa-hydrological-source-registry-v0.1",
+  "checked_on": "2026-12-20",
+  "records": [
+    {
+      "source_id": "hydrosheds-v1-hydrobasins",
+      "publisher": "HydroSHEDS consortium",
+      "dataset_name": "HydroBASINS / HydroRIVERS / HydroLAKES",
+      "product_version": "HydroSHEDS v1 family; exact regional product/level must be pinned at ingestion",
+      "landing_page": "https://www.hydrosheds.org/products",
+      "metadata_page": "https://www.hydrosheds.org/",
+      "source_type": "hydrography",
+      "geographic_coverage": "Global products; African availability must be confirmed for the selected product, resolution and tile before ingestion.",
+      "temporal_coverage": "Static hydrographic reference products; underlying elevation and source epochs are product-specific.",
+      "spatial_resolution": "Multi-scale vector catchments/rivers/lakes; record product, HydroBASINS level, tile and source scale per export.",
+      "temporal_resolution": "Static/versioned",
+      "update_cadence": "Versioned releases; do not assume annual updates.",
+      "primary_uses": [
+        "Basin and sub-basin topology",
+        "Upstream/downstream connectivity",
+        "Catchment context for water accounting"
+      ],
+      "known_limitations": [
+        "HydroSHEDS v1 is derived largely from SRTM-era elevation and inherits source/topography limitations.",
+        "HydroSHEDS v2 releases are phased; the current published v2 data release covers the Americas, so do not substitute it for African v1 coverage without checking availability.",
+        "A catchment polygon or river line does not provide measured flow, water volume, water quality or legal allocation."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Check licence, attribution and redistribution conditions for the exact downloaded product.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20",
+      "africa_v2_status": "No African v2 product was confirmed in the published current release inventory on 2026-12-20."
+    },
+    {
+      "source_id": "chirps-v3",
+      "publisher": "Climate Hazards Center, University of California Santa Barbara",
+      "dataset_name": "Climate Hazards Center Infrared Precipitation with Stations",
+      "product_version": "CHIRPS v3; distinguish preliminary and final products",
+      "landing_page": "https://www.chc.ucsb.edu/data/chirps3",
+      "metadata_page": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt",
+      "source_type": "precipitation",
+      "geographic_coverage": "Land areas from 60 degrees north to 60 degrees south; includes Africa.",
+      "temporal_coverage": "1981 to near-present, product-dependent.",
+      "spatial_resolution": "0.05 degree gridded precipitation.",
+      "temporal_resolution": "Pentad and monthly products; daily products and preliminary/final distinctions must be pinned per use.",
+      "update_cadence": "Preliminary products are rapidly updated; final product is generally produced monthly. Pin retrieval time and product type.",
+      "primary_uses": [
+        "Catchment precipitation forcing",
+        "Drought and rainfall variability context",
+        "Historical rainfall-runoff model inputs"
+      ],
+      "known_limitations": [
+        "Gauge support varies spatially and can be sparse; satellite/gauge estimates are not local rain-gauge observations.",
+        "Preliminary and final products can differ; they must not be mixed silently within a benchmark.",
+        "Grid-cell precipitation does not by itself establish runoff, recharge, river flow or available yield."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Review CHC product terms and citation requirements before redistribution.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jrc-global-surface-water-v1-5",
+      "publisher": "European Commission Joint Research Centre / Copernicus Programme",
+      "dataset_name": "Global Surface Water",
+      "product_version": "Global Surface Water v1.5; series to 1984-2024",
+      "landing_page": "https://global-surface-water.appspot.com/download",
+      "metadata_page": "https://storage.googleapis.com/water-world/downloads_ancillary/DataUsersGuidev2024_v.5.pdf",
+      "source_type": "surface_water",
+      "geographic_coverage": "Global; includes Africa.",
+      "temporal_coverage": "1984-2024 for the v1.5 series.",
+      "spatial_resolution": "Landsat-derived approximately 30 m products; verify layer-specific grid and projection.",
+      "temporal_resolution": "Monthly history and annual/summary layers; pin the exact layer and epoch.",
+      "update_cadence": "Versioned product releases, not a real-time stream.",
+      "primary_uses": [
+        "Historical surface-water extent and seasonality",
+        "Water-body change screening",
+        "Context for catchment and floodplain analysis"
+      ],
+      "known_limitations": [
+        "Surface-water extent/occurrence is not discharge, depth, storage volume, water quality or legal availability.",
+        "Cloud, vegetation cover, sensor transitions and classification errors can affect detections.",
+        "The v1.5 2024 extension includes a transition to Landsat Collection 2; inspect the current data-user guide and cross-epoch caveats."
+      ],
+      "licence_status": "open_attribution_required",
+      "licence_notes": "The data access page identifies Copernicus Programme data as free to use subject to attribution/citation requirements; follow the current product terms.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "bgs-africa-groundwater-atlas",
+      "publisher": "British Geological Survey",
+      "dataset_name": "Africa Groundwater Atlas",
+      "product_version": "Living national hydrogeology profiles and downloadable country maps; pin file revision at download.",
+      "landing_page": "https://www.bgs.ac.uk/geology-projects/africa-groundwater-atlas/",
+      "source_type": "groundwater",
+      "geographic_coverage": "African national profiles; the publisher identifies downloadable GIS hydrogeology maps for 38 countries.",
+      "temporal_coverage": "Country/profile information has heterogeneous source dates; record the publication date of each map and reference.",
+      "spatial_resolution": "National/overview hydrogeological maps; not borehole-scale site characterisation.",
+      "temporal_resolution": "Static maps and periodically updated profiles.",
+      "update_cadence": "Living resource; updates vary by country and source.",
+      "primary_uses": [
+        "Regional groundwater screening",
+        "National hydrogeology context",
+        "Identify local monitoring organisations and follow-up sources"
+      ],
+      "known_limitations": [
+        "Overview maps cannot establish site-specific aquifer properties, sustainable yield or a recharge design.",
+        "Country profiles and cited reports may have different reference years.",
+        "Field geology, geophysics, borehole logs, pumping tests and water-quality analysis remain necessary for site decisions."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Check the licence and terms for each GIS map or underlying source before reuse.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "sadc-groundwater-information-portal",
+      "publisher": "SADC Groundwater Management Institute; portal development supported by IGRAC",
+      "dataset_name": "SADC Groundwater Information Portal",
+      "product_version": "Portal and individual layer versions must be pinned at retrieval.",
+      "landing_page": "https://sadc-gip.quartex.co.za/",
+      "metadata_page": "https://un-igrac.org/our-work/activities/sadc-groundwater-information-portal-gip/",
+      "source_type": "groundwater",
+      "geographic_coverage": "Southern African Development Community region.",
+      "temporal_coverage": "Layer-specific; the harmonised SADC hydrogeological map originates from the 2010 mapping project, with additional layers and documents from later projects.",
+      "spatial_resolution": "Map/layer-specific; record feature scale, CRS and source date per download.",
+      "temporal_resolution": "Mostly static mapped layers and documents; source-specific.",
+      "update_cadence": "Portal content changes as contributors publish or update layers; no uniform cadence.",
+      "primary_uses": [
+        "Regional groundwater context",
+        "Borehole and hydrogeological data discovery",
+        "Cross-border aquifer screening"
+      ],
+      "known_limitations": [
+        "The portal aggregates material from different projects and dates; it is not a uniformly current monitoring network.",
+        "A portal layer does not replace local aquifer testing, metrology or lawful access approval.",
+        "Record the layer owner, licence, source date and download bytes for every use."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Check individual layer access, contributor attribution, reuse and redistribution conditions.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "fao-aquastat-2026",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "dataset_name": "AQUASTAT Global Information System on Water and Agriculture",
+      "product_version": "2026 data release; variable-level reference years must be retained.",
+      "landing_page": "https://www.fao.org/aquastat/en/databases/",
+      "metadata_page": "https://www.fao.org/statistics/events/events-detail/aquastat-data-release.-2026-update/en",
+      "source_type": "statistics",
+      "geographic_coverage": "Country and regional statistics; global coverage including African countries.",
+      "temporal_coverage": "Many time series extend from 1960; the reference year depends on the indicator and country.",
+      "spatial_resolution": "Primarily country/region statistics; complementary sub-national irrigation and spatial resources are separate products.",
+      "temporal_resolution": "Annual release schedule, but individual variable update cadence and reference years differ.",
+      "update_cadence": "FAO announced a May 2026 data release and a March 2027 next release; do not assume every variable is measured annually.",
+      "primary_uses": [
+        "National water-resource and withdrawal context",
+        "Agricultural water management comparisons",
+        "Country-level baseline and cross-checks"
+      ],
+      "known_limitations": [
+        "National statistics are not local basin measurements or real-time utility telemetry.",
+        "Some water-resource indicators are long-term averages or have older reference years.",
+        "Retain metadata, unit, country, variable, reference year and methodology; do not compare unlike periods as current values."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Check FAO dataset terms, attribution and redistribution policy for each extract.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "nasa-grace-fo-storage",
+      "publisher": "NASA / GRACE and GRACE Follow-On science data system",
+      "dataset_name": "GRACE / GRACE-FO terrestrial water-storage products",
+      "product_version": "Product centre, release number, processing level and solution must be pinned before use.",
+      "landing_page": "https://grace.jpl.nasa.gov/data/get-data/",
+      "source_type": "terrestrial_water_storage",
+      "geographic_coverage": "Global, including Africa.",
+      "temporal_coverage": "GRACE and GRACE-FO mission periods; exact data continuity and release coverage depend on product.",
+      "spatial_resolution": "Coarse regional footprint; record the exact product's effective spatial support and filtering.",
+      "temporal_resolution": "Monthly for common gravity solutions, with missing months/product-specific caveats.",
+      "update_cadence": "Product-centre and solution dependent; pin release and download date.",
+      "primary_uses": [
+        "Regional total water-storage anomaly context",
+        "Large-area drought and storage trend cross-checks",
+        "Complementary evidence for basin-scale water balance"
+      ],
+      "known_limitations": [
+        "GRACE measures total water-storage change, not groundwater alone.",
+        "Groundwater estimates require separation of soil moisture, surface water, snow where relevant and other storage components, plus in-situ validation.",
+        "Coarse spatial support and processing leakage make it unsuitable as a standalone local borehole or municipal operating measurement."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Check the selected NASA/GRACE data centre's product-specific access, citation and redistribution terms.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jukskei-headwaters-wftf-station",
+      "publisher": "Water for the Future, with City of Johannesburg and SRK Consulting; Bureau Veritas laboratory analysis is named on the source page",
+      "dataset_name": "Upper Jukskei headwaters monitoring station and associated laboratory samples",
+      "product_version": "Station described on the publisher website; instrument model, firmware, station identifier and dataset revision are not published on the page. Bureau Veritas report 730109 is referenced for E. coli and chemical samples, without a visible sample date in the page text.",
+      "landing_page": "https://www.waterforthefuture.co.za/water-monitoring",
+      "metadata_page": "https://www.waterforthefuture.co.za/water-monitoring",
+      "source_type": "surface_water",
+      "geographic_coverage": "Upper Jukskei River near its daylight point, Johannesburg, Gauteng, South Africa; exact coordinates and CRS must be requested and verified.",
+      "temporal_coverage": "The page documents installation and a generated time series, but does not expose the station start date, continuity, latest valid observation date or historical extent.",
+      "spatial_resolution": "Single culvert installation; coordinate, vertical datum, intake position and representativeness are not specified in the public page.",
+      "temporal_resolution": "Unknown; water-quality sampling, flow logging and meteorological recording intervals require confirmation.",
+      "update_cadence": "Current operational status and data publication cadence are not stated; contact the station custodian.",
+      "primary_uses": [
+        "Candidate local reference for upper-Jukskei flow and water-quality evidence",
+        "Potential event-response and rainfall/runoff context if continuous series and calibration records are available",
+        "Potential community-led monitoring and data-literacy collaboration"
+      ],
+      "known_limitations": [
+        "The public page documents that a station was installed; it does not establish that the station is still operational on the registry check date.",
+        "No machine-readable raw time series, API, station coordinates, sample cadence, calibration history or quality flags are exposed in the page text.",
+        "Report 730109 is referenced for E. coli and chemical samples, but the page text does not establish collection date, methods, units, detection limits or chain of custody.",
+        "Do not infer continuous pollutant load from intermittent lab samples without aligned discharge, temporal sampling design and uncertainty analysis."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Request written permission and data-use terms from the relevant custodians (Water for the Future, City of Johannesburg/SRK as applicable, and laboratory rights holder) before ingestion, publication or redistribution.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-rqis-surface-water-quality",
+      "publisher": "South African Department of Water and Sanitation, Resource Quality Information Services",
+      "dataset_name": "National surface-water quality monitoring records and Water Management System (WMS) data",
+      "product_version": "Live WMS database and published snapshots; station, programme, parameter and extract revision must be pinned at acquisition.",
+      "landing_page": "https://www.dwa.gov.za/iwqs/",
+      "metadata_page": "https://www.dwa.gov.za/iwqs/wms/default.aspx",
+      "source_type": "surface_water",
+      "geographic_coverage": "National South African river and dam monitoring programmes; coverage of a particular Jukskei reach or station has not yet been confirmed.",
+      "temporal_coverage": "Long-running national programme; some station records extend to the 1970s, but station- and parameter-specific date ranges must be queried.",
+      "spatial_resolution": "Monitoring-point inventory; confirm station identity, coordinates, datum, reach position and representativeness per record.",
+      "temporal_resolution": "Station- and parameter-specific laboratory or field sampling cadence; not assumed continuous.",
+      "update_cadence": "RQIS describes web results as snapshots of the live database and provides a route to request archived raw data; confirm extract date with DWS.",
+      "primary_uses": [
+        "Search for historical Jukskei and connected-catchment surface-water chemistry observations",
+        "Parameter-specific trend context and station inventory",
+        "Cross-check local samples against national monitoring records where station identity and sampling methods align"
+      ],
+      "known_limitations": [
+        "A national monitoring network description does not prove that a suitable Jukskei station has data for a particular parameter or period.",
+        "A public snapshot is not necessarily the live authoritative WMS record; request the relevant station-level raw extract and metadata.",
+        "Sampled chemistry is not a pollutant mass load without appropriately aligned discharge and a defensible temporal load-estimation method.",
+        "The NIWIS water-quality dashboard guide states that its extraction is a snapshot and may lag the WMS database; it also describes restrictions on sale and data-use conditions that must be reviewed before reuse."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "DWS retains copyright. Review the current source-specific terms and obtain written permission for any use beyond permitted research/personal access, especially public redistribution or commercial use; acknowledge DWS as proprietor where required.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "water-research-observatory-sa-water-quality-discovery",
+      "publisher": "Water Research Observatory",
+      "dataset_name": "South African water-quality data discovery and access guide",
+      "product_version": "Web discovery page and embedded station browser as checked 2026-12-20; underlying DWS station and dataset versions must be pinned separately.",
+      "landing_page": "https://www.waterresearchobservatory.org/data-and-resources/water-quality",
+      "metadata_page": "https://www.waterresearchobservatory.org/data-and-resources/water-quality",
+      "source_type": "surface_water",
+      "geographic_coverage": "South African national water-quality monitoring network and linked historical datasets.",
+      "temporal_coverage": "The page describes distinct historical products, including river chemistry up to 1998 and 1999–2012, and historical E. coli records up to October 2024; these are not a single continuous series.",
+      "spatial_resolution": "Monitoring-station browser and linked dataset-specific spatial support; verify station coordinates and reach mapping at extraction.",
+      "temporal_resolution": "Parameter, station and historical product dependent; no uniform cadence.",
+      "update_cadence": "Web discovery page is maintained, but historical linked datasets have fixed end dates and the embedded station browser must be checked at access time.",
+      "primary_uses": [
+        "Discover candidate DWS stations and inspect sample counts before selecting a monitoring reach",
+        "Locate historical river chemistry and microbial datasets for screening",
+        "Identify linked national guideline, monitoring and laboratory resources"
+      ],
+      "known_limitations": [
+        "This is a discovery and access guide, not the primary custodian of the underlying DWS WMS observations.",
+        "Historical chemistry products have stated end dates; the page lists river datasets only through 2012 and E. coli data through October 2024.",
+        "Station presence or sample count does not establish current activity, calibration quality, consistent methods or a complete time series.",
+        "Follow the primary data owner's licence, attribution and redistribution terms for each extracted dataset."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Use the Observatory to discover records, then verify ownership and current terms with the underlying data custodian; do not assume the discovery page grants redistribution rights.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "campbell-jukskei-integrated-monitoring-case-study",
+      "publisher": "Campbell Scientific Africa",
+      "dataset_name": "Integrated upper-Jukskei water-quality, flow-rated sampling and meteorological monitoring case study",
+      "product_version": "Vendor case study page; installed system and configuration as described in source. Hardware model list requires confirmation against as-built records.",
+      "landing_page": "https://campbellsci.com.au/south-africa-polluted-river",
+      "metadata_page": "https://campbellsci.com.au/south-africa-polluted-river",
+      "source_type": "surface_water",
+      "geographic_coverage": "Upper Jukskei River at Victoria Yards, Johannesburg, South Africa.",
+      "temporal_coverage": "Case study published online; source page does not specify exact deployment start/end, data series extent or present operating state.",
+      "spatial_resolution": "One integrated monitoring installation; exact coordinates, river cross-section and sensor placement require custodian confirmation.",
+      "temporal_resolution": "Flow-rated concentration sampling: single samples at low flow and more frequent sampling as discharge rises during rainfall. Exact triggering thresholds, time stamps and logger intervals are not published.",
+      "update_cadence": "No public raw data endpoint or update cadence established; data intended for interested parties, research and City monitoring but access must be confirmed.",
+      "primary_uses": [
+        "Evidence of a locally deployed integrated flow and water-quality sampling concept",
+        "Reference architecture for event-responsive concentration sampling and concurrent discharge records",
+        "Potential technical baseline for comparing RPFB sampling designs with an actual field sampling plan"
+      ],
+      "known_limitations": [
+        "Vendor case study is a system description, not a calibration certificate, independent performance evaluation or proof of present station operation.",
+        "The page lists CR300, CELL215, CS475, HygroVue5 and TR-525; exact sensor roles, serial numbers, firmware, installed replacements and current availability must be verified from as-built records.",
+        "Campbell Scientific's current CR300 and CS475 product pages mark those models retired; do not infer that the station is offline, but verify lifecycle, support, repair and replacement arrangements.",
+        "Flow-rated concentration sampling does not automatically yield unbiased mass loads: discharge measurement, sampler trigger rule, sample representativeness, laboratory QA/QC, event coverage and uncertainty must all be documented."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Obtain data-use permission and the actual station as-built / operating records from Water for the Future, City of Johannesburg and relevant integrator/custodians. Vendor case-study text is not a licence to redistribute sensor data.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-a2h023-a2h047-jukskei-flow-network-review-2016",
+      "publisher": "South African Department of Water and Sanitation; AECOM SA",
+      "dataset_name": "Review, Evaluation and Optimisation of the South African Water Resources Monitoring Network — Jukskei flow-site review",
+      "product_version": "Final annexure, August 2016, DWS project WP10871; workshop findings based on monitoring-network information and consultations in 2016.",
+      "landing_page": "https://www.dws.gov.za/Projects/NWRM/doc/Main%20Scientific%20Review%20Report%20Annexure%20%20-%20Final%20August%202016.pdf",
+      "metadata_page": "https://www.dws.gov.za/Projects/NWRM/doc/Main%20Scientific%20Review%20Report%20Annexure%20%20-%20Final%20August%202016.pdf",
+      "source_type": "surface_water",
+      "geographic_coverage": "A2 secondary catchment, including Jukskei River at Nietgedacht (A2H023) and Little Jukskei River at Klipfontein (A2H047), Gauteng, South Africa.",
+      "temporal_coverage": "Network review dated August 2016; it is a historical assessment, not current station telemetry or an up-to-date operating register.",
+      "spatial_resolution": "Named DWS flow-station identifiers and descriptions; coordinate details and present river control-volume mapping require current DWS confirmation.",
+      "temporal_resolution": "The report evaluates the monitoring network; it does not provide a usable high-frequency time series in this record.",
+      "update_cadence": "Static final report. Check the current DWS hydrological database and custodians for station status, rating curves and observations.",
+      "primary_uses": [
+        "Historical locator and topology clues for Jukskei and Little Jukskei discharge monitoring",
+        "Identify DWS station IDs to query in current hydrological databases",
+        "Frame upstream/downstream flow-balance candidates for a future multi-reach benchmark"
+      ],
+      "known_limitations": [
+        "The 2016 report classified A2H023 Jukskei River at Nietgedacht as possibly redundant if A2H044 could be upgraded and return flow measured at N21.",
+        "The same report describes A2H047 as Little Jukskei River at Klipfontein and notes its small urban catchment; it does not establish that A2H047 remains open or data-complete today.",
+        "Station identity, coordinates, current operating state, rating-curve quality and observation availability must be revalidated directly with DWS.",
+        "These historical station references do not constitute contemporaneous Jukskei flow data or establish a valid load-estimation boundary."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Review current DWS report/data terms and source-specific reuse restrictions before republication or downstream redistribution.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jukskei-five-site-monthly-microbial-water-quality-study-2023",
+      "publisher": "American Society for Microbiology; Applied and Environmental Microbiology; authors Duze, Mkhize, Marimani and Patel",
+      "dataset_name": "A river in crisis: water quality, microbial burden, and public health implications of a South African urban river",
+      "product_version": "Research article published 8 October 2025; reports monthly collection from January to December 2023 at five Jukskei sites.",
+      "landing_page": "https://journals.asm.org/doi/full/10.1128/aem.01566-25",
+      "metadata_page": "https://doi.org/10.1128/aem.01566-25",
+      "source_type": "surface_water",
+      "geographic_coverage": "Five Jukskei River sampling sites in Johannesburg, from business district and recreational park to informal settlement, residential suburb and golf estate; paper publishes site coordinates.",
+      "temporal_coverage": "Monthly sampling January-December 2023; 60 water samples across five sites. This is one bounded 12-month study, not a continuous or current operational series.",
+      "spatial_resolution": "Five discrete river sampling locations: A 26.18147°S, 28.10237°E; B 26.16475°S, 28.13029°E; C 26.08208°S, 28.10873°E; D 26.06715°S, 28.10767°E; E 25.98690°S, 27.99731°E.",
+      "temporal_resolution": "Monthly sampling at each of five sites; individual collection time within each month and event-triggered storm sampling are not part of the described monthly design.",
+      "update_cadence": "Single published study; no ongoing update cadence.",
+      "primary_uses": [
+        "Independent published baseline on selected Jukskei reaches for 2023 microbial and selected physico-chemical parameters",
+        "Candidate reach/site context for future monitoring-design comparison and community exposure safeguards",
+        "Complementary evidence for microbial indicator surveillance, separate from mass-load time series"
+      ],
+      "known_limitations": [
+        "Study reports monthly grab samples, not continuous concentration or discharge records; it cannot alone establish event pollutant loads.",
+        "Measured pH, temperature, TDS, total coliform, E. coli and selected enteric pathogens; it is not a comprehensive chemical/toxicant inventory.",
+        "A reported site-specific public-health risk estimate depends on the article's exposure assumptions and dose-response modelling; do not treat it as an individual diagnosis or a real-time public warning.",
+        "The study sites are research locations and should not be assumed to coincide with official DWS gauge/station locations or the Water for the Future installation.",
+        "Obtain supplementary tables/raw data and confirm reuse permissions before computational ingestion."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Review the article and supplementary-material licence and obtain permission where required before redistributing raw tables or supplement files.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-jukskei-water-quality-stations-historical-2013",
+      "publisher": "South African Department of Water Affairs; Ecological Water Requirements Report, June 2013, Appendix C, Report RDM/WMA 1,3/00/CON/CLA/0312",
+      "dataset_name": "Historical Jukskei River water-quality monitoring station inventory",
+      "product_version": "Station-level inventory reproduced in a DWS 2013 ecological water requirements report; the underlying DWS monitoring records require current retrieval and version pinning.",
+      "landing_page": "https://www.dws.gov.za/wem/WRCS/doc/mma/Main%20EWR%20report%20_Final.pdf#page=71",
+      "metadata_page": "https://www.dws.gov.za/wem/WRCS/doc/mma/Main%20EWR%20report%20_Final.pdf#page=71",
+      "source_type": "surface_water",
+      "geographic_coverage": "Multiple Jukskei River and Klein Jukskei reaches in Johannesburg/Gauteng, South Africa.",
+      "temporal_coverage": "The report's station inventory lists historical records with periods ranging from 1971-12-06 through 2012-04-12; exact periods vary by station.",
+      "spatial_resolution": "Seven named/identified stations; published coordinates in decimal degrees: 88648 DWJ12 (-26.086944, 28.108889); A2H023 / DWJ26 (-25.95465556, 27.96217222); A2H040 Q01 / DWJ37 (-26.031389, 28.112222); A2H047 (-26.06818056, 27.972025); 185640 downstream of Bruma Lake (-26.1787, 28.1096); 185641 / DWJ42 (-26.0947, 28.1066); 185688 upstream of Klein Jukskei/Braamfontein Spruit confluence (-26.0144, 28.0525).",
+      "temporal_resolution": "Station-specific sampling cadence is not stated in the inventory table; do not infer monthly or continuous sampling.",
+      "update_cadence": "Static 2013 report; request underlying raw time-stamped results from DWS RQIS/WMS and record retrieval date.",
+      "primary_uses": [
+        "Historical Jukskei water-quality station discovery and candidate spatial stratification",
+        "Request specific legacy stations from DWS rather than search by river name alone",
+        "Compare historic sampling locations with the 2023 five-site research study and current field installation"
+      ],
+      "known_limitations": [
+        "The report table documents station identifiers, counts and coverage dates, but not the complete analyte list, units, analytical methods, detection limits, QA/QC or exact per-sample timestamps.",
+        "All listed station record periods end no later than 2012-04-12; the inventory does not establish current station activity or post-2012 observations.",
+        "A station sample count does not establish regular frequency, seasonal/event representativeness, completeness or fitness for load estimation.",
+        "The listed station codes and coordinates must be reconciled against current DWS RQIS station identities before joining or merging series.",
+        "Water-quality samples alone are not pollutant loads; discharge and time-aligned concentration data plus uncertainty are required."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "DWS report states copyright is reserved and reproduction requires full acknowledgement. Confirm current raw-data permission and redistribution terms directly with DWS before public or commercial reuse.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-verified-jukskei-hydrology-gauge-catalogue-2025",
+      "publisher": "South African Department of Water and Sanitation, Hydrology / Verified station catalogue",
+      "dataset_name": "Verified hydrological station catalogue entries for Jukskei and Klein Jukskei gauges A2H023, A2H044 and A2H047",
+      "product_version": "SAFPUB V02 Output dated 16 November 2025; WMA1 Limpopo–Olifants station catalogue PDF, page 5 onward. The catalogue gives reported data periods, not a live telemetry feed.",
+      "landing_page": "https://www.dws.gov.za/Hydrology/Verified/dwafapp2_wma/WMA1_Limpopo-Olifants_River.pdf#page=5",
+      "metadata_page": "https://www.dws.gov.za/Hydrology/Verified/dwafapp2_wma/WMA1_Limpopo-Olifants_River.pdf#page=5",
+      "source_type": "surface_water",
+      "geographic_coverage": "Jukskei River at Nietgedacht (A2H023), Jukskei River at Vlakfontein (A2H044) and Little Jukskei River at Klipfontein (A2H047), Gauteng, South Africa.",
+      "temporal_coverage": "Catalogue reports A2H023 level data through 2025-09-15; A2H044 through 2025-09-16; A2H047 level data through 2025-09-15 and downstream level through 2025-07-15.",
+      "spatial_resolution": "A2H023: 25:57:16 S, 27:57:45 E, catchment area 686 km². A2H044: 25:53:44 S, 27:56:05 E, catchment area 798 km². A2H047: 26:04:06 S, 27:58:21 E, catchment area 65 km². Confirm datum and station control location before spatial joins.",
+      "temporal_resolution": "The catalogue lists data series but not sampling interval, raw timestamp density or telemetry latency.",
+      "update_cadence": "Static output dated 2025-11-16. Obtain current station history and raw time series from DWS Hydrology before using.",
+      "primary_uses": [
+        "Identify named Jukskei stage/level stations and the most recent catalogued data period",
+        "Build a candidate hydrometric network for a future reach water balance",
+        "Prioritise current discharge, stage-discharge rating curve and station-status requests"
+      ],
+      "known_limitations": [
+        "The catalogue fields are level and downstream-level series, not a verified discharge time series; do not multiply water-quality concentration by level to infer pollutant load.",
+        "The reported end dates are latest in this catalogue output, not a guarantee of current 2026 operation or ongoing data ingestion.",
+        "The historical 2016 report's comment that A2H023 might be redundant if A2H044 were upgraded is a dated network recommendation; the 2025 catalogue independently lists both stations and their level data periods.",
+        "The A2H023/A2H044 relationship, return-flow boundaries and rating-curve comparability must be checked before treating both as independent reach boundaries.",
+        "Station calibration, rating curves, datum changes, backwater effects, missing data and uncertainty are not supplied by this summary record."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Review current DWS hydrology data access and reuse conditions. This catalogue record is a metadata discovery pointer, not permission to redistribute raw station data.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-rqis-dwj30-jukskei-upstream-crocodile-100000782",
+      "publisher": "South African Department of Water and Sanitation, Resource Quality Information Services / Water Management System",
+      "dataset_name": "Dwj 30 Jukskei upstream of confluence with Crocodile, station 100000782",
+      "product_version": "RQIS/WMS regional station listing; page metadata displays 124 river samples from 2005-01-12 to 2010-02-23; confirm current station identity and raw record revision with DWS.",
+      "landing_page": "https://www.dwa.gov.za/IWQS/wms/data/A_reg_WMS_nobor.htm",
+      "metadata_page": "https://www.dwa.gov.za/IWQS/wms/data/A_reg_WMS_nobor.htm",
+      "source_type": "surface_water",
+      "geographic_coverage": "Jukskei River upstream of confluence with Crocodile, Gauteng, South Africa; published coordinate -25.88890, 27.93300 (latitude, longitude).",
+      "temporal_coverage": "The regional WMS listing displays 124 samples with record dates 2005-01-12 to 2010-02-23.",
+      "spatial_resolution": "One named station, ID 100000782; exact sample position and coordinate datum to be confirmed with DWS.",
+      "temporal_resolution": "The listing gives count and first/last dates only; it does not expose per-sample timestamps or sampling cadence in the index row.",
+      "update_cadence": "Static regional WMS listing crawled in 2026; displayed sample period ends in 2010. Request raw series and current station status.",
+      "primary_uses": [
+        "Concrete station-level lead for historic Jukskei water-quality observations near the Crocodile confluence",
+        "Candidate downstream integration context after matching its station identifier with current DWS records",
+        "Potential historical bridge between upstream Jukskei monitoring and the Crocodile confluence"
+      ],
+      "known_limitations": [
+        "The displayed period ends 2010-02-23; this is not evidence of current monitoring or a current water-quality condition.",
+        "The regional listing does not disclose analytes, sample-level dates, laboratory methods, detection limits, qualifiers, QA/QC or chain-of-custody information.",
+        "Do not interpret 124 samples as regular cadence or a complete time series.",
+        "Verify station identifier, sample location and coordinate datum with DWS before joining to other station inventories.",
+        "No matched discharge series or load estimate is supplied."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Confirm DWS RQIS/WMS access terms and data reuse/redistribution permissions before downloading or publishing raw records.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "nwu-inorganic-south-africa-water-chemistry-dataset-1972-2011",
+      "publisher": "North-West University Centre for Water Sciences and Management; dataset compiled with Department of Water and Sanitation source records",
+      "dataset_name": "Water Chemistry of Rivers — South African inorganic chemistry dataset",
+      "product_version": "Research dataset described as more than 500,000 samples from 2,000+ monitoring stations, 1972–2011, with six downloadable datasets including river chemistry by period and sample station/statistics indexes.",
+      "landing_page": "https://www.waterscience.co.za/waterchemistry/data.html",
+      "metadata_page": "https://www.waterscience.co.za/waterchemistry/data.html",
+      "source_type": "surface_water",
+      "geographic_coverage": "South African rivers, dams and lakes; Jukskei station coverage must be confirmed by joining the published station index to raw sample exports.",
+      "temporal_coverage": "1972–2011 as described by the dataset landing page; individual river files are split into up-to-1998 and 1999–2012 download groups.",
+      "spatial_resolution": "More than 2,000 monitoring stations nationally; station-specific identity, coordinates and location quality require index review.",
+      "temporal_resolution": "Individual sample records; per-station cadence and event coverage must be derived from raw timestamps.",
+      "update_cadence": "Static historical compilation; no post-2011 currency is claimed.",
+      "primary_uses": [
+        "Potential long-period Jukskei historic inorganic chemistry baseline",
+        "Cross-check historical DWS water-quality stations and analyte availability",
+        "Reproducible historical trend and sampling-coverage analysis after station matching"
+      ],
+      "known_limitations": [
+        "The landing page describes a historical compilation through 2011; it is not a current national monitoring feed.",
+        "The presence of Jukskei station names in another DWS inventory does not prove exact matching station IDs or rows in these files; perform a station-index match before claiming coverage.",
+        "Dataset parameter coverage is inorganic chemistry, not microbial indicators or a comprehensive contaminant inventory.",
+        "A chemistry dataset alone does not provide discharge, flow-weighted loads or event attribution.",
+        "The download page lists separate sample-station and sample-statistics workbooks and split river data files; pin each file's checksum, version and licence before analysis or redistribution."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Review the dataset's publication and download terms and obtain any needed permission before redistribution or commercial use; acknowledge the authors and DWS as specified by the source.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jukskei-2023-microbial-study-supplementary-raw-counts-2025",
+      "publisher": "Duze, Mkhize, Marimani and Patel; Applied and Environmental Microbiology; American Society for Microbiology (supplement hosting)",
+      "dataset_name": "Supplementary tables for 2023 five-site Jukskei monthly microbial and water-quality study",
+      "product_version": "Supplementary file aem.01566-25-s0002.docx (29.55 KB), associated with article DOI 10.1128/aem.01566-25, published online 8 October 2025. The article explicitly describes the file as tables of sampling-site geography and raw bacterial count data expressed as log CFU/100 mL. Study design: five Jukskei sites sampled once monthly for 12 months in 2023 (60 samples).",
+      "landing_page": "https://journals.asm.org/doi/10.1128/aem.01566-25",
+      "metadata_page": "https://journals.asm.org/doi/10.1128/aem.01566-25",
+      "source_type": "surface_water",
+      "geographic_coverage": "Five Jukskei River sampling sites in Johannesburg, Gauteng, South Africa, as described in the 2025 article and its supplement.",
+      "temporal_coverage": "Samples collected monthly January–December 2023; study article states 60 samples across five sites.",
+      "spatial_resolution": "Five research sampling points with coordinates listed in the associated article; verify exact site/sample mapping in the supplement before joining.",
+      "temporal_resolution": "Monthly study design; use the supplement's sample-level time records and qualifiers rather than inferring cadence from the design summary.",
+      "update_cadence": "Static supplementary file accompanying the 2025 article; no ongoing feed.",
+      "primary_uses": [
+        "Potential raw-table reconstruction of historical microbial indicator counts from the 2023 Jukskei study",
+        "Independent reproducibility check of published site-level summaries",
+        "Candidate metadata and table structure for microbial surveillance evidence contracts"
+      ],
+      "known_limitations": [
+        "The article page identifies the supplement's contents (site geographic characteristics and raw bacterial counts in log CFU/100 mL), but the file itself has not been downloaded, parsed, or ingested into this repository.",
+        "The exact column names, per-sample timestamps, analyte-specific qualifiers, missing-value codes and site/sample linkage must be validated from the DOCX before analysis; do not infer them from the abstract.",
+        "The study sampled once monthly at five sites over 12 months; monthly grab samples do not constitute a continuous series, storm-event profile, flow-weighted load or current water-quality assessment.",
+        "Microbial counts (log CFU/100 mL) are not mg/L and must not be passed through the chemical mass-flux estimator without a separate organism-count and transport model.",
+        "ASM states it does not own supplementary-material copyright and directs users to contact the corresponding author for reuse; obtain and record reuse permission before redistributing the supplement or derived tables."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "The article page states supplementary materials are not owned by ASM and that the authors granted ASM a non-exclusive worldwide publication licence; contact the corresponding author directly for reuse. Do not assume the article's open-access licence also grants reuse of the supplement.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jukskei-2023-environmental-salmonella-typhi-genomic-surveillance-2026",
+      "publisher": "Duze, Marimani and Patel; MicrobiologyOpen, Volume 15, Issue 5, e70408; Wiley",
+      "dataset_name": "Whole-genome sequencing follow-up of four Salmonella Typhi isolates recovered from the Jukskei River",
+      "product_version": "Article DOI 10.1002/mbo3.70408; published online 27 September 2026. Four environmental S. Typhi isolates from 2023 sampling compared with 124 clinical Salmonella genomes. Article data availability statement points to NCBI BioProject PRJNA1332730 and public EnteroBase.",
+      "landing_page": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1332730",
+      "metadata_page": "https://doi.org/10.1002/mbo3.70408",
+      "source_type": "surface_water",
+      "geographic_coverage": "Jukskei River, Johannesburg, Gauteng, South Africa; all four isolates were recovered in March 2023 from research sampling Sites A and B, around 3.35 km apart.",
+      "temporal_coverage": "Environmental isolates recovered March 2023; genomic analysis article published 27 September 2026.",
+      "spatial_resolution": "Two of the five 2023 study sites: Site A business district (-26.18147, 28.10237) and Site B recreational park (-26.16475, 28.13029).",
+      "temporal_resolution": "Four cultured isolates from discrete sample events; this is not a continuous pathogen abundance series.",
+      "update_cadence": "Single peer-reviewed genomic follow-up; no ongoing environmental genomic surveillance feed is established by the article.",
+      "primary_uses": [
+        "One Health environmental genomic surveillance evidence and study provenance",
+        "Link environmental isolate records to the original 2023 sample/site records while preserving chain of custody",
+        "Demonstrate why chemical, microbial-count, and pathogen-genomic evidence require distinct data models and uncertainty/interpretation rules"
+      ],
+      "known_limitations": [
+        "The article characterizes four isolates, not the prevalence or concentration of S. Typhi throughout the river or at present.",
+        "The authors report that all four isolates clustered within five cgMLST allele differences of at least two clinical isolates, indicating shared epidemiological links and possible localized transmission; genomic similarity alone does not establish transmission direction, a specific source, or that the river caused a particular infection.",
+        "The four isolates were recovered in March 2023 at Sites A and B; results cannot be generalized to all five sites or later years without further sampling.",
+        "Genomic isolate detection is not a CFU time series, chemical concentration, pollutant mass load, exposure assessment or current public-health warning.",
+        "The article links generated genome sequences to NCBI BioProject PRJNA1332730 and public EnteroBase; verify accession contents, BioSample metadata, assembly/read availability, checksums and version before import.",
+        "Clinical comparator genomes and any associated metadata require appropriate governance, purpose limitation and privacy review before linkage or republication."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Review the article and underlying sequence-data access conditions, human clinical data protection and environmental isolate metadata permissions before ingestion or linkage; do not infer unrestricted rights from the article landing page.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    }
+  ]
+}
