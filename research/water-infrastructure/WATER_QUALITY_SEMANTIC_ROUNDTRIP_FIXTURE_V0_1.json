@@ -1,0 +1,2298 @@
+{
+  "benchmark_id": "WATER-QUALITY-SEMANTIC-ROUNDTRIP-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_INTEROPERABILITY_ONLY",
+  "field_inventory": [
+    "observation_kind",
+    "sampled_feature_id",
+    "sampling_feature_id",
+    "determinand_uri",
+    "matrix_uri",
+    "fraction_uri",
+    "method_uri",
+    "instrument_id",
+    "unit_uri",
+    "result_value",
+    "time_series_sample_values",
+    "result_qualifier",
+    "phenomenon_time",
+    "result_time",
+    "sampling_time",
+    "ingest_time",
+    "time_zone_evidence",
+    "lab_provenance",
+    "calibration_provenance",
+    "chain_of_custody",
+    "rights_status"
+  ],
+  "cases": [
+    {
+      "case_id": "lab-sample-semantic-preservation",
+      "description": "A single laboratory specimen retains determinand, matrix, fraction, method, unit, result, separate time roles and chain of custody.",
+      "record": {
+        "record_id": "wq-record-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "sensor-time-series-semantic-preservation",
+      "description": "A sensor series preserves ordered phenomenon/result times, station identity, determinand, unit and instrument/calibration provenance.",
+      "record": {
+        "record_id": "sensor-series-001",
+        "source_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "sensor_time_series",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "station-44",
+        "sampling_feature_kind": "monitoring_station",
+        "determinand_uri": "https://example.org/determinands/electrical-conductivity",
+        "determinand_label": "Electrical conductivity",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/in-situ-probe",
+        "instrument_id": "probe-44",
+        "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM",
+        "result_value": null,
+        "result_qualifier": "missing",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": null,
+        "result_time": null,
+        "sampling_time": null,
+        "ingest_time": "2026-11-10T09:06:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [
+          {
+            "phenomenon_time": "2026-11-10T09:00:00+02:00",
+            "result_time": "2026-11-10T09:00:01+02:00",
+            "value": 420,
+            "qualifier": "measured",
+            "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM"
+          },
+          {
+            "phenomenon_time": "2026-11-10T09:05:00+02:00",
+            "result_time": "2026-11-10T09:05:01+02:00",
+            "value": 422,
+            "qualifier": "measured",
+            "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM"
+          }
+        ],
+        "provenance": {
+          "source_record_id": "station-44-series",
+          "data_origin_kind": "sensor_stream",
+          "lab_id": null,
+          "lab_report_id": null,
+          "calibration_record_id": "cal-44-2026",
+          "chain_of_custody_id": null,
+          "rights_status": "passed",
+          "payload_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "sensor_time_series",
+        "determinand_uri": "https://example.org/determinands/electrical-conductivity",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM",
+        "result_value": null,
+        "result_qualifier": "missing",
+        "phenomenon_time": null,
+        "result_time": null,
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "water_quality_time_series",
+        "period_start": "2026-11-10T00:00:00+02:00",
+        "period_end": "2026-11-11T00:00:00+02:00"
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "non-detect-censored-result-preserved",
+      "description": "A below-detection result keeps a null numeric value, qualifier and LOD rather than inventing zero.",
+      "record": {
+        "record_id": "nondetect-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": null,
+        "result_qualifier": "below_detection",
+        "lod": 1,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": null,
+        "result_qualifier": "below_detection",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "declared-unit-conversion",
+      "description": "A concentration conversion has a receipt and preserves determinand identity and qualifier.",
+      "record": {
+        "record_id": "unit-conversion-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/MilliGM-PER-L",
+        "result_value": 2,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/MicroGM-PER-L",
+        "result_value": 2000,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": "conversion-receipt-001"
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [
+        {
+          "kind": "unit_conversion",
+          "source_ref": "https://qudt.org/vocab/unit/MilliGM-PER-L",
+          "target_ref": "https://qudt.org/vocab/unit/MicroGM-PER-L",
+          "receipt_id": "conversion-receipt-001",
+          "factor": 1000
+        }
+      ],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "transformed_with_rule",
+          "rule_id": "unit-conversion-v1"
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "unknown-sample-matrix",
+      "description": "The sample exists, but the sample matrix is unresolved; do not infer freshwater from its label.",
+      "record": {
+        "record_id": "matrix-unknown-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": null,
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": null,
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "unresolved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "INVESTIGATE",
+      "expected_reason_codes": [
+        "sample_matrix_unresolved"
+      ]
+    },
+    {
+      "case_id": "discovery-page-not-measurement",
+      "description": "A discovery page without a measurement payload or lab report cannot support a sample result.",
+      "record": {
+        "record_id": "metadata-discovery-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": null,
+          "data_origin_kind": "discovery_page",
+          "lab_id": null,
+          "lab_report_id": null,
+          "calibration_record_id": null,
+          "chain_of_custody_id": null,
+          "rights_status": "not_assessed",
+          "payload_digest": null
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "unresolved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "unresolved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "unresolved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "INVESTIGATE",
+      "expected_reason_codes": [
+        "discovery_metadata_promoted_to_measurement",
+        "source_payload_missing"
+      ]
+    },
+    {
+      "case_id": "laboratory-custody-unresolved",
+      "description": "A laboratory report is identified, but specimen custody lineage is missing.",
+      "record": {
+        "record_id": "missing-custody-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "report-x",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-x",
+          "lab_report_id": "report-x",
+          "calibration_record_id": null,
+          "chain_of_custody_id": null,
+          "rights_status": "passed",
+          "payload_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "unresolved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "INVESTIGATE",
+      "expected_reason_codes": [
+        "custody_provenance_missing"
+      ]
+    },
+    {
+      "case_id": "non-detect-not-zero",
+      "description": "A below-detection qualifier cannot be represented as a numeric zero or silently changed to measured.",
+      "record": {
+        "record_id": "nondetect-to-zero-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 0,
+        "result_qualifier": "below_detection",
+        "lod": 1,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 0,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "lossy",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "non_detect_numeric_coercion",
+        "result_qualifier_lost"
+      ]
+    },
+    {
+      "case_id": "concentration-not-a-load",
+      "description": "Concentration alone cannot become mass load without aligned discharge and a declared integration method.",
+      "record": {
+        "record_id": "load-without-flow-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "pollutant_mass_load",
+        "period_start": "2026-11-10T00:00:00+02:00",
+        "period_end": "2026-11-11T00:00:00+02:00"
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "mass_load_without_flow_alignment"
+      ]
+    },
+    {
+      "case_id": "discrete-sample-not-continuous-series",
+      "description": "A one-off specimen cannot be promoted to a continuous time series merely because the target supports series.",
+      "record": {
+        "record_id": "sample-promoted-series-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "sensor_time_series",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": false,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "water_quality_time_series",
+        "period_start": "2026-11-10T00:00:00+02:00",
+        "period_end": "2026-11-11T00:00:00+02:00"
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "lossy",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "discrete_sample_promoted_to_time_series",
+        "sample_identity_lost"
+      ]
+    },
+    {
+      "case_id": "timezone-not-assumed",
+      "description": "A local timestamp cannot be silently assigned UTC without source evidence or a declared timezone transformation.",
+      "record": {
+        "record_id": "timezone-assumed-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "assumed",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T07:00:00Z",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": false,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "lossy",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "lossy",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "timezone_defaulted_without_evidence",
+        "time_role_collapsed"
+      ]
+    },
+    {
+      "case_id": "different-determinands-not-merged",
+      "description": "Similar labels do not justify merging distinct determinand URIs.",
+      "record": {
+        "record_id": "determinand-collapsed-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/total-coliforms",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "lossy",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "determinand_identity_collapsed"
+      ]
+    },
+    {
+      "case_id": "critical-field-loss-fails-closed",
+      "description": "A critical sample matrix field declared lossy must fail even when other fields survive.",
+      "record": {
+        "record_id": "critical-field-loss-001",
+        "source_encoding": "waterml_wq_ogc_bp_14_003",
+        "observation_kind": "discrete_lab_sample",
+        "sampled_feature_id": "river-reach-jukskei-01",
+        "sampling_feature_id": "specimen-2026-001",
+        "sampling_feature_kind": "specimen",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "determinand_label": "E. coli",
+        "matrix_uri": "https://example.org/matrices/freshwater",
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "method_uri": "https://example.org/methods/membrane-filtration",
+        "instrument_id": null,
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "lod": null,
+        "loq": null,
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sampling_time": "2026-11-10T09:00:00+02:00",
+        "ingest_time": "2026-11-12T08:00:00+02:00",
+        "time_zone_evidence": "source_explicit",
+        "time_series_samples": [],
+        "provenance": {
+          "source_record_id": "wftf-sample-001",
+          "data_origin_kind": "laboratory_report",
+          "lab_id": "lab-001",
+          "lab_report_id": "report-001",
+          "calibration_record_id": null,
+          "chain_of_custody_id": "custody-001",
+          "rights_status": "passed",
+          "payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "projection": {
+        "target_encoding": "sensor_things_2_0_oms",
+        "observation_kind": "discrete_lab_sample",
+        "determinand_uri": "https://example.org/determinands/e-coli",
+        "matrix_uri": null,
+        "fraction_uri": "https://example.org/fractions/whole-water",
+        "unit_uri": "https://qudt.org/vocab/unit/CFU-PER-100ML",
+        "result_value": 12,
+        "result_qualifier": "measured",
+        "phenomenon_time": "2026-11-10T09:00:00+02:00",
+        "result_time": "2026-11-11T14:15:00+02:00",
+        "sample_identity_preserved": true,
+        "time_roles_preserved": true,
+        "mass_load_method_declared": false,
+        "flow_alignment_receipt_id": null,
+        "unit_conversion_receipt_id": null
+      },
+      "claim_request": {
+        "quantity": "single_concentration",
+        "period_start": null,
+        "period_end": null
+      },
+      "transformations": [],
+      "field_dispositions": [
+        {
+          "field": "observation_kind",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampled_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_feature_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "determinand_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "matrix_uri",
+          "status": "lossy",
+          "rule_id": null
+        },
+        {
+          "field": "fraction_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "method_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "instrument_id",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "unit_uri",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_value",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_series_sample_values",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "result_qualifier",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "phenomenon_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "result_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "sampling_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "ingest_time",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "time_zone_evidence",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "lab_provenance",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "calibration_provenance",
+          "status": "not_applicable",
+          "rule_id": null
+        },
+        {
+          "field": "chain_of_custody",
+          "status": "preserved",
+          "rule_id": null
+        },
+        {
+          "field": "rights_status",
+          "status": "preserved",
+          "rule_id": null
+        }
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "critical_field_loss"
+      ]
+    }
+  ]
+}
