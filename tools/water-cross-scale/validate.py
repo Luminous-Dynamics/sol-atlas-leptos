@@ -74,6 +74,10 @@ def validate(data: dict[str, Any]) -> dict[str, Any]:
     exact_keys(tolerances, {"absolute_m3","relative"}, "tolerances")
     abs_tol = number(tolerances.get("absolute_m3"), "tolerances.absolute_m3")
     rel_tol = number(tolerances.get("relative"), "tolerances.relative")
+    # v0.1 admits only this frozen synthetic fixture. Tolerances are not caller-tunable.
+    # Field tolerances must later be derived from independent measurement uncertainty.
+    if abs_tol > 0.001 or rel_tol > 1e-9:
+        raise Blocked("synthetic v0.1 tolerance ceiling exceeded; caller cannot widen acceptance")
 
     cvs = data["control_volumes"]
     if not isinstance(cvs, list) or not cvs:
