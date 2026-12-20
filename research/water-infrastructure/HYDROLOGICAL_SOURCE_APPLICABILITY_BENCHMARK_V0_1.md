@@ -2,7 +2,7 @@
 
 **Status:** research reference and synthetic metadata benchmark  
 **Benchmark ID:** AQUAFABRIC-SOURCE-APPLICABILITY-001  
-**Claim ceiling:** \`SYNTHETIC_METADATA_APPLICABILITY_ONLY\`  
+**Claim ceiling:** `SYNTHETIC_METADATA_APPLICABILITY_ONLY`  
 **Programme:** AquaFabric Africa  
 **Owner:** Sol-Atlas — spatial and temporal applicability qualification
 
@@ -55,17 +55,17 @@ For every source/task pair the evaluator emits:
 
 | Disposition | Meaning |
 |---|---|
-| \`SCREENING_CANDIDATE\` | The declared metadata does not contradict the bounded screening task. This is not a source-quality pass or a field qualification. |
-| \`INVESTIGATE\` | A required property is unknown, incomplete, unpinned, below the requested evidence state, or requires licence/attribution follow-up. |
-| \`REJECT\` | A known categorical mismatch or prohibited claim scope makes the source unsuitable for the requested task. |
+| `SCREENING_CANDIDATE` | The declared metadata does not contradict the bounded screening task. This is not a source-quality pass or a field qualification. |
+| `INVESTIGATE` | A required property is unknown, incomplete, unpinned, below the requested evidence state, or requires licence/attribution follow-up. |
+| `REJECT` | A known categorical mismatch or prohibited claim scope makes the source unsuitable for the requested task. |
 
 Known hard incompatibilities take precedence over investigable omissions. For example, an unpinned GRACE product requested for a local borehole-yield claim is rejected because the claim itself is outside the product's permitted scope; the missing pin is still retained as a reason code.
 
-Every result has claim ceiling \`SOURCE_METADATA_SCREENING_ONLY\`. The benchmark cannot emit a numerical water availability estimate, rainfall total, streamflow, recharge, sustainable yield, water quality result, service compliance result, causal effect, legal entitlement, design approval or operational permission.
+Every result has claim ceiling `SOURCE_METADATA_SCREENING_ONLY`. The benchmark cannot emit a numerical water availability estimate, rainfall total, streamflow, recharge, sustainable yield, water quality result, service compliance result, causal effect, legal entitlement, design approval or operational permission.
 
 ## 4. Canonical source identity
 
-Each source profile contains a \`catalog_source_id\` that must be one of the IDs in the AquaFabric registry (#1049). The schema's allowlist is deliberately pinned to the registry snapshot used for v0.1. A future source-registry version must update the benchmark mapping and snapshot together; the evaluator must not guess identifiers from publisher names or product labels.
+Each source profile contains a `catalog_source_id` that must be one of the IDs in the AquaFabric registry (#1049). The schema's allowlist is deliberately pinned to the registry snapshot used for v0.1. A future source-registry version must update the benchmark mapping and snapshot together; the evaluator must not guess identifiers from publisher names or product labels.
 
 A profile is not the source payload. This PR does not download, ingest, reproject, inspect, calibrate, or independently validate any dataset. The profile is a frozen statement of declared metadata and known limitations.
 
