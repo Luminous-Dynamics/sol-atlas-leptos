@@ -54,12 +54,58 @@ jobs:
         run: |
           python tools/river-pollutant-flux/benchmark.py > /tmp/rpfb-result.json
           python - <<'PY'
+          import hashlib
           import json
+          import os
           from pathlib import Path
-          result=json.loads(Path("/tmp/rpfb-result.json").read_text())
+
+          result_path = Path("/tmp/rpfb-result.json")
+          result = json.loads(result_path.read_text())
           assert result["status"] == "SYNTHETIC_ONLY"
           assert len(result["results"]) == 27
           assert all(item["sample_count"] == 13 for item in result["results"])
           assert all(item["reference_load_kg"] >= 0 for item in result["results"])
-          print("EXPECTED_SYNTHETIC_ONLY: benchmark comparisons executed; no field claim")
+
+          fixture = Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json")
+          engine = Path("tools/river-pollutant-flux/benchmark.py")
+          tests = Path("tools/river-pollutant-flux/test_benchmark.py")
+          schema = Path("schemas/river-pollutant-flux-v0.1.schema.json")
+
+          lines = [
+              "## RPFB synthetic benchmark execution",
+              "",
+              "**Claim ceiling:** synthetic software benchmark only; no field result or estimator superiority claim.",
+              "",
+              f"- Scenarios: {len({item['scenario_id'] for item in result['results']})}",
+              f"- Sampling designs: {len({item['sampling_design'] for item in result['results']})}",
+              f"- Estimators: {len({item['estimator'] for item in result['results']})}",
+              f"- Equal concentration-sample budget: {result['sample_budget']}",
+              f"- Comparisons executed: {len(result['results'])}",
+              "",
+              "| Scenario | Sampling design | Estimator | Reference load (kg) | Estimate (kg) | Absolute relative error |",
+              "|---|---|---|---:|---:|---:|",
+          ]
+          for item in result["results"]:
+              error = item["absolute_relative_error"]
+              error_text = "n/a" if error is None else f"{error * 100:.3f}%"
+              lines.append(
+                  f"| {item['scenario_id']} | {item['sampling_design']} | {item['estimator']} | "
+                  f"{item['reference_load_kg']:.6f} | {item['estimated_load_kg']:.6f} | {error_text} |"
+              )
+          lines.extend(["", "### SHA-256 receipts", ""])
+          for label, file_path in (
+              ("fixture", fixture), ("engine", engine), ("tests", tests), ("schema", schema),
+          ):
+              digest = hashlib.sha256(file_path.read_bytes()).hexdigest()
+              lines.append(f"- {label}: {digest}")
+          summary = "\n".join(lines) + "\n"
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(summary)
+          print("EXPECTED_SYNTHETIC_ONLY: 27 equal-budget comparisons recorded in job summary")
           PY
+      - name: Upload reproducible synthetic result
+        uses: actions/upload-artifact@v4
+        with:
+          name: rpfb-synthetic-result-\${{ github.sha }}
+          path: /tmp/rpfb-result.json
+          if-no-files-found: error
+          retention-days: 30
