@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Deterministic pollutant mass-flux benchmark. Standard library only; not a field model."""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+
+def _number(value, field):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"{field}: expected finite number")
+    return float(value)
+
+
+def validate_series(points):
+    if not isinstance(points, list) or len(points) < 2:
+        raise ValueError("series: at least two observations required")
+    previous = None
+    for i, point in enumerate(points):
+        if not isinstance(point, dict):
+            raise ValueError(f"observation[{i}]: expected object")
+        t = _number(point.get("time_minutes"), f"observation[{i}].time_minutes")
+        q = _number(point.get("q_m3_s"), f"observation[{i}].q_m3_s")
+        c = _number(point.get("c_mg_l"), f"observation[{i}].c_mg_l")
+        if q < 0 or c < 0:
+            raise ValueError(f"observation[{i}]: negative discharge or concentration")
+        if previous is not None and t <= previous:
+            raise ValueError("timestamps must be strictly increasing")
+        previous = t
+
+
+def integrate_load_kg(points, concentrations=None):
+    """Exact integral of piecewise-linear Q and C; mg/L == g/m3."""
+    validate_series(points)
+    if concentrations is None:
+        concentrations = [p["c_mg_l"] for p in points]
+    if len(concentrations) != len(points):
+        raise ValueError("concentration vector length mismatch")
+    total_grams = 0.0
+    for i in range(len(points) - 1):
+        q0 = _number(points[i]["q_m3_s"], f"q[{i}]")
+        q1 = _number(points[i + 1]["q_m3_s"], f"q[{i+1}]")
+        c0 = _number(concentrations[i], f"c[{i}]")
+        c1 = _number(concentrations[i + 1], f"c[{i+1}]")
+        if q0 < 0 or q1 < 0 or c0 < 0 or c1 < 0:
+            raise ValueError("negative discharge or concentration")
+        dt_seconds = (_number(points[i + 1]["time_minutes"], "time") -
+                      _number(points[i]["time_minutes"], "time")) * 60.0
+        dq, dc = q1 - q0, c1 - c0
+        # Integral_0^1 (q0 + u*dq)(c0 + u*dc) du, then multiply by dt.
+        grams = dt_seconds * (q0*c0 + 0.5*(q0*dc + c0*dq) + dq*dc/3.0)
+        total_grams += grams
+    return total_grams / 1000.0
+
+
+def integrate_discharge_volume_m3(points):
+    validate_series(points)
+    volume = 0.0
+    for left, right in zip(points, points[1:]):
+        dt_seconds = (right["time_minutes"] - left["time_minutes"]) * 60.0
+        volume += 0.5 * (left["q_m3_s"] + right["q_m3_s"]) * dt_seconds
+    return volume
+
+
+def validate_sample_indices(points, sample_indices):
+    validate_series(points)
+    if not isinstance(sample_indices, list) or len(sample_indices) < 2:
+        raise ValueError("at least two concentration samples required")
+    if sample_indices[0] != 0 or sample_indices[-1] != len(points) - 1:
+        raise ValueError("samples must include both endpoints; extrapolation is forbidden")
+    if any(isinstance(i, bool) or not isinstance(i, int) for i in sample_indices):
+        raise ValueError("sample indices must be integers")
+    if any(i < 0 or i >= len(points) for i in sample_indices):
+        raise ValueError("sample index out of range")
+    if any(a >= b for a, b in zip(sample_indices, sample_indices[1:])):
+        raise ValueError("sample indices must be unique and strictly increasing")
+
+
+def interpolate_sparse_concentration(points, sample_indices):
+    validate_sample_indices(points, sample_indices)
+    estimate = [None] * len(points)
+    segment = 0
+    for i, point in enumerate(points):
+        while segment + 1 < len(sample_indices) - 1 and i > sample_indices[segment + 1]:
+            segment += 1
+        left_i, right_i = sample_indices[segment], sample_indices[segment + 1]
+        left, right = points[left_i], points[right_i]
+        fraction = ((point["time_minutes"] - left["time_minutes"]) /
+                    (right["time_minutes"] - left["time_minutes"]))
+        estimate[i] = left["c_mg_l"] + fraction * (right["c_mg_l"] - left["c_mg_l"])
+    return estimate
+
+
+def sample_equal_budget(points, budget):
+    validate_series(points)
+    n = len(points)
+    if isinstance(budget, bool) or not isinstance(budget, int) or not 2 <= budget <= n:
+        raise ValueError("budget must be an integer between 2 and the series length")
+    return [int(math.floor(i * (n - 1) / (budget - 1) + 0.5)) for i in range(budget)]
+
+
+def sample_flow_stratified(points, budget):
+    """Equal-budget sampling using Q level and |dQ/dt|, never pollutant concentration."""
+    validate_series(points)
+    n = len(points)
+    if isinstance(budget, bool) or not isinstance(budget, int) or not 2 <= budget <= n:
+        raise ValueError("budget must be an integer between 2 and the series length")
+    if budget == 2:
+        return [0, n - 1]
+    q = [p["q_m3_s"] for p in points]
+    t = [p["time_minutes"] for p in points]
+    slopes = [0.0] * n
+    for i in range(1, n - 1):
+        slopes[i] = abs(q[i + 1] - q[i - 1]) / (t[i + 1] - t[i - 1])
+    max_q, max_slope = max(q), max(slopes)
+    salience = [
+        (q[i] / max_q if max_q > 0 else 0.0) +
+        0.5 * (slopes[i] / max_slope if max_slope > 0 else 0.0)
+        for i in range(n)
+    ]
+    interior_count = n - 2
+    bins = budget - 2
+    selected = [0]
+    for j in range(bins):
+        lo = 1 + j * interior_count // bins
+        hi = 1 + (j + 1) * interior_count // bins
+        selected.append(max(range(lo, hi), key=lambda i: (salience[i], -i)))
+    selected.append(n - 1)
+    return selected
+
+
+def estimate_load_kg(points, sample_indices, method):
+    validate_sample_indices(points, sample_indices)
+    if method == "piecewise_linear":
+        concentrations = interpolate_sparse_concentration(points, sample_indices)
+        return integrate_load_kg(points, concentrations)
+    if method == "last_observation_carried_forward":
+        latest = 0
+        concentrations = []
+        for i in range(len(points)):
+            while latest + 1 < len(sample_indices) and i >= sample_indices[latest + 1]:
+                latest += 1
+            concentrations.append(points[sample_indices[latest]]["c_mg_l"])
+        return integrate_load_kg(points, concentrations)
+    if method == "sample_mean_times_total_volume":
+        mean_c = sum(points[i]["c_mg_l"] for i in sample_indices) / len(sample_indices)
+        return mean_c * integrate_discharge_volume_m3(points) / 1000.0
+    raise ValueError(f"unknown estimator: {method}")
+
+
+def benchmark_fixture(path):
+    fixture = json.loads(Path(path).read_text(encoding="utf-8"))
+    if fixture.get("evidence_class") != "synthetic":
+        raise ValueError("this harness accepts only explicitly synthetic fixtures")
+    output = {
+        "status": "SYNTHETIC_ONLY",
+        "benchmark_id": fixture.get("benchmark_id"),
+        "sample_budget": 13,
+        "results": [],
+        "claim_ceiling": fixture.get("claim_ceiling"),
+    }
+    for scenario in fixture["scenarios"]:
+        points = scenario["observations"]
+        validate_series(points)
+        budget = min(output["sample_budget"], len(points))
+        reference = integrate_load_kg(points)
+        plans = {
+            "equal_time": sample_equal_budget(points, budget),
+            "flow_stratified": sample_flow_stratified(points, budget),
+        }
+        for plan_name, indices in plans.items():
+            for estimator in ("piecewise_linear", "last_observation_carried_forward",
+                              "sample_mean_times_total_volume"):
+                estimate = estimate_load_kg(points, indices, estimator)
+                rel = None if reference == 0 else (estimate - reference) / reference
+                output["results"].append({
+                    "scenario_id": scenario["scenario_id"],
+                    "sampling_design": plan_name,
+                    "estimator": estimator,
+                    "sample_count": len(indices),
+                    "sample_times_minutes": [points[i]["time_minutes"] for i in indices],
+                    "reference_load_kg": reference,
+                    "estimated_load_kg": estimate,
+                    "signed_relative_error": rel,
+                    "absolute_relative_error": None if rel is None else abs(rel),
+                })
+    return output
+
+
+def main():
+    default = Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json")
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else default
+    result = benchmark_fixture(path)
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
