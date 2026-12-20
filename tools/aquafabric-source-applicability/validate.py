@@ -36,7 +36,9 @@ class ContractError(ValueError):
 
 def covers_region(source: dict[str, Any], target: str) -> bool | None:
     status = source["coverage_status"]
-    if status == "unknown":
+    if status in {"unknown", "partial"}:
+        # Partial coverage cannot establish complete applicability for a target
+        # region without a more granular geometry intersection.
         return None
     accepted = set(source["coverage_regions"])
     lineage = (target,) + REGION_ANCESTORS.get(target, ())
