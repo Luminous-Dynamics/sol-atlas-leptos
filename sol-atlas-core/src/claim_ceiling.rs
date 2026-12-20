@@ -971,7 +971,7 @@ mod tests {
 
     fn frozen_fixture() -> FrozenFixture {
         serde_json::from_str(include_str!(
-            "../../research/water-infrastructure/AQUAFABRIC_CLAIM_CEILING_COMPOSITION_FIXTURE_V0_1.json"
+            "../tests/fixtures/aquafabric-claim-ceiling-composition-v0.1.json"
         ))
         .expect("frozen ACCC fixture must parse")
     }
