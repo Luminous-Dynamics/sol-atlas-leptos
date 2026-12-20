@@ -243,3 +243,7 @@ The WHOS adapter now maps broker/catalogue IDs to `provider_identity`, never `st
 
 Do not join records on a name or a reused numeric code alone. Every identifier must retain its issuing namespace/scheme, temporal validity where applicable, and source record lineage. A station may host multiple time series; one activity can generate multiple results; a result can have multiple limit entries; a river reach can intersect more than one monitoring site; and a water body can contain many sites. The data model must represent these cardinalities instead of flattening them.
 
+#### WQX detection-limit cardinality and identifier boundary
+
+The WQX adapter does not invent a separate `DetectionQuantitationLimitIdentifier`. A result can have multiple linked detection/quantitation-limit entries; those entries are retained as a one-to-many collection associated through the actual `ResultIdentifier`, with limit type, measure value, measure unit and comment preserved per entry. A consumer may select a limit for a particular statistical method only through an explicit, preregistered policy. This avoids silently choosing one of several limits or fabricating source identity.
+
