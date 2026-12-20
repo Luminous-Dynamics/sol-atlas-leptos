@@ -151,3 +151,21 @@ Variable dictionary: https://github.com/SustainableWaterSystems/Caravan-Qual/blo
 
 This is a general principle for every global water-quality adapter: carry censoring and transformation provenance through the load estimator. The final mass estimate must identify whether it consumed raw detected results, censored likelihoods, imputed point values or a different qualified estimator; those are not equivalent evidence classes.
 
+## 12. Caravan-Qual sample-level CSV and daily Zarr are distinct adapters
+
+The public Caravan-Qual Zarr builder is not a lossless re-encoding of the sample-level CSV representation. The current builder creates daily values by averaging all non-missing obs values within a WQMS/date group; it aggregates flags using priority `*` then `<` then blank; selects the first non-empty imputation method; and averages non-missing detection limits. It then maps the flag and method to an integer status: 0 observed, 1 LOD/2, 2 ROS, 3 outlier, 255 missing. The Zarr product stores the daily constituent value, combined status and detection limit; it does not store raw_obs or individual lab sample rows.
+
+A consequential detail: the daily obs mean is computed from all non-missing obs values before the flag priority is applied. Thus, a daily record can carry the outlier flag while its numeric daily mean still includes the outlier-flagged value. Similarly, a daily flag and first-non-empty method are summaries of a group, not a complete statement of each sample contributing to the mean.
+
+Therefore:
+- Treat the CSV and Zarr products as separate adapter/representation types.
+- Prefer the sample-level representation for censoring-aware inference when legally and technically available.
+- If only the daily Zarr representation is available, label it as a lossy daily aggregate; preserve its combined status code and detection-limit aggregate; do not infer per-sample flags, raw values or exact individual imputation methods.
+- Do not use the Zarr aggregate as a raw laboratory evidence archive or perform unverified original-unit conversion where original source units are not represented.
+- Record the aggregation rule, source code version, dataset release and checksum.
+
+The adapter manifest now makes these properties machine-checkable. It explicitly asserts daily averaging, flag priority, first-non-empty method selection, mean detection-limit aggregation, absence of raw sample rows, and inclusion of outlier-flagged values in the daily mean. Mutation tests fail if the representation is relabelled as lossless or if these limitations are removed.
+
+Implementation reference: https://github.com/SustainableWaterSystems/Caravan-Qual/blob/main/code/Caravan-Qual/create_Caravan-Qual_zarr.py
+CSV preprocessing reference: https://github.com/SustainableWaterSystems/Caravan-Qual/blob/main/code/Caravan-Qual/create_Caravan-Qual_csvs.py
+
