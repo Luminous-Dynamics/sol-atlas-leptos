@@ -1,6 +1,7 @@
 import copy
 import importlib.util
 import unittest
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -47,6 +48,16 @@ class ProgramFitTests(unittest.TestCase):
         case = copy.deepcopy(self.fixture["cases"][0])
         case["assignments"].append(copy.deepcopy(case["assignments"][0]))
         self.assertEqual("INVALID", verify_programs.evaluate_case(case)["disposition"])
+
+    def test_duplicate_json_object_keys_are_rejected(self):
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", delete=False) as handle:
+            handle.write('{"state":"CURRENT","state":"STALE"}')
+            path = Path(handle.name)
+        try:
+            with self.assertRaises(ValueError):
+                verify_programs.load_strict(path)
+        finally:
+            path.unlink(missing_ok=True)
 
     def test_scope_mismatch_makes_arm_comparison_not_comparable(self):
         cases = [copy.deepcopy(x) for x in self.fixture["cases"]
