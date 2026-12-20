@@ -12,12 +12,10 @@ from jsonschema import Draft202012Validator
 
 RO_CRATE_CONTEXT = "https://w3id.org/ro/crate/1.3/context"
 REQUIRED_CONTEXTS = {
-    "https://w3id.org/ro/crate/1.3/context",
     "http://www.w3.org/ns/prov#",
     "http://www.w3.org/ns/odrl/2/",
     "http://www.w3.org/ns/sosa/",
     "https://w3id.org/sol-atlas/evidence#",
-    "https://slsa.dev/provenance/v1",
 }
 
 
@@ -64,9 +62,16 @@ def validate_crate(schema: dict[str, Any], crate: dict[str, Any]) -> list[str]:
 
     contexts = crate["@context"]
     context_strings = {item for item in contexts if isinstance(item, str)}
-    missing_contexts = REQUIRED_CONTEXTS - context_strings
+    context_terms: dict[str, Any] = {}
+    for context_item in contexts:
+        if isinstance(context_item, dict):
+            context_terms.update(context_item)
+    declared_context_uris = {
+        value for value in context_terms.values() if isinstance(value, str)
+    }
+    missing_contexts = REQUIRED_CONTEXTS - declared_context_uris
     if missing_contexts:
-        messages.append("$.@context: missing standard contexts " + ", ".join(sorted(missing_contexts)))
+        messages.append("$.@context: missing standard prefix mappings " + ", ".join(sorted(missing_contexts)))
     if RO_CRATE_CONTEXT not in context_strings:
         messages.append("$.@context: RO-Crate 1.3 context is required")
 
@@ -153,7 +158,7 @@ def validate_crate(schema: dict[str, Any], crate: dict[str, Any]) -> list[str]:
 
     if attestation is None or attestation.get("sol:attestationStatus") != "REFERENCE_ONLY_NOT_VERIFIED":
         messages.append("$.@graph: SLSA reference fixture must not claim verified attestation")
-    elif attestation.get("sls:predicateType") != "https://slsa.dev/provenance/v1":
+    elif attestation.get("sol:supplyChainPredicateType") != "https://slsa.dev/provenance/v1":
         messages.append("$.@graph[#build-attestation]: SLSA provenance predicate URI missing")
 
     if root is not None:
