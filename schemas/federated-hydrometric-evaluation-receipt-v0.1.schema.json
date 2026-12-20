@@ -100,7 +100,8 @@
         "raw_data_retained_locally",
         "station_identifiers_disclosed",
         "precise_coordinates_disclosed",
-        "personal_data_included"
+        "personal_data_included",
+        "provider_token_generation"
       ],
       "properties": {
         "manifest_sha256": {
@@ -181,7 +182,17 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "minLength": 3
+            "minLength": 3,
+            "enum": [
+              "pressure_transducer",
+              "manual_gauging",
+              "radar_stage",
+              "acoustic_doppler",
+              "index_velocity",
+              "satellite_altimetry",
+              "adcp_boat",
+              "ultrasonic_stage"
+            ]
           }
         },
         "station_count": {
@@ -215,6 +226,9 @@
         },
         "personal_data_included": {
           "const": false
+        },
+        "provider_token_generation": {
+          "const": "random_256_bit"
         }
       }
     },
