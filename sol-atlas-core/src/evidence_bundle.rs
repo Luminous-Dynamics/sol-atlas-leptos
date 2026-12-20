@@ -9,7 +9,7 @@
 //! verify cryptographic signatures, adjudicate law, or establish scientific truth.
 
 use crate::claim_ceiling::{
-    evaluate, ClaimClass, ClaimEvidence, ClaimStatus, Disposition, EvaluationDecision,
+    ClaimClass, ClaimEvidence, ClaimStatus, Disposition, EvaluationDecision, evaluate,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -470,12 +470,18 @@ fn envelope_is_well_formed(envelope: &ReceiptEnvelope) -> bool {
         && !envelope.schema_version.trim().is_empty()
         && !envelope.issuer_id.trim().is_empty()
         && valid_sha256(&envelope.payload_sha256)
-        && !envelope.parent_receipt_ids.iter().any(|parent| parent.trim().is_empty())
+        && !envelope
+            .parent_receipt_ids
+            .iter()
+            .any(|parent| parent.trim().is_empty())
         && !envelope.parent_receipt_ids.contains(&envelope.receipt_id)
 }
 
 fn parent_is_bound(envelope: &ReceiptEnvelope, parent_id: &str) -> bool {
-    envelope.parent_receipt_ids.iter().any(|parent| parent == parent_id)
+    envelope
+        .parent_receipt_ids
+        .iter()
+        .any(|parent| parent == parent_id)
 }
 
 fn add_envelope(
@@ -516,7 +522,10 @@ fn validate_bundle(
         if rights.snapshot_id != source.snapshot_id
             || rights.envelope.subject_id != source.snapshot_id
             || rights.resource_id != source.snapshot_id
-            || !matches!(rights.resource_scope, RightsScope::Artifact | RightsScope::Batch)
+            || !matches!(
+                rights.resource_scope,
+                RightsScope::Artifact | RightsScope::Batch
+            )
             || !parent_is_bound(&rights.envelope, &source.envelope.receipt_id)
         {
             reasons.insert(EvidenceBundleReason::RightsScopeMismatch);
@@ -599,8 +608,14 @@ fn validate_bundle(
             }
             PropertyRelation::Equivalent => {
                 let evidence_complete = property.rule_id.as_deref().is_some_and(|v| !v.is_empty())
-                    && property.rule_version.as_deref().is_some_and(|v| !v.is_empty())
-                    && property.evidence_uri.as_deref().is_some_and(|v| !v.is_empty());
+                    && property
+                        .rule_version
+                        .as_deref()
+                        .is_some_and(|v| !v.is_empty())
+                    && property
+                        .evidence_uri
+                        .as_deref()
+                        .is_some_and(|v| !v.is_empty());
                 if property.source_components_sha256 != property.target_components_sha256 {
                     reasons.insert(EvidenceBundleReason::PropertyComponentMismatch);
                 }
@@ -749,11 +764,23 @@ fn validate_bundle(
     let known_receipt_ids = receipt_ids.clone();
     for envelope in [
         Some(&source.envelope),
-        bundle.rights_decision.as_ref().map(|receipt| &receipt.envelope),
-        bundle.sample_lineage.as_ref().map(|receipt| &receipt.envelope),
-        bundle.observable_property.as_ref().map(|receipt| &receipt.envelope),
+        bundle
+            .rights_decision
+            .as_ref()
+            .map(|receipt| &receipt.envelope),
+        bundle
+            .sample_lineage
+            .as_ref()
+            .map(|receipt| &receipt.envelope),
+        bundle
+            .observable_property
+            .as_ref()
+            .map(|receipt| &receipt.envelope),
         bundle.measurement.as_ref().map(|receipt| &receipt.envelope),
-        bundle.provider_execution.as_ref().map(|receipt| &receipt.envelope),
+        bundle
+            .provider_execution
+            .as_ref()
+            .map(|receipt| &receipt.envelope),
     ]
     .into_iter()
     .flatten()
@@ -804,10 +831,7 @@ fn validate_bundle(
     )
 }
 
-fn validate_lineage(
-    lineage: &SampleLineageReceipt,
-    reasons: &mut BTreeSet<EvidenceBundleReason>,
-) {
+fn validate_lineage(lineage: &SampleLineageReceipt, reasons: &mut BTreeSet<EvidenceBundleReason>) {
     let mut entities: BTreeMap<&str, &LineageEntity> = BTreeMap::new();
     let mut provider_ids = BTreeSet::new();
     for entity in &lineage.entities {
@@ -966,7 +990,12 @@ mod tests {
                 artifact_sha256: artifact_digest.clone(),
             },
             rights_decision: Some(RightsDecisionReceipt {
-                envelope: envelope(rights_receipt_id, snapshot_id, &"c".repeat(64), &[source_receipt_id]),
+                envelope: envelope(
+                    rights_receipt_id,
+                    snapshot_id,
+                    &"c".repeat(64),
+                    &[source_receipt_id],
+                ),
                 snapshot_id: snapshot_id.to_owned(),
                 resource_scope: RightsScope::Artifact,
                 resource_id: snapshot_id.to_owned(),
@@ -975,7 +1004,12 @@ mod tests {
                 status: ReceiptStatus::Passed,
             }),
             sample_lineage: Some(SampleLineageReceipt {
-                envelope: envelope(lineage_receipt_id, snapshot_id, &"d".repeat(64), &[source_receipt_id]),
+                envelope: envelope(
+                    lineage_receipt_id,
+                    snapshot_id,
+                    &"d".repeat(64),
+                    &[source_receipt_id],
+                ),
                 snapshot_id: snapshot_id.to_owned(),
                 graph_sha256: "e".repeat(64),
                 status: ReceiptStatus::Passed,
@@ -1015,7 +1049,12 @@ mod tests {
                 }],
             }),
             observable_property: Some(ObservablePropertyReceipt {
-                envelope: envelope(property_receipt_id, snapshot_id, &"f".repeat(64), &[source_receipt_id]),
+                envelope: envelope(
+                    property_receipt_id,
+                    snapshot_id,
+                    &"f".repeat(64),
+                    &[source_receipt_id],
+                ),
                 snapshot_id: snapshot_id.to_owned(),
                 source_property_uri: "https://example.org/property/nitrate".to_owned(),
                 target_property_uri: "https://example.org/property/nitrate".to_owned(),
@@ -1109,14 +1148,33 @@ mod tests {
     #[test]
     fn aligned_open_bundle_preserves_base_disposition() {
         let bundle = bundle(RightsClassification::Open);
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
-        assert_eq!(result.disposition, Disposition::EligibleForIndependentReview);
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        assert_eq!(
+            result.disposition,
+            Disposition::EligibleForIndependentReview
+        );
         assert!(result.bundle_reasons.is_empty());
-        assert_eq!(result.evidence_gates.receipt_integrity, EvidenceGateStatus::Pass);
-        assert_eq!(result.evidence_gates.sample_lineage, EvidenceGateStatus::Pass);
-        assert_eq!(result.evidence_gates.observable_property, EvidenceGateStatus::Pass);
-        assert_eq!(result.evidence_gates.measurement_qualification, EvidenceGateStatus::Pass);
-        assert_eq!(result.evidence_gates.provider_execution, EvidenceGateStatus::NotRequired);
+        assert_eq!(
+            result.evidence_gates.receipt_integrity,
+            EvidenceGateStatus::Pass
+        );
+        assert_eq!(
+            result.evidence_gates.sample_lineage,
+            EvidenceGateStatus::Pass
+        );
+        assert_eq!(
+            result.evidence_gates.observable_property,
+            EvidenceGateStatus::Pass
+        );
+        assert_eq!(
+            result.evidence_gates.measurement_qualification,
+            EvidenceGateStatus::Pass
+        );
+        assert_eq!(
+            result.evidence_gates.provider_execution,
+            EvidenceGateStatus::NotRequired
+        );
     }
 
     #[test]
@@ -1143,16 +1201,24 @@ mod tests {
     fn higher_claim_without_bundle_is_investigate_not_pass() {
         let result = evaluate_with_evidence_bundle(&claim_evidence(), None, valid_purpose());
         assert_eq!(result.disposition, Disposition::Investigate);
-        assert_eq!(result.bundle_reasons, vec![EvidenceBundleReason::EvidenceBundleMissing]);
+        assert_eq!(
+            result.bundle_reasons,
+            vec![EvidenceBundleReason::EvidenceBundleMissing]
+        );
     }
 
     #[test]
     fn cross_snapshot_rights_receipt_is_blocked() {
         let mut bundle = bundle(RightsClassification::Open);
         bundle.rights_decision.as_mut().unwrap().snapshot_id = "other-snapshot".to_owned();
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::RightsScopeMismatch));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::RightsScopeMismatch)
+        );
     }
 
     #[test]
@@ -1164,18 +1230,37 @@ mod tests {
             IntendedPurpose::CommercialResearch,
         );
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::LimitedPurposeMismatch));
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::ProviderExecutionMissing));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::LimitedPurposeMismatch)
+        );
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::ProviderExecutionMissing)
+        );
 
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Investigate);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::ProviderExecutionMissing));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::ProviderExecutionMissing)
+        );
     }
 
     #[test]
     fn signed_provider_run_binds_exact_snapshot_and_policy() {
         let mut bundle = bundle(RightsClassification::Limited);
-        let rights_id = bundle.rights_decision.as_ref().unwrap().envelope.receipt_id.clone();
+        let rights_id = bundle
+            .rights_decision
+            .as_ref()
+            .unwrap()
+            .envelope
+            .receipt_id
+            .clone();
         let source_id = bundle.source_snapshot.envelope.receipt_id.clone();
         bundle.provider_execution = Some(ProviderExecutionReceipt {
             envelope: envelope(
@@ -1193,8 +1278,12 @@ mod tests {
             assurance: ProviderExecutionAssurance::SignatureVerified,
             raw_source_exported: false,
         });
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
-        assert_eq!(result.evidence_gates.provider_execution, EvidenceGateStatus::Pass);
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        assert_eq!(
+            result.evidence_gates.provider_execution,
+            EvidenceGateStatus::Pass
+        );
         assert!(result.bundle_reasons.is_empty());
     }
 
@@ -1219,27 +1308,42 @@ mod tests {
             assurance: ProviderExecutionAssurance::EnvelopeOnly,
             raw_source_exported: false,
         });
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Investigate);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::ProviderExecutionUnverified));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::ProviderExecutionUnverified)
+        );
     }
 
     #[test]
     fn wrong_existing_sample_cannot_be_joined_to_measurement() {
         let mut bundle = bundle(RightsClassification::Open);
         bundle.measurement.as_mut().unwrap().sample_entity_id = "sample-other".to_owned();
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::MeasurementSampleMismatch));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::MeasurementSampleMismatch)
+        );
     }
 
     #[test]
     fn non_equivalent_property_mapping_cannot_qualify_measurement() {
         let mut bundle = bundle(RightsClassification::Open);
         bundle.observable_property.as_mut().unwrap().relation = PropertyRelation::Related;
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::PropertyRelationNotUsable));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::PropertyRelationNotUsable)
+        );
     }
 
     #[test]
@@ -1254,9 +1358,14 @@ mod tests {
         property.rule_version = Some("1.0.0".to_owned());
         property.evidence_uri = Some("https://example.org/evidence/eq-001".to_owned());
         property.target_components_sha256 = "f".repeat(64);
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::PropertyComponentMismatch));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::PropertyComponentMismatch)
+        );
     }
 
     #[test]
@@ -1273,28 +1382,47 @@ mod tests {
             source_entity_id: "observation-1".to_owned(),
             target_entity_id: "sample-1".to_owned(),
         });
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::SampleIdentityCollision));
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::LineageCycle));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::SampleIdentityCollision)
+        );
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::LineageCycle)
+        );
     }
 
     #[test]
     fn missing_rights_receipt_never_passes() {
         let mut bundle = bundle(RightsClassification::Open);
         bundle.rights_decision = None;
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Investigate);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::RequiredReceiptMissing));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::RequiredReceiptMissing)
+        );
     }
 
     #[test]
     fn malformed_digest_is_blocked() {
         let mut bundle = bundle(RightsClassification::Open);
         bundle.source_snapshot.artifact_sha256 = "not-a-digest".to_owned();
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::ReceiptDigestMalformed));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::ReceiptDigestMalformed)
+        );
     }
 
     #[test]
@@ -1302,27 +1430,47 @@ mod tests {
         let mut bundle = bundle(RightsClassification::Open);
         bundle.measurement.as_mut().unwrap().property_uri =
             "https://example.org/property/total-nitrogen".to_owned();
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::MeasurementPropertyMismatch));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::MeasurementPropertyMismatch)
+        );
     }
 
     #[test]
     fn rights_unknown_remains_investigate() {
         let mut bundle = bundle(RightsClassification::Unknown);
         bundle.rights_decision.as_mut().unwrap().status = ReceiptStatus::Unknown;
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Investigate);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::RightsUnknown));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::RightsUnknown)
+        );
     }
 
     #[test]
     fn receipt_id_collision_is_blocked() {
         let mut bundle = bundle(RightsClassification::Open);
         let source_id = bundle.source_snapshot.envelope.receipt_id.clone();
-        bundle.observable_property.as_mut().unwrap().envelope.receipt_id = source_id;
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        bundle
+            .observable_property
+            .as_mut()
+            .unwrap()
+            .envelope
+            .receipt_id = source_id;
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Blocked);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::ReceiptIdCollision));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::ReceiptIdCollision)
+        );
     }
 }
