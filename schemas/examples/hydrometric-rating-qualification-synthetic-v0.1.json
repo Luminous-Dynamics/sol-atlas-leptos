@@ -12,7 +12,7 @@
       "h0_m": 0.2,
       "calibration_gaugings": [
         {
-          "record_id": "CAL-01",
+          "record_id": "CAL-STABLE-01",
           "time_index": 0,
           "stage_m": 0.4,
           "discharge_m3_s": 0.52172177,
@@ -22,7 +22,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-02",
+          "record_id": "CAL-STABLE-02",
           "time_index": 1,
           "stage_m": 0.486957,
           "discharge_m3_s": 0.96844689,
@@ -32,7 +32,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-03",
+          "record_id": "CAL-STABLE-03",
           "time_index": 2,
           "stage_m": 0.573913,
           "discharge_m3_s": 1.49567993,
@@ -42,7 +42,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-04",
+          "record_id": "CAL-STABLE-04",
           "time_index": 3,
           "stage_m": 0.66087,
           "discharge_m3_s": 2.12446419,
@@ -52,7 +52,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-05",
+          "record_id": "CAL-STABLE-05",
           "time_index": 4,
           "stage_m": 0.747826,
           "discharge_m3_s": 2.88045243,
@@ -62,7 +62,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-06",
+          "record_id": "CAL-STABLE-06",
           "time_index": 5,
           "stage_m": 0.834783,
           "discharge_m3_s": 3.74943638,
@@ -72,7 +72,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-07",
+          "record_id": "CAL-STABLE-07",
           "time_index": 6,
           "stage_m": 0.921739,
           "discharge_m3_s": 4.55641569,
@@ -82,7 +82,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-08",
+          "record_id": "CAL-STABLE-08",
           "time_index": 7,
           "stage_m": 1.008696,
           "discharge_m3_s": 5.49340533,
@@ -92,7 +92,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-09",
+          "record_id": "CAL-STABLE-09",
           "time_index": 8,
           "stage_m": 1.095652,
           "discharge_m3_s": 6.75458949,
@@ -102,7 +102,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-10",
+          "record_id": "CAL-STABLE-10",
           "time_index": 9,
           "stage_m": 1.182609,
           "discharge_m3_s": 7.79827086,
@@ -112,7 +112,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-11",
+          "record_id": "CAL-STABLE-11",
           "time_index": 10,
           "stage_m": 1.269565,
           "discharge_m3_s": 8.81095051,
@@ -122,7 +122,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-12",
+          "record_id": "CAL-STABLE-12",
           "time_index": 11,
           "stage_m": 1.356522,
           "discharge_m3_s": 10.28128205,
@@ -132,7 +132,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-13",
+          "record_id": "CAL-STABLE-13",
           "time_index": 12,
           "stage_m": 1.443478,
           "discharge_m3_s": 11.7065693,
@@ -142,7 +142,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-14",
+          "record_id": "CAL-STABLE-14",
           "time_index": 13,
           "stage_m": 1.530435,
           "discharge_m3_s": 12.98117262,
@@ -152,7 +152,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-15",
+          "record_id": "CAL-STABLE-15",
           "time_index": 14,
           "stage_m": 1.617391,
           "discharge_m3_s": 14.32562417,
@@ -162,7 +162,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-16",
+          "record_id": "CAL-STABLE-16",
           "time_index": 15,
           "stage_m": 1.704348,
           "discharge_m3_s": 16.00735412,
@@ -172,7 +172,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-17",
+          "record_id": "CAL-STABLE-17",
           "time_index": 16,
           "stage_m": 1.791304,
           "discharge_m3_s": 17.92084776,
@@ -182,7 +182,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-18",
+          "record_id": "CAL-STABLE-18",
           "time_index": 17,
           "stage_m": 1.878261,
           "discharge_m3_s": 19.14094756,
@@ -192,7 +192,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-19",
+          "record_id": "CAL-STABLE-19",
           "time_index": 18,
           "stage_m": 1.965217,
           "discharge_m3_s": 20.68412169,
@@ -202,7 +202,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-20",
+          "record_id": "CAL-STABLE-20",
           "time_index": 19,
           "stage_m": 2.052174,
           "discharge_m3_s": 23.20730332,
@@ -212,7 +212,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-21",
+          "record_id": "CAL-STABLE-21",
           "time_index": 20,
           "stage_m": 2.13913,
           "discharge_m3_s": 24.79340979,
@@ -222,7 +222,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-22",
+          "record_id": "CAL-STABLE-22",
           "time_index": 21,
           "stage_m": 2.226087,
           "discharge_m3_s": 26.14718612,
@@ -232,7 +232,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-23",
+          "record_id": "CAL-STABLE-23",
           "time_index": 22,
           "stage_m": 2.313043,
           "discharge_m3_s": 28.57430647,
@@ -242,7 +242,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-24",
+          "record_id": "CAL-STABLE-24",
           "time_index": 23,
           "stage_m": 2.4,
           "discharge_m3_s": 30.85543278,
@@ -564,7 +564,7 @@
       "h0_m": 0.2,
       "calibration_gaugings": [
         {
-          "record_id": "CAL-01",
+          "record_id": "CAL-SHIFT-01",
           "time_index": 0,
           "stage_m": 0.4,
           "discharge_m3_s": 0.52172177,
@@ -574,7 +574,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-02",
+          "record_id": "CAL-SHIFT-02",
           "time_index": 1,
           "stage_m": 0.486957,
           "discharge_m3_s": 0.96844689,
@@ -584,7 +584,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-03",
+          "record_id": "CAL-SHIFT-03",
           "time_index": 2,
           "stage_m": 0.573913,
           "discharge_m3_s": 1.49567993,
@@ -594,7 +594,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-04",
+          "record_id": "CAL-SHIFT-04",
           "time_index": 3,
           "stage_m": 0.66087,
           "discharge_m3_s": 2.12446419,
@@ -604,7 +604,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-05",
+          "record_id": "CAL-SHIFT-05",
           "time_index": 4,
           "stage_m": 0.747826,
           "discharge_m3_s": 2.88045243,
@@ -614,7 +614,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-06",
+          "record_id": "CAL-SHIFT-06",
           "time_index": 5,
           "stage_m": 0.834783,
           "discharge_m3_s": 3.74943638,
@@ -624,7 +624,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-07",
+          "record_id": "CAL-SHIFT-07",
           "time_index": 6,
           "stage_m": 0.921739,
           "discharge_m3_s": 4.55641569,
@@ -634,7 +634,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-08",
+          "record_id": "CAL-SHIFT-08",
           "time_index": 7,
           "stage_m": 1.008696,
           "discharge_m3_s": 5.49340533,
@@ -644,7 +644,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-09",
+          "record_id": "CAL-SHIFT-09",
           "time_index": 8,
           "stage_m": 1.095652,
           "discharge_m3_s": 6.75458949,
@@ -654,7 +654,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-10",
+          "record_id": "CAL-SHIFT-10",
           "time_index": 9,
           "stage_m": 1.182609,
           "discharge_m3_s": 7.79827086,
@@ -664,7 +664,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-11",
+          "record_id": "CAL-SHIFT-11",
           "time_index": 10,
           "stage_m": 1.269565,
           "discharge_m3_s": 8.81095051,
@@ -674,7 +674,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-12",
+          "record_id": "CAL-SHIFT-12",
           "time_index": 11,
           "stage_m": 1.356522,
           "discharge_m3_s": 10.28128205,
@@ -684,7 +684,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-13",
+          "record_id": "CAL-SHIFT-13",
           "time_index": 12,
           "stage_m": 1.443478,
           "discharge_m3_s": 11.7065693,
@@ -694,7 +694,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-14",
+          "record_id": "CAL-SHIFT-14",
           "time_index": 13,
           "stage_m": 1.530435,
           "discharge_m3_s": 12.98117262,
@@ -704,7 +704,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-15",
+          "record_id": "CAL-SHIFT-15",
           "time_index": 14,
           "stage_m": 1.617391,
           "discharge_m3_s": 14.32562417,
@@ -714,7 +714,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-16",
+          "record_id": "CAL-SHIFT-16",
           "time_index": 15,
           "stage_m": 1.704348,
           "discharge_m3_s": 16.00735412,
@@ -724,7 +724,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-17",
+          "record_id": "CAL-SHIFT-17",
           "time_index": 16,
           "stage_m": 1.791304,
           "discharge_m3_s": 17.92084776,
@@ -734,7 +734,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-18",
+          "record_id": "CAL-SHIFT-18",
           "time_index": 17,
           "stage_m": 1.878261,
           "discharge_m3_s": 19.14094756,
@@ -744,7 +744,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-19",
+          "record_id": "CAL-SHIFT-19",
           "time_index": 18,
           "stage_m": 1.965217,
           "discharge_m3_s": 20.68412169,
@@ -754,7 +754,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-20",
+          "record_id": "CAL-SHIFT-20",
           "time_index": 19,
           "stage_m": 2.052174,
           "discharge_m3_s": 23.20730332,
@@ -764,7 +764,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-21",
+          "record_id": "CAL-SHIFT-21",
           "time_index": 20,
           "stage_m": 2.13913,
           "discharge_m3_s": 24.79340979,
@@ -774,7 +774,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-22",
+          "record_id": "CAL-SHIFT-22",
           "time_index": 21,
           "stage_m": 2.226087,
           "discharge_m3_s": 26.14718612,
@@ -784,7 +784,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-23",
+          "record_id": "CAL-SHIFT-23",
           "time_index": 22,
           "stage_m": 2.313043,
           "discharge_m3_s": 28.57430647,
@@ -794,7 +794,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-24",
+          "record_id": "CAL-SHIFT-24",
           "time_index": 23,
           "stage_m": 2.4,
           "discharge_m3_s": 30.85543278,
@@ -1096,7 +1096,7 @@
       "h0_m": 0.2,
       "calibration_gaugings": [
         {
-          "record_id": "CAL-01",
+          "record_id": "CAL-HYST-01",
           "time_index": 0,
           "stage_m": 0.4,
           "discharge_m3_s": 0.52172177,
@@ -1106,7 +1106,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-02",
+          "record_id": "CAL-HYST-02",
           "time_index": 1,
           "stage_m": 0.486957,
           "discharge_m3_s": 0.96844689,
@@ -1116,7 +1116,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-03",
+          "record_id": "CAL-HYST-03",
           "time_index": 2,
           "stage_m": 0.573913,
           "discharge_m3_s": 1.49567993,
@@ -1126,7 +1126,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-04",
+          "record_id": "CAL-HYST-04",
           "time_index": 3,
           "stage_m": 0.66087,
           "discharge_m3_s": 2.12446419,
@@ -1136,7 +1136,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-05",
+          "record_id": "CAL-HYST-05",
           "time_index": 4,
           "stage_m": 0.747826,
           "discharge_m3_s": 2.88045243,
@@ -1146,7 +1146,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-06",
+          "record_id": "CAL-HYST-06",
           "time_index": 5,
           "stage_m": 0.834783,
           "discharge_m3_s": 3.74943638,
@@ -1156,7 +1156,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-07",
+          "record_id": "CAL-HYST-07",
           "time_index": 6,
           "stage_m": 0.921739,
           "discharge_m3_s": 4.55641569,
@@ -1166,7 +1166,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-08",
+          "record_id": "CAL-HYST-08",
           "time_index": 7,
           "stage_m": 1.008696,
           "discharge_m3_s": 5.49340533,
@@ -1176,7 +1176,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-09",
+          "record_id": "CAL-HYST-09",
           "time_index": 8,
           "stage_m": 1.095652,
           "discharge_m3_s": 6.75458949,
@@ -1186,7 +1186,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-10",
+          "record_id": "CAL-HYST-10",
           "time_index": 9,
           "stage_m": 1.182609,
           "discharge_m3_s": 7.79827086,
@@ -1196,7 +1196,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-11",
+          "record_id": "CAL-HYST-11",
           "time_index": 10,
           "stage_m": 1.269565,
           "discharge_m3_s": 8.81095051,
@@ -1206,7 +1206,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-12",
+          "record_id": "CAL-HYST-12",
           "time_index": 11,
           "stage_m": 1.356522,
           "discharge_m3_s": 10.28128205,
@@ -1216,7 +1216,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-13",
+          "record_id": "CAL-HYST-13",
           "time_index": 12,
           "stage_m": 1.443478,
           "discharge_m3_s": 11.7065693,
@@ -1226,7 +1226,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-14",
+          "record_id": "CAL-HYST-14",
           "time_index": 13,
           "stage_m": 1.530435,
           "discharge_m3_s": 12.98117262,
@@ -1236,7 +1236,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-15",
+          "record_id": "CAL-HYST-15",
           "time_index": 14,
           "stage_m": 1.617391,
           "discharge_m3_s": 14.32562417,
@@ -1246,7 +1246,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-16",
+          "record_id": "CAL-HYST-16",
           "time_index": 15,
           "stage_m": 1.704348,
           "discharge_m3_s": 16.00735412,
@@ -1256,7 +1256,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-17",
+          "record_id": "CAL-HYST-17",
           "time_index": 16,
           "stage_m": 1.791304,
           "discharge_m3_s": 17.92084776,
@@ -1266,7 +1266,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-18",
+          "record_id": "CAL-HYST-18",
           "time_index": 17,
           "stage_m": 1.878261,
           "discharge_m3_s": 19.14094756,
@@ -1276,7 +1276,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-19",
+          "record_id": "CAL-HYST-19",
           "time_index": 18,
           "stage_m": 1.965217,
           "discharge_m3_s": 20.68412169,
@@ -1286,7 +1286,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-20",
+          "record_id": "CAL-HYST-20",
           "time_index": 19,
           "stage_m": 2.052174,
           "discharge_m3_s": 23.20730332,
@@ -1296,7 +1296,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-21",
+          "record_id": "CAL-HYST-21",
           "time_index": 20,
           "stage_m": 2.13913,
           "discharge_m3_s": 24.79340979,
@@ -1306,7 +1306,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-22",
+          "record_id": "CAL-HYST-22",
           "time_index": 21,
           "stage_m": 2.226087,
           "discharge_m3_s": 26.14718612,
@@ -1316,7 +1316,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-23",
+          "record_id": "CAL-HYST-23",
           "time_index": 22,
           "stage_m": 2.313043,
           "discharge_m3_s": 28.57430647,
@@ -1326,7 +1326,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-24",
+          "record_id": "CAL-HYST-24",
           "time_index": 23,
           "stage_m": 2.4,
           "discharge_m3_s": 30.85543278,
@@ -1548,7 +1548,7 @@
       "h0_m": 0.2,
       "calibration_gaugings": [
         {
-          "record_id": "CAL-01",
+          "record_id": "CAL-EXTRA-01",
           "time_index": 0,
           "stage_m": 0.4,
           "discharge_m3_s": 0.52172177,
@@ -1558,7 +1558,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-02",
+          "record_id": "CAL-EXTRA-02",
           "time_index": 1,
           "stage_m": 0.486957,
           "discharge_m3_s": 0.96844689,
@@ -1568,7 +1568,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-03",
+          "record_id": "CAL-EXTRA-03",
           "time_index": 2,
           "stage_m": 0.573913,
           "discharge_m3_s": 1.49567993,
@@ -1578,7 +1578,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-04",
+          "record_id": "CAL-EXTRA-04",
           "time_index": 3,
           "stage_m": 0.66087,
           "discharge_m3_s": 2.12446419,
@@ -1588,7 +1588,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-05",
+          "record_id": "CAL-EXTRA-05",
           "time_index": 4,
           "stage_m": 0.747826,
           "discharge_m3_s": 2.88045243,
@@ -1598,7 +1598,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-06",
+          "record_id": "CAL-EXTRA-06",
           "time_index": 5,
           "stage_m": 0.834783,
           "discharge_m3_s": 3.74943638,
@@ -1608,7 +1608,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-07",
+          "record_id": "CAL-EXTRA-07",
           "time_index": 6,
           "stage_m": 0.921739,
           "discharge_m3_s": 4.55641569,
@@ -1618,7 +1618,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-08",
+          "record_id": "CAL-EXTRA-08",
           "time_index": 7,
           "stage_m": 1.008696,
           "discharge_m3_s": 5.49340533,
@@ -1628,7 +1628,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-09",
+          "record_id": "CAL-EXTRA-09",
           "time_index": 8,
           "stage_m": 1.095652,
           "discharge_m3_s": 6.75458949,
@@ -1638,7 +1638,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-10",
+          "record_id": "CAL-EXTRA-10",
           "time_index": 9,
           "stage_m": 1.182609,
           "discharge_m3_s": 7.79827086,
@@ -1648,7 +1648,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-11",
+          "record_id": "CAL-EXTRA-11",
           "time_index": 10,
           "stage_m": 1.269565,
           "discharge_m3_s": 8.81095051,
@@ -1658,7 +1658,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-12",
+          "record_id": "CAL-EXTRA-12",
           "time_index": 11,
           "stage_m": 1.356522,
           "discharge_m3_s": 10.28128205,
@@ -1668,7 +1668,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-13",
+          "record_id": "CAL-EXTRA-13",
           "time_index": 12,
           "stage_m": 1.443478,
           "discharge_m3_s": 11.7065693,
@@ -1678,7 +1678,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-14",
+          "record_id": "CAL-EXTRA-14",
           "time_index": 13,
           "stage_m": 1.530435,
           "discharge_m3_s": 12.98117262,
@@ -1688,7 +1688,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-15",
+          "record_id": "CAL-EXTRA-15",
           "time_index": 14,
           "stage_m": 1.617391,
           "discharge_m3_s": 14.32562417,
@@ -1698,7 +1698,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-16",
+          "record_id": "CAL-EXTRA-16",
           "time_index": 15,
           "stage_m": 1.704348,
           "discharge_m3_s": 16.00735412,
@@ -1708,7 +1708,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-17",
+          "record_id": "CAL-EXTRA-17",
           "time_index": 16,
           "stage_m": 1.791304,
           "discharge_m3_s": 17.92084776,
@@ -1718,7 +1718,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-18",
+          "record_id": "CAL-EXTRA-18",
           "time_index": 17,
           "stage_m": 1.878261,
           "discharge_m3_s": 19.14094756,
@@ -1728,7 +1728,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-19",
+          "record_id": "CAL-EXTRA-19",
           "time_index": 18,
           "stage_m": 1.965217,
           "discharge_m3_s": 20.68412169,
@@ -1738,7 +1738,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-20",
+          "record_id": "CAL-EXTRA-20",
           "time_index": 19,
           "stage_m": 2.052174,
           "discharge_m3_s": 23.20730332,
@@ -1748,7 +1748,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-21",
+          "record_id": "CAL-EXTRA-21",
           "time_index": 20,
           "stage_m": 2.13913,
           "discharge_m3_s": 24.79340979,
@@ -1758,7 +1758,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-22",
+          "record_id": "CAL-EXTRA-22",
           "time_index": 21,
           "stage_m": 2.226087,
           "discharge_m3_s": 26.14718612,
@@ -1768,7 +1768,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-23",
+          "record_id": "CAL-EXTRA-23",
           "time_index": 22,
           "stage_m": 2.313043,
           "discharge_m3_s": 28.57430647,
@@ -1778,7 +1778,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-24",
+          "record_id": "CAL-EXTRA-24",
           "time_index": 23,
           "stage_m": 2.4,
           "discharge_m3_s": 30.85543278,
@@ -1880,7 +1880,7 @@
       "h0_m": 0.2,
       "calibration_gaugings": [
         {
-          "record_id": "CAL-01",
+          "record_id": "CAL-DATUM-01",
           "time_index": 0,
           "stage_m": 0.4,
           "discharge_m3_s": 0.52172177,
@@ -1890,7 +1890,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-02",
+          "record_id": "CAL-DATUM-02",
           "time_index": 1,
           "stage_m": 0.486957,
           "discharge_m3_s": 0.96844689,
@@ -1900,7 +1900,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-03",
+          "record_id": "CAL-DATUM-03",
           "time_index": 2,
           "stage_m": 0.573913,
           "discharge_m3_s": 1.49567993,
@@ -1910,7 +1910,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-04",
+          "record_id": "CAL-DATUM-04",
           "time_index": 3,
           "stage_m": 0.66087,
           "discharge_m3_s": 2.12446419,
@@ -1920,7 +1920,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-05",
+          "record_id": "CAL-DATUM-05",
           "time_index": 4,
           "stage_m": 0.747826,
           "discharge_m3_s": 2.88045243,
@@ -1930,7 +1930,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-06",
+          "record_id": "CAL-DATUM-06",
           "time_index": 5,
           "stage_m": 0.834783,
           "discharge_m3_s": 3.74943638,
@@ -1940,7 +1940,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-07",
+          "record_id": "CAL-DATUM-07",
           "time_index": 6,
           "stage_m": 0.921739,
           "discharge_m3_s": 4.55641569,
@@ -1950,7 +1950,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-08",
+          "record_id": "CAL-DATUM-08",
           "time_index": 7,
           "stage_m": 1.008696,
           "discharge_m3_s": 5.49340533,
@@ -1960,7 +1960,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-09",
+          "record_id": "CAL-DATUM-09",
           "time_index": 8,
           "stage_m": 1.095652,
           "discharge_m3_s": 6.75458949,
@@ -1970,7 +1970,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-10",
+          "record_id": "CAL-DATUM-10",
           "time_index": 9,
           "stage_m": 1.182609,
           "discharge_m3_s": 7.79827086,
@@ -1980,7 +1980,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-11",
+          "record_id": "CAL-DATUM-11",
           "time_index": 10,
           "stage_m": 1.269565,
           "discharge_m3_s": 8.81095051,
@@ -1990,7 +1990,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-12",
+          "record_id": "CAL-DATUM-12",
           "time_index": 11,
           "stage_m": 1.356522,
           "discharge_m3_s": 10.28128205,
@@ -2000,7 +2000,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-13",
+          "record_id": "CAL-DATUM-13",
           "time_index": 12,
           "stage_m": 1.443478,
           "discharge_m3_s": 11.7065693,
@@ -2010,7 +2010,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-14",
+          "record_id": "CAL-DATUM-14",
           "time_index": 13,
           "stage_m": 1.530435,
           "discharge_m3_s": 12.98117262,
@@ -2020,7 +2020,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-15",
+          "record_id": "CAL-DATUM-15",
           "time_index": 14,
           "stage_m": 1.617391,
           "discharge_m3_s": 14.32562417,
@@ -2030,7 +2030,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-16",
+          "record_id": "CAL-DATUM-16",
           "time_index": 15,
           "stage_m": 1.704348,
           "discharge_m3_s": 16.00735412,
@@ -2040,7 +2040,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-17",
+          "record_id": "CAL-DATUM-17",
           "time_index": 16,
           "stage_m": 1.791304,
           "discharge_m3_s": 17.92084776,
@@ -2050,7 +2050,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-18",
+          "record_id": "CAL-DATUM-18",
           "time_index": 17,
           "stage_m": 1.878261,
           "discharge_m3_s": 19.14094756,
@@ -2060,7 +2060,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-19",
+          "record_id": "CAL-DATUM-19",
           "time_index": 18,
           "stage_m": 1.965217,
           "discharge_m3_s": 20.68412169,
@@ -2070,7 +2070,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-20",
+          "record_id": "CAL-DATUM-20",
           "time_index": 19,
           "stage_m": 2.052174,
           "discharge_m3_s": 23.20730332,
@@ -2080,7 +2080,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-21",
+          "record_id": "CAL-DATUM-21",
           "time_index": 20,
           "stage_m": 2.13913,
           "discharge_m3_s": 24.79340979,
@@ -2090,7 +2090,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-22",
+          "record_id": "CAL-DATUM-22",
           "time_index": 21,
           "stage_m": 2.226087,
           "discharge_m3_s": 26.14718612,
@@ -2100,7 +2100,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-23",
+          "record_id": "CAL-DATUM-23",
           "time_index": 22,
           "stage_m": 2.313043,
           "discharge_m3_s": 28.57430647,
@@ -2110,7 +2110,7 @@
           "rating_period_id": "BASE"
         },
         {
-          "record_id": "CAL-24",
+          "record_id": "CAL-DATUM-24",
           "time_index": 23,
           "stage_m": 2.4,
           "discharge_m3_s": 30.85543278,
