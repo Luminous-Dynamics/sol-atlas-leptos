@@ -143,8 +143,18 @@ class FluxBenchmarkTests(unittest.TestCase):
         detection = result["event_detection"]
         self.assertEqual(detection["seed_count"], 32)
         self.assertEqual(detection["event_window_minutes"], [200, 220])
-        self.assertGreaterEqual(detection["event_capture_rate"], 0.0)
-        self.assertLessEqual(detection["event_capture_rate"], 1.0)
+        for key in (
+            "flow_core_capture_rate",
+            "sentinel_only_capture_rate",
+            "combined_capture_rate",
+            "incremental_capture_rate",
+        ):
+            self.assertGreaterEqual(detection[key], 0.0)
+            self.assertLessEqual(detection[key], 1.0)
+        self.assertLessEqual(
+            detection["incremental_detected_seed_count"],
+            detection["sentinel_detected_seed_count"],
+        )
 
     def test_hybrid_sampler_rejects_invalid_budget_and_seed(self):
         series = points([(i, 1.0, 1.0) for i in range(20)])
@@ -179,8 +189,18 @@ class FluxBenchmarkTests(unittest.TestCase):
         self.assertEqual(sweep["sample_budget"], 13)
         self.assertEqual(len(sweep["results"]), 9)
         self.assertEqual(len(sweep["event_detection"]), 1)
-        self.assertGreaterEqual(sweep["event_detection"][0]["event_capture_rate"], 0.0)
-        self.assertLessEqual(sweep["event_detection"][0]["event_capture_rate"], 1.0)
+        detection = sweep["event_detection"][0]
+        for key in (
+            "flow_core_capture_rate",
+            "sentinel_only_capture_rate",
+            "combined_capture_rate",
+            "incremental_capture_rate",
+        ):
+            self.assertGreaterEqual(detection[key], 0.0)
+            self.assertLessEqual(detection[key], 1.0)
+        self.assertEqual(detection["combined_detected_seed_count"], 100)
+        self.assertEqual(detection["flow_core_detected_seed_count"], 100)
+        self.assertEqual(detection["incremental_detected_seed_count"], 0)
 
 
 if __name__ == "__main__":
