@@ -202,6 +202,13 @@ def benchmark_fixture(path):
         "sentinel_seed": sentinel_seed,
         "sentinel_fraction": 0.25,
         "results": [],
+        "sentinel_seed_sweep": {
+            "seed_range": [0, 99],
+            "seed_count": 100,
+            "sample_budget": 13,
+            "results": [],
+            "event_detection": [],
+        },
         "claim_ceiling": fixture.get("claim_ceiling"),
     }
     for scenario in fixture["scenarios"]:
@@ -209,6 +216,23 @@ def benchmark_fixture(path):
         validate_series(points)
         budget = min(output["sample_budget"], len(points))
         reference = integrate_load_kg(points)
+        seed_sweep = evaluate_sentinel_seed_sweep(
+            points,
+            budget,
+            event_window=scenario.get("diagnostic_event_window_minutes"),
+            seed_start=0,
+            seed_count=100,
+        )
+        for item in seed_sweep["results"]:
+            output["sentinel_seed_sweep"]["results"].append({
+                "scenario_id": scenario["scenario_id"],
+                **item,
+            })
+        if seed_sweep["event_detection"] is not None:
+            output["sentinel_seed_sweep"]["event_detection"].append({
+                "scenario_id": scenario["scenario_id"],
+                **seed_sweep["event_detection"],
+            })
         plans = {
             "equal_time": (sample_equal_budget(points, budget), None),
             "flow_stratified": (sample_flow_stratified(points, budget), None),
@@ -235,6 +259,85 @@ def benchmark_fixture(path):
                     "absolute_relative_error": None if rel is None else abs(rel),
                 })
     return output
+
+
+def _linear_percentile(values, probability):
+    if not values:
+        return None
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * probability
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    if lower == upper:
+        return ordered[lower]
+    fraction = position - lower
+    return ordered[lower] + fraction * (ordered[upper] - ordered[lower])
+
+
+def evaluate_sentinel_seed_sweep(points, budget, event_window=None, seed_start=0, seed_count=100):
+    """Evaluate a frozen range of independent sentinel schedules without selecting a best seed."""
+    validate_series(points)
+    if isinstance(seed_start, bool) or not isinstance(seed_start, int) or seed_start < 0:
+        raise ValueError("seed_start must be a non-negative integer")
+    if isinstance(seed_count, bool) or not isinstance(seed_count, int) or seed_count < 1:
+        raise ValueError("seed_count must be a positive integer")
+    if event_window is not None:
+        if (
+            not isinstance(event_window, list)
+            or len(event_window) != 2
+            or any(isinstance(x, bool) or not isinstance(x, int) for x in event_window)
+            or event_window[0] > event_window[1]
+        ):
+            raise ValueError("event_window must be a two-element increasing integer list")
+
+    reference = integrate_load_kg(points)
+    if reference <= 0:
+        raise ValueError("seed sweep requires a positive reference load")
+    methods = (
+        "piecewise_linear",
+        "last_observation_carried_forward",
+        "sample_mean_times_total_volume",
+    )
+    signed_errors = {method: [] for method in methods}
+    absolute_errors = {method: [] for method in methods}
+    event_detections = 0
+
+    for seed in range(seed_start, seed_start + seed_count):
+        indices = sample_flow_plus_random_sentinels(points, budget, seed=seed)
+        if event_window is not None:
+            lo, hi = event_window
+            sampled_times = [points[i]["time_minutes"] for i in indices]
+            if any(lo <= t <= hi for t in sampled_times):
+                event_detections += 1
+        for method in methods:
+            estimate = estimate_load_kg(points, indices, method)
+            signed = (estimate - reference) / reference
+            signed_errors[method].append(signed)
+            absolute_errors[method].append(abs(signed))
+
+    summaries = []
+    for method in methods:
+        abs_values = absolute_errors[method]
+        signed_values = signed_errors[method]
+        summaries.append({
+            "estimator": method,
+            "seed_count": seed_count,
+            "mean_signed_relative_error": sum(signed_values) / seed_count,
+            "mean_absolute_relative_error": sum(abs_values) / seed_count,
+            "median_absolute_relative_error": _linear_percentile(abs_values, 0.50),
+            "p95_absolute_relative_error": _linear_percentile(abs_values, 0.95),
+            "worst_absolute_relative_error": max(abs_values),
+        })
+
+    detection = None
+    if event_window is not None:
+        detection = {
+            "event_window_minutes": event_window,
+            "detected_seed_count": event_detections,
+            "seed_count": seed_count,
+            "event_capture_rate": event_detections / seed_count,
+        }
+    return {"results": summaries, "event_detection": detection}
 
 
 def main():
