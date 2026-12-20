@@ -750,5 +750,35 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "evidence_class": {
+            "const": "synthetic"
+          }
+        },
+        "required": [
+          "evidence_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "items": {
+              "properties": {
+                "evidence_class": {
+                  "const": "synthetic"
+                },
+                "access_class": {
+                  "const": "synthetic_only"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
