@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/commons-program-fit-cases-v0.1.json",
+  "title": "Commons Program Fit Cases v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "execution_state",
+    "claim_ceiling",
+    "comparison_arms",
+    "common_activity_basket",
+    "scenarios",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "study_id": {
+      "const": "COMMONS-PROGRAM-ADAPTABILITY-001"
+    },
+    "execution_state": {
+      "const": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 1
+    },
+    "comparison_arms": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "DEDICATED_SINGLE_USE",
+          "CONCURRENT_CO_USE",
+          "SEQUENTIAL_TIME_SHARE",
+          "HYBRID_ZONED_SHARED"
+        ]
+      }
+    },
+    "common_activity_basket": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "activity_id",
+          "functional_unit",
+          "required_capabilities",
+          "required_minutes",
+          "demand_people",
+          "quality_profile"
+        ],
+        "properties": {
+          "activity_id": {
+            "type": "string"
+          },
+          "functional_unit": {
+            "type": "string"
+          },
+          "required_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_minutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "demand_people": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quality_profile": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 32,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "scenario_id",
+        "arm",
+        "scope",
+        "activities",
+        "rooms",
+        "compatibility",
+        "transitions",
+        "assignments",
+        "expected_disposition",
+        "expected_reason_codes"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario_id": {
+          "type": "string"
+        },
+        "arm": {
+          "enum": [
+            "DEDICATED_SINGLE_USE",
+            "CONCURRENT_CO_USE",
+            "SEQUENTIAL_TIME_SHARE",
+            "HYBRID_ZONED_SHARED"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "scope_id",
+            "activity_basket_id",
+            "beneficiary_scope",
+            "quality_profile",
+            "programme_window_minutes",
+            "required_activity_ids"
+          ]
+        },
+        "activities": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rooms": {
+          "type": "array",
+          "minItems": 4
+        },
+        "compatibility": {
+          "type": "array",
+          "minItems": 3
+        },
+        "transitions": {
+          "type": "array"
+        },
+        "assignments": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "expected_disposition": {
+          "enum": [
+            "ACCEPT",
+            "BLOCK",
+            "UNKNOWN",
+            "INVALID",
+            "NOT_COMPARABLE"
+          ]
+        },
+        "expected_reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
