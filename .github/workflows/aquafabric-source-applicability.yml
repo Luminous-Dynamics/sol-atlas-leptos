@@ -1,0 +1,36 @@
+name: AquaFabric source applicability contract
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/aquafabric-source-applicability.yml"
+      - "schemas/hydrological-source-applicability-benchmark-v0.1.schema.json"
+      - "research/water-infrastructure/HYDROLOGICAL_SOURCE_APPLICABILITY_FIXTURE_V0_1.json"
+      - "tools/aquafabric-source-applicability/**"
+      - "tests/test_hydro_source_applicability.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/aquafabric-source-applicability.yml"
+      - "schemas/hydrological-source-applicability-benchmark-v0.1.schema.json"
+      - "research/water-infrastructure/HYDROLOGICAL_SOURCE_APPLICABILITY_FIXTURE_V0_1.json"
+      - "tools/aquafabric-source-applicability/**"
+      - "tests/test_hydro_source_applicability.py"
+
+permissions:
+  contents: read
+
+jobs:
+  applicability-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate Draft 2020-12 contract and frozen oracle cases
+        run: python tools/aquafabric-source-applicability/validate.py
+      - name: Run adversarial and monotonicity tests
+        run: python -m unittest discover -s tests -p "test_hydro_source_applicability.py" -v
