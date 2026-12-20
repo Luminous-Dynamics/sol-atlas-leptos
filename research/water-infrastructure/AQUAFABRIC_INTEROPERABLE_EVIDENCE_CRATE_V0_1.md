@@ -20,7 +20,7 @@ This profile makes AquaFabric/Sol-Atlas evidence bundles portable without invent
 
 ## JSON-LD profile
 
-The profile uses the RO-Crate 1.3 JSON-LD context plus explicit PROV-O, ODRL, SOSA, SLSA and Sol-Atlas namespaces. Plain JSON projections may be used in constrained clients, but the JSON-LD graph is the semantic exchange form.
+The profile uses the RO-Crate 1.3 JSON-LD context plus explicit PROV-O, ODRL, SOSA and Sol-Atlas prefix mappings. SLSA's provenance predicate URI is recorded as an attestation predicate identifier, not incorrectly treated as a general RDF namespace. Plain JSON projections may be used in constrained clients, but the JSON-LD graph is the semantic exchange form.
 
 Every receipt must be a `prov:Entity` or be linked to one. Every transformation is a `prov:Activity` that uses input entities, is associated with an agent/software agent, and generates output entities. Rights policy targets the exact source artifact or batch; its purpose is constrained independently of the observation claim.
 
