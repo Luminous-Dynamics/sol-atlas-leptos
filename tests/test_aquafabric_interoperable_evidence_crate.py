@@ -24,10 +24,10 @@ class InteroperableEvidenceCrateTests(unittest.TestCase):
         crate["@graph"] = [node for node in crate["@graph"] if node["@id"] != "ro-crate-metadata.json"]
         self.assertTrue(any("ro-crate-metadata.json descriptor is required" in error for error in validate_crate(SCHEMA, crate)))
 
-    def test_all_required_standard_contexts_are_present(self) -> None:
+    def test_all_required_standard_contexts_are_present_as_prefix_mappings(self) -> None:
         crate = copy.deepcopy(CRATE)
-        crate["@context"].remove("http://www.w3.org/ns/odrl/2/")
-        self.assertTrue(any("missing standard contexts" in error for error in validate_crate(SCHEMA, crate)))
+        crate["@context"][1].pop("odrl")
+        self.assertTrue(any("missing standard prefix mappings" in error for error in validate_crate(SCHEMA, crate)))
 
     def test_rights_policy_must_target_exact_source_snapshot(self) -> None:
         crate = copy.deepcopy(CRATE)
