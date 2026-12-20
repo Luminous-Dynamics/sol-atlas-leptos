@@ -25,7 +25,7 @@ Each source/target concept pair receives exactly one relation. Directional label
 - UNRESOLVED
 - NOT_COVERED
 
-Only EXACT and reviewed EQUIVALENT mappings permit query-concept alignment. That does not automatically authorize numerical aggregation: units, methods, fractions, instruments, time roles and provenance remain independent comparability gates.
+Only EXACT and reviewed EQUIVALENT mappings permit query-concept alignment. EQUIVALENT additionally requires identical decomposed components (object of interest, property, context object, matrix and constraints); an approval receipt cannot override a component mismatch. That does not automatically authorize numerical aggregation: units, methods, fractions, instruments, time roles and provenance remain independent comparability gates.
 
 An unreviewed proposed mapping is not a valid equivalence. Missing evidence defaults to UNRESOLVED. A broader/narrower/related relation is never silently promoted to equality.
 
