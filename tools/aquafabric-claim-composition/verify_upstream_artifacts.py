@@ -13,6 +13,7 @@ from typing import Any
 EXPECTED_REPOSITORY = "Luminous-Dynamics/sol-atlas-leptos"
 EXPECTED_ARTIFACTS = {"hsacb", "xswc", "aiob"}
 SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
+PULL_REF_RE = re.compile(r"^refs/pull/[1-9][0-9]*/head$")
 
 
 class VerificationError(RuntimeError):
@@ -57,6 +58,9 @@ def validate_manifest_shape(manifest: dict[str, Any]) -> None:
         commit_sha = bundle.get("commit_sha")
         if not isinstance(commit_sha, str) or not SHA1_RE.fullmatch(commit_sha):
             raise VerificationError(f"{bundle.get('artifact_id')}: invalid commit SHA")
+        fetch_ref = bundle.get("fetch_ref")
+        if not isinstance(fetch_ref, str) or not PULL_REF_RE.fullmatch(fetch_ref):
+            raise VerificationError(f"{bundle.get('artifact_id')}: invalid advertised pull ref")
         files = bundle.get("files")
         if not isinstance(files, list) or not files:
             raise VerificationError(f"{bundle.get('artifact_id')}: files must be non-empty")
@@ -94,7 +98,14 @@ def verify_manifest(
         commit_sha = bundle["commit_sha"]
         if commit_sha not in checked_commits:
             if fetch_missing_commits:
-                git(root, "fetch", "--no-tags", "origin", commit_sha)
+                destination = f"refs/remotes/accc/{bundle['artifact_id']}"
+                git(root, "fetch", "--no-tags", "origin", f"{bundle['fetch_ref']}:{destination}")
+                fetched_ref = git(root, "rev-parse", "--verify", f"{destination}^{{commit}}")
+                if fetched_ref != commit_sha:
+                    raise VerificationError(
+                        f"{bundle['artifact_id']}: advertised ref {bundle['fetch_ref']} moved; "
+                        f"manifest pins {commit_sha}, remote ref resolves to {fetched_ref}"
+                    )
             resolved = git(root, "rev-parse", "--verify", f"{commit_sha}^{{commit}}")
             if resolved != commit_sha:
                 raise VerificationError(f"{bundle['artifact_id']}: commit identity mismatch")
