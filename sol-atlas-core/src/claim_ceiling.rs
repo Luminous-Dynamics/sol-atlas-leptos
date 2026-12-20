@@ -96,8 +96,28 @@ pub enum MeasurementQualificationStatus {
     NotAssessed,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SourceArtifactId {
+    #[serde(rename = "hsacb")]
+    Hsacb,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PhysicalArtifactId {
+    #[serde(rename = "xswc")]
+    Xswc,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum OutcomeArtifactId {
+    #[serde(rename = "aiob")]
+    Aiob,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SourceStage {
+    pub artifact_id: SourceArtifactId,
     pub validation_status: ValidationStatus,
     pub applicability_disposition: ApplicabilityDisposition,
     pub claim_scope_status: ClaimScopeStatus,
@@ -142,7 +162,9 @@ pub enum PhysicalClaimCeiling {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PhysicalStage {
+    pub artifact_id: PhysicalArtifactId,
     pub validation_status: ValidationStatus,
     pub result_status: PhysicalResultStatus,
     pub evidence_class: PhysicalEvidenceClass,
@@ -246,6 +268,7 @@ pub enum GuardrailStatus {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct OutcomeGuardrails {
     pub authority_status: GuardrailStatus,
     pub environmental_flow_status: GuardrailStatus,
@@ -269,7 +292,9 @@ impl OutcomeGuardrails {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct OutcomeStage {
+    pub artifact_id: OutcomeArtifactId,
     pub validation_status: ValidationStatus,
     pub evidence_tier: OutcomeEvidenceTier,
     pub evidence_class: OutcomeEvidenceClass,
