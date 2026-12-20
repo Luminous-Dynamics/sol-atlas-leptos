@@ -47,7 +47,9 @@
           "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
         },
         "calibration_receipt_id": null,
-        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_skill_anchor": {
         "anchor_id": "upper-1",
@@ -62,7 +64,9 @@
           "score_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
         },
         "calibration_receipt_id": "calibration-1",
-        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_anchor_status": "ESTIMATED",
       "candidate": {
@@ -125,7 +129,9 @@
           "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
         },
         "calibration_receipt_id": null,
-        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "stratum_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+        "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_skill_anchor": {
         "anchor_id": "upper-2",
@@ -140,7 +146,9 @@
           "score_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
         },
         "calibration_receipt_id": "calibration-1",
-        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_anchor_status": "ESTIMATED",
       "candidate": {
@@ -207,7 +215,9 @@
           "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
         },
         "calibration_receipt_id": null,
-        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_skill_anchor": {
         "anchor_id": "upper-3",
@@ -222,7 +232,9 @@
           "score_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
         },
         "calibration_receipt_id": "calibration-1",
-        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_anchor_status": "ESTIMATED",
       "candidate": {
@@ -287,7 +299,9 @@
           "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
         },
         "calibration_receipt_id": null,
-        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_skill_anchor": null,
       "upper_anchor_status": "NOT_ESTIMABLE",
@@ -353,7 +367,9 @@
           "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
         },
         "calibration_receipt_id": null,
-        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_skill_anchor": {
         "anchor_id": "upper-5",
@@ -368,7 +384,9 @@
           "score_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
         },
         "calibration_receipt_id": "calibration-1",
-        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_anchor_status": "ESTIMATED",
       "candidate": {
