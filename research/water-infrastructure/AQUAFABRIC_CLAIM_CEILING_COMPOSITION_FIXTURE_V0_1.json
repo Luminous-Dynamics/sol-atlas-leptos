@@ -728,8 +728,10 @@
       "expected_reason_codes": [
         "outcome_stage_blocked",
         "outcome_evidence_tier_insufficient",
+        "outcome_evidence_class_mismatch",
         "effect_estimate_not_permitted_at_tier",
-        "counterfactual_missing"
+        "counterfactual_missing",
+        "preregistration_missing"
       ]
     },
     {
