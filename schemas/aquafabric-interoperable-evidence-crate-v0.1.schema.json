@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaFabric Interoperable Evidence Crate Profile v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "@context",
+    "@graph"
+  ],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": [
+          "string",
+          "object"
+        ]
+      }
+    },
+    "@graph": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "@id"
+        ]
+      }
+    }
+  }
+}
