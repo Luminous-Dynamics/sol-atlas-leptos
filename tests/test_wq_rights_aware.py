@@ -12,6 +12,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/wq-rights-aware"))
 from validate import validate_manifest  # noqa: E402
+from capture import build_snapshot  # noqa: E402
 
 SCHEMA = json.loads((ROOT / "schemas/wq-rights-aware-snapshot-v0.1.schema.json").read_text())
 MANIFEST = json.loads((ROOT / "benchmark/wq-rights-aware-snapshot-manifest-v0.1.json").read_text())
@@ -27,6 +28,7 @@ VALID_SNAPSHOT = {
     "retrieved_at": "2026-12-20T00:00:00Z",
     "query_or_export_parameters": {"slice": "phase-1-placeholder-not-captured"},
     "record_count": 0,
+    "artifact_size_bytes": 7,
     "sha256": "a" * 64,
     "media_type": "application/zip",
     "profile_name": "GEMStat GFQA",
@@ -43,6 +45,31 @@ VALID_SNAPSHOT = {
 
 
 class RightsAwareSnapshotTests(unittest.TestCase):
+    def test_capture_utility_hashes_exact_local_artifact_bytes(self) -> None:
+        import hashlib
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            artifact = Path(temp_dir) / "payload.bin"
+            payload = b"water-quality-evidence"
+            artifact.write_bytes(payload)
+            metadata = copy.deepcopy(VALID_SNAPSHOT)
+            metadata.pop("sha256")
+            metadata.pop("artifact_size_bytes")
+            result = build_snapshot(metadata, artifact)
+            self.assertEqual(result["sha256"], hashlib.sha256(payload).hexdigest())
+            self.assertEqual(result["artifact_size_bytes"], len(payload))
+
+    def test_capture_utility_does_not_accept_operator_supplied_digest(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            artifact = Path(temp_dir) / "payload.bin"
+            artifact.write_bytes(b"abc")
+            metadata = copy.deepcopy(VALID_SNAPSHOT)
+            with self.assertRaises(ValueError):
+                build_snapshot(metadata, artifact)
+
     def test_empty_manifest_is_valid_scaffold_not_a_field_data_claim(self) -> None:
         self.assertEqual(validate_manifest(SCHEMA, MANIFEST), [])
         self.assertEqual(MANIFEST["snapshots"], [])
