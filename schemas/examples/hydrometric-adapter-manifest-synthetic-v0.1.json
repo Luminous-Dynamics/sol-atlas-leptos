@@ -521,7 +521,7 @@
         },
         {
           "mapping_id": "cqz-obs",
-          "source_property": "constituent variable param_name (daily arithmetic mean of non-missing obs)",
+          "source_property": "param_name (daily arithmetic mean of non-missing obs)",
           "canonical_property": "processed_value",
           "transform": "semantic_mapping",
           "reversible": true,
@@ -587,7 +587,7 @@
         },
         {
           "mapping_id": "cqz-units",
-          "source_property": "constituent variable attrs.units (dataset product unit)",
+          "source_property": "param_name attrs.units (dataset product unit)",
           "canonical_property": "normalized_unit",
           "transform": "identity",
           "reversible": true,
