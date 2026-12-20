@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/aquafabric-source-applicability.yml"
       - "schemas/hydrological-source-applicability-benchmark-v0.1.schema.json"
+      - "benchmark/hydro-source-applicability-manifest-v0.1.json"
       - "research/water-infrastructure/HYDROLOGICAL_SOURCE_APPLICABILITY_FIXTURE_V0_1.json"
       - "tools/aquafabric-source-applicability/**"
       - "tests/test_hydro_source_applicability.py"
