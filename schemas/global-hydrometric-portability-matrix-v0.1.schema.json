@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/schemas/global-hydrometric-portability-matrix-v0.1.schema.json",
+  "title": "Global Hydrometric Portability Matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "matrix_id",
+    "evidence_class",
+    "claim_ceiling",
+    "minimum_global_claim_coverage",
+    "profiles",
+    "source_landscape",
+    "universal_contract_axes",
+    "benchmark_protocol"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "global-hydrometric-portability-matrix-v0.1"
+    },
+    "matrix_id": {
+      "const": "GHPM-DESIGN-001"
+    },
+    "evidence_class": {
+      "const": "synthetic_design_profile"
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 50
+    },
+    "minimum_global_claim_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_continents",
+        "continents_to_recruit",
+        "climate_families",
+        "underrepresented_sampling_strata",
+        "minimum_distinct_hydrologic_regimes",
+        "minimum_instrument_families",
+        "rule"
+      ],
+      "properties": {
+        "minimum_continents": {
+          "type": "integer",
+          "minimum": 5
+        },
+        "continents_to_recruit": {
+          "type": "array",
+          "minItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "Africa",
+              "Asia",
+              "Europe",
+              "North America",
+              "South America",
+              "Oceania"
+            ]
+          }
+        },
+        "climate_families": {
+          "type": "array",
+          "minItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "tropical_humid",
+              "tropical_monsoonal",
+              "arid_semiarid",
+              "temperate",
+              "boreal_polar",
+              "alpine_glacial",
+              "coastal_marine"
+            ]
+          }
+        },
+        "underrepresented_sampling_strata": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "minimum_distinct_hydrologic_regimes": {
+          "type": "integer",
+          "minimum": 8
+        },
+        "minimum_instrument_families": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile_id",
+          "climate_family",
+          "hydrologic_regime",
+          "channel_morphology",
+          "control_context",
+          "stresses",
+          "candidate_measurement_modes",
+          "required_challenges",
+          "risk_notes"
+        ],
+        "properties": {
+          "profile_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "climate_family": {
+            "enum": [
+              "tropical_humid",
+              "tropical_monsoonal",
+              "arid_semiarid",
+              "temperate",
+              "boreal_polar",
+              "alpine_glacial",
+              "coastal_marine"
+            ]
+          },
+          "hydrologic_regime": {
+            "enum": [
+              "perennial_stable",
+              "flashy_storm",
+              "ephemeral_intermittent",
+              "snowmelt_ice_affected",
+              "glacial_braided",
+              "urban_regulated",
+              "tidal_backwater",
+              "braided_multichannel",
+              "low_gradient_floodplain",
+              "karst_spring"
+            ]
+          },
+          "channel_morphology": {
+            "type": "string",
+            "minLength": 4
+          },
+          "control_context": {
+            "type": "string",
+            "minLength": 4
+          },
+          "stresses": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidate_measurement_modes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "stage_rating",
+                "index_velocity",
+                "direct_discharge_gauging",
+                "acoustic_doppler",
+                "satellite_wse_width",
+                "hydraulic_model",
+                "controlled_structure_rating"
+              ]
+            }
+          },
+          "required_challenges": {
+            "type": "array",
+            "minItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "risk_notes": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    },
+    "source_landscape": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "source_type",
+          "role",
+          "what_it_can_support",
+          "what_it_cannot_prove",
+          "maturity",
+          "url"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "source_type": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 10
+          },
+          "what_it_can_support": {
+            "type": "string",
+            "minLength": 10
+          },
+          "what_it_cannot_prove": {
+            "type": "string",
+            "minLength": 10
+          },
+          "maturity": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "universal_contract_axes": {
+      "type": "array",
+      "minItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "benchmark_protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "split_policy",
+        "scoring_aggregation",
+        "required_metrics",
+        "anti_leakage_rules"
+      ],
+      "properties": {
+        "split_policy": {
+          "type": "array",
+          "minItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "scoring_aggregation": {
+          "type": "array",
+          "minItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_metrics": {
+          "type": "array",
+          "minItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "anti_leakage_rules": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
