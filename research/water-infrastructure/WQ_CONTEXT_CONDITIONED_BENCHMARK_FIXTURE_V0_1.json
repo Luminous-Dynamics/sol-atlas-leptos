@@ -1,0 +1,393 @@
+{
+  "benchmark_id": "WQ-CONTEXT-ENVELOPE-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_MODEL_BENCHMARK_METHOD_ONLY",
+  "envelopes": [
+    {
+      "envelope_id": "comparable-context-conditioned-envelope",
+      "stratum": {
+        "catchment_regime": "HUMID",
+        "site_id": "catchment-A",
+        "property_uri": "https://example.org/property/nitrate",
+        "matrix_uri": "https://example.org/matrix/surface-water",
+        "fraction_uri": "https://example.org/fraction/dissolved",
+        "method_uri": "https://example.org/method/ion-chromatography",
+        "unit_uri": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+        "support_class": "POINT",
+        "censoring_model": "LEFT_CENSORED",
+        "seasonal_regime": "ALL_SEASON",
+        "observation_density_class": "MODERATE",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "partition": {
+        "training_ids": [
+          "train-1",
+          "train-2"
+        ],
+        "calibration_ids": [
+          "cal-1"
+        ],
+        "assimilation_ids": [],
+        "holdout_ids": [
+          "holdout-1",
+          "holdout-2"
+        ],
+        "split_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "lower_skill_anchor": {
+        "anchor_id": "lower-1",
+        "role": "LOWER_SKILL_ANCHOR",
+        "model_id": "seasonal-climatology",
+        "model_version": "1.0",
+        "parameter_ensemble_size": 1000,
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 1.2,
+          "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "calibration_receipt_id": null,
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "upper_skill_anchor": {
+        "anchor_id": "upper-1",
+        "role": "UPPER_SKILL_ANCHOR",
+        "model_id": "local-calibrated-model",
+        "model_version": "1.0",
+        "parameter_ensemble_size": 1000,
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 0.3,
+          "score_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "calibration_receipt_id": "calibration-1",
+        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "upper_anchor_status": "ESTIMATED",
+      "candidate": {
+        "candidate_id": "candidate-1",
+        "model_id": "candidate-water-quality-model",
+        "model_version": "2.1",
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 0.65,
+          "score_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "provenance_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "uncertainty_receipt_id": "uncertainty-1"
+      },
+      "expected_status": "COMPARABLE",
+      "expected_reason_codes": []
+    },
+    {
+      "envelope_id": "matrix-mismatch-cannot-share-envelope",
+      "stratum": {
+        "catchment_regime": "HUMID",
+        "site_id": "catchment-A",
+        "property_uri": "https://example.org/property/nitrate",
+        "matrix_uri": "https://example.org/matrix/groundwater",
+        "fraction_uri": "https://example.org/fraction/dissolved",
+        "method_uri": "https://example.org/method/ion-chromatography",
+        "unit_uri": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+        "support_class": "POINT",
+        "censoring_model": "LEFT_CENSORED",
+        "seasonal_regime": "ALL_SEASON",
+        "observation_density_class": "MODERATE",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "partition": {
+        "training_ids": [
+          "train-1",
+          "train-2"
+        ],
+        "calibration_ids": [
+          "cal-1"
+        ],
+        "assimilation_ids": [],
+        "holdout_ids": [
+          "holdout-1",
+          "holdout-2"
+        ],
+        "split_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "lower_skill_anchor": {
+        "anchor_id": "lower-2",
+        "role": "LOWER_SKILL_ANCHOR",
+        "model_id": "seasonal-climatology",
+        "model_version": "1.0",
+        "parameter_ensemble_size": 1000,
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 1.2,
+          "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "calibration_receipt_id": null,
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "upper_skill_anchor": {
+        "anchor_id": "upper-2",
+        "role": "UPPER_SKILL_ANCHOR",
+        "model_id": "local-calibrated-model",
+        "model_version": "1.0",
+        "parameter_ensemble_size": 1000,
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 0.3,
+          "score_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "calibration_receipt_id": "calibration-1",
+        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "upper_anchor_status": "ESTIMATED",
+      "candidate": {
+        "candidate_id": "candidate-1",
+        "model_id": "candidate-water-quality-model",
+        "model_version": "2.1",
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 0.65,
+          "score_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "provenance_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "uncertainty_receipt_id": "uncertainty-1"
+      },
+      "expected_status": "BLOCKED",
+      "expected_reason_codes": [
+        "anchor_stratum_mismatch"
+      ]
+    },
+    {
+      "envelope_id": "candidate-heldout-leakage-is-blocked",
+      "stratum": {
+        "catchment_regime": "HUMID",
+        "site_id": "catchment-A",
+        "property_uri": "https://example.org/property/nitrate",
+        "matrix_uri": "https://example.org/matrix/surface-water",
+        "fraction_uri": "https://example.org/fraction/dissolved",
+        "method_uri": "https://example.org/method/ion-chromatography",
+        "unit_uri": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+        "support_class": "POINT",
+        "censoring_model": "LEFT_CENSORED",
+        "seasonal_regime": "ALL_SEASON",
+        "observation_density_class": "MODERATE",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "partition": {
+        "training_ids": [
+          "train-1",
+          "train-2"
+        ],
+        "calibration_ids": [
+          "cal-1"
+        ],
+        "assimilation_ids": [
+          "holdout-1"
+        ],
+        "holdout_ids": [
+          "holdout-1",
+          "holdout-2"
+        ],
+        "split_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "lower_skill_anchor": {
+        "anchor_id": "lower-3",
+        "role": "LOWER_SKILL_ANCHOR",
+        "model_id": "seasonal-climatology",
+        "model_version": "1.0",
+        "parameter_ensemble_size": 1000,
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 1.2,
+          "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "calibration_receipt_id": null,
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "upper_skill_anchor": {
+        "anchor_id": "upper-3",
+        "role": "UPPER_SKILL_ANCHOR",
+        "model_id": "local-calibrated-model",
+        "model_version": "1.0",
+        "parameter_ensemble_size": 1000,
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 0.3,
+          "score_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "calibration_receipt_id": "calibration-1",
+        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "upper_anchor_status": "ESTIMATED",
+      "candidate": {
+        "candidate_id": "candidate-1",
+        "model_id": "candidate-water-quality-model",
+        "model_version": "2.1",
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 0.65,
+          "score_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "provenance_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "uncertainty_receipt_id": "uncertainty-1"
+      },
+      "expected_status": "BLOCKED",
+      "expected_reason_codes": [
+        "evaluation_partition_leakage"
+      ]
+    },
+    {
+      "envelope_id": "upper-anchor-not-estimable-is-investigate",
+      "stratum": {
+        "catchment_regime": "HUMID",
+        "site_id": "catchment-A",
+        "property_uri": "https://example.org/property/nitrate",
+        "matrix_uri": "https://example.org/matrix/surface-water",
+        "fraction_uri": "https://example.org/fraction/dissolved",
+        "method_uri": "https://example.org/method/ion-chromatography",
+        "unit_uri": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+        "support_class": "POINT",
+        "censoring_model": "LEFT_CENSORED",
+        "seasonal_regime": "ALL_SEASON",
+        "observation_density_class": "MODERATE",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "partition": {
+        "training_ids": [
+          "train-1",
+          "train-2"
+        ],
+        "calibration_ids": [
+          "cal-1"
+        ],
+        "assimilation_ids": [],
+        "holdout_ids": [
+          "holdout-1",
+          "holdout-2"
+        ],
+        "split_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "lower_skill_anchor": {
+        "anchor_id": "lower-4",
+        "role": "LOWER_SKILL_ANCHOR",
+        "model_id": "seasonal-climatology",
+        "model_version": "1.0",
+        "parameter_ensemble_size": 1000,
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 1.2,
+          "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "calibration_receipt_id": null,
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "upper_skill_anchor": null,
+      "upper_anchor_status": "NOT_ESTIMABLE",
+      "candidate": {
+        "candidate_id": "candidate-1",
+        "model_id": "candidate-water-quality-model",
+        "model_version": "2.1",
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 0.65,
+          "score_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "provenance_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "uncertainty_receipt_id": "uncertainty-1"
+      },
+      "expected_status": "INVESTIGATE",
+      "expected_reason_codes": [
+        "upper_benchmark_not_estimable"
+      ]
+    },
+    {
+      "envelope_id": "nondetect-censoring-mismatch-is-blocked",
+      "stratum": {
+        "catchment_regime": "HUMID",
+        "site_id": "catchment-A",
+        "property_uri": "https://example.org/property/nitrate",
+        "matrix_uri": "https://example.org/matrix/surface-water",
+        "fraction_uri": "https://example.org/fraction/dissolved",
+        "method_uri": "https://example.org/method/ion-chromatography",
+        "unit_uri": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+        "support_class": "POINT",
+        "censoring_model": "NONE",
+        "seasonal_regime": "ALL_SEASON",
+        "observation_density_class": "MODERATE",
+        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "partition": {
+        "training_ids": [
+          "train-1",
+          "train-2"
+        ],
+        "calibration_ids": [
+          "cal-1"
+        ],
+        "assimilation_ids": [],
+        "holdout_ids": [
+          "holdout-1",
+          "holdout-2"
+        ],
+        "split_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "lower_skill_anchor": {
+        "anchor_id": "lower-5",
+        "role": "LOWER_SKILL_ANCHOR",
+        "model_id": "seasonal-climatology",
+        "model_version": "1.0",
+        "parameter_ensemble_size": 1000,
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 1.2,
+          "score_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "calibration_receipt_id": null,
+        "provenance_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "upper_skill_anchor": {
+        "anchor_id": "upper-5",
+        "role": "UPPER_SKILL_ANCHOR",
+        "model_id": "local-calibrated-model",
+        "model_version": "1.0",
+        "parameter_ensemble_size": 1000,
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 0.3,
+          "score_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "calibration_receipt_id": "calibration-1",
+        "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "upper_anchor_status": "ESTIMATED",
+      "candidate": {
+        "candidate_id": "candidate-1",
+        "model_id": "candidate-water-quality-model",
+        "model_version": "2.1",
+        "score": {
+          "metric": "CRPS",
+          "direction": "LOWER_IS_BETTER",
+          "value": 0.65,
+          "score_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "provenance_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "uncertainty_receipt_id": "uncertainty-1"
+      },
+      "expected_status": "BLOCKED",
+      "expected_reason_codes": [
+        "anchor_stratum_mismatch"
+      ]
+    }
+  ]
+}
