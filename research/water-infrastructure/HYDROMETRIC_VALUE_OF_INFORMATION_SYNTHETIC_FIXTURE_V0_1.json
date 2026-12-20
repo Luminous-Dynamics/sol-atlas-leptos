@@ -19,35 +19,35 @@
       "max_new_gaugings": 3,
       "training_gaugings": [
         {
-          "record_id": "TR-BALANCED_STABLE-1",
+          "record_id": "TR-BALANCED-STABLE-1",
           "stage_m": 0.42,
           "discharge_m3_s": 0.639421425,
           "relative_uncertainty_pct": 3,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-BALANCED_STABLE-2",
+          "record_id": "TR-BALANCED-STABLE-2",
           "stage_m": 0.58,
           "discharge_m3_s": 1.577922272,
           "relative_uncertainty_pct": 4,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-BALANCED_STABLE-3",
+          "record_id": "TR-BALANCED-STABLE-3",
           "stage_m": 0.82,
           "discharge_m3_s": 3.544385003,
           "relative_uncertainty_pct": 3,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-BALANCED_STABLE-4",
+          "record_id": "TR-BALANCED-STABLE-4",
           "stage_m": 1.18,
           "discharge_m3_s": 7.555593446,
           "relative_uncertainty_pct": 4,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-BALANCED_STABLE-5",
+          "record_id": "TR-BALANCED-STABLE-5",
           "stage_m": 1.72,
           "discharge_m3_s": 15.611241991,
           "relative_uncertainty_pct": 3,
@@ -314,28 +314,28 @@
       "max_new_gaugings": 3,
       "training_gaugings": [
         {
-          "record_id": "TR-LOW_FLOW_GAP-1",
+          "record_id": "TR-LOW-FLOW-GAP-1",
           "stage_m": 0.92,
           "discharge_m3_s": 3.509298218,
           "relative_uncertainty_pct": 3,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-LOW_FLOW_GAP-2",
+          "record_id": "TR-LOW-FLOW-GAP-2",
           "stage_m": 1.18,
           "discharge_m3_s": 6.159699149,
           "relative_uncertainty_pct": 4,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-LOW_FLOW_GAP-3",
+          "record_id": "TR-LOW-FLOW-GAP-3",
           "stage_m": 1.52,
           "discharge_m3_s": 10.607780603,
           "relative_uncertainty_pct": 3,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-LOW_FLOW_GAP-4",
+          "record_id": "TR-LOW-FLOW-GAP-4",
           "stage_m": 1.92,
           "discharge_m3_s": 17.19858436,
           "relative_uncertainty_pct": 4,
@@ -602,28 +602,28 @@
       "max_new_gaugings": 3,
       "training_gaugings": [
         {
-          "record_id": "TR-HIGH_FLOW_GAP-1",
+          "record_id": "TR-HIGH-FLOW-GAP-1",
           "stage_m": 0.38,
           "discharge_m3_s": 0.801750042,
           "relative_uncertainty_pct": 3,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-HIGH_FLOW_GAP-2",
+          "record_id": "TR-HIGH-FLOW-GAP-2",
           "stage_m": 0.52,
           "discharge_m3_s": 1.701847518,
           "relative_uncertainty_pct": 4,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-HIGH_FLOW_GAP-3",
+          "record_id": "TR-HIGH-FLOW-GAP-3",
           "stage_m": 0.72,
           "discharge_m3_s": 3.373619702,
           "relative_uncertainty_pct": 3,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-HIGH_FLOW_GAP-4",
+          "record_id": "TR-HIGH-FLOW-GAP-4",
           "stage_m": 0.98,
           "discharge_m3_s": 6.117981959,
           "relative_uncertainty_pct": 4,
@@ -890,35 +890,35 @@
       "max_new_gaugings": 3,
       "training_gaugings": [
         {
-          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-1",
+          "record_id": "TR-FIELD-COST-AND-ACCESS-CONSTRAINTS-1",
           "stage_m": 0.45,
           "discharge_m3_s": 0.569518903,
           "relative_uncertainty_pct": 3,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-2",
+          "record_id": "TR-FIELD-COST-AND-ACCESS-CONSTRAINTS-2",
           "stage_m": 0.62,
           "discharge_m3_s": 1.643222704,
           "relative_uncertainty_pct": 4,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-3",
+          "record_id": "TR-FIELD-COST-AND-ACCESS-CONSTRAINTS-3",
           "stage_m": 0.84,
           "discharge_m3_s": 3.672035341,
           "relative_uncertainty_pct": 3,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-4",
+          "record_id": "TR-FIELD-COST-AND-ACCESS-CONSTRAINTS-4",
           "stage_m": 1.12,
           "discharge_m3_s": 7.172415831,
           "relative_uncertainty_pct": 4,
           "datum_id": "SYN-DATUM-1"
         },
         {
-          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-5",
+          "record_id": "TR-FIELD-COST-AND-ACCESS-CONSTRAINTS-5",
           "stage_m": 1.52,
           "discharge_m3_s": 13.768439652,
           "relative_uncertainty_pct": 3,
