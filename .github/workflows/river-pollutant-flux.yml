@@ -2,6 +2,9 @@ name: River pollutant flux benchmark contract
 on:
   pull_request:
     paths:
+      - 'research/water-infrastructure/GLOBAL_POLLUTANT_FLUX_BENCHMARK_EXTENSION_V0_1.md'
+      - 'research/water-infrastructure/CENSORED_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/censored-pollutant-flux-v0.1.schema.json'
       - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_BENCHMARK_V0_1.md'
       - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
       - 'schemas/river-pollutant-flux-v0.1.schema.json'
@@ -9,6 +12,9 @@ on:
       - '.github/workflows/river-pollutant-flux.yml'
   push:
     paths:
+      - 'research/water-infrastructure/GLOBAL_POLLUTANT_FLUX_BENCHMARK_EXTENSION_V0_1.md'
+      - 'research/water-infrastructure/CENSORED_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/censored-pollutant-flux-v0.1.schema.json'
       - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_BENCHMARK_V0_1.md'
       - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
       - 'schemas/river-pollutant-flux-v0.1.schema.json'
@@ -163,10 +169,35 @@ jobs:
           Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(summary)
           print("EXPECTED_SYNTHETIC_ONLY: 27 primary comparisons and 100-seed sensitivity sweep recorded")
           PY
+      - name: Validate and execute censored pollutant flux benchmark
+        run: |
+          python -m json.tool schemas/censored-pollutant-flux-v0.1.schema.json >/dev/null
+          python -m json.tool research/water-infrastructure/CENSORED_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json >/dev/null
+          python tools/river-pollutant-flux/censored_benchmark.py > /tmp/cpfb-result.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result=json.loads(Path("/tmp/cpfb-result.json").read_text())
+          assert result["status"] == "SYNTHETIC_ONLY"
+          assert result["scenario_count"] == 5
+          assert result["method_count"] == 5
+          assert len(result["results"]) == 25
+          no_detect=[x for x in result["results"] if x["scenario_id"] == "no_detected_results" and x["method"] == "censored_lognormal_mle"]
+          assert len(no_detect) == 1 and no_detect[0]["status"] == "blocked"
+          assert all(x["reference_within_censoring_bounds"] for x in result["results"])
+          print("EXPECTED_SYNTHETIC_ONLY: five censoring regimes, five methods, explicit no-detection abstention")
+          PY
       - name: Upload reproducible synthetic result
         uses: actions/upload-artifact@v4
         with:
           name: rpfb-synthetic-result
           path: /tmp/rpfb-result.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload censored flux comparison result
+        uses: actions/upload-artifact@v4
+        with:
+          name: censored-pollutant-flux-synthetic-result
+          path: /tmp/cpfb-result.json
           if-no-files-found: error
           retention-days: 30
