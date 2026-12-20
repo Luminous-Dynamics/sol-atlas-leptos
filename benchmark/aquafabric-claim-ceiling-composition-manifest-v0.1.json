@@ -69,7 +69,8 @@
     "rejection_of_all_positive_controls": 0,
     "guardrail_unknown_promotion_count": 0,
     "exact_gate_vector_accuracy": 1,
-    "gate_attribution_errors": 0
+    "gate_attribution_errors": 0,
+    "malformed_method_receipts_blocked": 0
   },
   "limitations": [
     "The upstream HSACB, XSWC and AIOB artifacts are pinned to draft PR commits, not merged main-branch releases.",
