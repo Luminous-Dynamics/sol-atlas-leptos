@@ -1,0 +1,203 @@
+name: River pollutant flux benchmark contract
+on:
+  pull_request:
+    paths:
+      - 'research/water-infrastructure/GLOBAL_POLLUTANT_FLUX_BENCHMARK_EXTENSION_V0_1.md'
+      - 'research/water-infrastructure/CENSORED_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/censored-pollutant-flux-v0.1.schema.json'
+      - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_BENCHMARK_V0_1.md'
+      - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/river-pollutant-flux-v0.1.schema.json'
+      - 'tools/river-pollutant-flux/**'
+      - '.github/workflows/river-pollutant-flux.yml'
+  push:
+    paths:
+      - 'research/water-infrastructure/GLOBAL_POLLUTANT_FLUX_BENCHMARK_EXTENSION_V0_1.md'
+      - 'research/water-infrastructure/CENSORED_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/censored-pollutant-flux-v0.1.schema.json'
+      - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_BENCHMARK_V0_1.md'
+      - 'research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json'
+      - 'schemas/river-pollutant-flux-v0.1.schema.json'
+      - 'tools/river-pollutant-flux/**'
+      - '.github/workflows/river-pollutant-flux.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: river-pollutant-flux-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate fixture and schema
+        run: |
+          python -m json.tool schemas/river-pollutant-flux-v0.1.schema.json >/dev/null
+          python -m json.tool research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json >/dev/null
+          python -m pip install --disable-pip-version-check jsonschema==4.26.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          schema=json.loads(Path("schemas/river-pollutant-flux-v0.1.schema.json").read_text())
+          fixture=json.loads(Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          errors=list(Draft202012Validator(schema).iter_errors(fixture))
+          assert not errors, errors
+          assert fixture["evidence_class"] == "synthetic"
+          PY
+      - name: Run analytical and adversarial tests
+        run: python -m unittest discover -s tools/river-pollutant-flux -p 'test_*.py' -v
+      - name: Execute benchmark and enforce claim ceiling
+        run: |
+          python tools/river-pollutant-flux/benchmark.py > /tmp/rpfb-result.json
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          result_path = Path("/tmp/rpfb-result.json")
+          result = json.loads(result_path.read_text())
+          assert result["status"] == "SYNTHETIC_ONLY"
+          assert len(result["results"]) == 27
+          assert all(item["sample_count"] == 13 for item in result["results"])
+          assert all(item["reference_load_kg"] >= 0 for item in result["results"])
+          sweep = result["sentinel_seed_sweep"]
+          assert sweep["seed_range"] == [0, 99]
+          assert sweep["seed_count"] == 100
+          assert sweep["sample_budget"] == 13
+          assert len(sweep["results"]) == 9
+          assert len(sweep["event_detection"]) == 1
+          detection = sweep["event_detection"][0]
+          for key in (
+              "flow_core_capture_rate",
+              "sentinel_only_capture_rate",
+              "combined_capture_rate",
+              "incremental_capture_rate",
+          ):
+              assert 0.0 <= detection[key] <= 1.0
+          assert detection["incremental_detected_seed_count"] <= detection["sentinel_detected_seed_count"]
+          assert detection["flow_core_detected_seed_count"] == 100
+          assert detection["combined_detected_seed_count"] == 100
+          assert detection["sentinel_detected_seed_count"] == 5
+          assert detection["incremental_detected_seed_count"] == 0
+
+          fixture = Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json")
+          engine = Path("tools/river-pollutant-flux/benchmark.py")
+          tests = Path("tools/river-pollutant-flux/test_benchmark.py")
+          schema = Path("schemas/river-pollutant-flux-v0.1.schema.json")
+          protocol = Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_BENCHMARK_V0_1.md")
+          workflow = Path(".github/workflows/river-pollutant-flux.yml")
+
+          lines = [
+              "## RPFB synthetic benchmark execution",
+              "",
+              "**Claim ceiling:** synthetic software benchmark only; no field result or estimator superiority claim.",
+              "",
+              f"- Scenarios: {len({item['scenario_id'] for item in result['results']})}",
+              f"- Sampling designs: {len({item['sampling_design'] for item in result['results']})}",
+              f"- Estimators: {len({item['estimator'] for item in result['results']})}",
+              f"- Equal concentration-sample budget: {result['sample_budget']}",
+              f"- Random sentinel seed: {result['sentinel_seed']}",
+              f"- Sentinel fraction target: {result['sentinel_fraction_target']}",
+              f"- Actual sentinel count/fraction: {result['sentinel_count']}/{result['sample_budget']} ({result['sentinel_fraction_actual'] * 100:.2f}%)",
+              f"- Comparisons executed: {len(result['results'])}",
+              "",
+              "| Scenario | Sampling design | Seed | Estimator | Reference load (kg) | Estimate (kg) | Absolute relative error |",
+              "|---|---|---:|---|---:|---:|---:|",
+          ]
+          for item in result["results"]:
+              error = item["absolute_relative_error"]
+              error_text = "n/a" if error is None else f"{error * 100:.3f}%"
+              lines.append(
+                  f"| {item['scenario_id']} | {item['sampling_design']} | {item['sampling_seed'] if item['sampling_seed'] is not None else '-'} | "
+                  f"{item['estimator']} | {item['reference_load_kg']:.6f} | "
+                  f"{item['estimated_load_kg']:.6f} | {error_text} |"
+              )
+          sweep = result["sentinel_seed_sweep"]
+          lines.extend([
+              "",
+              "## Sentinel 100-seed sensitivity sweep",
+              "",
+              "Seeds 0–99; the same 13-sample budget; no best-seed selection.",
+              "",
+              "| Scenario | Estimator | Mean signed error | Mean absolute error | Median absolute error | P95 absolute error | Worst absolute error |",
+              "|---|---|---:|---:|---:|---:|---:|",
+          ])
+          for item in sweep["results"]:
+              lines.append(
+                  f"| {item['scenario_id']} | {item['estimator']} | "
+                  f"{item['mean_signed_relative_error'] * 100:.3f}% | "
+                  f"{item['mean_absolute_relative_error'] * 100:.3f}% | "
+                  f"{item['median_absolute_relative_error'] * 100:.3f}% | "
+                  f"{item['p95_absolute_relative_error'] * 100:.3f}% | "
+                  f"{item['worst_absolute_relative_error'] * 100:.3f}% |"
+              )
+          for item in sweep["event_detection"]:
+              lines.extend([
+                  "",
+                  f"### Event-capture attribution — {item['scenario_id']}",
+                  "",
+                  f"- Diagnostic window: {item['event_window_minutes'][0]}–{item['event_window_minutes'][1]} min.",
+                  f"- Flow-core capture: {item['flow_core_detected_seed_count']}/{item['seed_count']} "
+                  f"({item['flow_core_capture_rate'] * 100:.1f}%).",
+                  f"- Sentinel-only capture: {item['sentinel_detected_seed_count']}/{item['seed_count']} "
+                  f"({item['sentinel_only_capture_rate'] * 100:.1f}%).",
+                  f"- Combined capture: {item['combined_detected_seed_count']}/{item['seed_count']} "
+                  f"({item['combined_capture_rate'] * 100:.1f}%).",
+                  f"- Incremental captures attributable to sentinels when flow core missed: "
+                  f"{item['incremental_detected_seed_count']}/{item['seed_count']} "
+                  f"({item['incremental_capture_rate'] * 100:.1f}%).",
+              ])
+          lines.extend(["", "### SHA-256 receipts", ""])
+          for label, file_path in (
+              ("fixture", fixture), ("engine", engine), ("tests", tests),
+              ("schema", schema), ("protocol", protocol), ("workflow", workflow),
+          ):
+              digest = hashlib.sha256(file_path.read_bytes()).hexdigest()
+              lines.append(f"- {label}: {digest}")
+          summary = "\n".join(lines) + "\n"
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(summary)
+          print("EXPECTED_SYNTHETIC_ONLY: 27 primary comparisons and 100-seed sensitivity sweep recorded")
+          PY
+      - name: Validate and execute censored pollutant flux benchmark
+        run: |
+          python -m json.tool schemas/censored-pollutant-flux-v0.1.schema.json >/dev/null
+          python -m json.tool research/water-infrastructure/CENSORED_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json >/dev/null
+          python tools/river-pollutant-flux/censored_benchmark.py > /tmp/cpfb-result.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result=json.loads(Path("/tmp/cpfb-result.json").read_text())
+          assert result["status"] == "SYNTHETIC_ONLY"
+          assert result["scenario_count"] == 5
+          assert result["method_count"] == 5
+          assert len(result["results"]) == 25
+          no_detect=[x for x in result["results"] if x["scenario_id"] == "no_detected_results" and x["method"] == "censored_lognormal_mle"]
+          assert len(no_detect) == 1 and no_detect[0]["status"] == "blocked"
+          assert all(x["reference_within_censoring_bounds"] for x in result["results"])
+          print("EXPECTED_SYNTHETIC_ONLY: five censoring regimes, five methods, explicit no-detection abstention")
+          PY
+      - name: Upload reproducible synthetic result
+        uses: actions/upload-artifact@v4
+        with:
+          name: rpfb-synthetic-result
+          path: /tmp/rpfb-result.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload censored flux comparison result
+        uses: actions/upload-artifact@v4
+        with:
+          name: censored-pollutant-flux-synthetic-result
+          path: /tmp/cpfb-result.json
+          if-no-files-found: error
+          retention-days: 30

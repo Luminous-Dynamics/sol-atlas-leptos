@@ -1,0 +1,644 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark_id": "CPFB-SYNTHETIC-001",
+  "evidence_class": "synthetic",
+  "sample_duration_seconds": 3600,
+  "claim_ceiling": "Synthetic censoring method benchmark only. No field concentration, pollutant load, source attribution or estimator superiority is claimed.",
+  "scenarios": [
+    {
+      "scenario_id": "uncensored_control",
+      "description": "All samples exceed a very low laboratory detection limit.",
+      "q_m3_s": 1.5,
+      "observations": [
+        {
+          "time_index": 0,
+          "true_concentration_mg_l": 0.08,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 1,
+          "true_concentration_mg_l": 0.1,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 2,
+          "true_concentration_mg_l": 0.12,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 3,
+          "true_concentration_mg_l": 0.15,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 4,
+          "true_concentration_mg_l": 0.19,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 5,
+          "true_concentration_mg_l": 0.22,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 6,
+          "true_concentration_mg_l": 0.25,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 7,
+          "true_concentration_mg_l": 0.29,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 8,
+          "true_concentration_mg_l": 0.34,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 9,
+          "true_concentration_mg_l": 0.38,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 10,
+          "true_concentration_mg_l": 0.43,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 11,
+          "true_concentration_mg_l": 0.49,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 12,
+          "true_concentration_mg_l": 0.55,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 13,
+          "true_concentration_mg_l": 0.62,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 14,
+          "true_concentration_mg_l": 0.7,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 15,
+          "true_concentration_mg_l": 0.8,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 16,
+          "true_concentration_mg_l": 0.9,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 17,
+          "true_concentration_mg_l": 1,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 18,
+          "true_concentration_mg_l": 1.1,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 19,
+          "true_concentration_mg_l": 1.25,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 20,
+          "true_concentration_mg_l": 1.45,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 21,
+          "true_concentration_mg_l": 1.7,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 22,
+          "true_concentration_mg_l": 2,
+          "detection_limit_mg_l": 0.05
+        },
+        {
+          "time_index": 23,
+          "true_concentration_mg_l": 2.4,
+          "detection_limit_mg_l": 0.05
+        }
+      ]
+    },
+    {
+      "scenario_id": "low_fixed_limit",
+      "description": "A fixed detection limit left-censors the lowest samples.",
+      "q_m3_s": 1.5,
+      "observations": [
+        {
+          "time_index": 0,
+          "true_concentration_mg_l": 0.08,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 1,
+          "true_concentration_mg_l": 0.1,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 2,
+          "true_concentration_mg_l": 0.12,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 3,
+          "true_concentration_mg_l": 0.15,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 4,
+          "true_concentration_mg_l": 0.19,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 5,
+          "true_concentration_mg_l": 0.22,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 6,
+          "true_concentration_mg_l": 0.25,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 7,
+          "true_concentration_mg_l": 0.29,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 8,
+          "true_concentration_mg_l": 0.34,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 9,
+          "true_concentration_mg_l": 0.38,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 10,
+          "true_concentration_mg_l": 0.43,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 11,
+          "true_concentration_mg_l": 0.49,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 12,
+          "true_concentration_mg_l": 0.55,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 13,
+          "true_concentration_mg_l": 0.62,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 14,
+          "true_concentration_mg_l": 0.7,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 15,
+          "true_concentration_mg_l": 0.8,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 16,
+          "true_concentration_mg_l": 0.9,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 17,
+          "true_concentration_mg_l": 1,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 18,
+          "true_concentration_mg_l": 1.1,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 19,
+          "true_concentration_mg_l": 1.25,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 20,
+          "true_concentration_mg_l": 1.45,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 21,
+          "true_concentration_mg_l": 1.7,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 22,
+          "true_concentration_mg_l": 2,
+          "detection_limit_mg_l": 0.16
+        },
+        {
+          "time_index": 23,
+          "true_concentration_mg_l": 2.4,
+          "detection_limit_mg_l": 0.16
+        }
+      ]
+    },
+    {
+      "scenario_id": "moderate_multiple_limits",
+      "description": "Laboratory method changes create two detection-limit bands; approximately half the values are censored.",
+      "q_m3_s": 1.5,
+      "observations": [
+        {
+          "time_index": 0,
+          "true_concentration_mg_l": 0.08,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 1,
+          "true_concentration_mg_l": 0.1,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 2,
+          "true_concentration_mg_l": 0.12,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 3,
+          "true_concentration_mg_l": 0.15,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 4,
+          "true_concentration_mg_l": 0.19,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 5,
+          "true_concentration_mg_l": 0.22,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 6,
+          "true_concentration_mg_l": 0.25,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 7,
+          "true_concentration_mg_l": 0.29,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 8,
+          "true_concentration_mg_l": 0.34,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 9,
+          "true_concentration_mg_l": 0.38,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 10,
+          "true_concentration_mg_l": 0.43,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 11,
+          "true_concentration_mg_l": 0.49,
+          "detection_limit_mg_l": 0.5
+        },
+        {
+          "time_index": 12,
+          "true_concentration_mg_l": 0.55,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 13,
+          "true_concentration_mg_l": 0.62,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 14,
+          "true_concentration_mg_l": 0.7,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 15,
+          "true_concentration_mg_l": 0.8,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 16,
+          "true_concentration_mg_l": 0.9,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 17,
+          "true_concentration_mg_l": 1,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 18,
+          "true_concentration_mg_l": 1.1,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 19,
+          "true_concentration_mg_l": 1.25,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 20,
+          "true_concentration_mg_l": 1.45,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 21,
+          "true_concentration_mg_l": 1.7,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 22,
+          "true_concentration_mg_l": 2,
+          "detection_limit_mg_l": 0.4
+        },
+        {
+          "time_index": 23,
+          "true_concentration_mg_l": 2.4,
+          "detection_limit_mg_l": 0.4
+        }
+      ]
+    },
+    {
+      "scenario_id": "high_censoring",
+      "description": "A higher limit left-censors a majority of samples, leaving a small detected tail.",
+      "q_m3_s": 1.5,
+      "observations": [
+        {
+          "time_index": 0,
+          "true_concentration_mg_l": 0.08,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 1,
+          "true_concentration_mg_l": 0.1,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 2,
+          "true_concentration_mg_l": 0.12,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 3,
+          "true_concentration_mg_l": 0.15,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 4,
+          "true_concentration_mg_l": 0.19,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 5,
+          "true_concentration_mg_l": 0.22,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 6,
+          "true_concentration_mg_l": 0.25,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 7,
+          "true_concentration_mg_l": 0.29,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 8,
+          "true_concentration_mg_l": 0.34,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 9,
+          "true_concentration_mg_l": 0.38,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 10,
+          "true_concentration_mg_l": 0.43,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 11,
+          "true_concentration_mg_l": 0.49,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 12,
+          "true_concentration_mg_l": 0.55,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 13,
+          "true_concentration_mg_l": 0.62,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 14,
+          "true_concentration_mg_l": 0.7,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 15,
+          "true_concentration_mg_l": 0.8,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 16,
+          "true_concentration_mg_l": 0.9,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 17,
+          "true_concentration_mg_l": 1,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 18,
+          "true_concentration_mg_l": 1.1,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 19,
+          "true_concentration_mg_l": 1.25,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 20,
+          "true_concentration_mg_l": 1.45,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 21,
+          "true_concentration_mg_l": 1.7,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 22,
+          "true_concentration_mg_l": 2,
+          "detection_limit_mg_l": 0.91
+        },
+        {
+          "time_index": 23,
+          "true_concentration_mg_l": 2.4,
+          "detection_limit_mg_l": 0.91
+        }
+      ]
+    },
+    {
+      "scenario_id": "no_detected_results",
+      "description": "All samples are below the stated detection limit; data-only lognormal estimation must abstain.",
+      "q_m3_s": 1.5,
+      "observations": [
+        {
+          "time_index": 0,
+          "true_concentration_mg_l": 0.08,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 1,
+          "true_concentration_mg_l": 0.1,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 2,
+          "true_concentration_mg_l": 0.12,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 3,
+          "true_concentration_mg_l": 0.15,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 4,
+          "true_concentration_mg_l": 0.19,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 5,
+          "true_concentration_mg_l": 0.22,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 6,
+          "true_concentration_mg_l": 0.25,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 7,
+          "true_concentration_mg_l": 0.29,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 8,
+          "true_concentration_mg_l": 0.34,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 9,
+          "true_concentration_mg_l": 0.38,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 10,
+          "true_concentration_mg_l": 0.43,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 11,
+          "true_concentration_mg_l": 0.49,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 12,
+          "true_concentration_mg_l": 0.55,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 13,
+          "true_concentration_mg_l": 0.62,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 14,
+          "true_concentration_mg_l": 0.7,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 15,
+          "true_concentration_mg_l": 0.8,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 16,
+          "true_concentration_mg_l": 0.9,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 17,
+          "true_concentration_mg_l": 1,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 18,
+          "true_concentration_mg_l": 1.1,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 19,
+          "true_concentration_mg_l": 1.25,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 20,
+          "true_concentration_mg_l": 1.45,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 21,
+          "true_concentration_mg_l": 1.7,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 22,
+          "true_concentration_mg_l": 2,
+          "detection_limit_mg_l": 3
+        },
+        {
+          "time_index": 23,
+          "true_concentration_mg_l": 2.4,
+          "detection_limit_mg_l": 3
+        }
+      ]
+    }
+  ]
+}
