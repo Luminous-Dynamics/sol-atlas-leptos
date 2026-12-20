@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/schemas/aquafabric-intervention-outcome-v0.1.schema.json",
+  "title": "AquaFabric Intervention Outcome Claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "claim_id",
+    "evidence_tier",
+    "evidence_class",
+    "intervention",
+    "estimand",
+    "boundary",
+    "period",
+    "counterfactual",
+    "measurement",
+    "guardrails",
+    "adjudication",
+    "claim_ceiling"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_tier": {
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    "evidence_class": {
+      "enum": [
+        "synthetic",
+        "desk",
+        "modelled",
+        "observed",
+        "quasi_experimental",
+        "experimental",
+        "replicated"
+      ]
+    },
+    "intervention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "approved",
+            "implemented",
+            "operational",
+            "retired"
+          ]
+        }
+      }
+    },
+    "estimand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "description",
+        "unit",
+        "direction"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "lower_is_better",
+            "higher_is_better",
+            "target_range",
+            "descriptive"
+          ]
+        }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spatial_ref",
+        "control_volume_ids",
+        "included_interfaces",
+        "excluded_interfaces"
+      ],
+      "properties": {
+        "spatial_ref": {
+          "type": "string"
+        },
+        "control_volume_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "included_interfaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded_interfaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_start",
+        "baseline_end",
+        "followup_start",
+        "followup_end",
+        "time_basis"
+      ],
+      "properties": {
+        "baseline_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "baseline_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "followup_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "followup_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "time_basis": {
+          "type": "string"
+        }
+      }
+    },
+    "counterfactual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design",
+        "pre_registered",
+        "control_description"
+      ],
+      "properties": {
+        "design": {
+          "enum": [
+            "none_descriptive_only",
+            "randomized",
+            "matched_control",
+            "difference_in_differences",
+            "synthetic_control",
+            "interrupted_time_series",
+            "other"
+          ]
+        },
+        "pre_registered": {
+          "type": "boolean"
+        },
+        "control_description": {
+          "type": "string"
+        },
+        "pretrend_check": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "placebo_check": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sources",
+        "calibration_status",
+        "uncertainty_method",
+        "missing_data_policy"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calibration_status": {
+          "enum": [
+            "verified",
+            "partial",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "uncertainty_method": {
+          "type": "string"
+        },
+        "missing_data_policy": {
+          "type": "string"
+        },
+        "input_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^([a-fA-F0-9]{64})?$"
+        }
+      }
+    },
+    "guardrails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_status",
+        "environmental_flow_status",
+        "water_quality_status",
+        "rights_status",
+        "service_floor_status",
+        "lifecycle_funding_status"
+      ],
+      "properties": {
+        "authority_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "environmental_flow_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "water_quality_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "rights_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "service_floor_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "lifecycle_funding_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "unknown",
+            "not_applicable"
+          ]
+        }
+      }
+    },
+    "adjudication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_status",
+        "independent_reviewer",
+        "review_date"
+      ],
+      "properties": {
+        "review_status": {
+          "enum": [
+            "not_reviewed",
+            "in_review",
+            "accepted_with_limits",
+            "rejected"
+          ]
+        },
+        "independent_reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effect_estimate": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "estimate",
+        "lower",
+        "upper",
+        "confidence_level",
+        "method"
+      ],
+      "properties": {
+        "estimate": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "confidence_level": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "method": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
