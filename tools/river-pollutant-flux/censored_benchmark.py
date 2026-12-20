@@ -301,10 +301,9 @@ def benchmark_fixture(path=FIXTURE_PATH):
     return output
 
 
-def validate_fixture(path=FIXTURE_PATH):
+def validate_payload(payload):
     import jsonschema
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    payload = json.loads(Path(path).read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator.check_schema(schema)
     errors = list(jsonschema.Draft202012Validator(schema).iter_errors(payload))
     if errors:
@@ -317,6 +316,11 @@ def validate_fixture(path=FIXTURE_PATH):
         if times != list(range(len(times))):
             raise ValueError(f"{scenario['scenario_id']}: time indices must be contiguous and ordered")
     return payload
+
+
+def validate_fixture(path=FIXTURE_PATH):
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    return validate_payload(payload)
 
 
 def main():
