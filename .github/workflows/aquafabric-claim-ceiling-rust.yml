@@ -22,13 +22,15 @@ on:
       - "research/water-infrastructure/AQUAFABRIC_CLAIM_CEILING_COMPOSITION_FIXTURE_V0_1.json"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   rust-core:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
       - name: Install pinned Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -36,7 +38,37 @@ jobs:
           components: clippy, rustfmt
       - name: Check formatting of the new core module
         run: rustfmt --edition 2024 --check sol-atlas-core/src/claim_ceiling.rs sol-atlas-core/src/lib.rs
-      - name: Run frozen ACCC parity and mutation tests
+      - name: Bootstrap Cargo workspace lockfile
+        id: lockfile
+        env:
+          PR_BRANCH: ${{ github.head_ref }}
+        run: |
+          set +e
+          cargo test -p sol-atlas-core --lib
+          test_status=$?
+          set -e
+
+          if git diff --quiet -- Cargo.lock; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Cargo.lock
+            git commit -m "build: refresh Cargo.lock for sol-atlas-core workspace"
+            git push origin "HEAD:$PR_BRANCH"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Cargo.lock needs a workspace refresh on main." >&2
+            exit 1
+          fi
+
+          exit "$test_status"
+      - name: Stop old-head validation after lockfile update
+        if: steps.lockfile.outputs.changed == 'true'
+        run: echo "Cargo.lock was committed to the PR branch; the new exact head will be validated in the next run."
+      - name: Run frozen ACCC parity and mutation tests with pinned lockfile
+        if: steps.lockfile.outputs.changed != 'true'
         run: cargo test --locked -p sol-atlas-core --lib
       - name: Run strict Clippy for sol-atlas-core
+        if: steps.lockfile.outputs.changed != 'true'
         run: cargo clippy --locked -p sol-atlas-core --all-targets -- -D warnings
