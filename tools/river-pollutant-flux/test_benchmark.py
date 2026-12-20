@@ -5,6 +5,7 @@ from pathlib import Path
 from benchmark import (
     benchmark_fixture,
     estimate_load_kg,
+    evaluate_sentinel_seed_sweep,
     integrate_load_kg,
     interpolate_sparse_concentration,
     sample_equal_budget,
@@ -129,6 +130,22 @@ class FluxBenchmarkTests(unittest.TestCase):
             self.assertEqual(plan[0], 0)
             self.assertEqual(plan[-1], len(hydrograph) - 1)
 
+    def test_sentinel_seed_sweep_reports_distribution_and_event_capture(self):
+        series = points([
+            (i * 10, 1.0, 1.0 + 10.0 * (1.0 if 20 <= i <= 22 else 0.0))
+            for i in range(40)
+        ])
+        result = evaluate_sentinel_seed_sweep(
+            series, 13, event_window=[200, 220], seed_start=0, seed_count=32
+        )
+        self.assertEqual(len(result["results"]), 3)
+        self.assertTrue(all(item["seed_count"] == 32 for item in result["results"]))
+        detection = result["event_detection"]
+        self.assertEqual(detection["seed_count"], 32)
+        self.assertEqual(detection["event_window_minutes"], [200, 220])
+        self.assertGreaterEqual(detection["event_capture_rate"], 0.0)
+        self.assertLessEqual(detection["event_capture_rate"], 1.0)
+
     def test_hybrid_sampler_rejects_invalid_budget_and_seed(self):
         series = points([(i, 1.0, 1.0) for i in range(20)])
         with self.assertRaises(ValueError):
@@ -154,6 +171,14 @@ class FluxBenchmarkTests(unittest.TestCase):
             for r in result["results"]
             if r["sampling_design"] != "flow_plus_random_sentinels"
         ))
+        sweep = result["sentinel_seed_sweep"]
+        self.assertEqual(sweep["seed_range"], [0, 99])
+        self.assertEqual(sweep["seed_count"], 100)
+        self.assertEqual(sweep["sample_budget"], 13)
+        self.assertEqual(len(sweep["results"]), 9)
+        self.assertEqual(len(sweep["event_detection"]), 1)
+        self.assertGreaterEqual(sweep["event_detection"][0]["event_capture_rate"], 0.0)
+        self.assertLessEqual(sweep["event_detection"][0]["event_capture_rate"], 1.0)
 
 
 if __name__ == "__main__":
