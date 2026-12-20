@@ -67,5 +67,23 @@ class AfricaHydroRegistryTests(unittest.TestCase):
         self.assertTrue(self.errors(mutated))
 
 
+    def test_jukskei_station_is_metadata_only_until_custodian_data_is_verified(self) -> None:
+        station = next(
+            record for record in self.registry["records"]
+            if record["source_id"] == "jukskei-headwaters-wftf-station"
+        )
+        self.assertEqual(station["ingestion_status"], "metadata_only")
+        self.assertTrue(any("does not establish" in item for item in station["known_limitations"]))
+        self.assertTrue(any("machine-readable raw time series" in item for item in station["known_limitations"]))
+
+    def test_south_african_water_quality_discovery_sources_are_distinguished(self) -> None:
+        ids = {record["source_id"] for record in self.registry["records"]}
+        self.assertIn("dws-rqis-surface-water-quality", ids)
+        self.assertIn("water-research-observatory-sa-water-quality-discovery", ids)
+        dws = next(record for record in self.registry["records"] if record["source_id"] == "dws-rqis-surface-water-quality")
+        self.assertEqual(dws["licence_status"], "portal_or_request_terms")
+        self.assertIn("DWS retains copyright", dws["licence_notes"])
+
+
 if __name__ == "__main__":
     unittest.main()
