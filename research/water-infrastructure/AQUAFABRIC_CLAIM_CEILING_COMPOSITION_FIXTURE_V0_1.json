@@ -643,7 +643,7 @@
       },
       "outcome_stage": {
         "artifact_id": "aiob",
-        "validation_status": "PASS",
+        "validation_status": "BLOCKED",
         "evidence_tier": "E4",
         "evidence_class": "quasi_experimental",
         "counterfactual_design": "difference_in_differences",
@@ -669,6 +669,7 @@
       "expected_disposition": "BLOCKED",
       "expected_claim_status": "NOT_ESTABLISHED",
       "expected_reason_codes": [
+        "outcome_stage_blocked",
         "guardrail_failed"
       ]
     },
@@ -726,6 +727,7 @@
       "expected_claim_status": "NOT_ESTABLISHED",
       "expected_reason_codes": [
         "outcome_stage_blocked",
+        "outcome_evidence_tier_insufficient",
         "effect_estimate_not_permitted_at_tier",
         "counterfactual_missing"
       ]
@@ -757,7 +759,7 @@
       },
       "outcome_stage": {
         "artifact_id": "aiob",
-        "validation_status": "PASS",
+        "validation_status": "BLOCKED",
         "evidence_tier": "E4",
         "evidence_class": "quasi_experimental",
         "counterfactual_design": "none_descriptive_only",
@@ -783,8 +785,9 @@
       "expected_disposition": "BLOCKED",
       "expected_claim_status": "NOT_ESTABLISHED",
       "expected_reason_codes": [
-        "preregistration_missing",
-        "counterfactual_missing"
+        "outcome_stage_blocked",
+        "counterfactual_missing",
+        "preregistration_missing"
       ]
     },
     {
@@ -814,7 +817,7 @@
       },
       "outcome_stage": {
         "artifact_id": "aiob",
-        "validation_status": "PASS",
+        "validation_status": "BLOCKED",
         "evidence_tier": "E4",
         "evidence_class": "quasi_experimental",
         "counterfactual_design": "difference_in_differences",
@@ -840,6 +843,7 @@
       "expected_disposition": "INVESTIGATE",
       "expected_claim_status": "NOT_ESTABLISHED",
       "expected_reason_codes": [
+        "outcome_stage_blocked",
         "guardrail_unknown"
       ]
     },
@@ -897,7 +901,6 @@
       "expected_claim_status": "NOT_ESTABLISHED",
       "expected_reason_codes": [
         "measurement_not_qualified",
-        "measurement_receipt_missing",
         "calibration_not_verified"
       ]
     },
@@ -911,10 +914,10 @@
         "validation_status": "PASS",
         "applicability_disposition": "SCREENING_CANDIDATE",
         "claim_scope_status": "permitted",
-        "source_state": "sample_downloaded",
+        "source_state": "independently_validated",
         "rights_status": "passed",
-        "measurement_qualification_status": "not_assessed",
-        "measurement_receipt_present": false,
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
         "source_record_digest_present": true,
         "implementation_record_present": true
       },
@@ -955,7 +958,9 @@
       "expected_claim_status": "NOT_ESTABLISHED",
       "expected_reason_codes": [
         "physical_evidence_class_mismatch",
-        "outcome_evidence_class_mismatch"
+        "outcome_evidence_tier_insufficient",
+        "outcome_evidence_class_mismatch",
+        "calibration_not_verified"
       ]
     }
   ]
