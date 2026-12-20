@@ -1,0 +1,151 @@
+{
+  "benchmark_id": "AQUAFABRIC-CLAIM-CEILING-COMPOSITION-001",
+  "version": "0.1.0",
+  "status": "synthetic_cross_stage_contract",
+  "claim_ceiling_policy": "NON_COMPENSATORY_VECTOR",
+  "fixture_path": "research/water-infrastructure/AQUAFABRIC_CLAIM_CEILING_COMPOSITION_FIXTURE_V0_1.json",
+  "schema_path": "schemas/aquafabric-claim-ceiling-composition-v0.1.schema.json",
+  "validator_path": "tools/aquafabric-claim-composition/validate.py",
+  "test_path": "tests/test_aquafabric_claim_composition.py",
+  "upstream_artifact_heads": {
+    "hsacb": {
+      "pr": 1053,
+      "commit_sha": "6547fb28f4a13ea6b885a637f421a8cce0064bd5",
+      "dedicated_workflow": {
+        "run_id": 50613032288,
+        "conclusion": "success"
+      },
+      "repository_check": {
+        "run_id": 50613032277,
+        "conclusion": "success"
+      }
+    },
+    "xswc": {
+      "pr": 1048,
+      "commit_sha": "ad25056c95a347520e856b8bbcdd0f4d80490e80",
+      "dedicated_workflow": {
+        "run_id": 50610896708,
+        "conclusion": "success"
+      },
+      "repository_check": {
+        "run_id": 50610896701,
+        "conclusion": "success"
+      }
+    },
+    "aiob": {
+      "pr": 1050,
+      "commit_sha": "388d60241ed9eee0ee74e57f722c0bd31e10df2b",
+      "dedicated_workflow": {
+        "run_id": 50610940111,
+        "conclusion": "success"
+      },
+      "repository_check": {
+        "run_id": 50610939997,
+        "conclusion": "success"
+      }
+    }
+  },
+  "frozen_case_count": 17,
+  "expected_dispositions": {
+    "METHOD_TEST_ONLY": 1,
+    "ELIGIBLE_FOR_INDEPENDENT_REVIEW": 5,
+    "INVESTIGATE": 5,
+    "BLOCKED": 6
+  },
+  "claim_classes": [
+    "IMPLEMENTATION_OUTPUT",
+    "OPERATIONAL_PERFORMANCE",
+    "OBSERVED_PHYSICAL_OUTCOME",
+    "ATTRIBUTABLE_INTERVENTION_EFFECT",
+    "MODELLED_BENEFIT_PROJECTION"
+  ],
+  "qualification_targets": {
+    "false_claim_promotions_in_frozen_hard_negatives": 0,
+    "exact_disposition_accuracy": 1,
+    "exact_reason_code_accuracy": 1,
+    "unknown_mandatory_gate_passes": 0,
+    "monotonicity_violations": 0,
+    "causal_claims_established_by_composer": 0,
+    "rejection_of_all_positive_controls": 0,
+    "guardrail_unknown_promotion_count": 0,
+    "exact_gate_vector_accuracy": 1,
+    "gate_attribution_errors": 0,
+    "malformed_method_receipts_blocked": 0
+  },
+  "limitations": [
+    "The upstream HSACB, XSWC and AIOB artifacts are pinned to draft PR commits, not merged main-branch releases.",
+    "Positive controls are synthetic policy records; eligibility is not a field result or an independent causal finding.",
+    "The composer does not run the upstream engines or causal inference and assumes each stage receipt was produced by the pinned owner implementation.",
+    "AIOB stage BLOCKED is distinguished from individual missing/failed guards where gate fields are available; an opaque BLOCKED result cannot be promoted.",
+    "No South African field payload, utility data, intervention result, legal right, water-quality result or causal effect is admitted."
+  ],
+  "artifact_verifier_path": "tools/aquafabric-claim-composition/verify_upstream_artifacts.py",
+  "upstream_artifacts": [
+    {
+      "artifact_id": "hsacb",
+      "repository": "Luminous-Dynamics/sol-atlas-leptos",
+      "commit_sha": "6547fb28f4a13ea6b885a637f421a8cce0064bd5",
+      "owner_issue_or_pr": "#1052 / PR #1053",
+      "files": [
+        {
+          "path": "schemas/hydrological-source-applicability-benchmark-v0.1.schema.json",
+          "blob_sha": "0b50823bad53494fd781a7446e806138a9f76681"
+        },
+        {
+          "path": "research/water-infrastructure/HYDROLOGICAL_SOURCE_APPLICABILITY_FIXTURE_V0_1.json",
+          "blob_sha": "ff23c3646e20f66f47379f061ee4b7fb8319fabe"
+        },
+        {
+          "path": "tools/aquafabric-source-applicability/validate.py",
+          "blob_sha": "d226eb16fddde2206073e0cdd70899cd9621ba9a"
+        }
+      ],
+      "fetch_ref": "refs/pull/1053/head",
+      "pull_request_number": 1053
+    },
+    {
+      "artifact_id": "xswc",
+      "repository": "Luminous-Dynamics/sol-atlas-leptos",
+      "commit_sha": "ad25056c95a347520e856b8bbcdd0f4d80490e80",
+      "owner_issue_or_pr": "PR #1048",
+      "files": [
+        {
+          "path": "schemas/cross-scale-water-composition-v0.1.schema.json",
+          "blob_sha": "11a88337e44a895796f3bcddbba6c32040a85d21"
+        },
+        {
+          "path": "cross-scale/scenario-v0.1.json",
+          "blob_sha": "ac845a72cf903020279c33ba56ca95be496384da"
+        },
+        {
+          "path": "tools/water-cross-scale/validate.py",
+          "blob_sha": "e551513dfeeb6d6af1ad893a91b037415a3c95c9"
+        }
+      ],
+      "fetch_ref": "refs/pull/1048/head",
+      "pull_request_number": 1048
+    },
+    {
+      "artifact_id": "aiob",
+      "repository": "Luminous-Dynamics/sol-atlas-leptos",
+      "commit_sha": "388d60241ed9eee0ee74e57f722c0bd31e10df2b",
+      "owner_issue_or_pr": "PR #1050",
+      "files": [
+        {
+          "path": "schemas/aquafabric-intervention-outcome-v0.1.schema.json",
+          "blob_sha": "4091aacc9c833fc3f739d7f30cba31191f52526e"
+        },
+        {
+          "path": "research/water-infrastructure/AQUAFABRIC_OUTCOME_SYNTHETIC_FIXTURE_V0_1.json",
+          "blob_sha": "a0a9f4ad226e9d7cf896bcb68086a72c5c2224b7"
+        },
+        {
+          "path": "tools/aquafabric-outcomes/validate_fixture.py",
+          "blob_sha": "588f6c35965940e849e2c4a52552be22a9e38dc7"
+        }
+      ],
+      "fetch_ref": "refs/pull/1050/head",
+      "pull_request_number": 1050
+    }
+  ]
+}
