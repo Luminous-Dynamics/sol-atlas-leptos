@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/schemas/hydrometric-value-of-information-v0.1.schema.json",
+  "title": "Hydrometric Value-of-Information Synthetic Benchmark",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark_id",
+    "evidence_class",
+    "claim_ceiling",
+    "design_policies",
+    "scenarios"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "hydrometric-value-of-information-v0.1"
+    },
+    "benchmark_id": {
+      "const": "HVIGB-SYNTHETIC-001"
+    },
+    "evidence_class": {
+      "const": "synthetic"
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 50
+    },
+    "design_policies": {
+      "type": "array",
+      "minItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "uniform_stage",
+          "random_seeded",
+          "max_uncertainty",
+          "d_optimal",
+          "i_optimal_value"
+        ]
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "$ref": "#/$defs/scenario"
+      }
+    }
+  },
+  "$defs": {
+    "gauging": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "stage_m",
+        "discharge_m3_s",
+        "relative_uncertainty_pct",
+        "datum_id"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]{3,80}$"
+        },
+        "stage_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "discharge_m3_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "relative_uncertainty_pct": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 50
+        },
+        "datum_id": {
+          "type": "string",
+          "minLength": 2
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "stage_m",
+        "relative_uncertainty_pct",
+        "field_cost_units",
+        "safety_approved",
+        "access_authorized",
+        "target_stratum"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]{3,40}$"
+        },
+        "stage_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "relative_uncertainty_pct": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 50
+        },
+        "field_cost_units": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "safety_approved": {
+          "type": "boolean"
+        },
+        "access_authorized": {
+          "type": "boolean"
+        },
+        "target_stratum": {
+          "enum": [
+            "low",
+            "mid",
+            "high"
+          ]
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "description",
+        "h0_m",
+        "design_budget_units",
+        "max_new_gaugings",
+        "training_gaugings",
+        "candidate_pool",
+        "risk_grid",
+        "evaluation_points",
+        "synthetic_truth"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10
+        },
+        "h0_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "design_budget_units": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_new_gaugings": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "training_gaugings": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/gauging"
+          }
+        },
+        "candidate_pool": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "$ref": "#/$defs/candidate"
+          }
+        },
+        "risk_grid": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage_m",
+              "weight"
+            ],
+            "properties": {
+              "stage_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "weight": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "evaluation_points": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage_m",
+              "true_discharge_m3_s"
+            ],
+            "properties": {
+              "stage_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "true_discharge_m3_s": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "synthetic_truth": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "a",
+            "b",
+            "measurement_noise_seed"
+          ],
+          "properties": {
+            "a": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "b": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "measurement_noise_seed": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}
