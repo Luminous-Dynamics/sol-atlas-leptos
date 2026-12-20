@@ -310,7 +310,7 @@ def main() -> int:
               for state in ("ACCEPT", "BLOCK", "UNKNOWN", "INVALID")}
     receipt = {
         "study_id": fixture.get("study_id"),
-        "source_revision": os.environ.get("GITHUB_SHA", "UNBOUND"),
+        "source_revision": os.environ.get("COMMONS_SOURCE_SHA", os.environ.get("GITHUB_SHA", "UNBOUND")),
         "fixture_sha256": hashlib.sha256(args.fixture.read_bytes()).hexdigest(),
         "schema_sha256": hashlib.sha256(args.schema.read_bytes()).hexdigest(),
         "verifier_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
