@@ -1,0 +1,42 @@
+name: Water Quality provider-run capsule contract
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/wq-provider-run-capsule.yml"
+      - "schemas/wq-provider-run-capsule-v0.1.schema.json"
+      - "research/water-infrastructure/WQ_PROVIDER_RUN_CAPSULE_FIXTURE_V0_1.json"
+      - "research/water-infrastructure/WQ_PROVIDER_RUN_CAPSULE_BENCHMARK_V0_1.md"
+      - "tools/wq-provider-run-capsule/**"
+      - "tests/test_wq_provider_run_capsule.py"
+  push:
+    branches:
+      - "research/wq-provider-run-capsules-v0-1"
+    paths:
+      - ".github/workflows/wq-provider-run-capsule.yml"
+      - "schemas/wq-provider-run-capsule-v0.1.schema.json"
+      - "research/water-infrastructure/WQ_PROVIDER_RUN_CAPSULE_FIXTURE_V0_1.json"
+      - "research/water-infrastructure/WQ_PROVIDER_RUN_CAPSULE_BENCHMARK_V0_1.md"
+      - "tools/wq-provider-run-capsule/**"
+      - "tests/test_wq_provider_run_capsule.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact ref
+        uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validator dependency
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate capsule policy and output envelope
+        run: python tools/wq-provider-run-capsule/validate.py
+      - name: Run adversarial capsule tests
+        run: python -m unittest discover -s tests -p "test_wq_provider_run_capsule.py" -v
