@@ -21,7 +21,7 @@ RPFB v0.1 tests whether a monitoring/estimation method reconstructs a known poll
 - **Reference truth:** full synthetic high-resolution concentration and discharge series, integrated using the exact integral of the product of linearly varying Q and C on each interval.
 - **Sparse observations:** a subset of concentration observations. Discharge remains available on the high-resolution time grid in this first benchmark. Sampling policies accept only timestamp and discharge records; they do not require a concentration field.
 - **Estimators:** piecewise-linear concentration interpolation, last-observation-carried-forward, and arithmetic sampled-mean concentration multiplied by total discharge volume.
-- **Sampling designs:** equal-budget time-stratified sampling; flow-stratified sampling using discharge level and absolute discharge change only; and a hybrid that reserves one-quarter of the same sample budget for seeded, time-stratified random sentinels while using the remaining samples for flow stratification. The primary v0.1 run records seed `20261220`; the target fraction (0.25), actual sentinel count (3), and actual fraction (3/13 = 23.08%) are embedded in each result artifact. In addition, a pre-registered 100-seed sweep over seeds 0–99 reports the distribution of load errors and the event-capture rate. The point-source fixture explicitly declares its diagnostic event window as 540–560 minutes. The hybrid's sentinel schedule is deterministic for a declared seed and does not inspect concentration values.
+- **Sampling designs:** equal-budget time-stratified sampling; flow-stratified sampling using discharge level and absolute discharge change only; and a hybrid that reserves one-quarter of the same sample budget for seeded, time-stratified random sentinels while using the remaining samples for flow stratification. The primary v0.1 run records seed `20261220`; the target fraction (0.25), actual sentinel count (3), and actual fraction (3/13 = 23.08%) are embedded in each result artifact. In addition, a pre-registered 100-seed sweep over seeds 0–99 reports the distribution of load errors and separates flow-core event capture, sentinel-only capture, combined capture, and incremental capture attributable to sentinels. The point-source fixture explicitly declares its diagnostic event window as 540–560 minutes. The hybrid's sentinel schedule is deterministic for a declared seed and does not inspect concentration values.
 
 This is a deliberately bounded v0.1. It does not implement LOADEST, WRTDS, WRTDS-Kalman, or data-driven sparse sensing. Those are comparator methods for a later adapter/benchmark phase, not methods this harness claims to outperform.
 
@@ -64,7 +64,7 @@ Every method is compared against the same synthetic reference mass and the same 
 - scenario-specific and worst-scenario performance;
 - estimator and sampling design as separate dimensions;
 - sentinel seed-sweep mean, median, p95 and worst absolute relative error;
-- event-capture rate for the declared synthetic event window, separate from load-estimation accuracy.
+- event-capture attribution for the declared synthetic event window: flow-core, sentinel-only, combined, and incremental captures, separate from load-estimation accuracy.
 
 Never rank models only by pooled mean error. Report worst-case and event-regime strata; a method may perform well for storm-mobilised nutrients and fail for point-source pulses. Concentration RMSE is a diagnostic, not a substitute for mass-load error.
 
@@ -78,7 +78,7 @@ For comparisons with field models, hold site, analyte, period, discharge record,
 - **Data-driven sparse sensing (2025):** a recent study proposes optimising sample times and locations from high-resolution records; its reported site-specific errors were below ±2% for NOx and ±9% for total phosphorus with 20–80 samples/year at optimised times/locations. This is a research comparator, not a result transferable to a new catchment without validation: https://doi.org/10.1029/2025GL114935
 - **Storm/sampling-frequency evidence (2024):** a three-watershed study found that coarsening sampling can bias species in different directions; monthly sampling produced an average 32.5% underestimate for K across those watersheds, while some ions were overestimated. The result motivates event-stratified tests, not a universal correction: https://doi.org/10.1016/j.scitotenv.2023.167379
 
-The benchmark's contribution is not a new universal load estimator. It is a reproducible, adversarial, equal-information-budget harness to test estimators and sampling designs against transport-mass truth. The hybrid plan tests a key design response: hydrology-informed sampling can be efficient during runoff events, while randomized sentinels provide some chance of detecting pollutant pulses that are invisible in the flow signal. Sentinel sampling reduces but does not eliminate this blind spot, and a single isolated sample may not reconstruct a narrow pulse. The sampling-policy functions operate on a hydrology-only record (time + Q); concentration values are only introduced after the sample schedule has been selected.
+The benchmark's contribution is not a new universal load estimator. It is a reproducible, adversarial, equal-information-budget harness to test estimators and sampling designs against transport-mass truth. The hybrid plan tests a key design response: hydrology-informed sampling can be efficient during runoff events, while randomized sentinels provide some chance of detecting pollutant pulses that are invisible in the flow signal. Sentinel sampling reduces but does not eliminate this blind spot, and a single isolated sample may not reconstruct a narrow pulse. Event-capture reporting must separate (a) flow-core detection, (b) sentinels that sample the event, (c) combined detection, and (d) incremental detections that would have been missed by the flow core. The sampling-policy functions operate on a hydrology-only record (time + Q); concentration values are only introduced after the sample schedule has been selected.
 
 ## 7. Qualification gates
 
@@ -89,7 +89,8 @@ The benchmark's contribution is not a new universal load estimator. It is a repr
 - All three sampling plans have exactly the declared sample budget and include both temporal endpoints.
 - Sampling policies must run with no concentration field present. Sentinel selections are deterministic for a recorded seed and invariant to changes in concentration values; they must not leak target concentration into the sampling policy.
 - The sentinel result is evaluated over the complete pre-registered 100-seed range; no best-seed selection or post hoc seed changes.
-- Event capture is scored separately from mass-load error; a sampled event is not automatically a well-estimated event.
+- Event capture is scored separately from mass-load error and attributed to the flow core versus randomized sentinels; combined capture must not be credited to sentinels when the flow core already sampled the event.
+- A sampled event is not automatically a well-estimated event.
 - Synthetic fixture schema and semantic tests pass on the exact commit.
 
 **Research targets (not v0.1 claims)**
