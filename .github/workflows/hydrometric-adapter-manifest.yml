@@ -13,6 +13,8 @@ on:
   push:
     paths:
       - 'schemas/hydrometric-adapter-manifest-v0.1.schema.json'
+      - 'schemas/caravan-qual-censoring-processing-v0.1.schema.json'
+      - 'schemas/examples/caravan-qual-censoring-processing-synthetic-v0.1.json'
       - 'schemas/examples/hydrometric-adapter-manifest-synthetic-v0.1.json'
       - 'tools/validate_hydrometric_adapter_manifest.py'
       - 'tests/test_hydrometric_adapter_manifest.py'
