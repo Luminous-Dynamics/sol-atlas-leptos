@@ -3047,7 +3047,8 @@
       ],
       "expected_disposition": "BLOCK",
       "expected_reason_codes": [
-        "CO_USE_NOT_AUTHORIZED"
+        "CO_USE_NOT_AUTHORIZED",
+        "CO_USE_REQUIRES_SEPARATION"
       ]
     },
     {
@@ -4247,7 +4248,8 @@
       ],
       "expected_disposition": "BLOCK",
       "expected_reason_codes": [
-        "PROGRAMME_CONSTRAINT_FAILED"
+        "CO_USE_NOT_AUTHORIZED",
+        "CO_USE_REQUIRES_SEPARATION"
       ]
     },
     {
@@ -4849,7 +4851,7 @@
       ],
       "expected_disposition": "BLOCK",
       "expected_reason_codes": [
-        "PROGRAMME_CONSTRAINT_FAILED"
+        "CO_USE_NOT_AUTHORIZED"
       ]
     },
     {
@@ -5449,7 +5451,8 @@
       ],
       "expected_disposition": "BLOCK",
       "expected_reason_codes": [
-        "PROGRAMME_CONSTRAINT_FAILED"
+        "CO_USE_NOT_AUTHORIZED",
+        "CO_USE_REQUIRES_SEPARATION"
       ]
     },
     {
@@ -5750,7 +5753,7 @@
       ],
       "expected_disposition": "UNKNOWN",
       "expected_reason_codes": [
-        "COMPATIBILITY_OR_TRANSITION_EVIDENCE_NOT_CURRENT"
+        "TRANSITION_EVIDENCE_UNKNOWN"
       ]
     },
     {
@@ -6051,7 +6054,7 @@
       ],
       "expected_disposition": "BLOCK",
       "expected_reason_codes": [
-        "PROGRAMME_CONSTRAINT_FAILED"
+        "CO_USE_NOT_AUTHORIZED"
       ]
     },
     {
@@ -9051,7 +9054,7 @@
       ],
       "expected_disposition": "UNKNOWN",
       "expected_reason_codes": [
-        "COMPATIBILITY_OR_TRANSITION_EVIDENCE_NOT_CURRENT"
+        "COMPATIBILITY_EVIDENCE_NOT_CURRENT"
       ]
     },
     {
@@ -9352,7 +9355,7 @@
       ],
       "expected_disposition": "UNKNOWN",
       "expected_reason_codes": [
-        "COMPATIBILITY_OR_TRANSITION_EVIDENCE_NOT_CURRENT"
+        "COMPATIBILITY_EVIDENCE_NOT_CURRENT"
       ]
     },
     {
@@ -9653,7 +9656,7 @@
       ],
       "expected_disposition": "UNKNOWN",
       "expected_reason_codes": [
-        "COMPATIBILITY_OR_TRANSITION_EVIDENCE_NOT_CURRENT"
+        "COMPATIBILITY_EVIDENCE_NOT_CURRENT"
       ]
     }
   ]
