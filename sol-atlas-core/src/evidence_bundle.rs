@@ -1379,6 +1379,7 @@ mod tests {
             status: ReceiptStatus::Passed,
             assurance: ProviderExecutionAssurance::SignatureVerified,
             raw_source_exported: false,
+            verification_seal: None,
         });
         let result =
             evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
@@ -1415,6 +1416,7 @@ mod tests {
             status: ReceiptStatus::Passed,
             assurance: ProviderExecutionAssurance::EnvelopeOnly,
             raw_source_exported: false,
+            verification_seal: None,
         });
         let result =
             evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
