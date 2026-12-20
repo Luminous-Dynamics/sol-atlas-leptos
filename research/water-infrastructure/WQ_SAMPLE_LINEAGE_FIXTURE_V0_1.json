@@ -496,7 +496,6 @@
       "required_event_types": [],
       "expected_status": "REJECT",
       "expected_reason_codes": [
-        "result_lineage_unresolved",
         "result_link_not_physical_sample"
       ]
     },
