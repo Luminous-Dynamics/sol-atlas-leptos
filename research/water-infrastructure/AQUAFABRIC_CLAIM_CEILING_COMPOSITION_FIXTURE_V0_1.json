@@ -733,7 +733,9 @@
         "counterfactual_missing",
         "preregistration_missing",
         "independent_review_missing",
-        "intervention_record_missing"
+        "intervention_record_missing",
+        "calibration_not_verified",
+        "uncertainty_missing"
       ]
     },
     {
