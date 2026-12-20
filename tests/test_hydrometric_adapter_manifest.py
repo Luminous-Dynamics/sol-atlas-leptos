@@ -105,6 +105,110 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
         adapter["representation_limits"].remove("Does not contain the source raw_obs field or individual laboratory sample rows.")
         self.assertTrue(any("critical daily Zarr representation limits" in e for e in validate(payload)))
 
+
+    def adapter(self, adapter_id):
+        return next(a for a in self.payload["adapters"] if a["adapter_id"] == adapter_id)
+
+    def test_usgs_continuous_and_daily_are_separate_v1_products(self):
+        continuous = self.adapter("usgs_waterdata_continuous_v1")
+        daily = self.adapter("usgs_waterdata_daily_v1")
+        self.assertIn("api.waterdata.usgs.gov/ogcapi/v1/", continuous["source_reference"])
+        self.assertIn("api.waterdata.usgs.gov/ogcapi/v1/", daily["source_reference"])
+        self.assertNotIn("waterservices.usgs.gov", continuous["source_reference"])
+        self.assertNotIn("waterservices.usgs.gov", daily["source_reference"])
+        self.assertEqual(continuous["representation_profile"]["temporal_support"], "continuous_time_series")
+        self.assertEqual(daily["representation_profile"]["aggregation_state"], "daily_statistic")
+        self.assertTrue(daily["representation_profile"]["lossy"])
+
+    def test_usgs_time_series_and_statistic_vocabulary_are_retained(self):
+        for adapter_id in ("usgs_waterdata_continuous_v1", "usgs_waterdata_daily_v1"):
+            adapter = self.adapter(adapter_id)
+            pairs = {(m["source_property"], m["canonical_property"]) for m in adapter["mappings"]}
+            self.assertIn(("time_series_id", "timeseries_identity"), pairs)
+            self.assertIn(("statistic_id", "statistic_definition"), pairs)
+            self.assertIn(("approval_status", "approval_status"), pairs)
+            self.assertIn(("qualifier", "qualifier_code"), pairs)
+
+    def test_wqp_result_censoring_fields_and_units_are_row_level(self):
+        adapter = self.adapter("epa_wqp_wqx_result_records")
+        pairs = {(m["source_property"], m["canonical_property"]) for m in adapter["mappings"]}
+        self.assertIn(("ResultMeasureValue", "raw_observation_value"), pairs)
+        self.assertIn(("ResultDetectionConditionText", "censoring_status"), pairs)
+        self.assertIn(("DetectionQuantitationLimitTypeName", "detection_limit_type"), pairs)
+        self.assertIn(("DetectionQuantitationLimitMeasure/MeasureValue", "detection_limit"), pairs)
+        self.assertIn(("DetectionQuantitationLimitMeasure/MeasureUnitCode", "detection_limit_unit"), pairs)
+
+    def test_wqp_multiple_detection_limits_remain_separate_linked_records(self):
+        results = self.adapter("epa_wqp_wqx_result_records")
+        limits = self.adapter("epa_wqp_result_detection_quantitation_limits")
+        result_pairs = {(m["source_property"], m["canonical_property"]) for m in results["mappings"]}
+        limit_pairs = {(m["source_property"], m["canonical_property"]) for m in limits["mappings"]}
+        self.assertIn(("ResultIdentifier", "result_identity"), result_pairs)
+        self.assertIn(("ResultIdentifier", "result_identity"), limit_pairs)
+        self.assertIn(("DetectionQuantitationLimitIdentifier", "detection_limit_record_identity"), limit_pairs)
+        self.assertIn("multiple detection", " ".join(limits["implementation_notes"]).lower())
+
+    def test_eea_disaggregated_below_loq_is_not_imputed_at_ingestion(self):
+        adapter = self.adapter("eea_waterbase_wise6_disaggregated")
+        pairs = {(m["source_property"], m["canonical_property"]) for m in adapter["mappings"]}
+        self.assertIn(("resultObservedValue", "raw_observation_value"), pairs)
+        self.assertIn(("resultQualityObservedValueBelowLOQ", "reported_value_below_loq_flag"), pairs)
+        self.assertIn(("procedureLOQValue", "detection_limit"), pairs)
+        self.assertEqual(adapter["representation_profile"]["aggregation_state"], "raw_sample")
+        self.assertFalse(adapter["representation_profile"]["lossy"])
+
+    def test_eea_water_body_category_is_not_a_water_body_identifier(self):
+        for adapter_id in ("eea_waterbase_wise6_disaggregated", "eea_waterbase_wise6_annual_site_aggregates", "eea_waterbase_wise6_annual_waterbody_aggregates"):
+            adapter = self.adapter(adapter_id)
+            pairs = {(m["source_property"], m["canonical_property"]) for m in adapter["mappings"]}
+            self.assertIn(("parameterWaterBodyCategory", "water_body_category"), pairs)
+            self.assertNotIn(("parameterWaterBodyCategory", "water_body_identity"), pairs)
+
+    def test_eea_annual_site_statistics_keep_four_values_and_four_flags(self):
+        adapter = self.adapter("eea_waterbase_wise6_annual_site_aggregates")
+        pairs = {(m["source_property"], m["canonical_property"]) for m in adapter["mappings"]}
+        for pair in {
+            ("resultMinimumValue", "aggregate_minimum_value"),
+            ("resultMeanValue", "aggregate_mean_value"),
+            ("resultMaximumValue", "aggregate_maximum_value"),
+            ("resultMedianValue", "aggregate_median_value"),
+            ("resultQualityMinimumBelowLOQ", "aggregate_minimum_below_loq_flag"),
+            ("resultQualityMeanBelowLOQ", "aggregate_mean_below_loq_flag"),
+            ("resultQualityMaximumBelowLOQ", "aggregate_maximum_below_loq_flag"),
+            ("resultQualityMedianBelowLOQ", "aggregate_median_below_loq_flag"),
+        }:
+            self.assertIn(pair, pairs)
+        self.assertIn(("resultStandardDeviationValue", "within_group_standard_deviation"), pairs)
+        self.assertTrue(adapter["representation_profile"]["lossy"])
+
+    def test_eea_waterbody_identity_and_two_stage_aggregation_are_explicit(self):
+        adapter = self.adapter("eea_waterbase_wise6_annual_waterbody_aggregates")
+        pairs = {(m["source_property"], m["canonical_property"]) for m in adapter["mappings"]}
+        self.assertIn(("waterBodyIdentifier + waterBodyIdentifierScheme", "water_body_identity"), pairs)
+        self.assertIn(("parameterWaterBodyCategory", "water_body_category"), pairs)
+        notes = " ".join(adapter["implementation_notes"]).lower()
+        self.assertIn("two-stage", notes)
+        self.assertIn("site-level annual means", notes)
+        self.assertEqual(adapter["representation_profile"]["aggregation_state"], "annual_water_body_statistic")
+
+    def test_provider_validator_rejects_missing_eea_statistic_flag(self):
+        payload = copy.deepcopy(self.payload)
+        adapter = next(a for a in payload["adapters"] if a["adapter_id"] == "eea_waterbase_wise6_annual_site_aggregates")
+        adapter["mappings"] = [m for m in adapter["mappings"] if m["mapping_id"] != "eea-site-mean-flag"]
+        self.assertTrue(any("aggregate_mean_below_loq_flag" in error for error in validate(payload)))
+
+    def test_provider_validator_rejects_legacy_usgs_endpoint(self):
+        payload = copy.deepcopy(self.payload)
+        adapter = next(a for a in payload["adapters"] if a["adapter_id"] == "usgs_waterdata_continuous_v1")
+        adapter["source_reference"] = "https://waterservices.usgs.gov/nwis/iv/"
+        self.assertTrue(any("modern USGS Water Data OGC API v1" in error for error in validate(payload)))
+
+    def test_provider_validator_rejects_wqp_loss_of_censor_unit(self):
+        payload = copy.deepcopy(self.payload)
+        adapter = next(a for a in payload["adapters"] if a["adapter_id"] == "epa_wqp_wqx_result_records")
+        adapter["mappings"] = [m for m in adapter["mappings"] if m["mapping_id"] != "wqp-limit-unit"]
+        self.assertTrue(any("detection_limit_unit" in error for error in validate(payload)))
+
     def test_provider_types_cover_standards_brokers_datasets_and_files(self):
         classes = {item["source_class"] for item in self.payload["adapters"]}
         self.assertTrue({"approved_standard","operational_broker","published_dataset","provider_file_template"}.issubset(classes))
