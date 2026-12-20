@@ -492,6 +492,66 @@
       "licence_notes": "Review the dataset's publication and download terms and obtain any needed permission before redistribution or commercial use; acknowledge the authors and DWS as specified by the source.",
       "ingestion_status": "metadata_only",
       "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jukskei-2023-microbial-study-supplementary-raw-counts-2025",
+      "publisher": "Duze, Mkhize, Marimani and Patel; Applied and Environmental Microbiology; American Society for Microbiology (supplement hosting)",
+      "dataset_name": "Supplementary tables for 2023 five-site Jukskei monthly microbial and water-quality study",
+      "product_version": "Supplementary file aem.01566-25-s0002.docx, associated with article DOI 10.1128/aem.01566-25, published online 8 October 2025. Article describes monthly Jan–Dec 2023 sampling at five sites (60 water samples).",
+      "landing_page": "https://journals.asm.org/doi/10.1128/aem.01566-25",
+      "metadata_page": "https://journals.asm.org/doi/10.1128/aem.01566-25",
+      "source_type": "surface_water",
+      "geographic_coverage": "Five Jukskei River sampling sites in Johannesburg, Gauteng, South Africa, as described in the 2025 article and its supplement.",
+      "temporal_coverage": "Samples collected monthly January–December 2023; study article states 60 samples across five sites.",
+      "spatial_resolution": "Five research sampling points with coordinates listed in the associated article; verify exact site/sample mapping in the supplement before joining.",
+      "temporal_resolution": "Monthly study design; use the supplement's sample-level time records and qualifiers rather than inferring cadence from the design summary.",
+      "update_cadence": "Static supplementary file accompanying the 2025 article; no ongoing feed.",
+      "primary_uses": [
+        "Potential raw-table reconstruction of historical microbial indicator counts from the 2023 Jukskei study",
+        "Independent reproducibility check of published site-level summaries",
+        "Candidate metadata and table structure for microbial surveillance evidence contracts"
+      ],
+      "known_limitations": [
+        "The supplement is hosted as a DOCX and has not been downloaded, parsed, or ingested into this repository.",
+        "The supplement's exact variables, units, detection qualifiers and sample-to-site mapping must be inspected before analysis; do not infer the full table structure from the filename.",
+        "Monthly grab samples do not constitute a continuous series, storm-event profile, flow-weighted load or current water-quality assessment.",
+        "Microbial counts (e.g. CFU/100 mL) are not mg/L and must not be passed through the chemical mass-flux estimator without a separate organism-concentration and transport model.",
+        "ASM states it does not own supplementary-material copyright and directs users to contact the corresponding author for reuse; obtain and record reuse permission before redistributing the supplement or derived tables."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "The article page states supplementary materials are not owned by ASM and that the authors granted ASM a non-exclusive worldwide publication licence; contact the corresponding author directly for reuse. Do not assume the article's open-access licence also grants reuse of the supplement.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jukskei-2023-environmental-salmonella-typhi-genomic-surveillance-2026",
+      "publisher": "Duze, Marimani and Patel; MicrobiologyOpen, Volume 15, Issue 5, e70408; Wiley",
+      "dataset_name": "Whole-genome sequencing follow-up of four Salmonella Typhi isolates recovered from the Jukskei River",
+      "product_version": "Article DOI 10.1002/mbo3.70408; published online 27 September 2026. Four environmental isolates from 2023 sampling compared with 124 clinical Salmonella genomes.",
+      "landing_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13617252/",
+      "metadata_page": "https://doi.org/10.1002/mbo3.70408",
+      "source_type": "surface_water",
+      "geographic_coverage": "Jukskei River, Johannesburg, Gauteng, South Africa; all four isolates were recovered in March 2023 from research sampling Sites A and B, around 3.35 km apart.",
+      "temporal_coverage": "Environmental isolates recovered March 2023; genomic analysis article published 27 September 2026.",
+      "spatial_resolution": "Two of the five 2023 study sites: Site A business district (-26.18147, 28.10237) and Site B recreational park (-26.16475, 28.13029).",
+      "temporal_resolution": "Four cultured isolates from discrete sample events; this is not a continuous pathogen abundance series.",
+      "update_cadence": "Single peer-reviewed genomic follow-up; no ongoing environmental genomic surveillance feed is established by the article.",
+      "primary_uses": [
+        "One Health environmental genomic surveillance evidence and study provenance",
+        "Link environmental isolate records to the original 2023 sample/site records while preserving chain of custody",
+        "Demonstrate why chemical, microbial-count, and pathogen-genomic evidence require distinct data models and uncertainty/interpretation rules"
+      ],
+      "known_limitations": [
+        "The article characterizes four isolates, not the prevalence or concentration of S. Typhi throughout the river or at present.",
+        "The authors report that all four isolates clustered within five cgMLST allele differences of at least two clinical isolates, indicating shared epidemiological links and possible localized transmission; genomic similarity alone does not establish transmission direction, a specific source, or that the river caused a particular infection.",
+        "The four isolates were recovered in March 2023 at Sites A and B; results cannot be generalized to all five sites or later years without further sampling.",
+        "Genomic isolate detection is not a CFU time series, chemical concentration, pollutant mass load, exposure assessment or current public-health warning.",
+        "Accession-level raw sequence availability, sample metadata, sharing permissions and ethical constraints must be verified before importing genomic files or linking to human clinical metadata."
+      ],
+      "licence_status": "product_specific_review_required",
+      "licence_notes": "Review the article and underlying sequence-data access conditions, human clinical data protection and environmental isolate metadata permissions before ingestion or linkage; do not infer unrestricted rights from the article landing page.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
     }
   ]
 }
