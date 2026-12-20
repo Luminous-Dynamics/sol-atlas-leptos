@@ -39,7 +39,7 @@ The composer preserves separate dimensions:
 
 A claim class is eligible only when every prerequisite gate for that class is independently satisfied. Strong evidence in one dimension cannot compensate for a failed or unknown mandatory gate in another.
 
-The result is a gate vector plus one disposition. There is no overall numeric score.
+The result is a gate vector plus one disposition. There is no overall numeric score. All AIOB hard guardrails are rechecked for every outcome-bearing claim, including operational performance; unknown/failed states cannot be overlooked merely because a claim is below the observed-outcome tier.
 
 ## 3. Reused claim classes and owner boundaries
 
@@ -119,7 +119,7 @@ The fixture contains sixteen synthetic compositions:
 - implementation-output, operational-performance, observed-physical-outcome, causal-effect and modelled-projection positive controls;
 - source rejection and source-investigation controls;
 - synthetic-to-observed/causal promotion;
-- unknown rights and unknown guardrails;
+- unknown rights and unknown guardrails, including the operational-performance path;
 - failed water-quality guardrail;
 - E1 effect-estimate misuse;
 - missing causal pre-registration/counterfactual;
@@ -132,11 +132,11 @@ Expected distribution:
 |---|---:|
 | METHOD_TEST_ONLY | 1 |
 | ELIGIBLE_FOR_INDEPENDENT_REVIEW | 5 |
-| INVESTIGATE | 4 |
+| INVESTIGATE | 5 |
 | BLOCKED | 6 |
-| Total | 16 |
+| Total | 17 |
 
-The positive controls are synthetic policy records. They demonstrate that the evaluator does not merely reject everything; they do not demonstrate actual Jukskei or South African field evidence.
+The positive controls are synthetic policy records. Several exercise future observed/modelled receipt shapes that the pinned XSWC v0.1 reference does not currently emit (its validator is synthetic-only). They demonstrate that the composer has non-vacuous eligibility paths; they do not demonstrate that today's pinned upstream implementations can produce those field/model receipts, nor do they demonstrate actual Jukskei or South African evidence.
 
 ## 7. Benchmarks
 
