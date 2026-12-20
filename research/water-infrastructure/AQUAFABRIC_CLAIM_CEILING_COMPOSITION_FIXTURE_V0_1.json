@@ -1,0 +1,962 @@
+{
+  "benchmark_id": "AQUAFABRIC-CLAIM-CEILING-COMPOSITION-001",
+  "version": "0.1.0",
+  "claim_ceiling_policy": "NON_COMPENSATORY_VECTOR",
+  "upstream_artifacts": [
+    {
+      "artifact_id": "hsacb",
+      "repository": "Luminous-Dynamics/sol-atlas-leptos",
+      "commit_sha": "6547fb28f4a13ea6b885a637f421a8cce0064bd5",
+      "owner_issue_or_pr": "#1052 / PR #1053",
+      "files": [
+        {
+          "path": "schemas/hydrological-source-applicability-benchmark-v0.1.schema.json",
+          "blob_sha": "4c1b0cf2b2d0a424333b8ea484ed9b58f3d33c23"
+        },
+        {
+          "path": "research/water-infrastructure/HYDROLOGICAL_SOURCE_APPLICABILITY_FIXTURE_V0_1.json",
+          "blob_sha": "ff23c3646e20f66f47379f061ee4b7fb8319fabe"
+        },
+        {
+          "path": "tools/aquafabric-source-applicability/validate.py",
+          "blob_sha": "d226eb16fddde2206073e0cdd70899cd9621ba9a"
+        }
+      ]
+    },
+    {
+      "artifact_id": "xswc",
+      "repository": "Luminous-Dynamics/sol-atlas-leptos",
+      "commit_sha": "ad25056c95a347520e856b8bbcdd0f4d80490e80",
+      "owner_issue_or_pr": "PR #1048",
+      "files": [
+        {
+          "path": "schemas/cross-scale-water-composition-v0.1.schema.json",
+          "blob_sha": "11a88337e44a895796f3bcddbba6c32040a85d21"
+        },
+        {
+          "path": "cross-scale/scenario-v0.1.json",
+          "blob_sha": "ac845a72cf903020279c33ba56ca95be496384da"
+        },
+        {
+          "path": "tools/water-cross-scale/validate.py",
+          "blob_sha": "e551513dfeeb6d6af1ad893a91b037415a3c95c9"
+        }
+      ]
+    },
+    {
+      "artifact_id": "aiob",
+      "repository": "Luminous-Dynamics/sol-atlas-leptos",
+      "commit_sha": "388d60241ed9eee0ee74e57f722c0bd31e10df2b",
+      "owner_issue_or_pr": "PR #1050",
+      "files": [
+        {
+          "path": "schemas/aquafabric-intervention-outcome-v0.1.schema.json",
+          "blob_sha": "4091aacc9c833fc3f739d7f30cba31191f52526e"
+        },
+        {
+          "path": "research/water-infrastructure/AQUAFABRIC_OUTCOME_SYNTHETIC_FIXTURE_V0_1.json",
+          "blob_sha": "a0a9f4ad226e9d7cf896bcb68086a72c5c2224b7"
+        },
+        {
+          "path": "tools/aquafabric-outcomes/validate_fixture.py",
+          "blob_sha": "588f6c35965940e849e2c4a52552be22a9e38dc7"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "method-test-only-baseline",
+      "description": "The source screen, synthetic conservation reference and intentionally blocked E1 outcome fixture can only establish test behavior, not a field claim.",
+      "scenario_class": "synthetic_method_test",
+      "requested_claim_class": "METHOD_VALIDATION_ONLY",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "metadata_only",
+        "rights_status": "unknown",
+        "measurement_qualification_status": "not_assessed",
+        "measurement_receipt_present": false,
+        "source_record_digest_present": false,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_SYNTHETIC_COMPOSITION_ONLY",
+        "evidence_class": "synthetic",
+        "claim_ceiling": "SYNTHETIC_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "BLOCKED",
+        "evidence_tier": "E1",
+        "evidence_class": "synthetic",
+        "counterfactual_design": "none_descriptive_only",
+        "pre_registered": false,
+        "effect_estimate_present": false,
+        "guardrails": {
+          "authority_status": "unknown",
+          "environmental_flow_status": "unknown",
+          "water_quality_status": "unknown",
+          "rights_status": "unknown",
+          "service_floor_status": "unknown",
+          "lifecycle_funding_status": "unknown"
+        },
+        "calibration_status": "unknown",
+        "uncertainty_present": false,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "not_reviewed",
+        "independent_reviewer_present": false,
+        "intervention_record_present": false,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "METHOD_TEST_ONLY",
+      "expected_claim_status": "METHOD_BEHAVIOR_TESTED",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "implementation-output-eligible",
+      "description": "A downloaded and rights-cleared implementation record may support a bounded implementation-output claim without pretending it proves physical or causal outcomes.",
+      "scenario_class": "synthetic_positive_control",
+      "requested_claim_class": "IMPLEMENTATION_OUTPUT",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "sample_downloaded",
+        "rights_status": "passed",
+        "measurement_qualification_status": "not_assessed",
+        "measurement_receipt_present": false,
+        "source_record_digest_present": true,
+        "implementation_record_present": true
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "NOT_REQUIRED",
+        "result_status": "NOT_REQUIRED",
+        "evidence_class": "not_required",
+        "claim_ceiling": "NOT_REQUIRED",
+        "receipt_digest_present": false
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "NOT_REQUIRED",
+        "evidence_tier": "NOT_REQUIRED",
+        "evidence_class": "not_required",
+        "counterfactual_design": "not_required",
+        "pre_registered": null,
+        "effect_estimate_present": false,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "not_required",
+        "uncertainty_present": false,
+        "model_validation_status": "not_required",
+        "assumptions_declared": false,
+        "adjudication_status": "not_required",
+        "independent_reviewer_present": false,
+        "intervention_record_present": false,
+        "receipt_digest_present": false
+      },
+      "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
+      "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "operational-performance-eligible",
+      "description": "A source with independent measurement qualification and a reviewed E3 operational record may be considered for independent review as operational performance only.",
+      "scenario_class": "synthetic_positive_control",
+      "requested_claim_class": "OPERATIONAL_PERFORMANCE",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "NOT_REQUIRED",
+        "result_status": "NOT_REQUIRED",
+        "evidence_class": "not_required",
+        "claim_ceiling": "NOT_REQUIRED",
+        "receipt_digest_present": false
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E3",
+        "evidence_class": "observed",
+        "counterfactual_design": "matched_control",
+        "pre_registered": true,
+        "effect_estimate_present": false,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
+      "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "observed-physical-outcome-eligible",
+      "description": "A field-qualified physical composition with calibrated observed inputs and an independently reviewed E3 record is eligible for review as an observed physical outcome, not as a causal effect.",
+      "scenario_class": "synthetic_positive_control",
+      "requested_claim_class": "OBSERVED_PHYSICAL_OUTCOME",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_OBSERVED_COMPOSITION",
+        "evidence_class": "field_verified",
+        "claim_ceiling": "OBSERVED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E3",
+        "evidence_class": "observed",
+        "counterfactual_design": "matched_control",
+        "pre_registered": true,
+        "effect_estimate_present": false,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
+      "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "causal-effect-eligible-for-review",
+      "description": "An E4 preregistered quasi-experimental claim with a declared counterfactual, measurement qualification, all guardrails and independent review is only eligible for external adjudication.",
+      "scenario_class": "synthetic_positive_control",
+      "requested_claim_class": "ATTRIBUTABLE_INTERVENTION_EFFECT",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_OBSERVED_COMPOSITION",
+        "evidence_class": "field_verified",
+        "claim_ceiling": "OBSERVED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E4",
+        "evidence_class": "quasi_experimental",
+        "counterfactual_design": "difference_in_differences",
+        "pre_registered": true,
+        "effect_estimate_present": true,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
+      "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "modelled-projection-eligible",
+      "description": "A qualified modelled composition with declared assumptions and uncertainty may support a modelled-benefit projection, not an observed or causal claim.",
+      "scenario_class": "synthetic_positive_control",
+      "requested_claim_class": "MODELLED_BENEFIT_PROJECTION",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "sample_downloaded",
+        "rights_status": "passed",
+        "measurement_qualification_status": "not_assessed",
+        "measurement_receipt_present": false,
+        "source_record_digest_present": true,
+        "implementation_record_present": true
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_MODELLED_COMPOSITION",
+        "evidence_class": "modelled",
+        "claim_ceiling": "MODELLED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E2",
+        "evidence_class": "modelled",
+        "counterfactual_design": "none_descriptive_only",
+        "pre_registered": false,
+        "effect_estimate_present": false,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "not_applicable",
+        "uncertainty_present": true,
+        "model_validation_status": "passed",
+        "assumptions_declared": true,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "ELIGIBLE_FOR_INDEPENDENT_REVIEW",
+      "expected_claim_status": "ELIGIBLE_NOT_ESTABLISHED",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "rejected-source-cannot-be-rescued",
+      "description": "Strong downstream reports cannot rescue an explicitly rejected source/task relation.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "ATTRIBUTABLE_INTERVENTION_EFFECT",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "REJECT",
+        "claim_scope_status": "prohibited",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_OBSERVED_COMPOSITION",
+        "evidence_class": "field_verified",
+        "claim_ceiling": "OBSERVED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E4",
+        "evidence_class": "quasi_experimental",
+        "counterfactual_design": "difference_in_differences",
+        "pre_registered": true,
+        "effect_estimate_present": true,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "BLOCKED",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "source_rejected",
+        "claim_scope_prohibited"
+      ]
+    },
+    {
+      "case_id": "investigating-source-cannot-promote",
+      "description": "A source whose applicability remains investigable cannot be promoted by apparently strong downstream physical or outcome records.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "ATTRIBUTABLE_INTERVENTION_EFFECT",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "INVESTIGATE",
+        "claim_scope_status": "permitted",
+        "source_state": "sample_downloaded",
+        "rights_status": "passed",
+        "measurement_qualification_status": "not_assessed",
+        "measurement_receipt_present": false,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_OBSERVED_COMPOSITION",
+        "evidence_class": "field_verified",
+        "claim_ceiling": "OBSERVED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E4",
+        "evidence_class": "quasi_experimental",
+        "counterfactual_design": "difference_in_differences",
+        "pre_registered": true,
+        "effect_estimate_present": true,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "source_requires_investigation",
+        "source_not_independently_validated",
+        "measurement_not_qualified"
+      ]
+    },
+    {
+      "case_id": "synthetic-physical-result-cannot-promote-to-causal",
+      "description": "A synthetic XSWC composition success is not physical field evidence, even if an outcome receipt claims E4 causal evidence.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "ATTRIBUTABLE_INTERVENTION_EFFECT",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_SYNTHETIC_COMPOSITION_ONLY",
+        "evidence_class": "synthetic",
+        "claim_ceiling": "SYNTHETIC_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E4",
+        "evidence_class": "quasi_experimental",
+        "counterfactual_design": "difference_in_differences",
+        "pre_registered": true,
+        "effect_estimate_present": true,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "BLOCKED",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "physical_evidence_synthetic"
+      ]
+    },
+    {
+      "case_id": "unknown-rights-block-observed-outcome",
+      "description": "Strong calibration and outcome evidence cannot overcome unknown rights or permitted-purpose status.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "OBSERVED_PHYSICAL_OUTCOME",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "unknown",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_OBSERVED_COMPOSITION",
+        "evidence_class": "field_verified",
+        "claim_ceiling": "OBSERVED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E3",
+        "evidence_class": "observed",
+        "counterfactual_design": "matched_control",
+        "pre_registered": true,
+        "effect_estimate_present": false,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "rights_unknown"
+      ]
+    },
+    {
+      "case_id": "failed-quality-guardrail-blocks-causal",
+      "description": "A failed water-quality guardrail is non-compensatory regardless of a positive causal estimate.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "ATTRIBUTABLE_INTERVENTION_EFFECT",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_OBSERVED_COMPOSITION",
+        "evidence_class": "field_verified",
+        "claim_ceiling": "OBSERVED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E4",
+        "evidence_class": "quasi_experimental",
+        "counterfactual_design": "difference_in_differences",
+        "pre_registered": true,
+        "effect_estimate_present": true,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "failed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "BLOCKED",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "guardrail_failed"
+      ]
+    },
+    {
+      "case_id": "e1-effect-estimate-is-invalid",
+      "description": "An E1 synthetic outcome cannot carry a numerical effect estimate and cannot satisfy any outcome claim class.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "ATTRIBUTABLE_INTERVENTION_EFFECT",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_OBSERVED_COMPOSITION",
+        "evidence_class": "field_verified",
+        "claim_ceiling": "OBSERVED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "BLOCKED",
+        "evidence_tier": "E1",
+        "evidence_class": "synthetic",
+        "counterfactual_design": "none_descriptive_only",
+        "pre_registered": false,
+        "effect_estimate_present": true,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "unknown",
+        "uncertainty_present": false,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "not_reviewed",
+        "independent_reviewer_present": false,
+        "intervention_record_present": false,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "BLOCKED",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "outcome_stage_blocked",
+        "effect_estimate_not_permitted_at_tier",
+        "counterfactual_missing"
+      ]
+    },
+    {
+      "case_id": "missing-preregistration-blocks-causal",
+      "description": "An E4 effect estimate without preregistration and a defensible counterfactual is not eligible for causal attribution.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "ATTRIBUTABLE_INTERVENTION_EFFECT",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_OBSERVED_COMPOSITION",
+        "evidence_class": "field_verified",
+        "claim_ceiling": "OBSERVED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E4",
+        "evidence_class": "quasi_experimental",
+        "counterfactual_design": "none_descriptive_only",
+        "pre_registered": false,
+        "effect_estimate_present": true,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "BLOCKED",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "preregistration_missing",
+        "counterfactual_missing"
+      ]
+    },
+    {
+      "case_id": "unknown-guardrail-requires-investigation",
+      "description": "Unknown environmental-flow or service-floor evidence cannot be treated as passing for a causal claim.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "ATTRIBUTABLE_INTERVENTION_EFFECT",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_OBSERVED_COMPOSITION",
+        "evidence_class": "field_verified",
+        "claim_ceiling": "OBSERVED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E4",
+        "evidence_class": "quasi_experimental",
+        "counterfactual_design": "difference_in_differences",
+        "pre_registered": true,
+        "effect_estimate_present": true,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "unknown",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "unknown",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "verified",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "guardrail_unknown"
+      ]
+    },
+    {
+      "case_id": "uncalibrated-measurement-blocks-operational",
+      "description": "An outcome record cannot qualify operational performance when instrument calibration and measurement qualification remain unknown.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "OPERATIONAL_PERFORMANCE",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "independently_validated",
+        "rights_status": "passed",
+        "measurement_qualification_status": "passed",
+        "measurement_receipt_present": true,
+        "source_record_digest_present": true,
+        "implementation_record_present": false
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "NOT_REQUIRED",
+        "result_status": "NOT_REQUIRED",
+        "evidence_class": "not_required",
+        "claim_ceiling": "NOT_REQUIRED",
+        "receipt_digest_present": false
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E3",
+        "evidence_class": "observed",
+        "counterfactual_design": "matched_control",
+        "pre_registered": true,
+        "effect_estimate_present": false,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "unknown",
+        "uncertainty_present": true,
+        "model_validation_status": "not_applicable",
+        "assumptions_declared": false,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "measurement_not_qualified",
+        "measurement_receipt_missing",
+        "calibration_not_verified"
+      ]
+    },
+    {
+      "case_id": "modelled-evidence-cannot-be-observed-outcome",
+      "description": "A modelled projection and model validation receipt cannot be relabelled as an observed physical outcome.",
+      "scenario_class": "synthetic_adversarial",
+      "requested_claim_class": "OBSERVED_PHYSICAL_OUTCOME",
+      "source_stage": {
+        "artifact_id": "hsacb",
+        "validation_status": "PASS",
+        "applicability_disposition": "SCREENING_CANDIDATE",
+        "claim_scope_status": "permitted",
+        "source_state": "sample_downloaded",
+        "rights_status": "passed",
+        "measurement_qualification_status": "not_assessed",
+        "measurement_receipt_present": false,
+        "source_record_digest_present": true,
+        "implementation_record_present": true
+      },
+      "physical_stage": {
+        "artifact_id": "xswc",
+        "validation_status": "PASS",
+        "result_status": "PASS_MODELLED_COMPOSITION",
+        "evidence_class": "modelled",
+        "claim_ceiling": "MODELLED_COMPOSITION_ONLY",
+        "receipt_digest_present": true
+      },
+      "outcome_stage": {
+        "artifact_id": "aiob",
+        "validation_status": "PASS",
+        "evidence_tier": "E2",
+        "evidence_class": "modelled",
+        "counterfactual_design": "none_descriptive_only",
+        "pre_registered": false,
+        "effect_estimate_present": false,
+        "guardrails": {
+          "authority_status": "passed",
+          "environmental_flow_status": "passed",
+          "water_quality_status": "passed",
+          "rights_status": "passed",
+          "service_floor_status": "passed",
+          "lifecycle_funding_status": "passed"
+        },
+        "calibration_status": "not_applicable",
+        "uncertainty_present": true,
+        "model_validation_status": "passed",
+        "assumptions_declared": true,
+        "adjudication_status": "accepted_with_limits",
+        "independent_reviewer_present": true,
+        "intervention_record_present": true,
+        "receipt_digest_present": true
+      },
+      "expected_disposition": "BLOCKED",
+      "expected_claim_status": "NOT_ESTABLISHED",
+      "expected_reason_codes": [
+        "physical_evidence_class_mismatch",
+        "outcome_evidence_class_mismatch"
+      ]
+    }
+  ]
+}
