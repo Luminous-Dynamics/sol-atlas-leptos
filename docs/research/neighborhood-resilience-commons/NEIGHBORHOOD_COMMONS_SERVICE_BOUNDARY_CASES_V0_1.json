@@ -1,0 +1,2770 @@
+{
+  "study_id": "NEIGHBORHOOD-COMMONS-SERVICE-BOUNDARY-001",
+  "schema_version": "0.1.0",
+  "execution_state": "SYNTHETIC_REFERENCE_ONLY",
+  "claim_ceiling": "Finite synthetic contract conformance only. No real household floor, commons capacity, allocation, delivery, equity, cost or physical performance is established.",
+  "comparison_arms": [
+    "INDEPENDENT_SERVICES",
+    "SHARED_UTILITY",
+    "HYBRID_LOCAL_AUTONOMY",
+    "NEIGHBORHOOD_RESILIENCE_COMMONS"
+  ],
+  "comparison_group_count": 14,
+  "cases": [
+    {
+      "case_id": "CASE-C01-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C01-CLEAN_POSITIVE",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C01",
+        "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scenario_id": "SCN-C01-CLEAN_POSITIVE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evidence_id": "FLOOR-C01-INDEPENDENT_SERVICES",
+        "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scenario_id": "SCN-C01-CLEAN_POSITIVE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C01-SHARED_UTILITY",
+      "comparison_id": "CMP-C01-CLEAN_POSITIVE",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C01",
+        "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scenario_id": "SCN-C01-CLEAN_POSITIVE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evidence_id": "FLOOR-C01-SHARED_UTILITY",
+        "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scenario_id": "SCN-C01-CLEAN_POSITIVE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C01-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C01-CLEAN_POSITIVE",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C01",
+        "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scenario_id": "SCN-C01-CLEAN_POSITIVE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "cccccccccccccccccccccccccccccccccccccccc",
+        "evidence_id": "FLOOR-C01-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scenario_id": "SCN-C01-CLEAN_POSITIVE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C01-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C01-CLEAN_POSITIVE",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C01",
+        "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scenario_id": "SCN-C01-CLEAN_POSITIVE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "dddddddddddddddddddddddddddddddddddddddd",
+        "evidence_id": "FLOOR-C01-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scenario_id": "SCN-C01-CLEAN_POSITIVE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "1111111111111111111111111111111111111111",
+          "evidence_id": "OPPORTUNITY-C01-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "scope_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scenario_id": "SCN-C01-CLEAN_POSITIVE",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "AVAILABLE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C02-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C02-FLOOR_BREACH_NOT_COMPENSATED",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C02",
+        "scope_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scenario_id": "SCN-C02-FLOOR_BREACH_NOT_COMPENSATED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evidence_id": "FLOOR-C02-INDEPENDENT_SERVICES",
+        "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scope_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scenario_id": "SCN-C02-FLOOR_BREACH_NOT_COMPENSATED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C02-SHARED_UTILITY",
+      "comparison_id": "CMP-C02-FLOOR_BREACH_NOT_COMPENSATED",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C02",
+        "scope_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scenario_id": "SCN-C02-FLOOR_BREACH_NOT_COMPENSATED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "cccccccccccccccccccccccccccccccccccccccc",
+        "evidence_id": "FLOOR-C02-SHARED_UTILITY",
+        "payload_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scope_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scenario_id": "SCN-C02-FLOOR_BREACH_NOT_COMPENSATED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C02-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C02-FLOOR_BREACH_NOT_COMPENSATED",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C02",
+        "scope_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scenario_id": "SCN-C02-FLOOR_BREACH_NOT_COMPENSATED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "dddddddddddddddddddddddddddddddddddddddd",
+        "evidence_id": "FLOOR-C02-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scope_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scenario_id": "SCN-C02-FLOOR_BREACH_NOT_COMPENSATED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C02-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C02-FLOOR_BREACH_NOT_COMPENSATED",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C02",
+        "scope_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scenario_id": "SCN-C02-FLOOR_BREACH_NOT_COMPENSATED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "evidence_id": "FLOOR-C02-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scope_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scenario_id": "SCN-C02-FLOOR_BREACH_NOT_COMPENSATED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "BREACHED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "2222222222222222222222222222222222222222",
+          "evidence_id": "OPPORTUNITY-C02-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "scope_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "scenario_id": "SCN-C02-FLOOR_BREACH_NOT_COMPENSATED",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "BLOCKED",
+        "supplemental_opportunity": "AVAILABLE",
+        "overall": "BLOCKED_FLOOR",
+        "reason_codes": [
+          "HOUSEHOLD_FLOOR_BREACHED"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C03-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C03",
+        "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scenario_id": "SCN-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "cccccccccccccccccccccccccccccccccccccccc",
+        "evidence_id": "FLOOR-C03-INDEPENDENT_SERVICES",
+        "payload_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scenario_id": "SCN-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C03-SHARED_UTILITY",
+      "comparison_id": "CMP-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C03",
+        "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scenario_id": "SCN-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "dddddddddddddddddddddddddddddddddddddddd",
+        "evidence_id": "FLOOR-C03-SHARED_UTILITY",
+        "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scenario_id": "SCN-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C03-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C03",
+        "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scenario_id": "SCN-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "evidence_id": "FLOOR-C03-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scenario_id": "SCN-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C03-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C03",
+        "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scenario_id": "SCN-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "ffffffffffffffffffffffffffffffffffffffff",
+        "evidence_id": "FLOOR-C03-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scenario_id": "SCN-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "UNKNOWN"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "3333333333333333333333333333333333333333",
+          "evidence_id": "OPPORTUNITY-C03-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+          "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "scenario_id": "SCN-C03-FLOOR_UNKNOWN_NOT_COMPENSATED",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "UNKNOWN",
+        "supplemental_opportunity": "AVAILABLE",
+        "overall": "UNKNOWN_FLOOR",
+        "reason_codes": [
+          "HOUSEHOLD_FLOOR_UNKNOWN"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C04-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C04-HUB_ACCESS_UNAVAILABLE",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C04",
+        "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scenario_id": "SCN-C04-HUB_ACCESS_UNAVAILABLE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "dddddddddddddddddddddddddddddddddddddddd",
+        "evidence_id": "FLOOR-C04-INDEPENDENT_SERVICES",
+        "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scenario_id": "SCN-C04-HUB_ACCESS_UNAVAILABLE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C04-SHARED_UTILITY",
+      "comparison_id": "CMP-C04-HUB_ACCESS_UNAVAILABLE",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C04",
+        "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scenario_id": "SCN-C04-HUB_ACCESS_UNAVAILABLE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "evidence_id": "FLOOR-C04-SHARED_UTILITY",
+        "payload_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scenario_id": "SCN-C04-HUB_ACCESS_UNAVAILABLE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C04-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C04-HUB_ACCESS_UNAVAILABLE",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C04",
+        "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scenario_id": "SCN-C04-HUB_ACCESS_UNAVAILABLE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "ffffffffffffffffffffffffffffffffffffffff",
+        "evidence_id": "FLOOR-C04-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scenario_id": "SCN-C04-HUB_ACCESS_UNAVAILABLE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C04-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C04-HUB_ACCESS_UNAVAILABLE",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C04",
+        "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scenario_id": "SCN-C04-HUB_ACCESS_UNAVAILABLE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "1111111111111111111111111111111111111111",
+        "evidence_id": "FLOOR-C04-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scenario_id": "SCN-C04-HUB_ACCESS_UNAVAILABLE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "4444444444444444444444444444444444444444",
+          "evidence_id": "OPPORTUNITY-C04-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "scenario_id": "SCN-C04-HUB_ACCESS_UNAVAILABLE",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "UNAVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "UNAVAILABLE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": [
+          "COMMONS_OPPORTUNITY_UNAVAILABLE"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C05-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C05-HUB_COMMON_CAUSE_SHARED",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C05",
+        "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scenario_id": "SCN-C05-HUB_COMMON_CAUSE_SHARED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "evidence_id": "FLOOR-C05-INDEPENDENT_SERVICES",
+        "payload_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scenario_id": "SCN-C05-HUB_COMMON_CAUSE_SHARED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C05-SHARED_UTILITY",
+      "comparison_id": "CMP-C05-HUB_COMMON_CAUSE_SHARED",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C05",
+        "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scenario_id": "SCN-C05-HUB_COMMON_CAUSE_SHARED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "ffffffffffffffffffffffffffffffffffffffff",
+        "evidence_id": "FLOOR-C05-SHARED_UTILITY",
+        "payload_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scenario_id": "SCN-C05-HUB_COMMON_CAUSE_SHARED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C05-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C05-HUB_COMMON_CAUSE_SHARED",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C05",
+        "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scenario_id": "SCN-C05-HUB_COMMON_CAUSE_SHARED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "1111111111111111111111111111111111111111",
+        "evidence_id": "FLOOR-C05-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scenario_id": "SCN-C05-HUB_COMMON_CAUSE_SHARED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C05-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C05-HUB_COMMON_CAUSE_SHARED",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C05",
+        "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scenario_id": "SCN-C05-HUB_COMMON_CAUSE_SHARED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "2222222222222222222222222222222222222222",
+        "evidence_id": "FLOOR-C05-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "scenario_id": "SCN-C05-HUB_COMMON_CAUSE_SHARED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "5555555555555555555555555555555555555555",
+          "evidence_id": "OPPORTUNITY-C05-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+          "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "scenario_id": "SCN-C05-HUB_COMMON_CAUSE_SHARED",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "SHARED_FAILURE_DOMAIN"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "CORRELATED",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": [
+          "COMMONS_DEPENDENCY_SHARED"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C06-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C06-STALE_HUB_RECEIPT",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C06",
+        "scope_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scenario_id": "SCN-C06-STALE_HUB_RECEIPT",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "ffffffffffffffffffffffffffffffffffffffff",
+        "evidence_id": "FLOOR-C06-INDEPENDENT_SERVICES",
+        "payload_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scope_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scenario_id": "SCN-C06-STALE_HUB_RECEIPT",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C06-SHARED_UTILITY",
+      "comparison_id": "CMP-C06-STALE_HUB_RECEIPT",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C06",
+        "scope_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scenario_id": "SCN-C06-STALE_HUB_RECEIPT",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "1111111111111111111111111111111111111111",
+        "evidence_id": "FLOOR-C06-SHARED_UTILITY",
+        "payload_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scope_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scenario_id": "SCN-C06-STALE_HUB_RECEIPT",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C06-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C06-STALE_HUB_RECEIPT",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C06",
+        "scope_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scenario_id": "SCN-C06-STALE_HUB_RECEIPT",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "2222222222222222222222222222222222222222",
+        "evidence_id": "FLOOR-C06-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scope_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scenario_id": "SCN-C06-STALE_HUB_RECEIPT",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C06-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C06-STALE_HUB_RECEIPT",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C06",
+        "scope_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scenario_id": "SCN-C06-STALE_HUB_RECEIPT",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "3333333333333333333333333333333333333333",
+        "evidence_id": "FLOOR-C06-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scope_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "scenario_id": "SCN-C06-STALE_HUB_RECEIPT",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "6666666666666666666666666666666666666666",
+          "evidence_id": "OPPORTUNITY-C06-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+          "scope_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "scenario_id": "SCN-C06-STALE_HUB_RECEIPT",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "STALE",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "UNKNOWN",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": [
+          "COMMONS_OPPORTUNITY_EVIDENCE_NOT_CURRENT"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C07-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C07-WRONG_BENEFICIARY_FRAME",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C07",
+        "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scenario_id": "SCN-C07-WRONG_BENEFICIARY_FRAME",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "1111111111111111111111111111111111111111",
+        "evidence_id": "FLOOR-C07-INDEPENDENT_SERVICES",
+        "payload_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scenario_id": "SCN-C07-WRONG_BENEFICIARY_FRAME",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C07-SHARED_UTILITY",
+      "comparison_id": "CMP-C07-WRONG_BENEFICIARY_FRAME",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C07",
+        "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scenario_id": "SCN-C07-WRONG_BENEFICIARY_FRAME",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "2222222222222222222222222222222222222222",
+        "evidence_id": "FLOOR-C07-SHARED_UTILITY",
+        "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scenario_id": "SCN-C07-WRONG_BENEFICIARY_FRAME",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C07-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C07-WRONG_BENEFICIARY_FRAME",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C07",
+        "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scenario_id": "SCN-C07-WRONG_BENEFICIARY_FRAME",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "3333333333333333333333333333333333333333",
+        "evidence_id": "FLOOR-C07-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scenario_id": "SCN-C07-WRONG_BENEFICIARY_FRAME",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C07-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C07-WRONG_BENEFICIARY_FRAME",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C07",
+        "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scenario_id": "SCN-C07-WRONG_BENEFICIARY_FRAME",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "4444444444444444444444444444444444444444",
+        "evidence_id": "FLOOR-C07-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scenario_id": "SCN-C07-WRONG_BENEFICIARY_FRAME",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "7777777777777777777777777777777777777777",
+          "evidence_id": "OPPORTUNITY-C07-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+          "scope_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "scenario_id": "SCN-C07-WRONG_BENEFICIARY_FRAME",
+          "beneficiary_group_id": "COHORT-MEMBERS-ONLY",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_COMPARABLE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": [
+          "COMMONS_BENEFICIARY_MISMATCH"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C08-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C08-HUB_SCOPE_MISMATCH",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C08",
+        "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scenario_id": "SCN-C08-HUB_SCOPE_MISMATCH",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "2222222222222222222222222222222222222222",
+        "evidence_id": "FLOOR-C08-INDEPENDENT_SERVICES",
+        "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scenario_id": "SCN-C08-HUB_SCOPE_MISMATCH",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C08-SHARED_UTILITY",
+      "comparison_id": "CMP-C08-HUB_SCOPE_MISMATCH",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C08",
+        "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scenario_id": "SCN-C08-HUB_SCOPE_MISMATCH",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "3333333333333333333333333333333333333333",
+        "evidence_id": "FLOOR-C08-SHARED_UTILITY",
+        "payload_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scenario_id": "SCN-C08-HUB_SCOPE_MISMATCH",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C08-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C08-HUB_SCOPE_MISMATCH",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C08",
+        "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scenario_id": "SCN-C08-HUB_SCOPE_MISMATCH",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "4444444444444444444444444444444444444444",
+        "evidence_id": "FLOOR-C08-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scenario_id": "SCN-C08-HUB_SCOPE_MISMATCH",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C08-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C08-HUB_SCOPE_MISMATCH",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C08",
+        "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scenario_id": "SCN-C08-HUB_SCOPE_MISMATCH",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "5555555555555555555555555555555555555555",
+        "evidence_id": "FLOOR-C08-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scope_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "scenario_id": "SCN-C08-HUB_SCOPE_MISMATCH",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "8888888888888888888888888888888888888888",
+          "evidence_id": "OPPORTUNITY-C08-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scope_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "scenario_id": "SCN-C08-HUB_SCOPE_MISMATCH",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_COMPARABLE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": [
+          "COMMONS_SCOPE_MISMATCH"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C09-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C09-CAPACITY_UNKNOWN",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C09",
+        "scope_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scenario_id": "SCN-C09-CAPACITY_UNKNOWN",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "3333333333333333333333333333333333333333",
+        "evidence_id": "FLOOR-C09-INDEPENDENT_SERVICES",
+        "payload_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scope_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scenario_id": "SCN-C09-CAPACITY_UNKNOWN",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C09-SHARED_UTILITY",
+      "comparison_id": "CMP-C09-CAPACITY_UNKNOWN",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C09",
+        "scope_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scenario_id": "SCN-C09-CAPACITY_UNKNOWN",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "4444444444444444444444444444444444444444",
+        "evidence_id": "FLOOR-C09-SHARED_UTILITY",
+        "payload_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scope_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scenario_id": "SCN-C09-CAPACITY_UNKNOWN",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C09-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C09-CAPACITY_UNKNOWN",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C09",
+        "scope_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scenario_id": "SCN-C09-CAPACITY_UNKNOWN",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "5555555555555555555555555555555555555555",
+        "evidence_id": "FLOOR-C09-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scope_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scenario_id": "SCN-C09-CAPACITY_UNKNOWN",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C09-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C09-CAPACITY_UNKNOWN",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C09",
+        "scope_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scenario_id": "SCN-C09-CAPACITY_UNKNOWN",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "6666666666666666666666666666666666666666",
+        "evidence_id": "FLOOR-C09-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scope_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "scenario_id": "SCN-C09-CAPACITY_UNKNOWN",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evidence_id": "OPPORTUNITY-C09-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "scope_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+          "scenario_id": "SCN-C09-CAPACITY_UNKNOWN",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "UNKNOWN",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "UNKNOWN",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": [
+          "COMMONS_OPPORTUNITY_UNKNOWN"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C10-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C10-REVOKED_HOUSEHOLD_FLOOR",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C10",
+        "scope_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scenario_id": "SCN-C10-REVOKED_HOUSEHOLD_FLOOR",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "4444444444444444444444444444444444444444",
+        "evidence_id": "FLOOR-C10-INDEPENDENT_SERVICES",
+        "payload_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scope_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scenario_id": "SCN-C10-REVOKED_HOUSEHOLD_FLOOR",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C10-SHARED_UTILITY",
+      "comparison_id": "CMP-C10-REVOKED_HOUSEHOLD_FLOOR",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C10",
+        "scope_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scenario_id": "SCN-C10-REVOKED_HOUSEHOLD_FLOOR",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "5555555555555555555555555555555555555555",
+        "evidence_id": "FLOOR-C10-SHARED_UTILITY",
+        "payload_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scope_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scenario_id": "SCN-C10-REVOKED_HOUSEHOLD_FLOOR",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C10-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C10-REVOKED_HOUSEHOLD_FLOOR",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C10",
+        "scope_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scenario_id": "SCN-C10-REVOKED_HOUSEHOLD_FLOOR",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "6666666666666666666666666666666666666666",
+        "evidence_id": "FLOOR-C10-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scope_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scenario_id": "SCN-C10-REVOKED_HOUSEHOLD_FLOOR",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C10-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C10-REVOKED_HOUSEHOLD_FLOOR",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C10",
+        "scope_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scenario_id": "SCN-C10-REVOKED_HOUSEHOLD_FLOOR",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "7777777777777777777777777777777777777777",
+        "evidence_id": "FLOOR-C10-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scope_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+        "scenario_id": "SCN-C10-REVOKED_HOUSEHOLD_FLOOR",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "REVOKED",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "evidence_id": "OPPORTUNITY-C10-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "scope_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+          "scenario_id": "SCN-C10-REVOKED_HOUSEHOLD_FLOOR",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "UNKNOWN",
+        "supplemental_opportunity": "AVAILABLE",
+        "overall": "UNKNOWN_FLOOR",
+        "reason_codes": [
+          "HOUSEHOLD_FLOOR_EVIDENCE_NOT_CURRENT"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C11-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C11-COMPOUND_SERVICE_FAILURE",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C11",
+        "scope_digest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scenario_id": "SCN-C11-COMPOUND_SERVICE_FAILURE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "5555555555555555555555555555555555555555",
+        "evidence_id": "FLOOR-C11-INDEPENDENT_SERVICES",
+        "payload_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scope_digest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scenario_id": "SCN-C11-COMPOUND_SERVICE_FAILURE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C11-SHARED_UTILITY",
+      "comparison_id": "CMP-C11-COMPOUND_SERVICE_FAILURE",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C11",
+        "scope_digest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scenario_id": "SCN-C11-COMPOUND_SERVICE_FAILURE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "6666666666666666666666666666666666666666",
+        "evidence_id": "FLOOR-C11-SHARED_UTILITY",
+        "payload_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scope_digest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scenario_id": "SCN-C11-COMPOUND_SERVICE_FAILURE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C11-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C11-COMPOUND_SERVICE_FAILURE",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C11",
+        "scope_digest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scenario_id": "SCN-C11-COMPOUND_SERVICE_FAILURE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "7777777777777777777777777777777777777777",
+        "evidence_id": "FLOOR-C11-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scope_digest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scenario_id": "SCN-C11-COMPOUND_SERVICE_FAILURE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C11-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C11-COMPOUND_SERVICE_FAILURE",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C11",
+        "scope_digest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scenario_id": "SCN-C11-COMPOUND_SERVICE_FAILURE",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "8888888888888888888888888888888888888888",
+        "evidence_id": "FLOOR-C11-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scope_digest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "scenario_id": "SCN-C11-COMPOUND_SERVICE_FAILURE",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "BREACHED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "evidence_id": "OPPORTUNITY-C11-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "scope_digest": "5555555555555555555555555555555555555555555555555555555555555555",
+          "scenario_id": "SCN-C11-COMPOUND_SERVICE_FAILURE",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "UNAVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "BLOCKED",
+        "supplemental_opportunity": "UNAVAILABLE",
+        "overall": "BLOCKED_FLOOR",
+        "reason_codes": [
+          "HOUSEHOLD_FLOOR_BREACHED",
+          "COMMONS_OPPORTUNITY_UNAVAILABLE"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C12-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C12-DEPENDENCY_UNKNOWN",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C12",
+        "scope_digest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scenario_id": "SCN-C12-DEPENDENCY_UNKNOWN",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "6666666666666666666666666666666666666666",
+        "evidence_id": "FLOOR-C12-INDEPENDENT_SERVICES",
+        "payload_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scope_digest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scenario_id": "SCN-C12-DEPENDENCY_UNKNOWN",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C12-SHARED_UTILITY",
+      "comparison_id": "CMP-C12-DEPENDENCY_UNKNOWN",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C12",
+        "scope_digest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scenario_id": "SCN-C12-DEPENDENCY_UNKNOWN",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "7777777777777777777777777777777777777777",
+        "evidence_id": "FLOOR-C12-SHARED_UTILITY",
+        "payload_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scope_digest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scenario_id": "SCN-C12-DEPENDENCY_UNKNOWN",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C12-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C12-DEPENDENCY_UNKNOWN",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C12",
+        "scope_digest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scenario_id": "SCN-C12-DEPENDENCY_UNKNOWN",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "8888888888888888888888888888888888888888",
+        "evidence_id": "FLOOR-C12-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scope_digest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scenario_id": "SCN-C12-DEPENDENCY_UNKNOWN",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C12-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C12-DEPENDENCY_UNKNOWN",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C12",
+        "scope_digest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scenario_id": "SCN-C12-DEPENDENCY_UNKNOWN",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evidence_id": "FLOOR-C12-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scope_digest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "scenario_id": "SCN-C12-DEPENDENCY_UNKNOWN",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "dddddddddddddddddddddddddddddddddddddddd",
+          "evidence_id": "OPPORTUNITY-C12-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "scope_digest": "6666666666666666666666666666666666666666666666666666666666666666",
+          "scenario_id": "SCN-C12-DEPENDENCY_UNKNOWN",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "UNKNOWN"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "UNKNOWN",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": [
+          "COMMONS_DEPENDENCY_UNKNOWN"
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-C13-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C13-AVAILABLE_NOT_DELIVERED",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C13",
+        "scope_digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scenario_id": "SCN-C13-AVAILABLE_NOT_DELIVERED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "7777777777777777777777777777777777777777",
+        "evidence_id": "FLOOR-C13-INDEPENDENT_SERVICES",
+        "payload_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scope_digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scenario_id": "SCN-C13-AVAILABLE_NOT_DELIVERED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C13-SHARED_UTILITY",
+      "comparison_id": "CMP-C13-AVAILABLE_NOT_DELIVERED",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C13",
+        "scope_digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scenario_id": "SCN-C13-AVAILABLE_NOT_DELIVERED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "8888888888888888888888888888888888888888",
+        "evidence_id": "FLOOR-C13-SHARED_UTILITY",
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scope_digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scenario_id": "SCN-C13-AVAILABLE_NOT_DELIVERED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C13-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C13-AVAILABLE_NOT_DELIVERED",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C13",
+        "scope_digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scenario_id": "SCN-C13-AVAILABLE_NOT_DELIVERED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evidence_id": "FLOOR-C13-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scope_digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scenario_id": "SCN-C13-AVAILABLE_NOT_DELIVERED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C13-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C13-AVAILABLE_NOT_DELIVERED",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C13",
+        "scope_digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scenario_id": "SCN-C13-AVAILABLE_NOT_DELIVERED",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evidence_id": "FLOOR-C13-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scope_digest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "scenario_id": "SCN-C13-AVAILABLE_NOT_DELIVERED",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "evidence_id": "OPPORTUNITY-C13-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "scope_digest": "7777777777777777777777777777777777777777777777777777777777777777",
+          "scenario_id": "SCN-C13-AVAILABLE_NOT_DELIVERED",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "AVAILABLE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C14-INDEPENDENT_SERVICES",
+      "comparison_id": "CMP-C14-FUNCTIONAL_UNIT_MISMATCH",
+      "architecture": "INDEPENDENT_SERVICES",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C14",
+        "scope_digest": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scenario_id": "SCN-C14-FUNCTIONAL_UNIT_MISMATCH",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "8888888888888888888888888888888888888888",
+        "evidence_id": "FLOOR-C14-INDEPENDENT_SERVICES",
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scope_digest": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scenario_id": "SCN-C14-FUNCTIONAL_UNIT_MISMATCH",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C14-SHARED_UTILITY",
+      "comparison_id": "CMP-C14-FUNCTIONAL_UNIT_MISMATCH",
+      "architecture": "SHARED_UTILITY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C14",
+        "scope_digest": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scenario_id": "SCN-C14-FUNCTIONAL_UNIT_MISMATCH",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evidence_id": "FLOOR-C14-SHARED_UTILITY",
+        "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "scope_digest": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scenario_id": "SCN-C14-FUNCTIONAL_UNIT_MISMATCH",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C14-HYBRID_LOCAL_AUTONOMY",
+      "comparison_id": "CMP-C14-FUNCTIONAL_UNIT_MISMATCH",
+      "architecture": "HYBRID_LOCAL_AUTONOMY",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C14",
+        "scope_digest": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scenario_id": "SCN-C14-FUNCTIONAL_UNIT_MISMATCH",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evidence_id": "FLOOR-C14-HYBRID_LOCAL_AUTONOMY",
+        "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "scope_digest": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scenario_id": "SCN-C14-FUNCTIONAL_UNIT_MISMATCH",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": false
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_IN_SCOPE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": []
+      }
+    },
+    {
+      "case_id": "CASE-C14-NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "comparison_id": "CMP-C14-FUNCTIONAL_UNIT_MISMATCH",
+      "architecture": "NEIGHBORHOOD_RESILIENCE_COMMONS",
+      "scope": {
+        "scope_id": "SYNTH-NEIGHBORHOOD-SCOPE-C14",
+        "scope_digest": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scenario_id": "SCN-C14-FUNCTIONAL_UNIT_MISMATCH",
+        "population_frame_id": "SYNTHETIC-COHORT-FRAME-V0.1",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "time_horizon": {
+          "start": "T000",
+          "end": "T024",
+          "resolution": "HOUR"
+        }
+      },
+      "household_floor": {
+        "source_contract": "HIGHVELD-HOUSEHOLD-SERVICE-001",
+        "contract_version": "0.1.0",
+        "source_revision": "cccccccccccccccccccccccccccccccccccccccc",
+        "evidence_id": "FLOOR-C14-NEIGHBORHOOD_RESILIENCE_COMMONS",
+        "payload_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "scope_digest": "8888888888888888888888888888888888888888888888888888888888888888",
+        "scenario_id": "SCN-C14-FUNCTIONAL_UNIT_MISMATCH",
+        "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+        "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+        "functional_unit_id": "QUALIFIED-PERSON-HOURS",
+        "freshness": "CURRENT",
+        "raw_state": "SATISFIED"
+      },
+      "commons_opportunity": {
+        "applicable": true,
+        "owner_receipt": {
+          "source_contract": "CITY-SERVICE-OPPORTUNITY-RESILIENCE-001",
+          "contract_version": "0.1.0",
+          "source_revision": "ffffffffffffffffffffffffffffffffffffffff",
+          "evidence_id": "OPPORTUNITY-C14-NEIGHBORHOOD_RESILIENCE_COMMONS",
+          "payload_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "scope_digest": "8888888888888888888888888888888888888888888888888888888888888888",
+          "scenario_id": "SCN-C14-FUNCTIONAL_UNIT_MISMATCH",
+          "beneficiary_group_id": "COHORT-MOBILITY-CONSTRAINED",
+          "service_id": "ESSENTIAL-THERMAL-AND-CHARGING",
+          "functional_unit_id": "MEAL-SERVED",
+          "freshness": "CURRENT",
+          "raw_state": "AVAILABLE",
+          "dependency_relation": "INDEPENDENT_FOR_DECLARED_FAULT_MODEL"
+        }
+      },
+      "allocation_state": "NOT_EVALUATED",
+      "delivery_state": "NOT_MEASURED",
+      "expected": {
+        "comparison_state": "COMPARABLE",
+        "household_floor": "SATISFIED",
+        "supplemental_opportunity": "NOT_COMPARABLE",
+        "overall": "FLOOR_SATISFIED",
+        "reason_codes": [
+          "COMMONS_FUNCTIONAL_UNIT_MISMATCH"
+        ]
+      }
+    }
+  ]
+}
