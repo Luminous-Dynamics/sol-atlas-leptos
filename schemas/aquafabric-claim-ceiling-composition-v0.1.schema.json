@@ -410,6 +410,7 @@
         "outcome_stage",
         "expected_disposition",
         "expected_claim_status",
+        "expected_gate_vector",
         "expected_reason_codes"
       ],
       "properties": {
@@ -509,6 +510,79 @@
               "model_validation_unknown",
               "independent_review_rejected"
             ]
+          }
+        },
+        "expected_gate_vector": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_applicability",
+            "rights_and_purpose",
+            "measurement",
+            "physical_accounting",
+            "outcome_identification"
+          ],
+          "properties": {
+            "source_applicability": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN",
+                "NOT_REQUIRED",
+                "NOT_ASSESSED_FOR_FIELD_USE",
+                "NOT_ASSESSED",
+                "SYNTHETIC_ONLY",
+                "BLOCKED_AS_EXPECTED"
+              ]
+            },
+            "rights_and_purpose": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN",
+                "NOT_REQUIRED",
+                "NOT_ASSESSED_FOR_FIELD_USE",
+                "NOT_ASSESSED",
+                "SYNTHETIC_ONLY",
+                "BLOCKED_AS_EXPECTED"
+              ]
+            },
+            "measurement": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN",
+                "NOT_REQUIRED",
+                "NOT_ASSESSED_FOR_FIELD_USE",
+                "NOT_ASSESSED",
+                "SYNTHETIC_ONLY",
+                "BLOCKED_AS_EXPECTED"
+              ]
+            },
+            "physical_accounting": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN",
+                "NOT_REQUIRED",
+                "NOT_ASSESSED_FOR_FIELD_USE",
+                "NOT_ASSESSED",
+                "SYNTHETIC_ONLY",
+                "BLOCKED_AS_EXPECTED"
+              ]
+            },
+            "outcome_identification": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN",
+                "NOT_REQUIRED",
+                "NOT_ASSESSED_FOR_FIELD_USE",
+                "NOT_ASSESSED",
+                "SYNTHETIC_ONLY",
+                "BLOCKED_AS_EXPECTED"
+              ]
+            }
           }
         }
       }
