@@ -49,7 +49,7 @@
     },
     {
       "profile_id": "grace-terrestrial-water-storage-monthly",
-      "catalog_source_id": "grace-terrestrial-water-storage",
+      "catalog_source_id": "nasa-grace-fo-storage",
       "publisher": "NASA / GRACE and GRACE-FO mission teams",
       "product_name": "GRACE / GRACE-FO monthly terrestrial water-storage anomaly",
       "product_version": "Monthly product family; exact centre, release and processing version required at retrieval",
@@ -115,7 +115,7 @@
     },
     {
       "profile_id": "fao-aquastat-country-statistics",
-      "catalog_source_id": "fao-aquastat",
+      "catalog_source_id": "fao-aquastat-2026",
       "publisher": "Food and Agriculture Organization of the United Nations",
       "product_name": "AQUASTAT country-level water statistics",
       "product_version": "Country indicator series; exact indicator release and observation year required at retrieval",
