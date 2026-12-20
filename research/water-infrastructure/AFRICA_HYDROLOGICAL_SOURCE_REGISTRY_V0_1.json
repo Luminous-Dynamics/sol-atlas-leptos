@@ -197,6 +197,93 @@
       "licence_notes": "Check the selected NASA/GRACE data centre's product-specific access, citation and redistribution terms.",
       "ingestion_status": "metadata_only",
       "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "jukskei-headwaters-wftf-station",
+      "publisher": "Water for the Future, with City of Johannesburg and SRK Consulting; Bureau Veritas laboratory analysis is named on the source page",
+      "dataset_name": "Upper Jukskei headwaters monitoring station and associated laboratory samples",
+      "product_version": "Station described on the publisher website; instrument model, firmware, station identifier and dataset revision are not published on the page. Bureau Veritas report 730109 is referenced for E. coli and chemical samples, without a visible sample date in the page text.",
+      "landing_page": "https://www.waterforthefuture.co.za/water-monitoring",
+      "metadata_page": "https://www.waterforthefuture.co.za/water-monitoring",
+      "source_type": "surface_water",
+      "geographic_coverage": "Upper Jukskei River near its daylight point, Johannesburg, Gauteng, South Africa; exact coordinates and CRS must be requested and verified.",
+      "temporal_coverage": "The page documents installation and a generated time series, but does not expose the station start date, continuity, latest valid observation date or historical extent.",
+      "spatial_resolution": "Single culvert installation; coordinate, vertical datum, intake position and representativeness are not specified in the public page.",
+      "temporal_resolution": "Unknown; water-quality sampling, flow logging and meteorological recording intervals require confirmation.",
+      "update_cadence": "Current operational status and data publication cadence are not stated; contact the station custodian.",
+      "primary_uses": [
+        "Candidate local reference for upper-Jukskei flow and water-quality evidence",
+        "Potential event-response and rainfall/runoff context if continuous series and calibration records are available",
+        "Potential community-led monitoring and data-literacy collaboration"
+      ],
+      "known_limitations": [
+        "The public page documents that a station was installed; it does not establish that the station is still operational on the registry check date.",
+        "No machine-readable raw time series, API, station coordinates, sample cadence, calibration history or quality flags are exposed in the page text.",
+        "Report 730109 is referenced for E. coli and chemical samples, but the page text does not establish collection date, methods, units, detection limits or chain of custody.",
+        "Do not infer continuous pollutant load from intermittent lab samples without aligned discharge, temporal sampling design and uncertainty analysis."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Request written permission and data-use terms from the relevant custodians (Water for the Future, City of Johannesburg/SRK as applicable, and laboratory rights holder) before ingestion, publication or redistribution.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "dws-rqis-surface-water-quality",
+      "publisher": "South African Department of Water and Sanitation, Resource Quality Information Services",
+      "dataset_name": "National surface-water quality monitoring records and Water Management System (WMS) data",
+      "product_version": "Live WMS database and published snapshots; station, programme, parameter and extract revision must be pinned at acquisition.",
+      "landing_page": "https://www.dwa.gov.za/iwqs/",
+      "metadata_page": "https://www.dwa.gov.za/iwqs/wms/default.aspx",
+      "source_type": "surface_water",
+      "geographic_coverage": "National South African river and dam monitoring programmes; coverage of a particular Jukskei reach or station has not yet been confirmed.",
+      "temporal_coverage": "Long-running national programme; some station records extend to the 1970s, but station- and parameter-specific date ranges must be queried.",
+      "spatial_resolution": "Monitoring-point inventory; confirm station identity, coordinates, datum, reach position and representativeness per record.",
+      "temporal_resolution": "Station- and parameter-specific laboratory or field sampling cadence; not assumed continuous.",
+      "update_cadence": "RQIS describes web results as snapshots of the live database and provides a route to request archived raw data; confirm extract date with DWS.",
+      "primary_uses": [
+        "Search for historical Jukskei and connected-catchment surface-water chemistry observations",
+        "Parameter-specific trend context and station inventory",
+        "Cross-check local samples against national monitoring records where station identity and sampling methods align"
+      ],
+      "known_limitations": [
+        "A national monitoring network description does not prove that a suitable Jukskei station has data for a particular parameter or period.",
+        "A public snapshot is not necessarily the live authoritative WMS record; request the relevant station-level raw extract and metadata.",
+        "Sampled chemistry is not a pollutant mass load without appropriately aligned discharge and a defensible temporal load-estimation method.",
+        "The NIWIS water-quality dashboard guide states that its extraction is a snapshot and may lag the WMS database; it also describes restrictions on sale and data-use conditions that must be reviewed before reuse."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "DWS retains copyright. Review the current source-specific terms and obtain written permission for any use beyond permitted research/personal access, especially public redistribution or commercial use; acknowledge DWS as proprietor where required.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "source_id": "water-research-observatory-sa-water-quality-discovery",
+      "publisher": "Water Research Observatory",
+      "dataset_name": "South African water-quality data discovery and access guide",
+      "product_version": "Web discovery page and embedded station browser as checked 2026-12-20; underlying DWS station and dataset versions must be pinned separately.",
+      "landing_page": "https://www.waterresearchobservatory.org/data-and-resources/water-quality",
+      "metadata_page": "https://www.waterresearchobservatory.org/data-and-resources/water-quality",
+      "source_type": "surface_water",
+      "geographic_coverage": "South African national water-quality monitoring network and linked historical datasets.",
+      "temporal_coverage": "The page describes distinct historical products, including river chemistry up to 1998 and 1999–2012, and historical E. coli records up to October 2024; these are not a single continuous series.",
+      "spatial_resolution": "Monitoring-station browser and linked dataset-specific spatial support; verify station coordinates and reach mapping at extraction.",
+      "temporal_resolution": "Parameter, station and historical product dependent; no uniform cadence.",
+      "update_cadence": "Web discovery page is maintained, but historical linked datasets have fixed end dates and the embedded station browser must be checked at access time.",
+      "primary_uses": [
+        "Discover candidate DWS stations and inspect sample counts before selecting a monitoring reach",
+        "Locate historical river chemistry and microbial datasets for screening",
+        "Identify linked national guideline, monitoring and laboratory resources"
+      ],
+      "known_limitations": [
+        "This is a discovery and access guide, not the primary custodian of the underlying DWS WMS observations.",
+        "Historical chemistry products have stated end dates; the page lists river datasets only through 2012 and E. coli data through October 2024.",
+        "Station presence or sample count does not establish current activity, calibration quality, consistent methods or a complete time series.",
+        "Follow the primary data owner's licence, attribution and redistribution terms for each extracted dataset."
+      ],
+      "licence_status": "portal_or_request_terms",
+      "licence_notes": "Use the Observatory to discover records, then verify ownership and current terms with the underlying data custodian; do not assume the discovery page grants redistribution rights.",
+      "ingestion_status": "metadata_only",
+      "last_checked": "2026-12-20"
     }
   ]
 }
