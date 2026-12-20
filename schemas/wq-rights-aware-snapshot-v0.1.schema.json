@@ -135,7 +135,8 @@
         "profile_name",
         "profile_version",
         "rights",
-        "attribution_text"
+        "attribution_text",
+        "artifact_size_bytes"
       ],
       "properties": {
         "snapshot_id": {
@@ -253,6 +254,10 @@
         "attribution_text": {
           "type": "string",
           "minLength": 1
+        },
+        "artifact_size_bytes": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }
