@@ -79,7 +79,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
@@ -265,7 +266,23 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": [
+          {
+            "phenomenon_time": "2026-11-10T09:00:00+02:00",
+            "result_time": "2026-11-10T09:00:01+02:00",
+            "value": 420,
+            "qualifier": "measured",
+            "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM"
+          },
+          {
+            "phenomenon_time": "2026-11-10T09:05:00+02:00",
+            "result_time": "2026-11-10T09:05:01+02:00",
+            "value": 422,
+            "qualifier": "measured",
+            "unit_uri": "https://qudt.org/vocab/unit/MicroS-PER-CentiM"
+          }
+        ]
       },
       "claim_request": {
         "quantity": "water_quality_time_series",
@@ -436,7 +453,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
@@ -607,7 +625,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": "conversion-receipt-001"
+        "unit_conversion_receipt_id": "conversion-receipt-001",
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
@@ -786,7 +805,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
@@ -959,7 +979,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
@@ -1133,7 +1154,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
@@ -1306,7 +1328,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
@@ -1480,7 +1503,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "pollutant_mass_load",
@@ -1653,7 +1677,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "water_quality_time_series",
@@ -1827,7 +1852,8 @@
         "time_roles_preserved": false,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
@@ -2001,7 +2027,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
@@ -2174,7 +2201,8 @@
         "time_roles_preserved": true,
         "mass_load_method_declared": false,
         "flow_alignment_receipt_id": null,
-        "unit_conversion_receipt_id": null
+        "unit_conversion_receipt_id": null,
+        "time_series_samples": []
       },
       "claim_request": {
         "quantity": "single_concentration",
