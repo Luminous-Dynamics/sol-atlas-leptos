@@ -21,7 +21,8 @@
           "path": "tools/aquafabric-source-applicability/validate.py",
           "blob_sha": "d226eb16fddde2206073e0cdd70899cd9621ba9a"
         }
-      ]
+      ],
+      "fetch_ref": "refs/pull/1053/head"
     },
     {
       "artifact_id": "xswc",
@@ -41,7 +42,8 @@
           "path": "tools/water-cross-scale/validate.py",
           "blob_sha": "e551513dfeeb6d6af1ad893a91b037415a3c95c9"
         }
-      ]
+      ],
+      "fetch_ref": "refs/pull/1048/head"
     },
     {
       "artifact_id": "aiob",
@@ -61,7 +63,8 @@
           "path": "tools/aquafabric-outcomes/validate_fixture.py",
           "blob_sha": "588f6c35965940e849e2c4a52552be22a9e38dc7"
         }
-      ]
+      ],
+      "fetch_ref": "refs/pull/1050/head"
     }
   ],
   "cases": [
