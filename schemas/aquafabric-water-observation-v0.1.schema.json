@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/schemas/aquafabric-water-observation-v0.1.schema.json",
+  "title": "AquaFabric Interoperable Water Observation Profile v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "evidence_class",
+    "claim_ceiling",
+    "observations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "aquafabric-water-observation-v0.1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{2,63}$"
+    },
+    "evidence_class": {
+      "enum": [
+        "synthetic",
+        "published_aggregate",
+        "field_observation",
+        "archival_observation"
+      ]
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 20
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "evidence_class": {
+            "const": "synthetic"
+          }
+        },
+        "required": [
+          "evidence_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "observations": {
+            "items": {
+              "properties": {
+                "evidence_class": {
+                  "const": "synthetic"
+                },
+                "source": {
+                  "properties": {
+                    "conformance_status": {
+                      "const": "local_profile_tested"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "evidence_class",
+        "source",
+        "phenomenon_time",
+        "result_time",
+        "station",
+        "procedure",
+        "observed_property",
+        "value",
+        "unit",
+        "measurement_basis",
+        "quality_flag",
+        "used_in_estimation"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._-]{2,63}$"
+        },
+        "evidence_class": {
+          "enum": [
+            "synthetic",
+            "published_aggregate",
+            "field_observation",
+            "archival_observation"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id",
+            "source_uri",
+            "source_encoding",
+            "source_version",
+            "retrieved_at",
+            "raw_payload_sha256",
+            "conformance_status"
+          ],
+          "properties": {
+            "source_id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "source_uri": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "source_encoding": {
+              "enum": [
+                "sensorthings-api-1.1",
+                "sensorthings-api-2.0",
+                "waterml-2.0",
+                "waterml-wq",
+                "csv",
+                "manual-record",
+                "synthetic-fixture"
+              ]
+            },
+            "source_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retrieved_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "raw_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "conformance_status": {
+              "enum": [
+                "not_assessed",
+                "local_profile_tested",
+                "externally_certified"
+              ]
+            }
+          }
+        },
+        "phenomenon_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "result_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "station": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "station_id",
+            "name",
+            "latitude",
+            "longitude",
+            "crs"
+          ],
+          "properties": {
+            "station_id": {
+              "type": "string",
+              "minLength": 2
+            },
+            "name": {
+              "type": "string",
+              "minLength": 2
+            },
+            "latitude": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "crs": {
+              "const": "EPSG:4326"
+            },
+            "vertical_datum": {
+              "type": "string",
+              "minLength": 2
+            }
+          }
+        },
+        "procedure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "procedure_id",
+            "procedure_type",
+            "name",
+            "version"
+          ],
+          "properties": {
+            "procedure_id": {
+              "type": "string",
+              "minLength": 2
+            },
+            "procedure_type": {
+              "enum": [
+                "sensor",
+                "laboratory_method",
+                "manual_method",
+                "rating_curve",
+                "model"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "minLength": 2
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calibration_status": {
+              "enum": [
+                "current",
+                "expired",
+                "not_applicable",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "observed_property": {
+          "enum": [
+            "water_level",
+            "discharge",
+            "rainfall",
+            "water_temperature",
+            "pH",
+            "electrical_conductivity",
+            "turbidity",
+            "total_dissolved_solids",
+            "chemical_concentration",
+            "microbial_indicator"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "m",
+            "cm",
+            "m3/s",
+            "L/s",
+            "mm",
+            "degC",
+            "pH",
+            "uS/cm",
+            "mS/cm",
+            "NTU",
+            "mg/L",
+            "ug/L",
+            "CFU/100 mL",
+            "log10 CFU/100 mL",
+            "MPN/100 mL"
+          ]
+        },
+        "measurement_basis": {
+          "enum": [
+            "direct_sensor",
+            "manual_measurement",
+            "laboratory_analysis",
+            "rating_curve_derived",
+            "model_derived"
+          ]
+        },
+        "quality_flag": {
+          "enum": [
+            "valid",
+            "suspect",
+            "invalid",
+            "unknown"
+          ]
+        },
+        "used_in_estimation": {
+          "type": "boolean"
+        },
+        "source_quality_code": {
+          "type": "string"
+        },
+        "derivation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rating_curve_id",
+            "rating_curve_version",
+            "stage_datum",
+            "valid_from",
+            "valid_to",
+            "source_stage_observation_ref",
+            "uncertainty_model",
+            "uncertainty_pct"
+          ],
+          "properties": {
+            "rating_curve_id": {
+              "type": "string",
+              "minLength": 2
+            },
+            "rating_curve_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stage_datum": {
+              "type": "string",
+              "minLength": 2
+            },
+            "valid_from": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "valid_to": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "source_stage_observation_ref": {
+              "type": "string",
+              "minLength": 3
+            },
+            "uncertainty_model": {
+              "type": "string",
+              "minLength": 3
+            },
+            "uncertainty_pct": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "uncertainty": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit",
+            "coverage_factor"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "coverage_factor": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "measurement_basis": {
+                "const": "rating_curve_derived"
+              }
+            },
+            "required": [
+              "measurement_basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "derivation"
+            ],
+            "properties": {
+              "observed_property": {
+                "const": "discharge"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "derivation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "measurement_basis": {
+                "const": "rating_curve_derived"
+              },
+              "observed_property": {
+                "const": "discharge"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
