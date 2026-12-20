@@ -23,7 +23,6 @@ REGION_ANCESTORS = {
 }
 HARD_REJECTIONS = {
     "scope_prohibited",
-    "claim_scope_not_permitted",
     "region_not_covered",
     "spatial_support_incompatible",
     "spatial_resolution_too_coarse",
