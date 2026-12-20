@@ -141,6 +141,18 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
         self.assertIn(("DetectionQuantitationLimitMeasure/MeasureValue", "detection_limit"), pairs)
         self.assertIn(("DetectionQuantitationLimitMeasure/MeasureUnitCode", "detection_limit_unit"), pairs)
 
+    def test_wqp_detection_limit_collection_uses_only_documented_attributes(self):
+        adapter = self.adapter("epa_wqp_result_detection_quantitation_limits")
+        sources = {m["source_property"] for m in adapter["mappings"]}
+        self.assertIn("ResultIdentifier", sources)
+        self.assertIn("DetectionQuantitationLimitTypeName", sources)
+        self.assertIn("DetectionQuantitationLimitMeasure/MeasureValue", sources)
+        self.assertIn("DetectionQuantitationLimitMeasure/MeasureUnitCode", sources)
+        self.assertIn("DetectionQuantitationLimitCommentText", sources)
+        self.assertNotIn("DetectionQuantitationLimitIdentifier", sources)
+        mapping_ids = [m["mapping_id"] for m in adapter["mappings"]]
+        self.assertEqual(len(mapping_ids), len(set(mapping_ids)))
+
     def test_wqp_multiple_detection_limits_remain_separate_linked_records(self):
         results = self.adapter("epa_wqp_wqx_result_records")
         limits = self.adapter("epa_wqp_result_detection_quantitation_limits")
