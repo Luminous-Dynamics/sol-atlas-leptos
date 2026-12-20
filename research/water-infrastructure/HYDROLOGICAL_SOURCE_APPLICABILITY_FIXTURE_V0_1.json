@@ -233,6 +233,74 @@
       "temporal_extent_status": "unknown",
       "temporal_extent_start": null,
       "temporal_extent_end": null
+    },
+    {
+      "profile_id": "jukskei-headwaters-wftf-station",
+      "catalog_source_id": "jukskei-headwaters-wftf-station",
+      "publisher": "Water for the Future, with City of Johannesburg and SRK Consulting; Bureau Veritas laboratory analysis is named on the source page",
+      "product_name": "Upper Jukskei headwaters monitoring station and associated laboratory samples",
+      "product_version": "Public station-description page; instrument model, firmware, station ID and dataset revision not published",
+      "source_url": "https://www.waterforthefuture.co.za/water-monitoring",
+      "observed_variable": "surface_water_flow_and_water_quality",
+      "modality": "in_situ",
+      "spatial_support_class": "unspecified",
+      "nominal_spatial_resolution_m": null,
+      "supported_target_scales": [],
+      "temporal_support_kind": "unknown",
+      "temporal_support_seconds": null,
+      "temporal_extent_status": "unknown",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null,
+      "coverage_status": "partial",
+      "coverage_regions": [
+        "south_africa"
+      ],
+      "permitted_claim_scopes": [
+        "site_station_metadata_discovery"
+      ],
+      "prohibited_claim_scopes": [
+        "site_water_quality_time_series",
+        "site_discharge_time_series",
+        "pollutant_mass_load",
+        "current_station_operational_status"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": false,
+      "licence_state": "portal_or_request_terms"
+    },
+    {
+      "profile_id": "dws-rqis-surface-water-quality",
+      "catalog_source_id": "dws-rqis-surface-water-quality",
+      "publisher": "South African Department of Water and Sanitation, Resource Quality Information Services",
+      "product_name": "National surface-water quality monitoring records and Water Management System data",
+      "product_version": "Live WMS database and published snapshots; station, programme, parameter and extract revision must be pinned at acquisition",
+      "source_url": "https://www.dwa.gov.za/iwqs/",
+      "observed_variable": "surface_water_quality_samples",
+      "modality": "in_situ",
+      "spatial_support_class": "unspecified",
+      "nominal_spatial_resolution_m": null,
+      "supported_target_scales": [],
+      "temporal_support_kind": "unknown",
+      "temporal_support_seconds": null,
+      "temporal_extent_status": "unknown",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null,
+      "coverage_status": "partial",
+      "coverage_regions": [
+        "south_africa"
+      ],
+      "permitted_claim_scopes": [
+        "national_monitoring_network_discovery"
+      ],
+      "prohibited_claim_scopes": [
+        "jukskei_reach_water_quality_trend",
+        "current_water_quality_compliance",
+        "continuous_water_quality",
+        "pollutant_mass_load"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": false,
+      "licence_state": "portal_or_request_terms"
     }
   ],
   "cases": [
@@ -649,6 +717,66 @@
       "expected_disposition": "INVESTIGATE",
       "expected_reason_codes": [
         "temporal_extent_unknown"
+      ]
+    },
+    {
+      "case_id": "jukskei-site-current-water-quality-not-yet-qualified",
+      "description": "The public Jukskei station description does not pin coordinates, instrument, sampling cadence or a current observation interval.",
+      "source_profile_id": "jukskei-headwaters-wftf-station",
+      "task": {
+        "claim_scope": "site_water_quality_time_series",
+        "target_region": "gauteng",
+        "target_scale": "site",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 1000,
+        "max_temporal_interval_seconds": 86400,
+        "requested_period_start": "2026-01-01",
+        "requested_period_end": "2026-12-20",
+        "minimum_source_state": "sample_downloaded",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "claim_scope_not_permitted",
+        "region_coverage_partial",
+        "spatial_support_unknown",
+        "spatial_resolution_unknown",
+        "temporal_support_unknown",
+        "temporal_extent_unknown",
+        "source_state_below_minimum",
+        "product_version_unpinned"
+      ]
+    },
+    {
+      "case_id": "dws-jukskei-parameter-time-series-not-yet-qualified",
+      "description": "National RQIS discovery does not establish a suitable Jukskei station, parameter-specific cadence, extract version or period coverage.",
+      "source_profile_id": "dws-rqis-surface-water-quality",
+      "task": {
+        "claim_scope": "jukskei_reach_water_quality_trend",
+        "target_region": "gauteng",
+        "target_scale": "reach",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 5000,
+        "max_temporal_interval_seconds": 2592000,
+        "requested_period_start": "2020-01-01",
+        "requested_period_end": "2026-12-20",
+        "minimum_source_state": "sample_downloaded",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "claim_scope_not_permitted",
+        "region_coverage_partial",
+        "spatial_support_unknown",
+        "spatial_resolution_unknown",
+        "temporal_support_unknown",
+        "temporal_extent_unknown",
+        "source_state_below_minimum",
+        "product_version_unpinned"
       ]
     }
   ]
