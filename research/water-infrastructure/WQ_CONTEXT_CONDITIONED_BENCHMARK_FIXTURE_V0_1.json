@@ -385,7 +385,7 @@
         },
         "calibration_receipt_id": "calibration-1",
         "provenance_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-        "stratum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "stratum_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
         "partition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "upper_anchor_status": "ESTIMATED",
