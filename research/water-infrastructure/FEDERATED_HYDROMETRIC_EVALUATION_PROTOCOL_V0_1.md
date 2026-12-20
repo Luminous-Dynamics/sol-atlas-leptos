@@ -69,3 +69,14 @@ This makes global participation feasible for data custodians who cannot or shoul
 ## Claim ceiling
 
 The included bundle has eight synthetic receipts that pass the *coverage design* gate. It is not an empirical global station sample, is not signed, does not prove local data accuracy, and cannot establish global model superiority.
+
+## Provider pseudonym and validator portability
+
+The provider token is not a hash of an agency name, URL or short identifier. Such values can be dictionary-attacked. v0.1 requires a provider-generated random 256-bit token and publishes only its SHA-256 digest. Rotation and cross-release linkage remain provider-governed; do not use one globally stable public token if that would expose participation patterns. Dataset-manifest hashes must be computed over a canonical, privacy-reviewed manifest rather than the raw dataset or sensitive metadata.
+
+The receipt bundle schema is self-contained: structural receipt validation is performed by the validator against the separate receipt schema. This avoids relying on network or implementation-specific relative-reference resolution. Bundle evidence class must match every receipt; synthetic and empirical receipts cannot be mixed in the same coverage calculation. Instrument families use a controlled vocabulary so that the coverage gate cannot be inflated by aliases or arbitrary strings.
+
+## Important limits of the receipt
+
+A hash proves byte identity only relative to a supplied payload; it does not prove that the underlying data were lawfully collected, complete, correctly calibrated, correctly located or honestly described. A provider token is a pseudonym, not proof of provider identity. An attestation status string is a declaration, not a verified signature. The v0.1 validator deliberately cannot mark any global performance claim eligible.
+
