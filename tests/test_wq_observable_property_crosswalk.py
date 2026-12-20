@@ -19,7 +19,7 @@ FIXTURE = json.loads((ROOT / "research/water-infrastructure/WQ_OBSERVABLE_PROPER
 
 class ObservablePropertyCrosswalkTests(unittest.TestCase):
     def test_frozen_ten_case_corpus_passes(self) -> None:
-        self.assertEqual(len(FIXTURE["mappings"]), 10)
+        self.assertEqual(len(FIXTURE["mappings"]), 11)
         self.assertEqual(validate_fixture(SCHEMA, FIXTURE), [])
 
     def test_same_uri_with_changed_component_signature_is_not_exact(self) -> None:
