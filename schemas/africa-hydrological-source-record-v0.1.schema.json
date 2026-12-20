@@ -48,6 +48,7 @@
         "primary_uses",
         "known_limitations",
         "licence_status",
+        "licence_notes",
         "ingestion_status",
         "last_checked"
       ],
