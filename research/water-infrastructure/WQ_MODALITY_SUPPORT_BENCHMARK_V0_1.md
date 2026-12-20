@@ -19,7 +19,7 @@ A spatial/temporal support change requires a versioned transformation receipt an
 
 ## Frozen synthetic corpus
 
-Sixteen cases: 4 preservation controls, 2 investigation cases, 10 rejections/negative controls. Coverage includes in-situ points, lab specimens, remote-derived products, model runs, spatial/temporal support mismatches, forecast-time role errors, assimilation/holdout leakage, remote quality flag loss, biological taxonomic resolution, eDNA abundance and ecological-index confusion.
+Seventeen cases: 5 preservation controls, 1 investigation case, 11 rejections/negative controls. Coverage includes in-situ points, lab specimens, remote-derived products, model runs, spatial/temporal support mismatches, forecast-time role errors, assimilation/holdout leakage, remote quality flag loss, biological taxonomic resolution, eDNA abundance and ecological-index confusion.
 
 ## Modality requirements
 
