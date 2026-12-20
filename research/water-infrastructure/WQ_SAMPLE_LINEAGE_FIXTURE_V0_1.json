@@ -459,6 +459,7 @@
       ],
       "expected_status": "REJECT",
       "expected_reason_codes": [
+        "event_cardinality_or_type_invalid",
         "lineage_cycle",
         "split_cardinality_invalid"
       ]
