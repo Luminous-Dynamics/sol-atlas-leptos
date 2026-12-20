@@ -97,6 +97,16 @@
                 }
               }
             }
+          },
+          "diagnostic_event_window_minutes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Optional synthetic event window for evaluating sample-event capture probability; not an observed field event."
           }
         }
       }
