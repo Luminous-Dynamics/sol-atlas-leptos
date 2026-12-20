@@ -335,7 +335,7 @@ pub struct GateVector {
     pub outcome_identification: GateVectorStatus,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ReasonCode {
     SourceStageFailed,
@@ -518,7 +518,11 @@ const OUTCOME_REASONS: &[ReasonCode] = &[
 ];
 
 fn gate_status(reasons: &BTreeSet<ReasonCode>, relevant: &[ReasonCode]) -> GateVectorStatus {
-    let selected: Vec<_> = relevant.iter().filter(|reason| reasons.contains(reason)).collect();
+    let selected: Vec<ReasonCode> = relevant
+        .iter()
+        .copied()
+        .filter(|reason| reasons.contains(reason))
+        .collect();
     if selected.is_empty() {
         GateVectorStatus::Pass
     } else if selected.iter().any(|reason| reason.is_hard()) {
