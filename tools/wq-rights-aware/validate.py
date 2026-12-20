@@ -67,6 +67,19 @@ def validate_manifest(schema: dict[str, Any], manifest: dict[str, Any]) -> list[
         if not snapshot["attribution_text"].strip():
             messages.append(f"{prefix}.attribution_text: attribution cannot be blank")
 
+        receipt = snapshot.get("query_receipt")
+        if receipt is not None:
+            provider_total = sum(receipt["reported_provider_results"].values())
+            if provider_total != receipt["reported_total_results"]:
+                messages.append(
+                    f"{prefix}.query_receipt: provider counts sum to {provider_total}, "
+                    f"reported total is {receipt['reported_total_results']}"
+                )
+            if receipt["reported_total_results"] != snapshot["record_count"]:
+                messages.append(
+                    f"{prefix}.query_receipt: reported total does not match snapshot record_count"
+                )
+
     return messages
 
 
