@@ -34,7 +34,7 @@ class AfricaHydroRegistryTests(unittest.TestCase):
 
     def test_registry_has_at_least_seven_distinct_sources(self) -> None:
         ids = [record["source_id"] for record in self.registry["records"]]
-        self.assertGreaterEqual(len(ids), 7)
+        self.assertGreaterEqual(len(ids), 15)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_each_source_has_explicit_licence_notes(self) -> None:
@@ -102,6 +102,26 @@ class AfricaHydroRegistryTests(unittest.TestCase):
         self.assertEqual(record["ingestion_status"], "metadata_only")
         self.assertTrue(any("possibly redundant" in item for item in record["known_limitations"]))
         self.assertTrue(any("does not establish" in item for item in record["known_limitations"]))
+
+    def test_historical_jukskei_quality_inventory_is_not_treated_as_current(self) -> None:
+        record = next(
+            item for item in self.registry["records"]
+            if item["source_id"] == "dws-jukskei-water-quality-stations-historical-2013"
+        )
+        self.assertEqual(record["ingestion_status"], "metadata_only")
+        self.assertTrue(any("end no later than 2012-04-12" in item for item in record["known_limitations"]))
+        self.assertTrue(any("analyte list" in item for item in record["known_limitations"]))
+        self.assertTrue(any("not pollutant loads" in item for item in record["known_limitations"]))
+
+    def test_verified_jukskei_gauge_catalogue_distinguishes_level_from_discharge(self) -> None:
+        record = next(
+            item for item in self.registry["records"]
+            if item["source_id"] == "dws-verified-jukskei-hydrology-gauge-catalogue-2025"
+        )
+        self.assertEqual(record["ingestion_status"], "metadata_only")
+        self.assertTrue(any("not a verified discharge time series" in item for item in record["known_limitations"]))
+        self.assertTrue(any("2025-09-15" in item for item in record["temporal_coverage"]))
+        self.assertTrue(any("2016 report" in item for item in record["known_limitations"]))
 
     def test_peer_reviewed_monthly_study_is_not_claimed_as_continuous_flux_data(self) -> None:
         record = next(
