@@ -731,7 +731,9 @@
         "outcome_evidence_class_mismatch",
         "effect_estimate_not_permitted_at_tier",
         "counterfactual_missing",
-        "preregistration_missing"
+        "preregistration_missing",
+        "independent_review_missing",
+        "intervention_record_missing"
       ]
     },
     {
@@ -861,8 +863,8 @@
         "claim_scope_status": "permitted",
         "source_state": "independently_validated",
         "rights_status": "passed",
-        "measurement_qualification_status": "passed",
-        "measurement_receipt_present": true,
+        "measurement_qualification_status": "unknown",
+        "measurement_receipt_present": false,
         "source_record_digest_present": true,
         "implementation_record_present": false
       },
