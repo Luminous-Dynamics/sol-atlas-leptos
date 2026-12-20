@@ -85,5 +85,33 @@ class AfricaHydroRegistryTests(unittest.TestCase):
         self.assertIn("DWS retains copyright", dws["licence_notes"])
 
 
+    def test_campbell_case_study_is_not_mistaken_for_operational_validation(self) -> None:
+        record = next(
+            item for item in self.registry["records"]
+            if item["source_id"] == "campbell-jukskei-integrated-monitoring-case-study"
+        )
+        self.assertEqual(record["ingestion_status"], "metadata_only")
+        self.assertTrue(any("not a calibration certificate" in item for item in record["known_limitations"]))
+        self.assertTrue(any("retired" in item for item in record["known_limitations"]))
+
+    def test_historical_dws_flow_station_status_is_qualified(self) -> None:
+        record = next(
+            item for item in self.registry["records"]
+            if item["source_id"] == "dws-a2h023-a2h047-jukskei-flow-network-review-2016"
+        )
+        self.assertEqual(record["ingestion_status"], "metadata_only")
+        self.assertTrue(any("possibly redundant" in item for item in record["known_limitations"]))
+        self.assertTrue(any("does not establish" in item for item in record["known_limitations"]))
+
+    def test_peer_reviewed_monthly_study_is_not_claimed_as_continuous_flux_data(self) -> None:
+        record = next(
+            item for item in self.registry["records"]
+            if item["source_id"] == "jukskei-five-site-monthly-microbial-water-quality-study-2023"
+        )
+        self.assertEqual(record["ingestion_status"], "metadata_only")
+        self.assertTrue(any("monthly grab samples" in item for item in record["known_limitations"]))
+        self.assertTrue(any("cannot alone establish event pollutant loads" in item for item in record["known_limitations"]))
+
+
 if __name__ == "__main__":
     unittest.main()
