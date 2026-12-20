@@ -64,6 +64,7 @@
         "repository",
         "commit_sha",
         "fetch_ref",
+        "pull_request_number",
         "owner_issue_or_pr",
         "files"
       ],
@@ -96,6 +97,10 @@
         "fetch_ref": {
           "type": "string",
           "pattern": "^refs/pull/[1-9][0-9]*/head$"
+        },
+        "pull_request_number": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     },
