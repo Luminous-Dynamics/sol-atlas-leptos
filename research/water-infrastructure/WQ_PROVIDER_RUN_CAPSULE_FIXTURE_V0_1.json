@@ -48,8 +48,10 @@
     "signature": {
       "algorithm": "Ed25519",
       "key_id": "provider-key-01",
-      "value_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-    }
+      "value_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    "resource_scope_type": "provider_snapshot",
+    "resource_scope_subject_id": "provider-local-snapshot-opaque-01"
   },
   "execution": {
     "run_id": "run-001",
