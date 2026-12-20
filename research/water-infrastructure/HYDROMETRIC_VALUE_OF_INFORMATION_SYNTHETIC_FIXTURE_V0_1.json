@@ -1,0 +1,1181 @@
+{
+  "schema_version": "hydrometric-value-of-information-v0.1",
+  "benchmark_id": "HVIGB-SYNTHETIC-001",
+  "evidence_class": "synthetic",
+  "claim_ceiling": "Synthetic gauging-design benchmark only. No operational sampling recommendation, field safety assessment, DWS rating, or empirical station result is claimed.",
+  "design_policies": [
+    "uniform_stage",
+    "random_seeded",
+    "max_uncertainty",
+    "d_optimal",
+    "i_optimal_value"
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "balanced_stable",
+      "description": "Calibration covers low-to-high flow; objective is balanced uncertainty reduction.",
+      "h0_m": 0.2,
+      "design_budget_units": 4,
+      "max_new_gaugings": 3,
+      "training_gaugings": [
+        {
+          "record_id": "TR-BALANCED_STABLE-1",
+          "stage_m": 0.42,
+          "discharge_m3_s": 0.639421425,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-BALANCED_STABLE-2",
+          "stage_m": 0.58,
+          "discharge_m3_s": 1.577922272,
+          "relative_uncertainty_pct": 4,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-BALANCED_STABLE-3",
+          "stage_m": 0.82,
+          "discharge_m3_s": 3.544385003,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-BALANCED_STABLE-4",
+          "stage_m": 1.18,
+          "discharge_m3_s": 7.555593446,
+          "relative_uncertainty_pct": 4,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-BALANCED_STABLE-5",
+          "stage_m": 1.72,
+          "discharge_m3_s": 15.611241991,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        }
+      ],
+      "candidate_pool": [
+        {
+          "candidate_id": "C-01",
+          "stage_m": 0.32,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-02",
+          "stage_m": 0.48,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-03",
+          "stage_m": 0.68,
+          "relative_uncertainty_pct": 3.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-04",
+          "stage_m": 0.95,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-05",
+          "stage_m": 1.35,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-06",
+          "stage_m": 1.85,
+          "relative_uncertainty_pct": 3.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "high"
+        },
+        {
+          "candidate_id": "C-07",
+          "stage_m": 2.35,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 2,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "high"
+        },
+        {
+          "candidate_id": "C-08",
+          "stage_m": 2.85,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "high"
+        }
+      ],
+      "risk_grid": [
+        {
+          "stage_m": 0.32,
+          "weight": 1
+        },
+        {
+          "stage_m": 0.475,
+          "weight": 1
+        },
+        {
+          "stage_m": 0.63,
+          "weight": 1
+        },
+        {
+          "stage_m": 0.785,
+          "weight": 1
+        },
+        {
+          "stage_m": 0.94,
+          "weight": 1
+        },
+        {
+          "stage_m": 1.095,
+          "weight": 1
+        },
+        {
+          "stage_m": 1.25,
+          "weight": 1
+        },
+        {
+          "stage_m": 1.405,
+          "weight": 1
+        },
+        {
+          "stage_m": 1.56,
+          "weight": 1
+        },
+        {
+          "stage_m": 1.715,
+          "weight": 1
+        },
+        {
+          "stage_m": 1.87,
+          "weight": 1
+        },
+        {
+          "stage_m": 2.025,
+          "weight": 1
+        },
+        {
+          "stage_m": 2.18,
+          "weight": 1
+        },
+        {
+          "stage_m": 2.335,
+          "weight": 1
+        },
+        {
+          "stage_m": 2.49,
+          "weight": 1
+        },
+        {
+          "stage_m": 2.645,
+          "weight": 1
+        },
+        {
+          "stage_m": 2.8,
+          "weight": 1
+        }
+      ],
+      "evaluation_points": [
+        {
+          "stage_m": 0.32,
+          "true_discharge_m3_s": 0.235908538
+        },
+        {
+          "stage_m": 0.425417,
+          "true_discharge_m3_s": 0.667608014
+        },
+        {
+          "stage_m": 0.530833,
+          "true_discharge_m3_s": 1.257331751
+        },
+        {
+          "stage_m": 0.63625,
+          "true_discharge_m3_s": 1.984531874
+        },
+        {
+          "stage_m": 0.741667,
+          "true_discharge_m3_s": 2.836302744
+        },
+        {
+          "stage_m": 0.847083,
+          "true_discharge_m3_s": 3.803460898
+        },
+        {
+          "stage_m": 0.9525,
+          "true_discharge_m3_s": 4.87899457
+        },
+        {
+          "stage_m": 1.057917,
+          "true_discharge_m3_s": 6.057299195
+        },
+        {
+          "stage_m": 1.163333,
+          "true_discharge_m3_s": 7.333747834
+        },
+        {
+          "stage_m": 1.26875,
+          "true_discharge_m3_s": 8.704427522
+        },
+        {
+          "stage_m": 1.374167,
+          "true_discharge_m3_s": 10.16596676
+        },
+        {
+          "stage_m": 1.479583,
+          "true_discharge_m3_s": 11.715416985
+        },
+        {
+          "stage_m": 1.585,
+          "true_discharge_m3_s": 13.350167934
+        },
+        {
+          "stage_m": 1.690417,
+          "true_discharge_m3_s": 15.067885283
+        },
+        {
+          "stage_m": 1.795833,
+          "true_discharge_m3_s": 16.866463504
+        },
+        {
+          "stage_m": 1.90125,
+          "true_discharge_m3_s": 18.743989432
+        },
+        {
+          "stage_m": 2.006667,
+          "true_discharge_m3_s": 20.698713589
+        },
+        {
+          "stage_m": 2.112083,
+          "true_discharge_m3_s": 22.729027237
+        },
+        {
+          "stage_m": 2.2175,
+          "true_discharge_m3_s": 24.833443765
+        },
+        {
+          "stage_m": 2.322917,
+          "true_discharge_m3_s": 27.010583403
+        },
+        {
+          "stage_m": 2.428333,
+          "true_discharge_m3_s": 29.25916052
+        },
+        {
+          "stage_m": 2.53375,
+          "true_discharge_m3_s": 31.577972978
+        },
+        {
+          "stage_m": 2.639167,
+          "true_discharge_m3_s": 33.965893124
+        },
+        {
+          "stage_m": 2.744583,
+          "true_discharge_m3_s": 36.421860099
+        },
+        {
+          "stage_m": 2.85,
+          "true_discharge_m3_s": 38.944873247
+        }
+      ],
+      "synthetic_truth": {
+        "a": 7.8,
+        "b": 1.65,
+        "measurement_noise_seed": 20261220
+      }
+    },
+    {
+      "scenario_id": "low_flow_gap",
+      "description": "Existing gaugings underrepresent low stage; decision weights prioritize low-flow discharge.",
+      "h0_m": 0.2,
+      "design_budget_units": 4,
+      "max_new_gaugings": 3,
+      "training_gaugings": [
+        {
+          "record_id": "TR-LOW_FLOW_GAP-1",
+          "stage_m": 0.92,
+          "discharge_m3_s": 3.509298218,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-LOW_FLOW_GAP-2",
+          "stage_m": 1.18,
+          "discharge_m3_s": 6.159699149,
+          "relative_uncertainty_pct": 4,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-LOW_FLOW_GAP-3",
+          "stage_m": 1.52,
+          "discharge_m3_s": 10.607780603,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-LOW_FLOW_GAP-4",
+          "stage_m": 1.92,
+          "discharge_m3_s": 17.19858436,
+          "relative_uncertainty_pct": 4,
+          "datum_id": "SYN-DATUM-1"
+        }
+      ],
+      "candidate_pool": [
+        {
+          "candidate_id": "C-01",
+          "stage_m": 0.28,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-02",
+          "stage_m": 0.36,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-03",
+          "stage_m": 0.46,
+          "relative_uncertainty_pct": 3.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-04",
+          "stage_m": 0.58,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-05",
+          "stage_m": 0.74,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-06",
+          "stage_m": 1.05,
+          "relative_uncertainty_pct": 3.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-07",
+          "stage_m": 1.44,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 2,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-08",
+          "stage_m": 2.2,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "high"
+        }
+      ],
+      "risk_grid": [
+        {
+          "stage_m": 0.32,
+          "weight": 2.5
+        },
+        {
+          "stage_m": 0.475,
+          "weight": 2.2
+        },
+        {
+          "stage_m": 0.63,
+          "weight": 2
+        },
+        {
+          "stage_m": 0.785,
+          "weight": 1.8
+        },
+        {
+          "stage_m": 0.94,
+          "weight": 1.5
+        },
+        {
+          "stage_m": 1.095,
+          "weight": 1.2
+        },
+        {
+          "stage_m": 1.25,
+          "weight": 1
+        },
+        {
+          "stage_m": 1.405,
+          "weight": 0.8
+        },
+        {
+          "stage_m": 1.56,
+          "weight": 0.7
+        },
+        {
+          "stage_m": 1.715,
+          "weight": 0.6
+        },
+        {
+          "stage_m": 1.87,
+          "weight": 0.5
+        },
+        {
+          "stage_m": 2.025,
+          "weight": 0.45
+        },
+        {
+          "stage_m": 2.18,
+          "weight": 0.4
+        },
+        {
+          "stage_m": 2.335,
+          "weight": 0.4
+        },
+        {
+          "stage_m": 2.49,
+          "weight": 0.4
+        },
+        {
+          "stage_m": 2.645,
+          "weight": 0.4
+        },
+        {
+          "stage_m": 2.8,
+          "weight": 0.4
+        }
+      ],
+      "evaluation_points": [
+        {
+          "stage_m": 0.32,
+          "true_discharge_m3_s": 0.134986346
+        },
+        {
+          "stage_m": 0.425417,
+          "true_discharge_m3_s": 0.425220836
+        },
+        {
+          "stage_m": 0.530833,
+          "true_discharge_m3_s": 0.854808493
+        },
+        {
+          "stage_m": 0.63625,
+          "true_discharge_m3_s": 1.414159758
+        },
+        {
+          "stage_m": 0.741667,
+          "true_discharge_m3_s": 2.096874389
+        },
+        {
+          "stage_m": 0.847083,
+          "true_discharge_m3_s": 2.898194737
+        },
+        {
+          "stage_m": 0.9525,
+          "true_discharge_m3_s": 3.814361162
+        },
+        {
+          "stage_m": 1.057917,
+          "true_discharge_m3_s": 4.842281856
+        },
+        {
+          "stage_m": 1.163333,
+          "true_discharge_m3_s": 5.979341584
+        },
+        {
+          "stage_m": 1.26875,
+          "true_discharge_m3_s": 7.223281272
+        },
+        {
+          "stage_m": 1.374167,
+          "true_discharge_m3_s": 8.572117465
+        },
+        {
+          "stage_m": 1.479583,
+          "true_discharge_m3_s": 10.024085908
+        },
+        {
+          "stage_m": 1.585,
+          "true_discharge_m3_s": 11.577600553
+        },
+        {
+          "stage_m": 1.690417,
+          "true_discharge_m3_s": 13.231222878
+        },
+        {
+          "stage_m": 1.795833,
+          "true_discharge_m3_s": 14.983638366
+        },
+        {
+          "stage_m": 1.90125,
+          "true_discharge_m3_s": 16.833638074
+        },
+        {
+          "stage_m": 2.006667,
+          "true_discharge_m3_s": 18.780103954
+        },
+        {
+          "stage_m": 2.112083,
+          "true_discharge_m3_s": 20.821996976
+        },
+        {
+          "stage_m": 2.2175,
+          "true_discharge_m3_s": 22.958347386
+        },
+        {
+          "stage_m": 2.322917,
+          "true_discharge_m3_s": 25.18824662
+        },
+        {
+          "stage_m": 2.428333,
+          "true_discharge_m3_s": 27.510840533
+        },
+        {
+          "stage_m": 2.53375,
+          "true_discharge_m3_s": 29.925323665
+        },
+        {
+          "stage_m": 2.639167,
+          "true_discharge_m3_s": 32.430934345
+        },
+        {
+          "stage_m": 2.744583,
+          "true_discharge_m3_s": 35.026950487
+        },
+        {
+          "stage_m": 2.85,
+          "true_discharge_m3_s": 37.712685949
+        }
+      ],
+      "synthetic_truth": {
+        "a": 6.4,
+        "b": 1.82,
+        "measurement_noise_seed": 20261221
+      }
+    },
+    {
+      "scenario_id": "high_flow_gap",
+      "description": "Existing gaugings underrepresent high stage; decision weights prioritize flood-relevant high stages.",
+      "h0_m": 0.15,
+      "design_budget_units": 4,
+      "max_new_gaugings": 3,
+      "training_gaugings": [
+        {
+          "record_id": "TR-HIGH_FLOW_GAP-1",
+          "stage_m": 0.38,
+          "discharge_m3_s": 0.801750042,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-HIGH_FLOW_GAP-2",
+          "stage_m": 0.52,
+          "discharge_m3_s": 1.701847518,
+          "relative_uncertainty_pct": 4,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-HIGH_FLOW_GAP-3",
+          "stage_m": 0.72,
+          "discharge_m3_s": 3.373619702,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-HIGH_FLOW_GAP-4",
+          "stage_m": 0.98,
+          "discharge_m3_s": 6.117981959,
+          "relative_uncertainty_pct": 4,
+          "datum_id": "SYN-DATUM-1"
+        }
+      ],
+      "candidate_pool": [
+        {
+          "candidate_id": "C-01",
+          "stage_m": 0.32,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-02",
+          "stage_m": 0.48,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-03",
+          "stage_m": 0.68,
+          "relative_uncertainty_pct": 3.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-04",
+          "stage_m": 0.92,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-05",
+          "stage_m": 1.18,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-06",
+          "stage_m": 1.52,
+          "relative_uncertainty_pct": 3.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-07",
+          "stage_m": 1.95,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 2,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "high"
+        },
+        {
+          "candidate_id": "C-08",
+          "stage_m": 2.55,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "high"
+        }
+      ],
+      "risk_grid": [
+        {
+          "stage_m": 0.32,
+          "weight": 0.35
+        },
+        {
+          "stage_m": 0.475,
+          "weight": 0.4
+        },
+        {
+          "stage_m": 0.63,
+          "weight": 0.45
+        },
+        {
+          "stage_m": 0.785,
+          "weight": 0.5
+        },
+        {
+          "stage_m": 0.94,
+          "weight": 0.55
+        },
+        {
+          "stage_m": 1.095,
+          "weight": 0.65
+        },
+        {
+          "stage_m": 1.25,
+          "weight": 0.8
+        },
+        {
+          "stage_m": 1.405,
+          "weight": 1
+        },
+        {
+          "stage_m": 1.56,
+          "weight": 1.3
+        },
+        {
+          "stage_m": 1.715,
+          "weight": 1.7
+        },
+        {
+          "stage_m": 1.87,
+          "weight": 2.1
+        },
+        {
+          "stage_m": 2.025,
+          "weight": 2.5
+        },
+        {
+          "stage_m": 2.18,
+          "weight": 3
+        },
+        {
+          "stage_m": 2.335,
+          "weight": 3.5
+        },
+        {
+          "stage_m": 2.49,
+          "weight": 4
+        },
+        {
+          "stage_m": 2.645,
+          "weight": 4.5
+        },
+        {
+          "stage_m": 2.8,
+          "weight": 5
+        }
+      ],
+      "evaluation_points": [
+        {
+          "stage_m": 0.32,
+          "true_discharge_m3_s": 0.498796214
+        },
+        {
+          "stage_m": 0.425417,
+          "true_discharge_m3_s": 1.069050932
+        },
+        {
+          "stage_m": 0.530833,
+          "true_discharge_m3_s": 1.783918789
+        },
+        {
+          "stage_m": 0.63625,
+          "true_discharge_m3_s": 2.624533032
+        },
+        {
+          "stage_m": 0.741667,
+          "true_discharge_m3_s": 3.578455943
+        },
+        {
+          "stage_m": 0.847083,
+          "true_discharge_m3_s": 4.636643199
+        },
+        {
+          "stage_m": 0.9525,
+          "true_discharge_m3_s": 5.792112883
+        },
+        {
+          "stage_m": 1.057917,
+          "true_discharge_m3_s": 7.039252022
+        },
+        {
+          "stage_m": 1.163333,
+          "true_discharge_m3_s": 8.373413379
+        },
+        {
+          "stage_m": 1.26875,
+          "true_discharge_m3_s": 9.790662246
+        },
+        {
+          "stage_m": 1.374167,
+          "true_discharge_m3_s": 11.28760806
+        },
+        {
+          "stage_m": 1.479583,
+          "true_discharge_m3_s": 12.86128734
+        },
+        {
+          "stage_m": 1.585,
+          "true_discharge_m3_s": 14.509079357
+        },
+        {
+          "stage_m": 1.690417,
+          "true_discharge_m3_s": 16.228643587
+        },
+        {
+          "stage_m": 1.795833,
+          "true_discharge_m3_s": 18.017872175
+        },
+        {
+          "stage_m": 1.90125,
+          "true_discharge_m3_s": 19.874853069
+        },
+        {
+          "stage_m": 2.006667,
+          "true_discharge_m3_s": 21.797840895
+        },
+        {
+          "stage_m": 2.112083,
+          "true_discharge_m3_s": 23.785233616
+        },
+        {
+          "stage_m": 2.2175,
+          "true_discharge_m3_s": 25.835553553
+        },
+        {
+          "stage_m": 2.322917,
+          "true_discharge_m3_s": 27.947431776
+        },
+        {
+          "stage_m": 2.428333,
+          "true_discharge_m3_s": 30.119595133
+        },
+        {
+          "stage_m": 2.53375,
+          "true_discharge_m3_s": 32.35085536
+        },
+        {
+          "stage_m": 2.639167,
+          "true_discharge_m3_s": 34.640099861
+        },
+        {
+          "stage_m": 2.744583,
+          "true_discharge_m3_s": 36.98628385
+        },
+        {
+          "stage_m": 2.85,
+          "true_discharge_m3_s": 39.38842359
+        }
+      ],
+      "synthetic_truth": {
+        "a": 8.2,
+        "b": 1.58,
+        "measurement_noise_seed": 20261222
+      }
+    },
+    {
+      "scenario_id": "field_cost_and_access_constraints",
+      "description": "High-stage gaugings carry additional cost and selected sites are unavailable or unsafe.",
+      "h0_m": 0.25,
+      "design_budget_units": 4,
+      "max_new_gaugings": 3,
+      "training_gaugings": [
+        {
+          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-1",
+          "stage_m": 0.45,
+          "discharge_m3_s": 0.569518903,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-2",
+          "stage_m": 0.62,
+          "discharge_m3_s": 1.643222704,
+          "relative_uncertainty_pct": 4,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-3",
+          "stage_m": 0.84,
+          "discharge_m3_s": 3.672035341,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-4",
+          "stage_m": 1.12,
+          "discharge_m3_s": 7.172415831,
+          "relative_uncertainty_pct": 4,
+          "datum_id": "SYN-DATUM-1"
+        },
+        {
+          "record_id": "TR-FIELD_COST_AND_ACCESS_CONSTRAINTS-5",
+          "stage_m": 1.52,
+          "discharge_m3_s": 13.768439652,
+          "relative_uncertainty_pct": 3,
+          "datum_id": "SYN-DATUM-1"
+        }
+      ],
+      "candidate_pool": [
+        {
+          "candidate_id": "C-01",
+          "stage_m": 0.32,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-02",
+          "stage_m": 0.5,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": false,
+          "target_stratum": "low"
+        },
+        {
+          "candidate_id": "C-03",
+          "stage_m": 0.7,
+          "relative_uncertainty_pct": 3.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-04",
+          "stage_m": 0.92,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-05",
+          "stage_m": 1.22,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-06",
+          "stage_m": 1.58,
+          "relative_uncertainty_pct": 3.5,
+          "field_cost_units": 1,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "mid"
+        },
+        {
+          "candidate_id": "C-07",
+          "stage_m": 2.05,
+          "relative_uncertainty_pct": 2.5,
+          "field_cost_units": 2,
+          "safety_approved": true,
+          "access_authorized": true,
+          "target_stratum": "high"
+        },
+        {
+          "candidate_id": "C-08",
+          "stage_m": 2.65,
+          "relative_uncertainty_pct": 3,
+          "field_cost_units": 1,
+          "safety_approved": false,
+          "access_authorized": true,
+          "target_stratum": "high"
+        }
+      ],
+      "risk_grid": [
+        {
+          "stage_m": 0.32,
+          "weight": 0.7
+        },
+        {
+          "stage_m": 0.475,
+          "weight": 0.7
+        },
+        {
+          "stage_m": 0.63,
+          "weight": 0.8
+        },
+        {
+          "stage_m": 0.785,
+          "weight": 0.8
+        },
+        {
+          "stage_m": 0.94,
+          "weight": 0.9
+        },
+        {
+          "stage_m": 1.095,
+          "weight": 1
+        },
+        {
+          "stage_m": 1.25,
+          "weight": 1.1
+        },
+        {
+          "stage_m": 1.405,
+          "weight": 1.3
+        },
+        {
+          "stage_m": 1.56,
+          "weight": 1.5
+        },
+        {
+          "stage_m": 1.715,
+          "weight": 1.7
+        },
+        {
+          "stage_m": 1.87,
+          "weight": 2
+        },
+        {
+          "stage_m": 2.025,
+          "weight": 2.3
+        },
+        {
+          "stage_m": 2.18,
+          "weight": 2.7
+        },
+        {
+          "stage_m": 2.335,
+          "weight": 3
+        },
+        {
+          "stage_m": 2.49,
+          "weight": 3.2
+        },
+        {
+          "stage_m": 2.645,
+          "weight": 3.5
+        },
+        {
+          "stage_m": 2.8,
+          "weight": 4
+        }
+      ],
+      "evaluation_points": [
+        {
+          "stage_m": 0.32,
+          "true_discharge_m3_s": 0.093887986
+        },
+        {
+          "stage_m": 0.425417,
+          "true_discharge_m3_s": 0.45587236
+        },
+        {
+          "stage_m": 0.530833,
+          "true_discharge_m3_s": 1.024172425
+        },
+        {
+          "stage_m": 0.63625,
+          "true_discharge_m3_s": 1.771965244
+        },
+        {
+          "stage_m": 0.741667,
+          "true_discharge_m3_s": 2.683583476
+        },
+        {
+          "stage_m": 0.847083,
+          "true_discharge_m3_s": 3.748189192
+        },
+        {
+          "stage_m": 0.9525,
+          "true_discharge_m3_s": 4.9576182
+        },
+        {
+          "stage_m": 1.057917,
+          "true_discharge_m3_s": 6.30538905
+        },
+        {
+          "stage_m": 1.163333,
+          "true_discharge_m3_s": 7.786168576
+        },
+        {
+          "stage_m": 1.26875,
+          "true_discharge_m3_s": 9.39545251
+        },
+        {
+          "stage_m": 1.374167,
+          "true_discharge_m3_s": 11.129360304
+        },
+        {
+          "stage_m": 1.479583,
+          "true_discharge_m3_s": 12.984496
+        },
+        {
+          "stage_m": 1.585,
+          "true_discharge_m3_s": 14.957849848
+        },
+        {
+          "stage_m": 1.690417,
+          "true_discharge_m3_s": 17.046726345
+        },
+        {
+          "stage_m": 1.795833,
+          "true_discharge_m3_s": 19.248690127
+        },
+        {
+          "stage_m": 1.90125,
+          "true_discharge_m3_s": 21.561524339
+        },
+        {
+          "stage_m": 2.006667,
+          "true_discharge_m3_s": 23.98319797
+        },
+        {
+          "stage_m": 2.112083,
+          "true_discharge_m3_s": 26.511839786
+        },
+        {
+          "stage_m": 2.2175,
+          "true_discharge_m3_s": 29.145717217
+        },
+        {
+          "stage_m": 2.322917,
+          "true_discharge_m3_s": 31.883219048
+        },
+        {
+          "stage_m": 2.428333,
+          "true_discharge_m3_s": 34.722841052
+        },
+        {
+          "stage_m": 2.53375,
+          "true_discharge_m3_s": 37.663173956
+        },
+        {
+          "stage_m": 2.639167,
+          "true_discharge_m3_s": 40.702893257
+        },
+        {
+          "stage_m": 2.744583,
+          "true_discharge_m3_s": 43.840750546
+        },
+        {
+          "stage_m": 2.85,
+          "true_discharge_m3_s": 47.075566053
+        }
+      ],
+      "synthetic_truth": {
+        "a": 9.1,
+        "b": 1.72,
+        "measurement_noise_seed": 20261223
+      }
+    }
+  ]
+}
