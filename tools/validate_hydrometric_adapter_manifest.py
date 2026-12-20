@@ -34,6 +34,26 @@ REQUIRED_CARAVAN_MAPPINGS = {
     ("imputation_method", "imputation_method"),
     ("raw_unit", "original_unit"),
 }
+REQUIRED_CARAVAN_ZARR_MAPPINGS = {
+    ("wqms_id", "station_identity"),
+    ("param_name", "processed_value"),
+    ("param_name_flag", "quality_flag"),
+    ("param_name_flag", "imputation_method"),
+    ("param_name_detection_limit", "detection_limit"),
+    ("gauge_id", "linked_gauge_identity"),
+    ("streamflow", "linked_flow_context"),
+    ("merged_LINKNO", "reach_identity"),
+    ("hydrobasin_level12", "hydrobasin_identity"),
+    ("param_name", "normalized_unit"),
+}
+REQUIRED_CARAVAN_ZARR_TESTS = {
+    "daily_aggregate_loss_is_disclosed",
+    "daily_flag_is_not_treated_as_per_sample_flag",
+    "outlier_values_included_in_daily_mean_are_disclosed",
+    "missing_sample_level_raw_obs_blocks_raw_observation_claim",
+    "missing_original_unit_blocks_unverified_unit_conversion",
+    "first_non_empty_imputation_method_is_not_treated_as_exact_daily_method",
+}
 
 def validate(payload: dict) -> list[str]:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -97,6 +117,41 @@ def validate(payload: dict) -> list[str]:
                     errors.append(f"{name}: required censoring/provenance mapping missing: {required_mapping}")
             if not REQUIRED_CARAVAN_TESTS.issubset(set(item["conformance_tests"])):
                 errors.append(f"{name}: censoring/imputation conformance tests are incomplete")
+        if name == "caravan_qual_zarr_daily":
+            aggregation = item.get("aggregation_semantics")
+            if not isinstance(aggregation, dict):
+                errors.append(f"{name}: aggregation_semantics are required")
+            else:
+                expected_aggregation = {
+                    "temporal_resolution": "daily",
+                    "observation_aggregation": "arithmetic_mean_of_non_missing_obs",
+                    "flag_priority": ["*", "<", ""],
+                    "imputation_method_aggregation": "first_non_empty",
+                    "detection_limit_aggregation": "arithmetic_mean_of_non_missing_limits",
+                    "source_sample_rows_retained": False,
+                    "aggregation_is_lossy": True,
+                    "outlier_values_included_in_observation_mean": True,
+                }
+                for key, expected in expected_aggregation.items():
+                    if aggregation.get(key) != expected:
+                        errors.append(f"{name}: {key} must equal {expected!r}")
+            actual_zarr_mappings = {
+                (mapping["source_property"].split(" ")[0], mapping["canonical_property"])
+                for mapping in item["mappings"]
+            }
+            for required_mapping in REQUIRED_CARAVAN_ZARR_MAPPINGS:
+                if required_mapping not in actual_zarr_mappings:
+                    errors.append(f"{name}: required Zarr mapping missing: {required_mapping}")
+            if not REQUIRED_CARAVAN_ZARR_TESTS.issubset(set(item["conformance_tests"])):
+                errors.append(f"{name}: daily Zarr loss/flag conformance tests are incomplete")
+            limits = set(item.get("representation_limits", []))
+            required_limits = {
+                "Does not contain the source raw_obs field or individual laboratory sample rows.",
+                "Outlier-flagged values remain in the daily observation mean because obs aggregation includes all non-missing obs values.",
+                "Original per-sample source units and per-sample method lineage are unavailable in this Zarr representation.",
+            }
+            if not required_limits.issubset(limits):
+                errors.append(f"{name}: critical daily Zarr representation limits are missing")
         if item["raw_payload_preserved"] is not True:
             errors.append(f"{name}: raw payload must be preserved")
         if item["missing_value_policy"] != "block_and_preserve":
