@@ -1449,7 +1449,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "CO_USE_COMPATIBLE",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -1748,7 +1748,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "CO_USE_COMPATIBLE",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -2049,7 +2049,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "CO_USE_COMPATIBLE",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -2348,7 +2348,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "CO_USE_COMPATIBLE",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -2647,7 +2647,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -2946,7 +2946,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -3248,7 +3248,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -3547,7 +3547,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -3848,7 +3848,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -4147,7 +4147,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -4449,7 +4449,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -4750,7 +4750,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -5051,7 +5051,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -5350,7 +5350,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -5652,7 +5652,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
@@ -5953,7 +5953,7 @@
             "DIGITAL",
             "STUDY"
           ],
-          "concurrent_disposition": "SEPARATION_REQUIRED",
+          "concurrent_disposition": "TIME_SHARE_ONLY",
           "time_share_disposition": "ALLOWED",
           "evidence": {
             "owner": "Symtropy/qualified-building-review",
