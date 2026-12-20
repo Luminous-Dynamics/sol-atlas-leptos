@@ -532,7 +532,8 @@
                 "NOT_ASSESSED_FOR_FIELD_USE",
                 "NOT_ASSESSED",
                 "SYNTHETIC_ONLY",
-                "BLOCKED_AS_EXPECTED"
+                "BLOCKED_AS_EXPECTED",
+                "BLOCKED"
               ]
             },
             "rights_and_purpose": {
@@ -544,7 +545,8 @@
                 "NOT_ASSESSED_FOR_FIELD_USE",
                 "NOT_ASSESSED",
                 "SYNTHETIC_ONLY",
-                "BLOCKED_AS_EXPECTED"
+                "BLOCKED_AS_EXPECTED",
+                "BLOCKED"
               ]
             },
             "measurement": {
@@ -556,7 +558,8 @@
                 "NOT_ASSESSED_FOR_FIELD_USE",
                 "NOT_ASSESSED",
                 "SYNTHETIC_ONLY",
-                "BLOCKED_AS_EXPECTED"
+                "BLOCKED_AS_EXPECTED",
+                "BLOCKED"
               ]
             },
             "physical_accounting": {
@@ -568,7 +571,8 @@
                 "NOT_ASSESSED_FOR_FIELD_USE",
                 "NOT_ASSESSED",
                 "SYNTHETIC_ONLY",
-                "BLOCKED_AS_EXPECTED"
+                "BLOCKED_AS_EXPECTED",
+                "BLOCKED"
               ]
             },
             "outcome_identification": {
@@ -580,7 +584,8 @@
                 "NOT_ASSESSED_FOR_FIELD_USE",
                 "NOT_ASSESSED",
                 "SYNTHETIC_ONLY",
-                "BLOCKED_AS_EXPECTED"
+                "BLOCKED_AS_EXPECTED",
+                "BLOCKED"
               ]
             }
           }
