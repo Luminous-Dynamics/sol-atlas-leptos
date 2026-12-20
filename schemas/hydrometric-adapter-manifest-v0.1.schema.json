@@ -200,7 +200,23 @@
                     "imputation_method",
                     "outlier_status",
                     "hydrobasin_identity",
-                    "linked_flow_context"
+                    "linked_flow_context",
+                    "statistic_definition",
+                    "analytical_method",
+                    "sample_fraction",
+                    "detection_limit_type",
+                    "detection_limit_unit",
+                    "result_value_type",
+                    "water_body_identity",
+                    "aggregated_sample_count",
+                    "samples_below_detection_limit_count",
+                    "within_group_standard_deviation",
+                    "aggregate_statistic",
+                    "sample_identifier",
+                    "sampling_matrix",
+                    "sampling_period",
+                    "reported_value_below_loq_flag",
+                    "spatial_reference_scheme"
                   ]
                 },
                 "transform": {
@@ -340,6 +356,77 @@
             "items": {
               "type": "string",
               "minLength": 12
+            }
+          },
+          "implementation_notes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 10
+            }
+          },
+          "representation_profile": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "temporal_support",
+              "aggregation_state",
+              "sample_rows_retained",
+              "lossy",
+              "limitations"
+            ],
+            "properties": {
+              "temporal_support": {
+                "enum": [
+                  "instantaneous",
+                  "sample_event",
+                  "continuous_time_series",
+                  "daily",
+                  "annual",
+                  "water_body_annual",
+                  "mixed_or_unknown"
+                ]
+              },
+              "aggregation_state": {
+                "enum": [
+                  "raw_sample",
+                  "continuous_observation",
+                  "daily_statistic",
+                  "annual_site_statistic",
+                  "annual_water_body_statistic",
+                  "discovery_metadata",
+                  "unknown"
+                ]
+              },
+              "sample_rows_retained": {
+                "type": "boolean"
+              },
+              "lossy": {
+                "type": "boolean"
+              },
+              "aggregation_operator": {
+                "enum": [
+                  "none",
+                  "arithmetic_mean",
+                  "median",
+                  "minimum",
+                  "maximum",
+                  "multiple_statistics",
+                  "first_non_empty_flag",
+                  "unknown"
+                ]
+              },
+              "limitations": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 15
+                }
+              }
             }
           }
         }
