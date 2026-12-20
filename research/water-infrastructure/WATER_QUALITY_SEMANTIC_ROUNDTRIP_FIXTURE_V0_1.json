@@ -1447,6 +1447,7 @@
       ],
       "expected_status": "REJECT",
       "expected_reason_codes": [
+        "critical_field_loss",
         "non_detect_numeric_coercion",
         "result_qualifier_lost"
       ]
@@ -1796,6 +1797,7 @@
       ],
       "expected_status": "REJECT",
       "expected_reason_codes": [
+        "critical_field_loss",
         "discrete_sample_promoted_to_time_series",
         "sample_identity_lost"
       ]
@@ -1971,8 +1973,9 @@
       ],
       "expected_status": "REJECT",
       "expected_reason_codes": [
-        "timezone_defaulted_without_evidence",
-        "time_role_collapsed"
+        "critical_field_loss",
+        "time_role_collapsed",
+        "timezone_defaulted_without_evidence"
       ]
     },
     {
@@ -2146,6 +2149,7 @@
       ],
       "expected_status": "REJECT",
       "expected_reason_codes": [
+        "critical_field_loss",
         "determinand_identity_collapsed"
       ]
     },
@@ -2509,6 +2513,7 @@
       ],
       "expected_status": "REJECT",
       "expected_reason_codes": [
+        "critical_field_loss",
         "time_series_samples_lost"
       ]
     }
