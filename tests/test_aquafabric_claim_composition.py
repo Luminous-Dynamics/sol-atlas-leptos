@@ -185,6 +185,7 @@ class UpstreamArtifactBindingTests(unittest.TestCase):
                 "repository": "Luminous-Dynamics/sol-atlas-leptos",
                 "commit_sha": self.commit_sha,
                 "fetch_ref": f"refs/pull/{1053 if artifact_id == 'hsacb' else (1048 if artifact_id == 'xswc' else 1050)}/head",
+                "pull_request_number": 1053 if artifact_id == "hsacb" else (1048 if artifact_id == "xswc" else 1050),
                 "owner_issue_or_pr": "test",
                 "files": [{"path": path, "blob_sha": blob_sha}],
             })
@@ -240,6 +241,12 @@ class UpstreamArtifactBindingTests(unittest.TestCase):
     def test_raw_commit_sha_without_advertised_pull_ref_is_rejected(self) -> None:
         manifest = self.manifest()
         manifest["upstream_artifacts"][0]["fetch_ref"] = self.commit_sha
+        with self.assertRaises(VerificationError):
+            verify_manifest(manifest, self.repo, fetch_missing_commits=False)
+
+    def test_pull_ref_must_match_numeric_pr_owner(self) -> None:
+        manifest = self.manifest()
+        manifest["upstream_artifacts"][0]["pull_request_number"] = 1048
         with self.assertRaises(VerificationError):
             verify_manifest(manifest, self.repo, fetch_missing_commits=False)
 
