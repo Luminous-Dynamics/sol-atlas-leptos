@@ -140,8 +140,20 @@ class FluxBenchmarkTests(unittest.TestCase):
         fixture_path = Path(__file__).resolve().parents[2] / "research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json"
         result = benchmark_fixture(fixture_path)
         self.assertEqual(result["status"], "SYNTHETIC_ONLY")
+        self.assertEqual(result["sentinel_seed"], 20261220)
+        self.assertEqual(result["sentinel_fraction"], 0.25)
         self.assertEqual(len(result["results"]), 27)
         self.assertTrue(all(r["sample_count"] == 13 for r in result["results"]))
+        self.assertTrue(all(
+            r["sampling_seed"] == 20261220
+            for r in result["results"]
+            if r["sampling_design"] == "flow_plus_random_sentinels"
+        ))
+        self.assertTrue(all(
+            r["sampling_seed"] is None
+            for r in result["results"]
+            if r["sampling_design"] != "flow_plus_random_sentinels"
+        ))
 
 
 if __name__ == "__main__":
