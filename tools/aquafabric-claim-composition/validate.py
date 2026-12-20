@@ -241,6 +241,9 @@ def evaluate(case: dict[str, Any]) -> dict[str, Any]:
         elif outcome["adjudication_status"] != "accepted_with_limits" or not outcome["independent_reviewer_present"]:
             _add(reasons, "independent_review_missing")
 
+    if outcome["effect_estimate_present"] and outcome["evidence_tier"] in {"E0", "E1", "E2"}:
+        _add(reasons, "effect_estimate_not_permitted_at_tier")
+
     if claim == "ATTRIBUTABLE_INTERVENTION_EFFECT":
         if outcome["evidence_tier"] not in {"E4", "E5"}:
             _add(reasons, "outcome_evidence_tier_insufficient")
@@ -252,8 +255,6 @@ def evaluate(case: dict[str, Any]) -> dict[str, Any]:
             _add(reasons, "preregistration_missing")
         if not outcome["effect_estimate_present"]:
             _add(reasons, "effect_estimate_missing")
-    elif outcome["effect_estimate_present"] and outcome["evidence_tier"] in {"E0", "E1", "E2"}:
-        _add(reasons, "effect_estimate_not_permitted_at_tier")
 
     if claim == "MODELLED_BENEFIT_PROJECTION":
         if outcome["evidence_tier"] not in {"E2", "E3", "E4", "E5"} or outcome["evidence_class"] != "modelled":
