@@ -1,0 +1,396 @@
+{
+  "schema_version": "hydrometric-adapter-manifest-v0.1",
+  "manifest_id": "HAM-SYNTHETIC-001",
+  "evidence_class": "synthetic_adapter_design",
+  "claim_ceiling": "Synthetic adapter contracts only. No live provider connection, production parser, data exchange certification, or source payload ingestion is claimed.",
+  "global_invariants": {
+    "raw_payload_policy": "preserve_immutable",
+    "unknown_fields_policy": "preserve_unmapped",
+    "missing_value_policy": "block_and_preserve",
+    "unit_policy": "retain_original_and_record_normalized",
+    "datum_policy": "require_explicit_or_block_derivation",
+    "lineage_required": [
+      "source_uri_or_dataset_id",
+      "provider_id",
+      "source_version",
+      "retrieved_at",
+      "raw_payload_sha256",
+      "license_or_access_class",
+      "adapter_version"
+    ],
+    "required_conformance_tests": [
+      "raw_payload_preserved",
+      "payload_checksum_verified",
+      "provider_identity_retained",
+      "station_identity_stable",
+      "phenomenon_result_time_separated",
+      "original_unit_retained",
+      "normalized_unit_verified",
+      "vertical_datum_explicit_or_blocked",
+      "rating_validity_preserved",
+      "uncertainty_preserved",
+      "quality_and_censoring_flags_preserved",
+      "unknown_fields_preserved",
+      "missing_values_not_zero_filled",
+      "license_and_access_policy_retained"
+    ]
+  },
+  "adapters": [
+    {
+      "adapter_id": "ogc_waterml2_part2",
+      "source_class": "approved_standard",
+      "source_name": "OGC WaterML 2.0 Part 2",
+      "source_reference": "https://docs.ogc.org/is/15-018r2/15-018r2.html",
+      "maturity": "approved_standard",
+      "data_domains": [
+        "rating_conversions",
+        "gauging_observations",
+        "cross_sections"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "wm2-rating-period",
+          "source_property": "ConversionPeriod.periodStart/periodEnd",
+          "canonical_property": "rating_validity_period",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wm2-stage-datum",
+          "source_property": "ConversionGroup.datum",
+          "canonical_property": "vertical_datum",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wm2-gauging-pair",
+          "source_property": "GaugingObservation.inputValue/outputValue",
+          "canonical_property": "gauging_method",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "wm2-conversion-table",
+          "source_property": "ConversionTable.point",
+          "canonical_property": "rating_version",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained"
+      ]
+    },
+    {
+      "adapter_id": "ogc_sensorthings_observations",
+      "source_class": "approved_standard",
+      "source_name": "OGC SensorThings API 2.0",
+      "source_reference": "https://docs.ogc.org/is/23-019/23-019.html",
+      "maturity": "approved_standard",
+      "data_domains": [
+        "sensor_observations",
+        "datastream_metadata",
+        "observed_properties"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "sta-datastream-site",
+          "source_property": "Datastream.Thing",
+          "canonical_property": "station_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "sta-result-time",
+          "source_property": "Observation.phenomenonTime/resultTime",
+          "canonical_property": "phenomenon_time",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "sta-observed-property",
+          "source_property": "Datastream.ObservedProperty",
+          "canonical_property": "observed_property",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "sta-unit",
+          "source_property": "ObservedProperty.unitOfMeasurement",
+          "canonical_property": "original_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained"
+      ]
+    },
+    {
+      "adapter_id": "wmo_whos_wis2_discovery",
+      "source_class": "operational_broker",
+      "source_name": "WMO WHOS / WIS 2.0",
+      "source_reference": "https://wmo.int/activities/wmo-hydrological-observing-system-whos",
+      "maturity": "operational_framework",
+      "data_domains": [
+        "provider_discovery",
+        "service_metadata",
+        "data_access_links"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "whos-provider",
+          "source_property": "Provider/service catalogue identity",
+          "canonical_property": "station_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "whos-resource-link",
+          "source_property": "Service endpoint and dataset resource metadata",
+          "canonical_property": "source_rights",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained"
+      ]
+    },
+    {
+      "adapter_id": "caravan_qual_bulk_dataset",
+      "source_class": "published_dataset",
+      "source_name": "Caravan-Qual 2026",
+      "source_reference": "https://doi.org/10.1038/s41597-026-07352-7",
+      "maturity": "published_open_dataset",
+      "data_domains": [
+        "water_quality_observations",
+        "linked_streamflow_context",
+        "catchment_attributes",
+        "meteorological_forcing"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "cq-water-quality-site",
+          "source_property": "wqms_id and station metadata",
+          "canonical_property": "station_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-observation-time",
+          "source_property": "observation date/time",
+          "canonical_property": "phenomenon_time",
+          "transform": "timezone_or_date_semantics",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-detection-limit",
+          "source_property": "constituent detection-limit and flags",
+          "canonical_property": "detection_limit",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "cq-flow-link",
+          "source_property": "linked gauge_id streamflow series",
+          "canonical_property": "reach_identity",
+          "transform": "semantic_mapping",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained"
+      ]
+    },
+    {
+      "adapter_id": "national_hydro_service_file_template",
+      "source_class": "provider_file_template",
+      "source_name": "National hydrological service CSV/Parquet export template",
+      "source_reference": "https://wmo.int/activities/wmo-hydrological-observing-system-whos",
+      "maturity": "template_only",
+      "data_domains": [
+        "stage_observations",
+        "discharge_gaugings",
+        "rating_history",
+        "station_metadata"
+      ],
+      "raw_payload_preserved": true,
+      "unknown_fields_policy": "preserve_unmapped",
+      "missing_value_policy": "block_and_preserve",
+      "lineage_fields": [
+        "source_uri_or_dataset_id",
+        "provider_id",
+        "source_version",
+        "retrieved_at",
+        "raw_payload_sha256",
+        "license_or_access_class",
+        "adapter_version"
+      ],
+      "mappings": [
+        {
+          "mapping_id": "file-station-id",
+          "source_property": "provider station identifier column",
+          "canonical_property": "station_identity",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "file-stage-unit",
+          "source_property": "stage unit column",
+          "canonical_property": "original_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "file-rating-version",
+          "source_property": "rating curve version or code",
+          "canonical_property": "rating_version",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "file-uncertainty",
+          "source_property": "measurement uncertainty field",
+          "canonical_property": "measurement_uncertainty",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        }
+      ],
+      "conformance_tests": [
+        "raw_payload_preserved",
+        "payload_checksum_verified",
+        "provider_identity_retained",
+        "station_identity_stable",
+        "phenomenon_result_time_separated",
+        "original_unit_retained",
+        "normalized_unit_verified",
+        "vertical_datum_explicit_or_blocked",
+        "rating_validity_preserved",
+        "uncertainty_preserved",
+        "quality_and_censoring_flags_preserved",
+        "unknown_fields_preserved",
+        "missing_values_not_zero_filled",
+        "license_and_access_policy_retained"
+      ]
+    }
+  ]
+}
