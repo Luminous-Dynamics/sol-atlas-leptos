@@ -95,6 +95,38 @@ class SourceApplicabilityTests(unittest.TestCase):
         task["payload_access_requested"] = True
         self.assertEqual(evaluate(source, task)["disposition"], "INVESTIGATE")
 
+    def test_known_source_extent_rejects_out_of_period_request(self) -> None:
+        source = self.source("jrc-global-surface-water-v1-5")
+        task = self.task("jrc-historical-surface-water-extent")
+        task["requested_period_start"] = "2025-01-01"
+        task["requested_period_end"] = "2026-01-01"
+        result = evaluate(source, task)
+        self.assertEqual(result["disposition"], "REJECT")
+        self.assertIn("requested_period_outside_source_extent", result["reason_codes"])
+
+    def test_ongoing_but_unverified_source_end_requires_investigation(self) -> None:
+        source = self.source("chirps-v3-final-monthly")
+        task = self.task("chirps-catchment-precipitation-context")
+        task["requested_period_start"] = "2026-01-01"
+        task["requested_period_end"] = "2026-11-30"
+        result = evaluate(source, task)
+        self.assertEqual(result["disposition"], "INVESTIGATE")
+        self.assertIn("temporal_extent_unknown", result["reason_codes"])
+
+    def test_partial_requested_period_requires_investigation(self) -> None:
+        source = self.source("jrc-global-surface-water-v1-5")
+        task = self.task("jrc-historical-surface-water-extent")
+        task["requested_period_end"] = None
+        result = evaluate(source, task)
+        self.assertEqual(result["disposition"], "INVESTIGATE")
+        self.assertIn("requested_period_incomplete", result["reason_codes"])
+
+    def test_known_extent_cannot_omit_its_end_date(self) -> None:
+        mutated = copy.deepcopy(self.fixture)
+        source = next(item for item in mutated["sources"] if item["profile_id"] == "jrc-global-surface-water-v1-5")
+        source["temporal_extent_end"] = None
+        self.assertTrue(validate_benchmark(self.schema, mutated))
+
     def test_missing_spatial_resolution_is_investigate_not_zero(self) -> None:
         source = self.source("bgs-africa-groundwater-atlas")
         task = self.task("bgs-regional-groundwater-context")
