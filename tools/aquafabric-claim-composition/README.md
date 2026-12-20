@@ -1,6 +1,6 @@
 # AquaFabric claim-ceiling composition reference
 
-This is a cross-stage integration contract. It consumes pinned result semantics from HSACB, XSWC and AIOB; it does not rerun or replace those validators. The artifact-verification step fetches each advertised PR head and proves that its current commit equals the frozen SHA and each listed path resolves to the exact pinned Git blob.
+This is a cross-stage integration contract. It consumes pinned result semantics from HSACB, XSWC and AIOB; it does not rerun or replace those validators. The artifact-verification step binds the numeric PR, its advertised `refs/pull/<number>/head`, the frozen commit SHA and each exact Git blob. If an upstream PR head moves, the verifier fails and requires a deliberate manifest refresh.
 
 ## Run
 
