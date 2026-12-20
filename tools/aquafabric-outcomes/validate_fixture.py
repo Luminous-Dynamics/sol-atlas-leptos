@@ -24,8 +24,14 @@ def validate(record):
     cf = record["counterfactual"]
     if cf["design"] == "none_descriptive_only" and record.get("effect_estimate") is not None:
         errors.append("causal_effect_without_counterfactual")
-    if record["evidence_tier"] in ("E4", "E5") and not cf["pre_registered"]:
-        errors.append("E4_E5_requires_preregistration")
+    if record["evidence_tier"] in ("E3", "E4", "E5") and not cf["pre_registered"]:
+        errors.append("E3_E5_requires_preregistration")
+    effect = record.get("effect_estimate")
+    if effect is not None:
+        if not (effect["lower"] <= effect["estimate"] <= effect["upper"]):
+            errors.append("effect_estimate_outside_interval")
+        if not (0 < effect["confidence_level"] < 1):
+            errors.append("invalid_effect_confidence_level")
     for gate in BLOCKING_GATES:
         if record["guardrails"].get(gate) not in ("passed", "not_applicable"):
             errors.append(f"blocking_guardrail:{gate}:{record['guardrails'].get(gate)}")
