@@ -45,6 +45,35 @@ VALID_SNAPSHOT = {
 
 
 class RightsAwareSnapshotTests(unittest.TestCase):
+    def test_query_receipt_provider_counts_reconcile_to_snapshot(self) -> None:
+        manifest = copy.deepcopy(MANIFEST)
+        snapshot = copy.deepcopy(VALID_SNAPSHOT)
+        snapshot["record_count"] = 10
+        snapshot["query_receipt"] = {
+            "request_id": "wqp-request-123",
+            "receipt_uri": "https://waterqualitydata.us/status/wqp-request-123",
+            "captured_at": "2026-12-20T00:05:00Z",
+            "reported_total_results": 10,
+            "reported_provider_results": {"NWIS": 4, "WQX": 6}
+        }
+        manifest["snapshots"] = [snapshot]
+        self.assertEqual(validate_manifest(SCHEMA, manifest), [])
+
+    def test_query_receipt_count_mismatch_is_rejected(self) -> None:
+        manifest = copy.deepcopy(MANIFEST)
+        snapshot = copy.deepcopy(VALID_SNAPSHOT)
+        snapshot["record_count"] = 10
+        snapshot["query_receipt"] = {
+            "request_id": "wqp-request-456",
+            "receipt_uri": "https://waterqualitydata.us/status/wqp-request-456",
+            "captured_at": "2026-12-20T00:05:00Z",
+            "reported_total_results": 10,
+            "reported_provider_results": {"NWIS": 4, "WQX": 5}
+        }
+        manifest["snapshots"] = [snapshot]
+        errors = validate_manifest(SCHEMA, manifest)
+        self.assertTrue(any("provider counts sum to 9" in error for error in errors))
+
     def test_capture_utility_hashes_exact_local_artifact_bytes(self) -> None:
         import hashlib
         import tempfile
