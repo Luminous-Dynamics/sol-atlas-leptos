@@ -669,10 +669,10 @@ fn validate_bundle(
         {
             reasons.insert(EvidenceBundleReason::MeasurementParentMismatch);
         }
-        if let Some(property) = &bundle.observable_property {
-            if measurement.property_uri != property.target_property_uri {
-                reasons.insert(EvidenceBundleReason::MeasurementPropertyMismatch);
-            }
+        if let Some(property) = &bundle.observable_property
+            && measurement.property_uri != property.target_property_uri
+        {
+            reasons.insert(EvidenceBundleReason::MeasurementPropertyMismatch);
         }
         if measurement.unit_uri.trim().is_empty() || measurement.method_uri.trim().is_empty() {
             reasons.insert(EvidenceBundleReason::MeasurementMetadataMissing);
