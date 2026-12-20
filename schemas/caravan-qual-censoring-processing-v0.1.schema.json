@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/schemas/caravan-qual-censoring-processing-v0.1.schema.json",
+  "title": "Caravan-Qual Censoring and Processing Semantics Fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_class",
+    "claim_ceiling",
+    "processing_policy",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "caravan-qual-censoring-processing-v0.1"
+    },
+    "evidence_class": {
+      "const": "synthetic"
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 50
+    },
+    "processing_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left_censored_flag",
+        "outlier_flag",
+        "ros_min_detects",
+        "ros_min_detect_fraction",
+        "fallback_method",
+        "raw_processed_separation"
+      ],
+      "properties": {
+        "left_censored_flag": {
+          "const": "<"
+        },
+        "outlier_flag": {
+          "const": "*"
+        },
+        "ros_min_detects": {
+          "const": 5
+        },
+        "ros_min_detect_fraction": {
+          "const": 0.5
+        },
+        "fallback_method": {
+          "const": "LOD/2"
+        },
+        "raw_processed_separation": {
+          "const": true
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "semantic_state",
+          "raw_observation_value",
+          "processed_value",
+          "source_flag",
+          "processed_flag",
+          "detection_limit",
+          "imputation_method"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$"
+          },
+          "semantic_state": {
+            "enum": [
+              "detected",
+              "left_censored_ros",
+              "left_censored_lod2",
+              "outlier_flagged"
+            ]
+          },
+          "raw_observation_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "processed_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "source_flag": {
+            "enum": [
+              "",
+              "<",
+              "*"
+            ]
+          },
+          "processed_flag": {
+            "enum": [
+              "",
+              "<",
+              "*"
+            ]
+          },
+          "detection_limit": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "imputation_method": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ROS",
+              "LOD/2",
+              null
+            ]
+          }
+        }
+      }
+    }
+  }
+}
