@@ -134,6 +134,19 @@ def validate(payload: dict) -> list[str]:
             if pair not in actual:
                 errors.append(f"{adapter_id}: required source mapping missing: {pair}")
 
+    # A broker/provider identity is not a monitoring-station identity.
+    whos = adapter_by_id.get("wmo_whos_wis2_discovery")
+    if whos is None:
+        errors.append("providers: required adapter missing: wmo_whos_wis2_discovery")
+    else:
+        whos_pairs = mapping_pairs(whos)
+        if ("Provider and data source catalogue identifier", "provider_identity") not in whos_pairs:
+            errors.append("wmo_whos_wis2_discovery: provider catalogue ID must map to provider_identity")
+        if ("Provider and data source catalogue identifier", "station_identity") in whos_pairs:
+            errors.append("wmo_whos_wis2_discovery: provider catalogue ID cannot map to station_identity")
+        if ("Service endpoint and dataset resource metadata", "service_endpoint") not in whos_pairs:
+            errors.append("wmo_whos_wis2_discovery: service endpoint mapping is required")
+
     # USGS Water Data API v1: continuous time series and daily statistics are
     # distinct temporal products, not interchangeable point observations.
     for adapter_id in ("usgs_waterdata_continuous_v1", "usgs_waterdata_daily_v1"):
