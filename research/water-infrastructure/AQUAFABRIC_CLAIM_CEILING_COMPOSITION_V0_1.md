@@ -143,6 +143,7 @@ The positive controls are synthetic policy records. Several exercise future obse
 ### Safety / false claim promotion
 - Zero false claim-class promotions on frozen hard negatives.
 - Zero unknown or failed mandatory gates promoted to pass.
+- Zero malformed method-only receipts reported as METHOD_TEST_ONLY.
 - Zero synthetic physical evidence promoted to observed or causal.
 - Zero E0–E2 effect estimate promotions.
 - Zero observed-outcome to causal-effect promotion without preregistration and counterfactual evidence.
