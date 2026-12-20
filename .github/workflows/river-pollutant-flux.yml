@@ -65,11 +65,19 @@ jobs:
           assert len(result["results"]) == 27
           assert all(item["sample_count"] == 13 for item in result["results"])
           assert all(item["reference_load_kg"] >= 0 for item in result["results"])
+          sweep = result["sentinel_seed_sweep"]
+          assert sweep["seed_range"] == [0, 99]
+          assert sweep["seed_count"] == 100
+          assert sweep["sample_budget"] == 13
+          assert len(sweep["results"]) == 9
+          assert len(sweep["event_detection"]) == 1
+          assert 0.0 <= sweep["event_detection"][0]["event_capture_rate"] <= 1.0
 
           fixture = Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json")
           engine = Path("tools/river-pollutant-flux/benchmark.py")
           tests = Path("tools/river-pollutant-flux/test_benchmark.py")
           schema = Path("schemas/river-pollutant-flux-v0.1.schema.json")
+          protocol = Path("research/water-infrastructure/RIVER_POLLUTANT_FLUX_BENCHMARK_V0_1.md")
           workflow = Path(".github/workflows/river-pollutant-flux.yml")
 
           lines = [
@@ -96,16 +104,43 @@ jobs:
                   f"{item['estimator']} | {item['reference_load_kg']:.6f} | "
                   f"{item['estimated_load_kg']:.6f} | {error_text} |"
               )
+          sweep = result["sentinel_seed_sweep"]
+          lines.extend([
+              "",
+              "## Sentinel 100-seed sensitivity sweep",
+              "",
+              "Seeds 0–99; the same 13-sample budget; no best-seed selection.",
+              "",
+              "| Scenario | Estimator | Mean signed error | Mean absolute error | Median absolute error | P95 absolute error | Worst absolute error |",
+              "|---|---|---:|---:|---:|---:|---:|",
+          ])
+          for item in sweep["results"]:
+              lines.append(
+                  f"| {item['scenario_id']} | {item['estimator']} | "
+                  f"{item['mean_signed_relative_error'] * 100:.3f}% | "
+                  f"{item['mean_absolute_relative_error'] * 100:.3f}% | "
+                  f"{item['median_absolute_relative_error'] * 100:.3f}% | "
+                  f"{item['p95_absolute_relative_error'] * 100:.3f}% | "
+                  f"{item['worst_absolute_relative_error'] * 100:.3f}% |"
+              )
+          for item in sweep["event_detection"]:
+              lines.extend([
+                  "",
+                  f"Event-capture rate for {item['scenario_id']} in window "
+                  f"{item['event_window_minutes'][0]}–{item['event_window_minutes'][1]} min: "
+                  f"{item['detected_seed_count']}/{item['seed_count']} "
+                  f"({item['event_capture_rate'] * 100:.1f}%).",
+              ])
           lines.extend(["", "### SHA-256 receipts", ""])
           for label, file_path in (
-              ("fixture", fixture), ("engine", engine), ("tests", tests), ("schema", schema),
-              ("workflow", workflow),
+              ("fixture", fixture), ("engine", engine), ("tests", tests),
+              ("schema", schema), ("protocol", protocol), ("workflow", workflow),
           ):
               digest = hashlib.sha256(file_path.read_bytes()).hexdigest()
               lines.append(f"- {label}: {digest}")
           summary = "\n".join(lines) + "\n"
           Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(summary)
-          print("EXPECTED_SYNTHETIC_ONLY: 27 equal-budget comparisons recorded in job summary")
+          print("EXPECTED_SYNTHETIC_ONLY: 27 primary comparisons and 100-seed sensitivity sweep recorded")
           PY
       - name: Upload reproducible synthetic result
         uses: actions/upload-artifact@v4
