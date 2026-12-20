@@ -1311,13 +1311,17 @@ mod tests {
         execution.attach_verified_execution("test-trusted-keyring".to_owned());
         let serialized = serde_json::to_string(&execution).unwrap();
         assert!(!serialized.contains("verification_seal"));
-        let deserialized: ProviderExecutionReceipt =
-            serde_json::from_str(&serialized).unwrap();
+        let deserialized: ProviderExecutionReceipt = serde_json::from_str(&serialized).unwrap();
         assert!(!deserialized.has_verification_seal());
         bundle.provider_execution = Some(deserialized);
-        let result = evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
+        let result =
+            evaluate_with_evidence_bundle(&claim_evidence(), Some(&bundle), valid_purpose());
         assert_eq!(result.disposition, Disposition::Investigate);
-        assert!(result.bundle_reasons.contains(&EvidenceBundleReason::ProviderExecutionUnverified));
+        assert!(
+            result
+                .bundle_reasons
+                .contains(&EvidenceBundleReason::ProviderExecutionUnverified)
+        );
     }
 
     #[test]
