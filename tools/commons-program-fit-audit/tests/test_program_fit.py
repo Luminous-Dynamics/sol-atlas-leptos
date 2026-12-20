@@ -18,6 +18,11 @@ class ProgramFitTests(unittest.TestCase):
     def setUpClass(cls):
         cls.fixture = verify_programs.load_strict(FIXTURE_PATH)
 
+    def test_closed_schema_matches_all_fixture_cases(self):
+        schema_path = ROOT / "docs/research/adaptive-commons-programming/COMMONS_PROGRAM_FIT_CASES_V0_1.schema.json"
+        schema = verify_programs.load_strict(schema_path)
+        self.assertEqual([], verify_programs.validate_schema_instance(self.fixture, schema))
+
     def test_all_32_hand_authored_dispositions(self):
         results, failures = verify_programs.verify_fixture(self.fixture)
         self.assertEqual([], failures)
