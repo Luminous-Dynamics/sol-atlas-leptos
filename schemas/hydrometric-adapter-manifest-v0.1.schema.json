@@ -247,7 +247,9 @@
                     "result_acceptability_status",
                     "detection_limit_record_identity",
                     "detection_limit_comment",
-                    "wqp_profile_version"
+                    "wqp_profile_version",
+                    "daily_statistic_value",
+                    "source_record_modified_time"
                   ]
                 },
                 "transform": {
