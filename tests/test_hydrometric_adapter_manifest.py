@@ -14,6 +14,30 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
     def test_manifest_validates(self):
         self.assertEqual(validate(self.payload), [])
 
+
+    def test_waterml_gauging_measurements_and_rating_curve_keep_distinct_meanings(self):
+        adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "ogc_waterml2_part2")
+        mappings = {m["mapping_id"]: m["canonical_property"] for m in adapter["mappings"]}
+        self.assertEqual(mappings["wm2-gauging-pair"], "gauging_observation")
+        self.assertEqual(mappings["wm2-conversion-table"], "rating_conversion")
+
+    def test_sensorthings_phenomenon_time_and_result_time_are_separate(self):
+        adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "ogc_sensorthings_observations")
+        mappings = {m["mapping_id"]: m["canonical_property"] for m in adapter["mappings"]}
+        self.assertEqual(mappings["sta-result-time"], "phenomenon_time")
+        self.assertEqual(mappings["sta-result-time-result"], "result_time")
+
+    def test_whos_provider_identity_is_not_confused_with_station_identity(self):
+        adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "wmo_whos_wis2_discovery")
+        mappings = {m["mapping_id"]: m["canonical_property"] for m in adapter["mappings"]}
+        self.assertEqual(mappings["whos-provider"], "provider_identity")
+        self.assertEqual(mappings["whos-resource-link"], "service_endpoint")
+
+    def test_linked_gauge_identity_is_not_assumed_to_be_river_reach_identity(self):
+        adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "caravan_qual_bulk_dataset")
+        mapping = next(m for m in adapter["mappings"] if m["mapping_id"] == "cq-flow-link")
+        self.assertEqual(mapping["canonical_property"], "linked_gauge_identity")
+
     def test_provider_types_cover_standards_brokers_datasets_and_files(self):
         classes = {item["source_class"] for item in self.payload["adapters"]}
         self.assertTrue({"approved_standard","operational_broker","published_dataset","provider_file_template"}.issubset(classes))
