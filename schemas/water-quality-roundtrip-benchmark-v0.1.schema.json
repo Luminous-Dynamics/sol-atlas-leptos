@@ -401,6 +401,7 @@
         "fraction_uri",
         "unit_uri",
         "result_value",
+        "time_series_samples",
         "result_qualifier",
         "phenomenon_time",
         "result_time",
@@ -492,6 +493,12 @@
             "string",
             "null"
           ]
+        },
+        "time_series_samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sample_value"
+          }
         }
       }
     },
