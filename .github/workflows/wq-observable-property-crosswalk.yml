@@ -1,0 +1,42 @@
+name: Water Quality observable-property crosswalk benchmark
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/wq-observable-property-crosswalk.yml"
+      - "schemas/wq-observable-property-crosswalk-v0.1.schema.json"
+      - "research/water-infrastructure/WQ_OBSERVABLE_PROPERTY_CROSSWALK_BENCHMARK_V0_1.md"
+      - "research/water-infrastructure/WQ_OBSERVABLE_PROPERTY_CROSSWALK_FIXTURE_V0_1.json"
+      - "tools/wq-observable-property-crosswalk/**"
+      - "tests/test_wq_observable_property_crosswalk.py"
+  push:
+    branches:
+      - "research/wq-vocabulary-alignment-v0-1"
+    paths:
+      - ".github/workflows/wq-observable-property-crosswalk.yml"
+      - "schemas/wq-observable-property-crosswalk-v0.1.schema.json"
+      - "research/water-infrastructure/WQ_OBSERVABLE_PROPERTY_CROSSWALK_BENCHMARK_V0_1.md"
+      - "research/water-infrastructure/WQ_OBSERVABLE_PROPERTY_CROSSWALK_FIXTURE_V0_1.json"
+      - "tools/wq-observable-property-crosswalk/**"
+      - "tests/test_wq_observable_property_crosswalk.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact ref
+        uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validator dependency
+        run: python -m pip install --disable-pip-version-check jsonschema==4.26.0
+      - name: Validate observable-property mappings
+        run: python tools/wq-observable-property-crosswalk/validate.py
+      - name: Run adversarial crosswalk tests
+        run: python -m unittest discover -s tests -p "test_wq_observable_property_crosswalk.py" -v
