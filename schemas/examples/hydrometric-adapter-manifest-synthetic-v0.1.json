@@ -78,16 +78,16 @@
         },
         {
           "mapping_id": "wm2-gauging-pair",
-          "source_property": "GaugingObservation.inputValue/outputValue",
-          "canonical_property": "gauging_method",
+          "source_property": "GaugingObservation.inputValue/outputValue as a simultaneous measured pair",
+          "canonical_property": "gauging_observation",
           "transform": "semantic_mapping",
           "reversible": true,
           "lossy": false
         },
         {
           "mapping_id": "wm2-conversion-table",
-          "source_property": "ConversionTable.point",
-          "canonical_property": "rating_version",
+          "source_property": "ConversionTable.point values",
+          "canonical_property": "rating_conversion",
           "transform": "semantic_mapping",
           "reversible": true,
           "lossy": false
@@ -144,7 +144,7 @@
         },
         {
           "mapping_id": "sta-result-time",
-          "source_property": "Observation.phenomenonTime/resultTime",
+          "source_property": "Observation.phenomenonTime",
           "canonical_property": "phenomenon_time",
           "transform": "semantic_mapping",
           "reversible": true,
@@ -162,6 +162,14 @@
           "mapping_id": "sta-unit",
           "source_property": "ObservedProperty.unitOfMeasurement",
           "canonical_property": "original_unit",
+          "transform": "identity",
+          "reversible": true,
+          "lossy": false
+        },
+        {
+          "mapping_id": "sta-result-time-result",
+          "source_property": "Observation.resultTime",
+          "canonical_property": "result_time",
           "transform": "identity",
           "reversible": true,
           "lossy": false
@@ -210,8 +218,8 @@
       "mappings": [
         {
           "mapping_id": "whos-provider",
-          "source_property": "Provider/service catalogue identity",
-          "canonical_property": "station_identity",
+          "source_property": "Provider and data source catalogue identifier",
+          "canonical_property": "provider_identity",
           "transform": "semantic_mapping",
           "reversible": true,
           "lossy": false
@@ -219,7 +227,7 @@
         {
           "mapping_id": "whos-resource-link",
           "source_property": "Service endpoint and dataset resource metadata",
-          "canonical_property": "source_rights",
+          "canonical_property": "service_endpoint",
           "transform": "semantic_mapping",
           "reversible": true,
           "lossy": false
@@ -293,8 +301,8 @@
         },
         {
           "mapping_id": "cq-flow-link",
-          "source_property": "linked gauge_id streamflow series",
-          "canonical_property": "reach_identity",
+          "source_property": "Linked streamflow gauge_id identifier",
+          "canonical_property": "linked_gauge_identity",
           "transform": "semantic_mapping",
           "reversible": true,
           "lossy": false
