@@ -9,6 +9,7 @@ from benchmark import (
     interpolate_sparse_concentration,
     sample_equal_budget,
     sample_flow_stratified,
+    sample_flow_plus_random_sentinels,
     validate_series,
 )
 
@@ -75,7 +76,11 @@ class FluxBenchmarkTests(unittest.TestCase):
 
     def test_sampling_plans_respect_exact_equal_budget_and_endpoints(self):
         series = points([(i, 1.0 + i / 10, 2.0) for i in range(30)])
-        for plan in (sample_equal_budget(series, 8), sample_flow_stratified(series, 8)):
+        for plan in (
+            sample_equal_budget(series, 8),
+            sample_flow_stratified(series, 8),
+            sample_flow_plus_random_sentinels(series, 8),
+        ):
             self.assertEqual(len(plan), 8)
             self.assertEqual(plan[0], 0)
             self.assertEqual(plan[-1], len(series) - 1)
@@ -90,11 +95,30 @@ class FluxBenchmarkTests(unittest.TestCase):
         self.assertNotIn(550, sample_times)
         self.assertEqual(len(sample_times), 13)
 
+    def test_random_sentinels_are_deterministic_and_concentration_blind(self):
+        series = points([(i, 0.5 + i / 50, 1.0 + i / 10) for i in range(80)])
+        mutated = [dict(p, c_mg_l=p["c_mg_l"] + 1000.0) for p in series]
+        first = sample_flow_plus_random_sentinels(series, 13, seed=20261220)
+        second = sample_flow_plus_random_sentinels(series, 13, seed=20261220)
+        concentration_mutated = sample_flow_plus_random_sentinels(mutated, 13, seed=20261220)
+        self.assertEqual(first, second)
+        self.assertEqual(first, concentration_mutated)
+        self.assertEqual(len(first), 13)
+        self.assertEqual(first[0], 0)
+        self.assertEqual(first[-1], len(series) - 1)
+
+    def test_hybrid_sampler_rejects_invalid_budget_and_seed(self):
+        series = points([(i, 1.0, 1.0) for i in range(20)])
+        with self.assertRaises(ValueError):
+            sample_flow_plus_random_sentinels(series, 3)
+        with self.assertRaises(ValueError):
+            sample_flow_plus_random_sentinels(series, 8, seed=True)
+
     def test_fixture_is_synthetic_and_produces_all_comparisons(self):
         fixture_path = Path(__file__).resolve().parents[2] / "research/water-infrastructure/RIVER_POLLUTANT_FLUX_SYNTHETIC_FIXTURE_V0_1.json"
         result = benchmark_fixture(fixture_path)
         self.assertEqual(result["status"], "SYNTHETIC_ONLY")
-        self.assertEqual(len(result["results"]), 18)
+        self.assertEqual(len(result["results"]), 27)
         self.assertTrue(all(r["sample_count"] == 13 for r in result["results"]))
 
 
