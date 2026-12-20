@@ -7,7 +7,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from validate_one_health_evidence import validate
+from tools.validate_one_health_evidence import validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
