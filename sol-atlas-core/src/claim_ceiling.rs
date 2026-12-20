@@ -1033,6 +1033,45 @@ mod tests {
     }
 
     #[test]
+    fn wrong_stage_owner_ids_are_rejected_during_deserialization() {
+        let mut fixture: serde_json::Value = serde_json::from_str(include_str!(
+            "../tests/fixtures/aquafabric-claim-ceiling-composition-v0.1.json"
+        ))
+        .expect("frozen fixture parses");
+        let case = &mut fixture["cases"][0];
+
+        case["source_stage"]["artifact_id"] = serde_json::json!("xswc");
+        assert!(serde_json::from_value::<FrozenCase>(case.clone()).is_err());
+
+        let mut fixture: serde_json::Value = serde_json::from_str(include_str!(
+            "../tests/fixtures/aquafabric-claim-ceiling-composition-v0.1.json"
+        ))
+        .expect("frozen fixture parses");
+        let case = &mut fixture["cases"][0];
+        case["physical_stage"]["artifact_id"] = serde_json::json!("hsacb");
+        assert!(serde_json::from_value::<FrozenCase>(case.clone()).is_err());
+
+        let mut fixture: serde_json::Value = serde_json::from_str(include_str!(
+            "../tests/fixtures/aquafabric-claim-ceiling-composition-v0.1.json"
+        ))
+        .expect("frozen fixture parses");
+        let case = &mut fixture["cases"][0];
+        case["outcome_stage"]["artifact_id"] = serde_json::json!("xswc");
+        assert!(serde_json::from_value::<FrozenCase>(case.clone()).is_err());
+    }
+
+    #[test]
+    fn unknown_stage_fields_are_rejected_during_deserialization() {
+        let mut fixture: serde_json::Value = serde_json::from_str(include_str!(
+            "../tests/fixtures/aquafabric-claim-ceiling-composition-v0.1.json"
+        ))
+        .expect("frozen fixture parses");
+        let case = &mut fixture["cases"][0];
+        case["source_stage"]["silent_override"] = serde_json::json!(true);
+        assert!(serde_json::from_value::<FrozenCase>(case.clone()).is_err());
+    }
+
+    #[test]
     fn rights_downgrade_never_preserves_causal_eligibility() {
         let fixture = frozen_fixture();
         let case = fixture
