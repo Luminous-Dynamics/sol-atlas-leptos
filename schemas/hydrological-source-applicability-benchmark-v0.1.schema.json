@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/blob/main/schemas/hydrological-source-applicability-benchmark-v0.1.schema.json",
+  "title": "Hydrological Source Applicability Benchmark v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["benchmark_id", "version", "claim_ceiling", "sources", "cases"],
+  "properties": {
+    "benchmark_id": {"const": "AQUAFABRIC-SOURCE-APPLICABILITY-001"},
+    "version": {"const": "0.1.0"},
+    "claim_ceiling": {"const": "SYNTHETIC_METADATA_APPLICABILITY_ONLY"},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source"}
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/case"}
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id", "catalog_source_id", "publisher", "product_name", "product_version",
+        "source_url", "observed_variable", "modality", "spatial_support_class",
+        "nominal_spatial_resolution_m", "supported_target_scales", "temporal_support_kind",
+        "temporal_support_seconds", "coverage_status", "coverage_regions",
+        "permitted_claim_scopes", "prohibited_claim_scopes", "source_state",
+        "version_pinned", "licence_state"
+      ],
+      "properties": {
+        "profile_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "catalog_source_id": {"type": "string", "minLength": 2},
+        "publisher": {"type": "string", "minLength": 2},
+        "product_name": {"type": "string", "minLength": 2},
+        "product_version": {"type": "string", "minLength": 2},
+        "source_url": {"type": "string", "pattern": "^https://"},
+        "observed_variable": {"type": "string", "minLength": 2},
+        "modality": {
+          "enum": ["in_situ", "satellite_derived", "satellite_gauge_merged", "static_reference", "administrative_statistic", "model_derived", "unknown"]
+        },
+        "spatial_support_class": {
+          "enum": ["raster_grid", "coarse_gravity_grid", "regional_map", "nested_basin_vectors", "country_statistics", "unspecified"]
+        },
+        "nominal_spatial_resolution_m": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "supported_target_scales": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["site", "reach", "catchment", "regional", "country", "continental"]}
+        },
+        "temporal_support_kind": {"enum": ["static", "time_series", "unknown"]},
+        "temporal_support_seconds": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "coverage_status": {"enum": ["known", "partial", "unknown"]},
+        "coverage_regions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 2}
+        },
+        "permitted_claim_scopes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 2}
+        },
+        "prohibited_claim_scopes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 2}
+        },
+        "source_state": {
+          "enum": ["metadata_only", "sample_downloaded", "ingested_not_validated", "independently_validated"]
+        },
+        "version_pinned": {"type": "boolean"},
+        "licence_state": {
+          "enum": ["open_attribution_required", "product_specific_review_required", "portal_or_request_terms", "unknown"]
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "description", "source_profile_id", "task", "expected_disposition", "expected_reason_codes"],
+      "properties": {
+        "case_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "description": {"type": "string", "minLength": 8},
+        "source_profile_id": {"type": "string"},
+        "task": {"$ref": "#/$defs/task"},
+        "expected_disposition": {"enum": ["SCREENING_CANDIDATE", "INVESTIGATE", "REJECT"]},
+        "expected_reason_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "scope_prohibited", "claim_scope_not_permitted", "region_coverage_unknown",
+              "region_coverage_partial", "region_not_covered", "spatial_support_unknown",
+              "spatial_support_incompatible", "spatial_resolution_unknown",
+              "spatial_resolution_too_coarse", "temporal_support_unknown",
+              "temporal_support_incompatible", "temporal_support_too_coarse",
+              "source_state_below_minimum", "product_version_unpinned",
+              "licence_review_required", "attribution_not_acknowledged"
+            ]
+          }
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_scope", "target_region", "target_scale", "temporal_requirement",
+        "max_spatial_resolution_m", "max_temporal_interval_seconds",
+        "minimum_source_state", "requires_version_pin", "payload_access_requested",
+        "attribution_acknowledged"
+      ],
+      "properties": {
+        "claim_scope": {"type": "string", "minLength": 2},
+        "target_region": {"type": "string", "minLength": 2},
+        "target_scale": {"enum": ["site", "reach", "catchment", "regional", "country", "continental"]},
+        "temporal_requirement": {"enum": ["none", "static", "time_series"]},
+        "max_spatial_resolution_m": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "max_temporal_interval_seconds": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "minimum_source_state": {
+          "enum": ["metadata_only", "sample_downloaded", "ingested_not_validated", "independently_validated"]
+        },
+        "requires_version_pin": {"type": "boolean"},
+        "payload_access_requested": {"type": "boolean"},
+        "attribution_acknowledged": {"type": "boolean"}
+      }
+    }
+  }
+}
