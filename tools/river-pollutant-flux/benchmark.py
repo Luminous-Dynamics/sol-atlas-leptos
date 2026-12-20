@@ -200,7 +200,9 @@ def benchmark_fixture(path):
         "benchmark_id": fixture.get("benchmark_id"),
         "sample_budget": 13,
         "sentinel_seed": sentinel_seed,
-        "sentinel_fraction": 0.25,
+        "sentinel_fraction_target": 0.25,
+        "sentinel_count": max(1, 13 // 4),
+        "sentinel_fraction_actual": max(1, 13 // 4) / 13,
         "results": [],
         "sentinel_seed_sweep": {
             "seed_range": [0, 99],
