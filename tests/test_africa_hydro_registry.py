@@ -120,7 +120,7 @@ class AfricaHydroRegistryTests(unittest.TestCase):
         )
         self.assertEqual(record["ingestion_status"], "metadata_only")
         self.assertTrue(any("not a verified discharge time series" in item for item in record["known_limitations"]))
-        self.assertTrue(any("2025-09-15" in item for item in record["temporal_coverage"]))
+        self.assertIn("2025-09-15", record["temporal_coverage"])
         self.assertTrue(any("2016 report" in item for item in record["known_limitations"]))
 
     def test_dwj30_station_is_historical_metadata_not_current_monitoring(self) -> None:
@@ -131,7 +131,7 @@ class AfricaHydroRegistryTests(unittest.TestCase):
         self.assertEqual(record["ingestion_status"], "metadata_only")
         self.assertIn("2005-01-12 to 2010-02-23", record["temporal_coverage"])
         self.assertTrue(any("not evidence of current monitoring" in item for item in record["known_limitations"]))
-        self.assertTrue(any("do not interpret 124 samples as regular cadence" in item for item in record["known_limitations"]))
+        self.assertTrue(any("Do not interpret 124 samples as regular cadence" in item for item in record["known_limitations"]))
 
     def test_nwu_historical_dataset_requires_station_id_match_before_coverage_claim(self) -> None:
         record = next(
