@@ -366,14 +366,14 @@ mod integration_tests {
         for year in (0..500).step_by(25) {
             for colony in colonies_at_year(year) {
                 assert!(
-                    colony.self_sufficiency >= 0.0 && colony.self_sufficiency <= 1.0,
+                    (0.0..=1.0).contains(&colony.self_sufficiency),
                     "Self-sufficiency out of range for {} at year {}: {}",
                     colony.name,
                     year,
                     colony.self_sufficiency
                 );
                 assert!(
-                    colony.phi >= 0.0 && colony.phi <= 1.0,
+                    (0.0..=1.0).contains(&colony.phi),
                     "Phi out of range for {} at year {}: {}",
                     colony.name,
                     year,
