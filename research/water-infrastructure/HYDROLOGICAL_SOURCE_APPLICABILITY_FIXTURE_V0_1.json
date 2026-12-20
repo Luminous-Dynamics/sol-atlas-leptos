@@ -259,8 +259,6 @@
         "site_station_metadata_discovery"
       ],
       "prohibited_claim_scopes": [
-        "site_water_quality_time_series",
-        "site_discharge_time_series",
         "pollutant_mass_load",
         "current_station_operational_status"
       ],
@@ -293,7 +291,6 @@
         "national_monitoring_network_discovery"
       ],
       "prohibited_claim_scopes": [
-        "jukskei_reach_water_quality_trend",
         "current_water_quality_compliance",
         "continuous_water_quality",
         "pollutant_mass_load"
