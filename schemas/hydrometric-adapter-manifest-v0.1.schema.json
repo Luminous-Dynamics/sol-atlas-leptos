@@ -193,7 +193,12 @@
                     "operational_control_state",
                     "source_rights",
                     "raw_payload_checksum",
-                    "transform_version"
+                    "transform_version",
+                    "raw_observation_value",
+                    "processed_value",
+                    "censoring_status",
+                    "imputation_method",
+                    "outlier_status"
                   ]
                 },
                 "transform": {
@@ -224,6 +229,62 @@
             "uniqueItems": true,
             "items": {
               "type": "string"
+            }
+          },
+          "censoring_and_processing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "raw_observation_field",
+              "processed_observation_field",
+              "source_flag_field",
+              "processed_flag_field",
+              "detection_limit_field",
+              "imputation_method_field",
+              "left_censored_flag",
+              "outlier_flag",
+              "ros_min_detects",
+              "ros_min_detect_fraction",
+              "substitution_method",
+              "processed_values_are_raw_observations"
+            ],
+            "properties": {
+              "raw_observation_field": {
+                "const": "raw_obs"
+              },
+              "processed_observation_field": {
+                "const": "obs"
+              },
+              "source_flag_field": {
+                "const": "limit_flag"
+              },
+              "processed_flag_field": {
+                "const": "flag"
+              },
+              "detection_limit_field": {
+                "const": "detection_limit"
+              },
+              "imputation_method_field": {
+                "const": "imputation_method"
+              },
+              "left_censored_flag": {
+                "const": "<"
+              },
+              "outlier_flag": {
+                "const": "*"
+              },
+              "ros_min_detects": {
+                "const": 5
+              },
+              "ros_min_detect_fraction": {
+                "const": 0.5
+              },
+              "substitution_method": {
+                "const": "LOD/2"
+              },
+              "processed_values_are_raw_observations": {
+                "const": false
+              }
             }
           }
         }
