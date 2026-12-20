@@ -158,7 +158,8 @@ class UpstreamArtifactBindingTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp_dir = tempfile.TemporaryDirectory()
         self.repo = Path(self.temp_dir.name)
-        self._git("init", "--quiet")
+        self._git("init", "--quiet", "--initial-branch=main")
+        self._git("config", "commit.gpgsign", "false")
         self._git("config", "user.name", "AquaFabric Test")
         self._git("config", "user.email", "aquafabric-test@example.invalid")
         self._git("remote", "add", "origin", "https://github.com/Luminous-Dynamics/sol-atlas-leptos.git")
@@ -183,6 +184,7 @@ class UpstreamArtifactBindingTests(unittest.TestCase):
                 "artifact_id": artifact_id,
                 "repository": "Luminous-Dynamics/sol-atlas-leptos",
                 "commit_sha": self.commit_sha,
+                "fetch_ref": f"refs/pull/{1053 if artifact_id == 'hsacb' else (1048 if artifact_id == 'xswc' else 1050)}/head",
                 "owner_issue_or_pr": "test",
                 "files": [{"path": path, "blob_sha": blob_sha}],
             })
@@ -232,6 +234,12 @@ class UpstreamArtifactBindingTests(unittest.TestCase):
     def test_path_traversal_in_manifest_is_rejected(self) -> None:
         manifest = self.manifest()
         manifest["upstream_artifacts"][0]["files"][0]["path"] = "../outside.json"
+        with self.assertRaises(VerificationError):
+            verify_manifest(manifest, self.repo, fetch_missing_commits=False)
+
+    def test_raw_commit_sha_without_advertised_pull_ref_is_rejected(self) -> None:
+        manifest = self.manifest()
+        manifest["upstream_artifacts"][0]["fetch_ref"] = self.commit_sha
         with self.assertRaises(VerificationError):
             verify_manifest(manifest, self.repo, fetch_missing_commits=False)
 
