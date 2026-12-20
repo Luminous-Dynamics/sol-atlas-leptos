@@ -130,3 +130,41 @@ These are proposed research targets, not regulatory tolerances or current perfor
 ## 9. Claim boundary
 
 This document is a global research protocol. Caravan-Qual and other archives are candidate inputs with their own limitations and access conditions. No global empirical load benchmark, global source attribution, field validation, health-risk conclusion or superiority over LOADEST/WRTDS is claimed.
+
+## 10. Censoring-aware load estimation: a required SOTA comparison
+
+Caravan-Qual's public preprocessing implementation preserves a limit_flag/flag field, detection limits and an imputation_method, and can fill below-detection values using ROS or an LOD/2 substitution/fallback. These are useful harmonization outputs, but a processed point value is not an uncensored measurement. A global ingestion pipeline must retain the raw observation, processed value, censoring flag, detection limit, imputation method, original unit and source payload separately.
+
+This distinction is not merely bookkeeping. The Australian and New Zealand water-quality monitoring guidance warns that replacing a substantial number of below-detection observations by constants can underestimate variance and bias ordinary analyses; surrogate replacement is limited to exploratory use, not inferential confidence intervals or hypothesis tests. It says censored flags must be retained and tracked: https://www.waterquality.gov.au/anz-guidelines/monitoring/data-analysis/data-preparation
+
+### Comparator stack
+
+For censored concentration distributions and water-quality summaries, compare:
+- ROS / robust ROS with multiple detection limits and diagnostics;
+- parametric maximum-likelihood models under declared distributional assumptions;
+- nonparametric Kaplan-Meier where its censoring assumptions and endpoint are appropriate;
+- sensitivity bounds from lower/upper censoring limits and simple substitution baselines.
+
+For river contaminant loads, include the more directly relevant comparator:
+- Cohn adjusted maximum likelihood estimator (AMLE) for Type I censored water-quality data. The published method specifically targets contaminant loads in rivers, applies adjusted maximum likelihood to censoring, and develops a framework to track uncertainty components: https://doi.org/10.1029/2004WR003833
+
+Do not treat ROS summary-statistic estimation, ROS point imputation, censored regression and AMLE load estimation as interchangeable algorithms. They estimate different quantities under different assumptions. Each baseline must receive the same sample schedule, flow information, detection-limit metadata and calibration information.
+
+### Censoring challenge matrix
+
+The next empirical/synthetic extension should vary:
+- censoring fractions from 0% through 10%, 25%, 50%, 70% and 80%;
+- one fixed versus multiple time-varying laboratory detection limits;
+- left-censoring with flagged outliers, nondetect clusters and seasonal changes in analytical method;
+- concentration-discharge dependence and changing flow regimes;
+- missed high-flow events and short concentration pulses;
+- raw detected observations versus ROS-imputed and LOD/2-substituted point values.
+
+Score bias in mean concentration and transported load separately; prediction-interval coverage and width; sensitivity to the censoring fraction and detection-limit changes; method failure rate; and whether the method correctly propagates imputation or model uncertainty. Do not award a statistical method an artificial advantage by allowing it to see future samples or more laboratory results than other methods.
+
+### WRTDS development frontier
+
+A 2026 review of fifteen years of WRTDS development identifies incorporation of censored observations, antecedent discharge, hysteresis, nonstationary flow normalization, multiconstituent modelling and more complete uncertainty quantification as continuing methodological issues. These become explicit RPFB extension axes rather than optional future notes: https://doi.org/10.1021/acs.est.5c12895
+
+The improvement target is not to discard LOADEST, WRTDS or AMLE. It is to build an auditable comparison harness and then improve specific weaknesses—censoring, event pulses, changing rating controls, antecedent hydrology and spatial transfer—under matched information budgets.
+
