@@ -65,7 +65,7 @@ This is an evidence-orchestrated federation of specialist models, not a monolith
 - Zero internal edges included in outer-boundary totals.
 - Zero unknown-to-zero coercions.
 - Zero unexplained residuals promoted to leakage or consumption.
-- At least 10,000 deterministic adversarial mutations rejected for every pinned validator release. Current v0.1 local result: 10,000/10,000 mutations of one synthetic fixture rejected; not field qualification.
+- At least 10,000 deterministic adversarial cases per pinned validator release, with fault injections rejected and in-tolerance controls accepted. Current v0.1 exact-head Actions result: 9,286 injected faults rejected, 714 explicit in-tolerance controls accepted, zero unexpected outcomes; one synthetic fixture only, not field qualification.
 
 ### Hydraulic model composition
 - Reproduce Net3, then C-Town, then E-Town.
@@ -119,3 +119,32 @@ This is an evidence-orchestrated federation of specialist models, not a monolith
 - OGC SensorThings API 2.0: https://docs.ogc.org/is/23-019/23-019.html
 - OGC WaterML 2.0: https://www.ogc.org/standards/waterml/
 - HydroServer (2025), DOI 10.1016/j.envsoft.2025.106637: https://doi.org/10.1016/j.envsoft.2025.106637
+
+
+## Additional 2026 research update — 20 December 2026
+
+### New physics-informed and algorithm-informed WDN models
+
+Three relevant 2026 papers sharpen the competitive baseline:
+
+- **PI-HydroGNN (Scientific Reports, 18 June 2026)** evaluates Net3, C-Town and Anytown using 60-day EPANET-generated scenarios. It reports study-specific gains in pump energy, leak-detection F1, pressure RMSE and pressure violations versus its selected data-driven baselines. These figures are not directly comparable to a different benchmark split or real utility trial. DOI: https://doi.org/10.1038/s41598-026-57290-y
+- **Algorithm-informed GNN (Reliability Engineering & System Safety, January 2026)** pretrains graph models to emulate max-flow algorithmic reasoning, then transfers that representation to hydraulic pressure inference and leak localization under sparse sensing. This suggests a useful research lane: compare learned representations against algorithmic invariants, not just generic GNN/Transformer baselines. DOI: https://doi.org/10.1016/j.ress.2025.111494
+- **PhiGIP (Water Research, October 2026)** reports global state inference from sparse pressure observations, including benchmark and real-network results. Its real-network claims and sensor density must be evaluated on their own evidence boundary; do not transfer headline accuracy to Jukskei without an equivalent measurement protocol. DOI: https://doi.org/10.1016/j.watres.2026.126386
+
+WaterBenchmarkHub's public catalogue confirms the value of staged public reproducibility: Net3 for smoke/reference runs, C-Town for mid-size operational comparisons and E-Town for larger intermittent-supply scenarios. Exact network inventory and licensing must be pinned from the dataset version actually acquired:
+- Net3: https://waterfutures.github.io/WaterBenchmarkHub/benchmarks/network-Net3.html
+- C-Town: https://waterfutures.github.io/WaterBenchmarkHub/benchmarks/network-CTown.html
+- E-Town: https://waterfutures.github.io/WaterBenchmarkHub/benchmarks/network-ETown.html
+- Hub and package: https://github.com/WaterFutures/WaterBenchmarkHub
+
+### What this changes in our benchmark design
+
+Do not set the goal as “beat the latest GNN on accuracy.” Instead:
+1. Reproduce the published dataset generation and exact baselines first.
+2. Split by complete topology, operating regime, leak size, pressure-control regime and time; add site-held-out tests when data access permits.
+3. Compare physics-only, algorithm-informed, physics-informed GNN, Transformer, tree ensembles and hybrid residual methods under matched sensor, compute and training-data budgets.
+4. Score Top-1/Top-5 localization, graph-distance error, leak-size calibration, false dispatch, abstention and performance under sensor failure—not just binary detection F1.
+5. Require hydraulic/service constraints to hold on every admitted proposal; report worst-stratum performance and uncertainty, not only average accuracy.
+6. Separate synthetic benchmark performance, laboratory transfer and utility field performance into distinct evidence tiers.
+
+The defensible AquaFabric differentiation remains cross-domain evidence composition and independently adjudicated outcomes. These papers make it more important to benchmark strong specialist models fairly, not to claim that a new integrated platform replaces them.
