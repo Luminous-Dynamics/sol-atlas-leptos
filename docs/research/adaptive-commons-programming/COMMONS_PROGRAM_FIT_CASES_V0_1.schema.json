@@ -47,48 +47,17 @@
       "minItems": 3,
       "maxItems": 3,
       "items": {
-        "type": "object",
-        "required": [
-          "activity_id",
-          "functional_unit",
-          "required_capabilities",
-          "required_minutes",
-          "demand_people",
-          "quality_profile"
-        ],
-        "properties": {
-          "activity_id": {
-            "type": "string"
-          },
-          "functional_unit": {
-            "type": "string"
-          },
-          "required_capabilities": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "required_minutes": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "demand_people": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "quality_profile": {
-            "type": "string"
-          }
-        }
+        "$ref": "#/$defs/activity"
       }
     },
     "scenarios": {
       "type": "array",
       "minItems": 8,
+      "maxItems": 8,
       "uniqueItems": true,
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "cases": {
@@ -101,6 +70,396 @@
     }
   },
   "$defs": {
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activity_id",
+        "label",
+        "functional_unit",
+        "required_capabilities",
+        "required_minutes",
+        "demand_people",
+        "quality_profile"
+      ],
+      "properties": {
+        "activity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "functional_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "demand_people": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quality_profile": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_id",
+        "activity_basket_id",
+        "beneficiary_scope",
+        "quality_profile",
+        "programme_window_minutes",
+        "required_activity_ids"
+      ],
+      "properties": {
+        "scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "activity_basket_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "beneficiary_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quality_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "programme_window_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "required_activity_ids": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capacity_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_people",
+        "state",
+        "scope_id",
+        "owner",
+        "revision"
+      ],
+      "properties": {
+        "max_people": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "CURRENT",
+            "STALE",
+            "UNKNOWN",
+            "REVOKED"
+          ]
+        },
+        "scope_id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      }
+    },
+    "status_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "scope_id",
+        "owner",
+        "revision"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "PASS",
+            "BLOCKED",
+            "CURRENT",
+            "STALE",
+            "UNKNOWN",
+            "REVOKED"
+          ]
+        },
+        "scope_id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      }
+    },
+    "storage_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capacity_units",
+        "state",
+        "scope_id",
+        "revision"
+      ],
+      "properties": {
+        "capacity_units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "state": {
+          "enum": [
+            "CURRENT",
+            "STALE",
+            "UNKNOWN",
+            "REVOKED"
+          ]
+        },
+        "scope_id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      }
+    },
+    "owner_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "scope_id",
+        "owner",
+        "revision"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "CURRENT",
+            "STALE",
+            "UNKNOWN",
+            "REVOKED"
+          ]
+        },
+        "scope_id": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "claim_ceiling": {
+          "type": "string"
+        }
+      }
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "room_id",
+        "revision",
+        "area_m2",
+        "capabilities",
+        "capacity_evidence",
+        "accessibility_evidence",
+        "egress_evidence",
+        "storage_evidence"
+      ],
+      "properties": {
+        "room_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "area_m2": {
+          "type": "number",
+          "minimum": 0
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "capacity_evidence": {
+          "$ref": "#/$defs/capacity_evidence"
+        },
+        "accessibility_evidence": {
+          "$ref": "#/$defs/status_evidence"
+        },
+        "egress_evidence": {
+          "$ref": "#/$defs/status_evidence"
+        },
+        "storage_evidence": {
+          "$ref": "#/$defs/storage_evidence"
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pair_id",
+        "activity_ids",
+        "concurrent_disposition",
+        "time_share_disposition",
+        "evidence"
+      ],
+      "properties": {
+        "pair_id": {
+          "type": "string"
+        },
+        "activity_ids": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "concurrent_disposition": {
+          "enum": [
+            "CO_USE_COMPATIBLE",
+            "TIME_SHARE_ONLY",
+            "SEPARATION_REQUIRED",
+            "NOT_SUPPORTED",
+            "UNKNOWN"
+          ]
+        },
+        "time_share_disposition": {
+          "enum": [
+            "ALLOWED",
+            "NOT_ALLOWED",
+            "UNKNOWN"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/owner_evidence"
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_activity",
+        "to_activity",
+        "setup_minutes",
+        "teardown_minutes",
+        "cleaning_minutes",
+        "inspection_minutes",
+        "responsible_staff_minutes",
+        "storage_required_units",
+        "operator_state",
+        "evidence"
+      ],
+      "properties": {
+        "from_activity": {
+          "type": "string"
+        },
+        "to_activity": {
+          "type": "string"
+        },
+        "setup_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "teardown_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cleaning_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inspection_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "responsible_staff_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "storage_required_units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operator_state": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/owner_evidence"
+        }
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activity_id",
+        "room_id",
+        "start_minute",
+        "end_minute"
+      ],
+      "properties": {
+        "activity_id": {
+          "type": "string"
+        },
+        "room_id": {
+          "type": "string"
+        },
+        "start_minute": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_minute": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
     "case": {
       "type": "object",
       "additionalProperties": false,
@@ -123,7 +482,8 @@
           "minLength": 1
         },
         "scenario_id": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
         "arm": {
           "enum": [
@@ -134,36 +494,45 @@
           ]
         },
         "scope": {
-          "type": "object",
-          "required": [
-            "scope_id",
-            "activity_basket_id",
-            "beneficiary_scope",
-            "quality_profile",
-            "programme_window_minutes",
-            "required_activity_ids"
-          ]
+          "$ref": "#/$defs/scope"
         },
         "activities": {
           "type": "array",
           "minItems": 3,
-          "maxItems": 3
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/activity"
+          }
         },
         "rooms": {
           "type": "array",
-          "minItems": 4
+          "minItems": 4,
+          "items": {
+            "$ref": "#/$defs/room"
+          }
         },
         "compatibility": {
           "type": "array",
-          "minItems": 3
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/compatibility"
+          }
         },
         "transitions": {
-          "type": "array"
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/transition"
+          }
         },
         "assignments": {
           "type": "array",
           "minItems": 3,
-          "maxItems": 3
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/assignment"
+          }
         },
         "expected_disposition": {
           "enum": [
@@ -176,6 +545,7 @@
         },
         "expected_reason_codes": {
           "type": "array",
+          "uniqueItems": true,
           "items": {
             "type": "string"
           }
