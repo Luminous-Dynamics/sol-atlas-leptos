@@ -19,6 +19,21 @@ REQUIRED_TESTS = {
     "uncertainty_preserved", "quality_and_censoring_flags_preserved", "unknown_fields_preserved",
     "missing_values_not_zero_filled", "license_and_access_policy_retained",
 }
+REQUIRED_CARAVAN_TESTS = {
+    "raw_observation_preserved_separately_from_processed_value",
+    "left_censoring_flag_and_detection_limit_preserved",
+    "imputation_method_preserved_and_not_relabelled_as_observed",
+    "outlier_flag_preserved_without_silent_deletion",
+}
+REQUIRED_CARAVAN_MAPPINGS = {
+    ("raw_obs", "raw_observation_value"),
+    ("obs", "processed_value"),
+    ("limit_flag", "quality_flag"),
+    ("flag", "censoring_status"),
+    ("detection_limit", "detection_limit"),
+    ("imputation_method", "imputation_method"),
+    ("raw_unit", "original_unit"),
+}
 
 def validate(payload: dict) -> list[str]:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -51,6 +66,37 @@ def validate(payload: dict) -> list[str]:
                 errors.append(f"{name}/{mapping['mapping_id']}: lossy mapping requires a reason")
             if mapping["canonical_property"] in {"station_identity", "rating_version", "vertical_datum"} and mapping["lossy"]:
                 errors.append(f"{name}/{mapping['mapping_id']}: critical identity/datum mapping cannot be lossy")
+        if name == "caravan_qual_bulk_dataset":
+            semantics = item.get("censoring_and_processing")
+            if not isinstance(semantics, dict):
+                errors.append(f"{name}: censoring_and_processing semantics are required")
+            else:
+                expected_semantics = {
+                    "raw_observation_field": "raw_obs",
+                    "processed_observation_field": "obs",
+                    "source_flag_field": "limit_flag",
+                    "processed_flag_field": "flag",
+                    "detection_limit_field": "detection_limit",
+                    "imputation_method_field": "imputation_method",
+                    "left_censored_flag": "<",
+                    "outlier_flag": "*",
+                    "ros_min_detects": 5,
+                    "ros_min_detect_fraction": 0.5,
+                    "substitution_method": "LOD/2",
+                    "processed_values_are_raw_observations": False,
+                }
+                for key, expected in expected_semantics.items():
+                    if semantics.get(key) != expected:
+                        errors.append(f"{name}: {key} must equal {expected!r}")
+            actual_mappings = {
+                (mapping["source_property"].split(" ")[0], mapping["canonical_property"])
+                for mapping in item["mappings"]
+            }
+            for required_mapping in REQUIRED_CARAVAN_MAPPINGS:
+                if required_mapping not in actual_mappings:
+                    errors.append(f"{name}: required censoring/provenance mapping missing: {required_mapping}")
+            if not REQUIRED_CARAVAN_TESTS.issubset(set(item["conformance_tests"])):
+                errors.append(f"{name}: censoring/imputation conformance tests are incomplete")
         if item["raw_payload_preserved"] is not True:
             errors.append(f"{name}: raw payload must be preserved")
         if item["missing_value_policy"] != "block_and_preserve":
