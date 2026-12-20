@@ -377,6 +377,14 @@ A separate DWS 2013 Ecological Water Requirements Report appendix lists historic
 
 The appendix is a station-inventory discovery source, not a release of the raw sample table. It does not identify each sample's analyte, exact collection timestamp, units, analytical method, detection limit or QA/QC in this station list. Counts are therefore not interpreted as a monthly cadence or as evidence of a continuous series. Request the station-level raw values and laboratory metadata from DWS RQIS. Source: DWS, *Ecological Water Requirements Report*, final June 2013, Appendix C, pp. 71 onward: https://www.dws.gov.za/wem/WRCS/doc/mma/Main%20EWR%20report%20_Final.pdf#page=71.
 
+### 16.6.1 Additional legacy station and national chemistry leads
+
+A DWS RQIS regional WMS station listing separately identifies **100000782 — Dwj 30 Jukskei upstream of the confluence with the Crocodile**, at published coordinates -25.88890, 27.93300, with 124 displayed samples from 2005-01-12 to 2010-02-23. This is a concrete downstream station request lead, not evidence of post-2010 monitoring. The index does not expose the per-sample analytes, timestamps, methods, QA/QC or discharge alignment. Source: https://www.dwa.gov.za/IWQS/wms/data/A_reg_WMS_nobor.htm.
+
+The Water Research Observatory links to the North-West University Centre for Water Sciences and Management's *Water Chemistry of Rivers* compilation. Its landing page describes 500,000+ inorganic water-quality samples from 2,000+ South African stations over 1972–2011, with downloadable station and statistics indexes and split river-chemistry files. This could provide a long historical baseline, but **Jukskei coverage is not yet confirmed**. The station index must be joined by verified station identifiers and aliases against the DWS inventory before claiming the dataset contains any specific Jukskei records. It covers inorganic chemistry, not all microbial/pathogen measures or continuous discharge. Source: https://www.waterscience.co.za/waterchemistry/data.html.
+
+These two resources are registered as separate `metadata_only` leads. No XLSX/CSV data have been imported, and no station-series join has been performed.
+
 ### 16.7 DWS verified hydrology catalogue: level records to September 2025
 
 A separate DWS Hydrology/Verified station catalogue, with a document output date of 16 November 2025, lists these Jukskei-related gauges:
