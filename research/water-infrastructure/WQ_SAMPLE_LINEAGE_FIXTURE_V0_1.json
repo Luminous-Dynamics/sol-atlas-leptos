@@ -1,0 +1,1054 @@
+{
+  "benchmark_id": "WQ-SAMPLE-LINEAGE-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_SAMPLE_LINEAGE_ONLY",
+  "cases": [
+    {
+      "case_id": "split-parent-produces-distinct-sibling-aliquots",
+      "entities": [
+        {
+          "entity_id": "sf",
+          "entity_type": "sampling_feature",
+          "provider_namespace": "lab-a",
+          "external_id": "point-7"
+        },
+        {
+          "entity_id": "s",
+          "entity_type": "sample",
+          "provider_namespace": "lab-a",
+          "external_id": "sample-42"
+        },
+        {
+          "entity_id": "a1",
+          "entity_type": "aliquot",
+          "provider_namespace": "lab-a",
+          "external_id": "aliquot-42a"
+        },
+        {
+          "entity_id": "a2",
+          "entity_type": "aliquot",
+          "provider_namespace": "lab-a",
+          "external_id": "aliquot-42b"
+        },
+        {
+          "entity_id": "la1",
+          "entity_type": "lab_accession",
+          "provider_namespace": "lab-a",
+          "external_id": "acc-1"
+        },
+        {
+          "entity_id": "o1",
+          "entity_type": "observation",
+          "provider_namespace": "lab-a",
+          "external_id": "result-1"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "c1",
+          "event_type": "COLLECTED",
+          "source_entity_ids": [
+            "sf"
+          ],
+          "target_entity_ids": [
+            "s"
+          ],
+          "occurred_at": "2026-06-01T08:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "sp1",
+          "event_type": "SPLIT",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "a1",
+            "a2"
+          ],
+          "occurred_at": "2026-06-01T08:10:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "an1",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "a1"
+          ],
+          "target_entity_ids": [
+            "la1"
+          ],
+          "occurred_at": "2026-06-01T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/icp-ms",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "re1",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "la1"
+          ],
+          "target_entity_ids": [
+            "o1"
+          ],
+          "occurred_at": "2026-06-02T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o1",
+          "sample_entity_id": "a1"
+        }
+      ],
+      "required_event_types": [
+        "COLLECTED",
+        "SPLIT",
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "composite-retains-all-parent-specimens",
+      "entities": [
+        {
+          "entity_id": "s1",
+          "entity_type": "sample",
+          "provider_namespace": "lab-a",
+          "external_id": "s1"
+        },
+        {
+          "entity_id": "s2",
+          "entity_type": "sample",
+          "provider_namespace": "lab-a",
+          "external_id": "s2"
+        },
+        {
+          "entity_id": "comp",
+          "entity_type": "composite_sample",
+          "provider_namespace": "lab-a",
+          "external_id": "composite-1"
+        },
+        {
+          "entity_id": "acc",
+          "entity_type": "lab_accession",
+          "provider_namespace": "lab-a",
+          "external_id": "acc-2"
+        },
+        {
+          "entity_id": "obs",
+          "entity_type": "observation",
+          "provider_namespace": "lab-a",
+          "external_id": "obs-2"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "co",
+          "event_type": "COMPOSITED",
+          "source_entity_ids": [
+            "s1",
+            "s2"
+          ],
+          "target_entity_ids": [
+            "comp"
+          ],
+          "occurred_at": "2026-06-01T09:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "an",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "comp"
+          ],
+          "target_entity_ids": [
+            "acc"
+          ],
+          "occurred_at": "2026-06-01T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/ic",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "re",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "acc"
+          ],
+          "target_entity_ids": [
+            "obs"
+          ],
+          "occurred_at": "2026-06-02T09:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "obs",
+          "sample_entity_id": "comp"
+        }
+      ],
+      "required_event_types": [
+        "COMPOSITED",
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "filtered-aliquot-result-keeps-parent-and-fraction-lineage",
+      "entities": [
+        {
+          "entity_id": "s",
+          "entity_type": "sample",
+          "provider_namespace": "lab-a",
+          "external_id": "s3"
+        },
+        {
+          "entity_id": "f",
+          "entity_type": "aliquot",
+          "provider_namespace": "lab-a",
+          "external_id": "filtered-0-45"
+        },
+        {
+          "entity_id": "acc",
+          "entity_type": "lab_accession",
+          "provider_namespace": "lab-a",
+          "external_id": "acc-3"
+        },
+        {
+          "entity_id": "o",
+          "entity_type": "observation",
+          "provider_namespace": "lab-a",
+          "external_id": "o3"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "fil",
+          "event_type": "FILTERED",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "f"
+          ],
+          "occurred_at": "2026-06-01T08:05:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/procedures/filter-045",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "an",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "f"
+          ],
+          "target_entity_ids": [
+            "acc"
+          ],
+          "occurred_at": "2026-06-01T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/icp-ms",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "rep",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "acc"
+          ],
+          "target_entity_ids": [
+            "o"
+          ],
+          "occurred_at": "2026-06-02T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o",
+          "sample_entity_id": "f"
+        }
+      ],
+      "required_event_types": [
+        "FILTERED",
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "lab-accession-is-not-field-sample-identity",
+      "entities": [
+        {
+          "entity_id": "s",
+          "entity_type": "sample",
+          "provider_namespace": "lab-a",
+          "external_id": "field-sample-007"
+        },
+        {
+          "entity_id": "a",
+          "entity_type": "lab_accession",
+          "provider_namespace": "lab-a",
+          "external_id": "lab-accession-321"
+        },
+        {
+          "entity_id": "o",
+          "entity_type": "observation",
+          "provider_namespace": "lab-a",
+          "external_id": "result-7"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "an",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "a"
+          ],
+          "occurred_at": "2026-06-01T11:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/gc-ms",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "rep",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "a"
+          ],
+          "target_entity_ids": [
+            "o"
+          ],
+          "occurred_at": "2026-06-02T11:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o",
+          "sample_entity_id": "s"
+        }
+      ],
+      "required_event_types": [
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "provider-local-id-collision-is-namespaced",
+      "entities": [
+        {
+          "entity_id": "sA",
+          "entity_type": "sample",
+          "provider_namespace": "provider-A",
+          "external_id": "001"
+        },
+        {
+          "entity_id": "sB",
+          "entity_type": "sample",
+          "provider_namespace": "provider-B",
+          "external_id": "001"
+        },
+        {
+          "entity_id": "a",
+          "entity_type": "lab_accession",
+          "provider_namespace": "provider-A",
+          "external_id": "acc-A"
+        },
+        {
+          "entity_id": "o",
+          "entity_type": "observation",
+          "provider_namespace": "provider-A",
+          "external_id": "obs-A"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "an",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "sA"
+          ],
+          "target_entity_ids": [
+            "a"
+          ],
+          "occurred_at": "2026-06-01T11:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/uv",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "rep",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "a"
+          ],
+          "target_entity_ids": [
+            "o"
+          ],
+          "occurred_at": "2026-06-02T11:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o",
+          "sample_entity_id": "sA"
+        }
+      ],
+      "required_event_types": [
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "same-provider-duplicate-sample-id-is-rejected",
+      "entities": [
+        {
+          "entity_id": "s1",
+          "entity_type": "sample",
+          "provider_namespace": "provider-A",
+          "external_id": "001"
+        },
+        {
+          "entity_id": "s2",
+          "entity_type": "sample",
+          "provider_namespace": "provider-A",
+          "external_id": "001"
+        }
+      ],
+      "events": [],
+      "result_links": [],
+      "required_event_types": [],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "entity_identity_collision"
+      ]
+    },
+    {
+      "case_id": "result-cannot-link-to-monitoring-station",
+      "entities": [
+        {
+          "entity_id": "station",
+          "entity_type": "monitoring_station",
+          "provider_namespace": "provider-A",
+          "external_id": "station-4"
+        },
+        {
+          "entity_id": "o",
+          "entity_type": "observation",
+          "provider_namespace": "provider-A",
+          "external_id": "obs-4"
+        }
+      ],
+      "events": [],
+      "result_links": [
+        {
+          "observation_entity_id": "o",
+          "sample_entity_id": "station"
+        }
+      ],
+      "required_event_types": [],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "result_lineage_unresolved",
+        "result_link_not_physical_sample"
+      ]
+    },
+    {
+      "case_id": "required-transfer-and-receipt-events-missing",
+      "entities": [
+        {
+          "entity_id": "s",
+          "entity_type": "sample",
+          "provider_namespace": "provider-A",
+          "external_id": "s8"
+        },
+        {
+          "entity_id": "a",
+          "entity_type": "lab_accession",
+          "provider_namespace": "lab-A",
+          "external_id": "a8"
+        },
+        {
+          "entity_id": "o",
+          "entity_type": "observation",
+          "provider_namespace": "lab-A",
+          "external_id": "o8"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "an",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "a"
+          ],
+          "occurred_at": "2026-06-01T11:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/uv",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "rep",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "a"
+          ],
+          "target_entity_ids": [
+            "o"
+          ],
+          "occurred_at": "2026-06-02T11:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o",
+          "sample_entity_id": "s"
+        }
+      ],
+      "required_event_types": [
+        "TRANSFERRED",
+        "RECEIVED",
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "INVESTIGATE",
+      "expected_reason_codes": [
+        "required_custody_event_missing"
+      ]
+    },
+    {
+      "case_id": "impossible-cyclic-sample-lineage-is-rejected",
+      "entities": [
+        {
+          "entity_id": "s",
+          "entity_type": "sample",
+          "provider_namespace": "provider-A",
+          "external_id": "s9"
+        },
+        {
+          "entity_id": "a",
+          "entity_type": "aliquot",
+          "provider_namespace": "provider-A",
+          "external_id": "a9"
+        },
+        {
+          "entity_id": "acc",
+          "entity_type": "lab_accession",
+          "provider_namespace": "provider-A",
+          "external_id": "acc9"
+        },
+        {
+          "entity_id": "o",
+          "entity_type": "observation",
+          "provider_namespace": "provider-A",
+          "external_id": "o9"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "sp",
+          "event_type": "SPLIT",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "a",
+            "s"
+          ],
+          "occurred_at": "2026-06-01T08:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "an",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "a"
+          ],
+          "target_entity_ids": [
+            "acc"
+          ],
+          "occurred_at": "2026-06-01T09:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/icp",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "re",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "acc"
+          ],
+          "target_entity_ids": [
+            "o"
+          ],
+          "occurred_at": "2026-06-01T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o",
+          "sample_entity_id": "a"
+        }
+      ],
+      "required_event_types": [
+        "SPLIT",
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "lineage_cycle",
+        "split_cardinality_invalid"
+      ]
+    },
+    {
+      "case_id": "assumed-timezone-on-sampling-event-is-rejected",
+      "entities": [
+        {
+          "entity_id": "sf",
+          "entity_type": "sampling_feature",
+          "provider_namespace": "provider-A",
+          "external_id": "p1"
+        },
+        {
+          "entity_id": "s",
+          "entity_type": "sample",
+          "provider_namespace": "provider-A",
+          "external_id": "s10"
+        },
+        {
+          "entity_id": "a",
+          "entity_type": "lab_accession",
+          "provider_namespace": "provider-A",
+          "external_id": "a10"
+        },
+        {
+          "entity_id": "o",
+          "entity_type": "observation",
+          "provider_namespace": "provider-A",
+          "external_id": "o10"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "c",
+          "event_type": "COLLECTED",
+          "source_entity_ids": [
+            "sf"
+          ],
+          "target_entity_ids": [
+            "s"
+          ],
+          "occurred_at": "2026-06-01T08:00:00Z",
+          "timezone_evidence": "assumed",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "an",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "a"
+          ],
+          "occurred_at": "2026-06-01T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/icp",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "r",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "a"
+          ],
+          "target_entity_ids": [
+            "o"
+          ],
+          "occurred_at": "2026-06-02T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o",
+          "sample_entity_id": "s"
+        }
+      ],
+      "required_event_types": [
+        "COLLECTED",
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "timezone_assumed_without_evidence"
+      ]
+    },
+    {
+      "case_id": "missing-event-timezone-evidence-remains-investigate",
+      "entities": [
+        {
+          "entity_id": "sf",
+          "entity_type": "sampling_feature",
+          "provider_namespace": "provider-A",
+          "external_id": "p2"
+        },
+        {
+          "entity_id": "s",
+          "entity_type": "sample",
+          "provider_namespace": "provider-A",
+          "external_id": "s11"
+        },
+        {
+          "entity_id": "a",
+          "entity_type": "lab_accession",
+          "provider_namespace": "provider-A",
+          "external_id": "a11"
+        },
+        {
+          "entity_id": "o",
+          "entity_type": "observation",
+          "provider_namespace": "provider-A",
+          "external_id": "o11"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "c",
+          "event_type": "COLLECTED",
+          "source_entity_ids": [
+            "sf"
+          ],
+          "target_entity_ids": [
+            "s"
+          ],
+          "occurred_at": "2026-06-01T08:00:00Z",
+          "timezone_evidence": "missing",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "an",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "a"
+          ],
+          "occurred_at": "2026-06-01T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/icp",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "r",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "a"
+          ],
+          "target_entity_ids": [
+            "o"
+          ],
+          "occurred_at": "2026-06-02T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o",
+          "sample_entity_id": "s"
+        }
+      ],
+      "required_event_types": [
+        "COLLECTED",
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "INVESTIGATE",
+      "expected_reason_codes": [
+        "timezone_evidence_missing"
+      ]
+    },
+    {
+      "case_id": "event-chronology-inversion-is-rejected",
+      "entities": [
+        {
+          "entity_id": "sf",
+          "entity_type": "sampling_feature",
+          "provider_namespace": "provider-A",
+          "external_id": "p3"
+        },
+        {
+          "entity_id": "s",
+          "entity_type": "sample",
+          "provider_namespace": "provider-A",
+          "external_id": "s12"
+        },
+        {
+          "entity_id": "a",
+          "entity_type": "lab_accession",
+          "provider_namespace": "provider-A",
+          "external_id": "a12"
+        },
+        {
+          "entity_id": "o",
+          "entity_type": "observation",
+          "provider_namespace": "provider-A",
+          "external_id": "o12"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "c",
+          "event_type": "COLLECTED",
+          "source_entity_ids": [
+            "sf"
+          ],
+          "target_entity_ids": [
+            "s"
+          ],
+          "occurred_at": "2026-06-02T08:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "an",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "a"
+          ],
+          "occurred_at": "2026-06-01T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/icp",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "r",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "a"
+          ],
+          "target_entity_ids": [
+            "o"
+          ],
+          "occurred_at": "2026-06-03T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o",
+          "sample_entity_id": "s"
+        }
+      ],
+      "required_event_types": [
+        "COLLECTED",
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "REJECT",
+      "expected_reason_codes": [
+        "event_order_inversion"
+      ]
+    },
+    {
+      "case_id": "multiple-analyses-remain-distinct-per-procedure",
+      "entities": [
+        {
+          "entity_id": "s",
+          "entity_type": "sample",
+          "provider_namespace": "provider-A",
+          "external_id": "s13"
+        },
+        {
+          "entity_id": "a1",
+          "entity_type": "lab_accession",
+          "provider_namespace": "lab-A",
+          "external_id": "acc-a"
+        },
+        {
+          "entity_id": "a2",
+          "entity_type": "lab_accession",
+          "provider_namespace": "lab-A",
+          "external_id": "acc-b"
+        },
+        {
+          "entity_id": "o1",
+          "entity_type": "observation",
+          "provider_namespace": "lab-A",
+          "external_id": "obs-a"
+        },
+        {
+          "entity_id": "o2",
+          "entity_type": "observation",
+          "provider_namespace": "lab-A",
+          "external_id": "obs-b"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "an1",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "a1"
+          ],
+          "occurred_at": "2026-06-01T10:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/icp",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "an2",
+          "event_type": "ANALYZED",
+          "source_entity_ids": [
+            "s"
+          ],
+          "target_entity_ids": [
+            "a2"
+          ],
+          "occurred_at": "2026-06-01T10:05:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": "https://example.org/methods/ic",
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "r1",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "a1"
+          ],
+          "target_entity_ids": [
+            "o1"
+          ],
+          "occurred_at": "2026-06-02T09:00:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        },
+        {
+          "event_id": "r2",
+          "event_type": "REPORTED",
+          "source_entity_ids": [
+            "a2"
+          ],
+          "target_entity_ids": [
+            "o2"
+          ],
+          "occurred_at": "2026-06-02T09:05:00Z",
+          "timezone_evidence": "declared",
+          "procedure_uri": null,
+          "actor_from": null,
+          "actor_to": null
+        }
+      ],
+      "result_links": [
+        {
+          "observation_entity_id": "o1",
+          "sample_entity_id": "s"
+        },
+        {
+          "observation_entity_id": "o2",
+          "sample_entity_id": "s"
+        }
+      ],
+      "required_event_types": [
+        "ANALYZED",
+        "REPORTED"
+      ],
+      "expected_status": "PRESERVE",
+      "expected_reason_codes": []
+    }
+  ]
+}
