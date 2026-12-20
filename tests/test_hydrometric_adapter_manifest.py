@@ -211,6 +211,21 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
         adapter["mappings"] = [m for m in adapter["mappings"] if m["mapping_id"] != "wqp-limit-unit"]
         self.assertTrue(any("detection_limit_unit" in error for error in validate(payload)))
 
+
+    def test_whos_provider_catalogue_identity_is_not_station_identity(self):
+        adapter = self.adapter("wmo_whos_wis2_discovery")
+        pairs = {(m["source_property"], m["canonical_property"]) for m in adapter["mappings"]}
+        self.assertIn(("Provider and data source catalogue identifier", "provider_identity"), pairs)
+        self.assertIn(("Service endpoint and dataset resource metadata", "service_endpoint"), pairs)
+        self.assertNotIn(("Provider and data source catalogue identifier", "station_identity"), pairs)
+
+    def test_whos_identity_conflation_is_rejected(self):
+        payload = copy.deepcopy(self.payload)
+        adapter = next(a for a in payload["adapters"] if a["adapter_id"] == "wmo_whos_wis2_discovery")
+        mapping = next(m for m in adapter["mappings"] if m["mapping_id"] == "whos-provider")
+        mapping["canonical_property"] = "station_identity"
+        self.assertTrue(any("cannot map to station_identity" in e for e in validate(payload)))
+
     def test_provider_types_cover_standards_brokers_datasets_and_files(self):
         classes = {item["source_class"] for item in self.payload["adapters"]}
         self.assertTrue({"approved_standard","operational_broker","published_dataset","provider_file_template"}.issubset(classes))
