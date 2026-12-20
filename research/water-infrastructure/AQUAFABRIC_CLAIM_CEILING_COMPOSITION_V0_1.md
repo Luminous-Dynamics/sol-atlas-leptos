@@ -39,7 +39,7 @@ The composer preserves separate dimensions:
 
 A claim class is eligible only when every prerequisite gate for that class is independently satisfied. Strong evidence in one dimension cannot compensate for a failed or unknown mandatory gate in another.
 
-The result is a gate vector plus one disposition. There is no overall numeric score. All AIOB hard guardrails are rechecked for every outcome-bearing claim, including operational performance; unknown/failed states cannot be overlooked merely because a claim is below the observed-outcome tier.
+The result is a gate vector plus one disposition. The frozen oracle asserts all five gate states per case, so a correct overall disposition with an incorrect failure attribution still fails the benchmark. There is no overall numeric score. All AIOB hard guardrails are rechecked for every outcome-bearing claim, including operational performance; unknown/failed states cannot be overlooked merely because a claim is below the observed-outcome tier.
 
 ## 3. Reused claim classes and owner boundaries
 
@@ -150,6 +150,7 @@ The positive controls are synthetic policy records. Several exercise future obse
 ### Exactness / diagnostics
 - 100% exact disposition agreement on frozen oracle cases.
 - 100% exact reason-code agreement.
+- 100% exact five-dimension gate-vector agreement; a right overall disposition with the wrong attribution is a test failure.
 - Preserve a separate status per source, rights, measurement, physical, outcome and adjudication gate.
 - Every blocked/investigated decision identifies the relevant gate and reason code.
 
