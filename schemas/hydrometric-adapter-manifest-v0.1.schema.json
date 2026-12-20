@@ -240,7 +240,14 @@
                     "sites_in_quality_class_2_count",
                     "sites_in_quality_class_3_count",
                     "sites_in_quality_class_4_count",
-                    "sites_in_quality_class_5_count"
+                    "sites_in_quality_class_5_count",
+                    "activity_identity",
+                    "result_identity",
+                    "result_qualifier",
+                    "result_acceptability_status",
+                    "detection_limit_record_identity",
+                    "detection_limit_comment",
+                    "wqp_profile_version"
                   ]
                 },
                 "transform": {
