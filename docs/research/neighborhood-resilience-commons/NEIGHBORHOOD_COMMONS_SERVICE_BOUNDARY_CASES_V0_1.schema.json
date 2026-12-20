@@ -194,6 +194,14 @@
         "raw_state": {
           "type": "string",
           "minLength": 1
+        },
+        "dependency_relation": {
+          "type": "string",
+          "enum": [
+            "INDEPENDENT_FOR_DECLARED_FAULT_MODEL",
+            "SHARED_FAILURE_DOMAIN",
+            "UNKNOWN"
+          ]
         }
       }
     },
