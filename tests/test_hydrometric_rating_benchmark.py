@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import copy
 import json
-import math
 import unittest
 from pathlib import Path
 
@@ -108,10 +107,11 @@ class HydrometricRatingQualificationTests(unittest.TestCase):
 
     def test_stage_at_or_below_gauge_zero_is_rejected(self):
         scenario = self.scenario("stable")
+        model = fit_rating_curve(
+            scenario["calibration_gaugings"], scenario["h0_m"], scenario["datum_id"]
+        )
         with self.assertRaisesRegex(ValueError, "exceed h0"):
-            fit_rating_curve(scenario["calibration_gaugings"], scenario["h0_m"], scenario["datum_id"]) if False else predict_discharge(
-                scenario["h0_m"], fit_rating_curve(scenario["calibration_gaugings"], scenario["h0_m"], scenario["datum_id"]), scenario["datum_id"]
-            )
+            predict_discharge(scenario["h0_m"], model, scenario["datum_id"])
 
     def test_nonfinite_and_boolean_inputs_are_rejected(self):
         scenario = self.scenario("stable")
