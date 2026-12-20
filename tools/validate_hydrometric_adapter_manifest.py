@@ -145,7 +145,11 @@ def validate(payload: dict) -> list[str]:
             errors.append(f"{adapter_id}: source must pin the modern USGS Water Data OGC API v1")
         if "waterservices.usgs.gov" in item["source_reference"]:
             errors.append(f"{adapter_id}: retired legacy Water Services endpoint is prohibited")
-        require_mappings(adapter_id, REQUIRED_USGS_MAPPINGS)
+        usgs_required = set(REQUIRED_USGS_MAPPINGS)
+        if adapter_id.endswith("_daily_v1"):
+            usgs_required.discard(("value", "original_value"))
+            usgs_required.add(("value", "processed_value"))
+        require_mappings(adapter_id, usgs_required)
         profile = item.get("representation_profile", {})
         if adapter_id.endswith("_continuous_v1"):
             if profile.get("temporal_support") != "continuous_time_series":
