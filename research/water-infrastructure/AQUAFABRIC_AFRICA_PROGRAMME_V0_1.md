@@ -401,7 +401,33 @@ However, these catalogued series are **water levels, not automatically discharge
 
 Source: DWS Hydrology/Verified, *WMA1 Limpopo–Olifants River*, SAFPUB V02 output dated 16 November 2025, page 5 onward: https://www.dws.gov.za/Hydrology/Verified/dwafapp2_wma/WMA1_Limpopo-Olifants_River.pdf#page=5.
 
-### 16.8 Consequences for the next benchmark phase
+### 16.8 Microbial raw tables and One Health genomic surveillance
+
+Two further sources add a distinct microbial and genomic evidence layer.
+
+**2023 microbial study supplementary data.** The 2025 *Applied and Environmental Microbiology* paper associated with DOI [10.1128/aem.01566-25](https://doi.org/10.1128/aem.01566-25) links supplementary file `aem.01566-25-s0002.docx`. The article reports monthly sampling at five Jukskei sites from January through December 2023 (60 samples). The supplement is a potential route to raw bacterial-count tables and site metadata, but its exact columns, units, sample timestamps and qualifiers must be inspected from the file itself. It has not been downloaded or ingested. ASM states it does not own supplementary-material copyright and instructs users to contact the corresponding author for reuse; do not assume that the article's open-access licence automatically covers the supplement.
+
+**2026 genomic follow-up.** Duze, Marimani and Patel's *MicrobiologyOpen* article, [DOI 10.1002/mbo3.70408](https://doi.org/10.1002/mbo3.70408), published online **27 September 2026**, reports whole-genome sequencing of four *Salmonella Typhi* isolates recovered from the Jukskei sampling project. The four isolates came from March 2023 samples at Site A (business district) and Site B (recreational park), approximately 3.35 km apart. The study compared them with 124 clinical *Salmonella* genomes and reports that each river isolate clustered within five cgMLST allele differences of at least two clinical isolates, which the authors interpret as shared epidemiological links and possible localized transmission.
+
+This is an important One Health signal, but the interpretation ceiling matters: genomic proximity does **not** establish transmission direction, identify a specific source, quantify pathogen abundance in the river, or prove that a river exposure caused a particular clinical infection. Four cultured isolates from two sites and one month cannot establish the river-wide or current prevalence of *S. Typhi*. It is not a substitute for contemporaneous environmental sampling or epidemiological investigation.
+
+#### Evidence types must remain separate
+
+Do not flatten these data into one generic “water quality” record. The programme should preserve typed, linked objects with independent provenance:
+
+| Evidence object | Example unit / identity | What it can support | What it cannot establish alone |
+|---|---|---|---|
+| Chemical observation | mg/L, analyte, method, sample time | Chemical concentration and, with aligned discharge, a load estimate | Source responsibility or health outcome |
+| Microbial indicator | CFU/100 mL, organism, culture method | Indicator abundance at the sampled place/time | Continuous organism flux or individual infection probability |
+| Pathogen isolate | Isolate ID, sample/bottle, culture and chain of custody | Recovery of a viable organism from a specific sample | River-wide prevalence or source attribution |
+| Genome record | Sequence accession, assembly, QC, pipeline/version | Genetic characterization and relatedness under a stated method | Transmission direction or causal pathway |
+| Clinical comparison | Controlled/pseudonymized clinical genome reference, ethics and access basis | A qualified epidemiological-link hypothesis | Unrestricted personal/clinical data linkage or public identification |
+
+Every isolate and genome must link back to the exact physical sample, collection time, site, method, chain of custody, lab process, and sequence-processing pipeline. Preserve original identifiers and immutable checksums. Record the reference database version and exact analysis parameters for any relatedness result. Environmental and clinical records require separate access controls, explicit lawful basis, ethics review and minimization; public map layers must not expose protected patient, household or sensitive sampling details.
+
+**Research implication:** AquaFabric should eventually support an environmental One Health observatory alongside its hydrology and pollutant ledger. This would be a new evidence stream—not a feature added to the mg/L load equation. It can connect water infrastructure, sanitation, microbial indicators and pathogen genomic surveillance while keeping the causal claims bounded and auditable.
+
+### 16.9 Consequences for the next benchmark phase
 
 The next RPFB extension should add a **field-protocol adapter**, not pretend the synthetic generator is a Jukskei calibration:
 
