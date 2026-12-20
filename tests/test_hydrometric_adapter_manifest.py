@@ -84,7 +84,7 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
         self.assertTrue(aggregation["aggregation_is_lossy"])
         self.assertFalse(aggregation["source_sample_rows_retained"])
         self.assertTrue(aggregation["outlier_values_included_in_observation_mean"])
-        self.assertIn("daily flag", " ".join(adapter["representation_limits"]).lower())
+        self.assertIn("daily quality flag", " ".join(adapter["representation_limits"]).lower())
 
     def test_caravan_qual_zarr_does_not_claim_raw_sample_values(self):
         adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "caravan_qual_zarr_daily")
