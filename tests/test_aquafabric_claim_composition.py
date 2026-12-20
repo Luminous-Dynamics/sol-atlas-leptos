@@ -145,6 +145,25 @@ class ClaimCeilingCompositionTests(unittest.TestCase):
         validator = Draft202012Validator(self.schema, format_checker=FormatChecker())
         self.assertTrue(list(validator.iter_errors(mutated)))
 
+    def test_rejected_source_is_reported_in_source_and_rights_gates(self) -> None:
+        result = evaluate(self.case("rejected-source-cannot-be-rescued"))
+        self.assertEqual(result["gate_vector"]["source_applicability"], "FAIL")
+        self.assertEqual(result["gate_vector"]["rights_and_purpose"], "FAIL")
+
+    def test_unknown_guardrail_is_attributed_to_outcome_gate(self) -> None:
+        result = evaluate(self.case("unknown-guardrail-operational-performance"))
+        self.assertEqual(result["gate_vector"]["outcome_identification"], "UNKNOWN")
+
+    def test_failed_guardrail_is_attributed_as_outcome_failure(self) -> None:
+        result = evaluate(self.case("failed-quality-guardrail-blocks-causal"))
+        self.assertEqual(result["gate_vector"]["outcome_identification"], "FAIL")
+
+    def test_synthetic_method_path_has_explicit_non_field_gate_states(self) -> None:
+        result = evaluate(self.case("method-test-only-baseline"))
+        self.assertEqual(result["gate_vector"]["rights_and_purpose"], "NOT_ASSESSED_FOR_FIELD_USE")
+        self.assertEqual(result["gate_vector"]["physical_accounting"], "SYNTHETIC_ONLY")
+        self.assertEqual(result["gate_vector"]["outcome_identification"], "BLOCKED_AS_EXPECTED")
+
     def test_no_single_aggregate_score_is_emitted(self) -> None:
         result = evaluate(self.case("causal-effect-eligible-for-review"))
         self.assertEqual(
