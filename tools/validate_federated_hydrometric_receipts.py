@@ -44,6 +44,11 @@ def validate_bundle(payload):
     ]
     if errors:
         return errors
+    receipt_classes = {r["evidence_class"] for r in payload["receipts"]}
+    if receipt_classes != {payload["evidence_class"]}:
+        errors.append("bundle: evidence_class must match every receipt and may not mix synthetic and empirical evidence")
+    if payload["evidence_class"] == "synthetic" and "not global empirical evidence" not in payload["claim_ceiling"]:
+        errors.append("synthetic bundle: claim ceiling must prohibit global empirical interpretation")
     receipt_ids = [r["receipt_id"] for r in payload["receipts"]]
     if len(receipt_ids) != len(set(receipt_ids)):
         errors.append("bundle: duplicate receipt_id")
