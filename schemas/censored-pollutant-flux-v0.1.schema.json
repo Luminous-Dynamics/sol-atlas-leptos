@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Dynamics/sol-atlas-leptos/schemas/censored-pollutant-flux-v0.1.schema.json",
+  "title": "Censored Pollutant Flux Synthetic Benchmark Fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark_id",
+    "evidence_class",
+    "sample_duration_seconds",
+    "claim_ceiling",
+    "scenarios"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "benchmark_id": {
+      "const": "CPFB-SYNTHETIC-001"
+    },
+    "evidence_class": {
+      "const": "synthetic"
+    },
+    "sample_duration_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "minLength": 50
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario_id",
+          "description",
+          "q_m3_s",
+          "observations"
+        ],
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 10
+          },
+          "q_m3_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "observations": {
+            "type": "array",
+            "minItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time_index",
+                "true_concentration_mg_l",
+                "detection_limit_mg_l"
+              ],
+              "properties": {
+                "time_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "true_concentration_mg_l": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "detection_limit_mg_l": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
