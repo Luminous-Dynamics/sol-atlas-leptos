@@ -278,3 +278,42 @@ Non-goals for v0.1:
 5. Freeze a baseline and matched comparator plan before any physical intervention.
 
 The first win is not a megaproject. It is a small, independently reproducible demonstration that converts fragmented water data into a defensible decision and a measurable service improvement.
+
+## 10. Jukskei headwaters: first evidence-acquisition path
+
+A public Water for the Future page describes a monitoring station installed in a culvert near the upper Jukskei daylight point. The page says the installation combines water-quality sampling, integrated flow measurement and meteorological instrumentation, in collaboration with the City of Johannesburg and an SRK Consulting hydrologist; Bureau Veritas is named for laboratory analysis. It references E. coli and chemical results under Bureau Veritas report number 730109.
+
+This is a **documented station lead**, not proof of current operational status or a usable continuous dataset. The public page does not expose a machine-readable time series, confirmed station coordinates, sample cadence, instrument model, calibration history, quality flags, report sample dates or dataset licence. RPFB (#1051) therefore remains synthetic until custodians provide those records.
+
+### 10.1 Candidate data custodians and discovery sources
+
+1. **Water for the Future** — station description, report references and local stakeholder pathway: https://www.waterforthefuture.co.za/water-monitoring
+2. **Department of Water and Sanitation (DWS), Resource Quality Information Services (RQIS/WMS)** — national surface-water monitoring inventory, water-quality snapshots and requests for archived raw observations: https://www.dwa.gov.za/iwqs/wms/default.aspx
+3. **Water Research Observatory** — practical discovery path for DWS stations, sample counts and linked historical products: https://www.waterresearchobservatory.org/data-and-resources/water-quality
+
+The Water Research Observatory page identifies separate historical river-chemistry products ending in 1998 and 2012, and historical E. coli records through October 2024. These are distinct products, not a continuous, current Jukskei time series. A DWS NIWIS monitoring-network guide says dashboard extracts are snapshots that may lag the WMS database; request the station-level extract from the primary custodian and record its retrieval time. DWS also states source-specific copyright and use restrictions, so permission for redistribution or commercial/public application must be reviewed before ingestion.
+
+### 10.2 Minimum evidence request
+
+Request the following as a single versioned evidence package, with explicit custodian and permitted purpose:
+
+- Station identifier, exact coordinates, CRS/datum, intake/sensor placement, upstream/downstream reach, catchment and drainage-area definition.
+- Sensor make/model/serial, firmware, measured parameters, logging interval, clock/time zone, data gaps, maintenance and deployment history.
+- Raw flow/discharge series, rating curve or flow-measurement method, calibration dates, uncertainty and backwater/flood limitations.
+- Raw in-situ water-quality measurements with parameter, units, method, sensor range, calibration, fouling/cleaning events, quality flags and rejected-value reasons.
+- Laboratory certificates behind report 730109: collection date/time, sample location, analytes, units, analytical methods, detection/quantification limits, dilution factors, QA/QC, chain of custody and result qualifiers.
+- Rainfall/meteorological series, station identity, exposure, sensor calibration and temporal alignment.
+- Data dictionary, revisions, licence/permission, privacy or sensitive-location restrictions, publication rights and immutable file checksums.
+
+A screenshot, plotted time-series image, sample count or lab report alone is not an adequate substitute for raw values plus provenance and method metadata.
+
+### 10.3 Qualification sequence
+
+- **Gate A — access:** data custodian, lawful purpose, reuse permissions and community/land-access implications documented.
+- **Gate B — identity:** station/reach geometry, CRS, clock basis and upstream/downstream topology independently checked.
+- **Gate C — measurement:** discharge calibration, sensor checks, laboratory methods, detection limits and QA/QC assessed.
+- **Gate D — temporal fitness:** flow and constituent records aligned; missingness, storm/event coverage and sampling cadence quantified.
+- **Gate E — analytical fitness:** only after A–D, estimate pollutant loads with an appropriate method and uncertainty; compare LOADEST/WRTDS or other methods on matched inputs and held-out events.
+- **Gate F — claims:** separate concentration, mass load, source attribution, compliance and intervention-effect claims. None implies another.
+
+The present registry marks all three leads as `metadata_only`. No Jukskei data have been ingested or independently validated in this programme branch.
