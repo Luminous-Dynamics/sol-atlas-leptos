@@ -48,6 +48,14 @@ class ClaimCeilingCompositionTests(unittest.TestCase):
         self.assertEqual(result["gate_vector"]["physical_accounting"], "SYNTHETIC_ONLY")
         self.assertNotEqual(result["claim_status"], "ELIGIBLE_NOT_ESTABLISHED")
 
+    def test_malformed_method_test_path_is_blocked_not_method_passed(self) -> None:
+        case = self.case("method-test-only-baseline")
+        case["outcome_stage"]["receipt_digest_present"] = False
+        result = evaluate(case)
+        self.assertEqual(result["disposition"], "BLOCKED")
+        self.assertEqual(result["claim_status"], "NOT_ESTABLISHED")
+        self.assertEqual(result["gate_vector"]["outcome_identification"], "BLOCKED")
+
     def test_source_rejection_cannot_be_rescued_by_downstream_success(self) -> None:
         result = evaluate(self.case("rejected-source-cannot-be-rescued"))
         self.assertEqual(result["disposition"], "BLOCKED")
