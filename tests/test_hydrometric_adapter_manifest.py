@@ -72,6 +72,39 @@ class HydrometricAdapterManifestTests(unittest.TestCase):
         adapter["mappings"] = [m for m in adapter["mappings"] if m["mapping_id"] != "cq-imputation-method"]
         self.assertTrue(any("required censoring/provenance mapping missing" in e for e in validate(payload)))
 
+
+    def test_caravan_qual_csv_and_zarr_are_separate_representations(self):
+        ids = {a["adapter_id"] for a in self.payload["adapters"]}
+        self.assertIn("caravan_qual_bulk_dataset", ids)
+        self.assertIn("caravan_qual_zarr_daily", ids)
+
+    def test_caravan_qual_zarr_daily_loss_is_explicit(self):
+        adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "caravan_qual_zarr_daily")
+        aggregation = adapter["aggregation_semantics"]
+        self.assertTrue(aggregation["aggregation_is_lossy"])
+        self.assertFalse(aggregation["source_sample_rows_retained"])
+        self.assertTrue(aggregation["outlier_values_included_in_observation_mean"])
+        self.assertIn("daily flag", " ".join(adapter["representation_limits"]).lower())
+
+    def test_caravan_qual_zarr_does_not_claim_raw_sample_values(self):
+        adapter = next(a for a in self.payload["adapters"] if a["adapter_id"] == "caravan_qual_zarr_daily")
+        mapped = {(m["source_property"].split(" ")[0],m["canonical_property"]) for m in adapter["mappings"]}
+        self.assertNotIn(("raw_obs","raw_observation_value"), mapped)
+        self.assertIn(("param_name","processed_value"), mapped)
+        self.assertIn("missing_original_unit_blocks_unverified_unit_conversion", adapter["conformance_tests"])
+
+    def test_caravan_qual_zarr_outlier_aggregation_semantics_are_fail_closed(self):
+        payload = copy.deepcopy(self.payload)
+        adapter = next(a for a in payload["adapters"] if a["adapter_id"] == "caravan_qual_zarr_daily")
+        adapter["aggregation_semantics"]["outlier_values_included_in_observation_mean"] = False
+        self.assertTrue(any("outlier_values_included_in_observation_mean" in e for e in validate(payload)))
+
+    def test_caravan_qual_zarr_cannot_hide_daily_aggregation_loss(self):
+        payload = copy.deepcopy(self.payload)
+        adapter = next(a for a in payload["adapters"] if a["adapter_id"] == "caravan_qual_zarr_daily")
+        adapter["representation_limits"].remove("Does not contain the source raw_obs field or individual laboratory sample rows.")
+        self.assertTrue(any("critical daily Zarr representation limits" in e for e in validate(payload)))
+
     def test_provider_types_cover_standards_brokers_datasets_and_files(self):
         classes = {item["source_class"] for item in self.payload["adapters"]}
         self.assertTrue({"approved_standard","operational_broker","published_dataset","provider_file_template"}.issubset(classes))
