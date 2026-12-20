@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Water Quality Modality and Support Qualification Benchmark v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmark_id",
+    "version",
+    "claim_ceiling",
+    "cases"
+  ],
+  "properties": {
+    "benchmark_id": {
+      "const": "WQ-MODALITY-SUPPORT-001"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "claim_ceiling": {
+      "const": "SYNTHETIC_MODALITY_SUPPORT_ONLY"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spatial_class",
+        "spatial_support_id",
+        "temporal_class",
+        "temporal_support_id",
+        "requested_spatial_class",
+        "requested_temporal_class",
+        "transformation"
+      ],
+      "properties": {
+        "spatial_class": {
+          "enum": [
+            "POINT",
+            "TRANSECT",
+            "AREA_FOOTPRINT",
+            "GRID_CELL",
+            "VOLUME",
+            "BASIN_AGGREGATE",
+            "SPECIMEN",
+            "COMMUNITY",
+            "UNKNOWN"
+          ]
+        },
+        "spatial_support_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "temporal_class": {
+          "enum": [
+            "INSTANT",
+            "INTERVAL",
+            "COMPOSITE_WINDOW",
+            "FORECAST_VALID_TIME",
+            "MODEL_STEP",
+            "UNKNOWN"
+          ]
+        },
+        "temporal_support_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requested_spatial_class": {
+          "enum": [
+            "POINT",
+            "TRANSECT",
+            "AREA_FOOTPRINT",
+            "GRID_CELL",
+            "VOLUME",
+            "BASIN_AGGREGATE",
+            "SPECIMEN",
+            "COMMUNITY",
+            "UNKNOWN"
+          ]
+        },
+        "requested_temporal_class": {
+          "enum": [
+            "INSTANT",
+            "INTERVAL",
+            "COMPOSITE_WINDOW",
+            "FORECAST_VALID_TIME",
+            "MODEL_STEP",
+            "UNKNOWN"
+          ]
+        },
+        "transformation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "present",
+            "rule_id",
+            "uncertainty_propagated"
+          ],
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "rule_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "uncertainty_propagated": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm_or_model_uri",
+        "version",
+        "configuration_sha256",
+        "input_digests",
+        "forcings_sha256",
+        "grid_sha256",
+        "independent_validation_receipt",
+        "training_partition_ids",
+        "calibration_partition_ids",
+        "assimilation_partition_ids",
+        "holdout_partition_ids",
+        "quality_flags_complete",
+        "quality_flags"
+      ],
+      "properties": {
+        "algorithm_or_model_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "configuration_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "input_digests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "forcings_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "grid_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "independent_validation_receipt": {
+          "type": "boolean"
+        },
+        "training_partition_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "calibration_partition_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "assimilation_partition_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "holdout_partition_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "quality_flags_complete": {
+          "type": "boolean"
+        },
+        "quality_flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "CLOUD",
+              "AEROSOL",
+              "GLINT",
+              "SATURATION",
+              "SNOW_ICE",
+              "SHADOW",
+              "SENSOR_FAILURE",
+              "ATMOSPHERIC_CORRECTION",
+              "MIXED_PIXEL",
+              "UNKNOWN"
+            ]
+          }
+        }
+      }
+    },
+    "biological": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taxon_uri",
+        "observed_taxonomic_resolution",
+        "requested_taxonomic_resolution",
+        "method",
+        "quantitative_method_validated",
+        "abundance_claim",
+        "ecological_index"
+      ],
+      "properties": {
+        "taxon_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "observed_taxonomic_resolution": {
+          "enum": [
+            "SPECIES",
+            "GENUS",
+            "FAMILY",
+            "ORDER",
+            "COMMUNITY",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "requested_taxonomic_resolution": {
+          "enum": [
+            "SPECIES",
+            "GENUS",
+            "FAMILY",
+            "ORDER",
+            "COMMUNITY",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "method": {
+          "enum": [
+            "MORPHOLOGY",
+            "MICROSCOPY",
+            "EDNA",
+            "BIOASSAY",
+            "ECOLOGICAL_INDEX",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "quantitative_method_validated": {
+          "type": "boolean"
+        },
+        "abundance_claim": {
+          "type": "boolean"
+        },
+        "ecological_index": {
+          "type": "boolean"
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "modality",
+        "requested_claim",
+        "support",
+        "provenance",
+        "biological",
+        "expected_disposition",
+        "expected_reason_codes"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "modality": {
+          "enum": [
+            "DIRECT_IN_SITU",
+            "EX_SITU_LAB",
+            "REMOTE_SENSING_DERIVED",
+            "MODEL_DERIVED",
+            "BIOLOGICAL_OBSERVATION"
+          ]
+        },
+        "requested_claim": {
+          "enum": [
+            "DIRECT_OBSERVED",
+            "REMOTE_DERIVED",
+            "MODEL_DERIVED",
+            "BIOLOGICAL_TAXONOMIC_ID",
+            "BIOLOGICAL_ABUNDANCE",
+            "ECOLOGICAL_INDEX",
+            "SPATIAL_TEMPORAL_JOIN"
+          ]
+        },
+        "support": {
+          "$ref": "#/$defs/support"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "biological": {
+          "$ref": "#/$defs/biological"
+        },
+        "expected_disposition": {
+          "enum": [
+            "PRESERVE",
+            "INVESTIGATE",
+            "REJECT"
+          ]
+        },
+        "expected_reason_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

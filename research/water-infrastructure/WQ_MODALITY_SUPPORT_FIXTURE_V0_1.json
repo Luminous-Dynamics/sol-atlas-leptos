@@ -1,0 +1,916 @@
+{
+  "benchmark_id": "WQ-MODALITY-SUPPORT-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_MODALITY_SUPPORT_ONLY",
+  "cases": [
+    {
+      "case_id": "assimilation-partition-leaks-into-heldout-evaluation",
+      "modality": "MODEL_DERIVED",
+      "requested_claim": "MODEL_DERIVED",
+      "support": {
+        "spatial_class": "GRID_CELL",
+        "spatial_support_id": "grid-4",
+        "temporal_class": "MODEL_STEP",
+        "temporal_support_id": "step-4",
+        "requested_spatial_class": "GRID_CELL",
+        "requested_temporal_class": "MODEL_STEP",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/models/rainfall-runoff",
+        "version": "3.2.1",
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "input_digests": [
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ],
+        "forcings_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "grid_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-01"
+        ],
+        "calibration_partition_ids": [
+          "cal-01"
+        ],
+        "assimilation_partition_ids": [
+          "holdout-01"
+        ],
+        "holdout_partition_ids": [
+          "holdout-01"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "evaluation_partition_leakage"
+      ]
+    },
+    {
+      "case_id": "basin-average-model-value-used-as-point-sample",
+      "modality": "MODEL_DERIVED",
+      "requested_claim": "SPATIAL_TEMPORAL_JOIN",
+      "support": {
+        "spatial_class": "BASIN_AGGREGATE",
+        "spatial_support_id": "basin-1",
+        "temporal_class": "MODEL_STEP",
+        "temporal_support_id": "step-1",
+        "requested_spatial_class": "POINT",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/models/rainfall-runoff",
+        "version": "3.2.1",
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "input_digests": [
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ],
+        "forcings_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "grid_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-01"
+        ],
+        "calibration_partition_ids": [
+          "cal-01"
+        ],
+        "assimilation_partition_ids": [
+          "assim-01"
+        ],
+        "holdout_partition_ids": [
+          "holdout-01"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "support_mismatch_without_transform_receipt"
+      ]
+    },
+    {
+      "case_id": "composite-scene-window-relabelled-as-instant",
+      "modality": "REMOTE_SENSING_DERIVED",
+      "requested_claim": "SPATIAL_TEMPORAL_JOIN",
+      "support": {
+        "spatial_class": "AREA_FOOTPRINT",
+        "spatial_support_id": "scene-3",
+        "temporal_class": "COMPOSITE_WINDOW",
+        "temporal_support_id": "window-3",
+        "requested_spatial_class": "POINT",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/algorithms/chlorophyll-proxy",
+        "version": "2.0",
+        "configuration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_digests": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "forcings_sha256": null,
+        "grid_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-rs"
+        ],
+        "calibration_partition_ids": [
+          "cal-rs"
+        ],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [
+          "holdout-rs"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": [
+          "CLOUD",
+          "AEROSOL",
+          "GLINT",
+          "ATMOSPHERIC_CORRECTION",
+          "MIXED_PIXEL"
+        ]
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "support_mismatch_without_transform_receipt"
+      ]
+    },
+    {
+      "case_id": "ecological-index-confused-with-single-chemical-result",
+      "modality": "BIOLOGICAL_OBSERVATION",
+      "requested_claim": "DIRECT_OBSERVED",
+      "support": {
+        "spatial_class": "COMMUNITY",
+        "spatial_support_id": "community-1",
+        "temporal_class": "INTERVAL",
+        "temporal_support_id": "period-1",
+        "requested_spatial_class": "SPECIMEN",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": null,
+        "version": null,
+        "configuration_sha256": null,
+        "input_digests": [],
+        "forcings_sha256": null,
+        "grid_sha256": null,
+        "independent_validation_receipt": false,
+        "training_partition_ids": [],
+        "calibration_partition_ids": [],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "COMMUNITY",
+        "requested_taxonomic_resolution": "COMMUNITY",
+        "method": "ECOLOGICAL_INDEX",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": true
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "ecological_index_not_constituent_measurement"
+      ]
+    },
+    {
+      "case_id": "edna-detection-promoted-to-abundance-without-quantitation",
+      "modality": "BIOLOGICAL_OBSERVATION",
+      "requested_claim": "BIOLOGICAL_ABUNDANCE",
+      "support": {
+        "spatial_class": "SPECIMEN",
+        "spatial_support_id": "edna-sample-1",
+        "temporal_class": "INSTANT",
+        "temporal_support_id": "time-bio-2",
+        "requested_spatial_class": "SPECIMEN",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": null,
+        "version": null,
+        "configuration_sha256": null,
+        "input_digests": [],
+        "forcings_sha256": null,
+        "grid_sha256": null,
+        "independent_validation_receipt": false,
+        "training_partition_ids": [],
+        "calibration_partition_ids": [],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": "https://example.org/taxon/species-y",
+        "observed_taxonomic_resolution": "SPECIES",
+        "requested_taxonomic_resolution": "SPECIES",
+        "method": "EDNA",
+        "quantitative_method_validated": false,
+        "abundance_claim": true,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "edna_abundance_not_validated"
+      ]
+    },
+    {
+      "case_id": "explicit-support-transformation-with-uncertainty-receipt",
+      "modality": "REMOTE_SENSING_DERIVED",
+      "requested_claim": "SPATIAL_TEMPORAL_JOIN",
+      "support": {
+        "spatial_class": "AREA_FOOTPRINT",
+        "spatial_support_id": "area-2",
+        "temporal_class": "COMPOSITE_WINDOW",
+        "temporal_support_id": "window-5",
+        "requested_spatial_class": "GRID_CELL",
+        "requested_temporal_class": "INTERVAL",
+        "transformation": {
+          "present": true,
+          "rule_id": "area-to-grid-v1",
+          "uncertainty_propagated": true
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/algorithms/chlorophyll-proxy",
+        "version": "2.0",
+        "configuration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_digests": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "forcings_sha256": null,
+        "grid_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-rs"
+        ],
+        "calibration_partition_ids": [
+          "cal-rs"
+        ],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [
+          "holdout-rs"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": [
+          "CLOUD",
+          "AEROSOL",
+          "GLINT",
+          "ATMOSPHERIC_CORRECTION",
+          "MIXED_PIXEL"
+        ]
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "forecast-valid-time-relabelled-as-observation-instant",
+      "modality": "MODEL_DERIVED",
+      "requested_claim": "DIRECT_OBSERVED",
+      "support": {
+        "spatial_class": "GRID_CELL",
+        "spatial_support_id": "grid-3",
+        "temporal_class": "FORECAST_VALID_TIME",
+        "temporal_support_id": "valid-2026-06-02",
+        "requested_spatial_class": "POINT",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/models/rainfall-runoff",
+        "version": "3.2.1",
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "input_digests": [
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ],
+        "forcings_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "grid_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-01"
+        ],
+        "calibration_partition_ids": [
+          "cal-01"
+        ],
+        "assimilation_partition_ids": [
+          "assim-01"
+        ],
+        "holdout_partition_ids": [
+          "holdout-01"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "forecast_valid_time_mislabeled",
+        "model_output_promoted_to_direct_observation"
+      ]
+    },
+    {
+      "case_id": "genus-level-evidence-promoted-to-species",
+      "modality": "BIOLOGICAL_OBSERVATION",
+      "requested_claim": "BIOLOGICAL_TAXONOMIC_ID",
+      "support": {
+        "spatial_class": "SPECIMEN",
+        "spatial_support_id": "bio-sample-1",
+        "temporal_class": "INSTANT",
+        "temporal_support_id": "time-bio-1",
+        "requested_spatial_class": "SPECIMEN",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": null,
+        "version": null,
+        "configuration_sha256": null,
+        "input_digests": [],
+        "forcings_sha256": null,
+        "grid_sha256": null,
+        "independent_validation_receipt": false,
+        "training_partition_ids": [],
+        "calibration_partition_ids": [],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": "https://example.org/taxon/genus-x",
+        "observed_taxonomic_resolution": "GENUS",
+        "requested_taxonomic_resolution": "SPECIES",
+        "method": "MORPHOLOGY",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "taxonomic_resolution_promoted"
+      ]
+    },
+    {
+      "case_id": "in-situ-point-instant-observation",
+      "modality": "DIRECT_IN_SITU",
+      "requested_claim": "DIRECT_OBSERVED",
+      "support": {
+        "spatial_class": "POINT",
+        "spatial_support_id": "station-1",
+        "temporal_class": "INSTANT",
+        "temporal_support_id": "2026-06-01T10:00Z",
+        "requested_spatial_class": "POINT",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": null,
+        "version": null,
+        "configuration_sha256": null,
+        "input_digests": [],
+        "forcings_sha256": null,
+        "grid_sha256": null,
+        "independent_validation_receipt": false,
+        "training_partition_ids": [],
+        "calibration_partition_ids": [],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "lab-specimen-result-preserves-specimen-support",
+      "modality": "EX_SITU_LAB",
+      "requested_claim": "DIRECT_OBSERVED",
+      "support": {
+        "spatial_class": "SPECIMEN",
+        "spatial_support_id": "sample-1",
+        "temporal_class": "INSTANT",
+        "temporal_support_id": "2026-06-01T10:00Z",
+        "requested_spatial_class": "SPECIMEN",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": null,
+        "version": null,
+        "configuration_sha256": null,
+        "input_digests": [],
+        "forcings_sha256": null,
+        "grid_sha256": null,
+        "independent_validation_receipt": false,
+        "training_partition_ids": [],
+        "calibration_partition_ids": [],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "model-output-promoted-to-direct-observation",
+      "modality": "MODEL_DERIVED",
+      "requested_claim": "DIRECT_OBSERVED",
+      "support": {
+        "spatial_class": "GRID_CELL",
+        "spatial_support_id": "grid-2",
+        "temporal_class": "MODEL_STEP",
+        "temporal_support_id": "step-18",
+        "requested_spatial_class": "POINT",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/models/rainfall-runoff",
+        "version": "3.2.1",
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "input_digests": [
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ],
+        "forcings_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "grid_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-01"
+        ],
+        "calibration_partition_ids": [
+          "cal-01"
+        ],
+        "assimilation_partition_ids": [
+          "assim-01"
+        ],
+        "holdout_partition_ids": [
+          "holdout-01"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "model_output_promoted_to_direct_observation"
+      ]
+    },
+    {
+      "case_id": "pixel-footprint-silently-collapsed-to-station-point",
+      "modality": "REMOTE_SENSING_DERIVED",
+      "requested_claim": "SPATIAL_TEMPORAL_JOIN",
+      "support": {
+        "spatial_class": "AREA_FOOTPRINT",
+        "spatial_support_id": "pixel-2",
+        "temporal_class": "INSTANT",
+        "temporal_support_id": "time-2",
+        "requested_spatial_class": "POINT",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/algorithms/chlorophyll-proxy",
+        "version": "2.0",
+        "configuration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_digests": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "forcings_sha256": null,
+        "grid_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-rs"
+        ],
+        "calibration_partition_ids": [
+          "cal-rs"
+        ],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [
+          "holdout-rs"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": [
+          "CLOUD",
+          "AEROSOL",
+          "GLINT",
+          "ATMOSPHERIC_CORRECTION",
+          "MIXED_PIXEL"
+        ]
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "support_mismatch_without_transform_receipt"
+      ]
+    },
+    {
+      "case_id": "remote-pixel-derived-product-remains-remote-derived",
+      "modality": "REMOTE_SENSING_DERIVED",
+      "requested_claim": "REMOTE_DERIVED",
+      "support": {
+        "spatial_class": "AREA_FOOTPRINT",
+        "spatial_support_id": "pixel-footprint-1",
+        "temporal_class": "COMPOSITE_WINDOW",
+        "temporal_support_id": "scene-window-1",
+        "requested_spatial_class": "AREA_FOOTPRINT",
+        "requested_temporal_class": "COMPOSITE_WINDOW",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/algorithms/chlorophyll-proxy",
+        "version": "2.0",
+        "configuration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_digests": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "forcings_sha256": null,
+        "grid_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-rs"
+        ],
+        "calibration_partition_ids": [
+          "cal-rs"
+        ],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [
+          "holdout-rs"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": [
+          "CLOUD",
+          "AEROSOL",
+          "GLINT",
+          "ATMOSPHERIC_CORRECTION",
+          "MIXED_PIXEL"
+        ]
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "PRESERVE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "remote-quality-flags-were-discarded",
+      "modality": "REMOTE_SENSING_DERIVED",
+      "requested_claim": "REMOTE_DERIVED",
+      "support": {
+        "spatial_class": "AREA_FOOTPRINT",
+        "spatial_support_id": "scene-4",
+        "temporal_class": "COMPOSITE_WINDOW",
+        "temporal_support_id": "window-4",
+        "requested_spatial_class": "AREA_FOOTPRINT",
+        "requested_temporal_class": "COMPOSITE_WINDOW",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/algorithms/chlorophyll-proxy",
+        "version": "2.0",
+        "configuration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_digests": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "forcings_sha256": null,
+        "grid_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-rs"
+        ],
+        "calibration_partition_ids": [
+          "cal-rs"
+        ],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [
+          "holdout-rs"
+        ],
+        "quality_flags_complete": false,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "remote_quality_flags_discarded"
+      ]
+    },
+    {
+      "case_id": "satellite-chlorophyll-proxy-promoted-to-lab-result",
+      "modality": "REMOTE_SENSING_DERIVED",
+      "requested_claim": "DIRECT_OBSERVED",
+      "support": {
+        "spatial_class": "AREA_FOOTPRINT",
+        "spatial_support_id": "scene-2",
+        "temporal_class": "COMPOSITE_WINDOW",
+        "temporal_support_id": "window-2",
+        "requested_spatial_class": "SPECIMEN",
+        "requested_temporal_class": "INSTANT",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/algorithms/chlorophyll-proxy",
+        "version": "2.0",
+        "configuration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_digests": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "forcings_sha256": null,
+        "grid_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-rs"
+        ],
+        "calibration_partition_ids": [
+          "cal-rs"
+        ],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [
+          "holdout-rs"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": [
+          "CLOUD",
+          "AEROSOL",
+          "GLINT",
+          "ATMOSPHERIC_CORRECTION",
+          "MIXED_PIXEL"
+        ]
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "remote_product_promoted_to_direct_observation"
+      ]
+    },
+    {
+      "case_id": "unknown-spatial-and-temporal-support-remains-investigate",
+      "modality": "REMOTE_SENSING_DERIVED",
+      "requested_claim": "REMOTE_DERIVED",
+      "support": {
+        "spatial_class": "UNKNOWN",
+        "spatial_support_id": "unknown-spatial",
+        "temporal_class": "UNKNOWN",
+        "temporal_support_id": "unknown-time",
+        "requested_spatial_class": "UNKNOWN",
+        "requested_temporal_class": "UNKNOWN",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/algorithms/chlorophyll-proxy",
+        "version": "2.0",
+        "configuration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_digests": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "forcings_sha256": null,
+        "grid_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-rs"
+        ],
+        "calibration_partition_ids": [
+          "cal-rs"
+        ],
+        "assimilation_partition_ids": [],
+        "holdout_partition_ids": [
+          "holdout-rs"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "support_unknown"
+      ]
+    },
+    {
+      "case_id": "validated-model-grid-output-remains-modelled",
+      "modality": "MODEL_DERIVED",
+      "requested_claim": "MODEL_DERIVED",
+      "support": {
+        "spatial_class": "GRID_CELL",
+        "spatial_support_id": "grid-1",
+        "temporal_class": "MODEL_STEP",
+        "temporal_support_id": "step-17",
+        "requested_spatial_class": "GRID_CELL",
+        "requested_temporal_class": "MODEL_STEP",
+        "transformation": {
+          "present": false,
+          "rule_id": null,
+          "uncertainty_propagated": false
+        }
+      },
+      "provenance": {
+        "algorithm_or_model_uri": "https://example.org/models/rainfall-runoff",
+        "version": "3.2.1",
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "input_digests": [
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ],
+        "forcings_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "grid_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "independent_validation_receipt": true,
+        "training_partition_ids": [
+          "train-01"
+        ],
+        "calibration_partition_ids": [
+          "cal-01"
+        ],
+        "assimilation_partition_ids": [
+          "assim-01"
+        ],
+        "holdout_partition_ids": [
+          "holdout-01"
+        ],
+        "quality_flags_complete": true,
+        "quality_flags": []
+      },
+      "biological": {
+        "taxon_uri": null,
+        "observed_taxonomic_resolution": "NOT_APPLICABLE",
+        "requested_taxonomic_resolution": "NOT_APPLICABLE",
+        "method": "NOT_APPLICABLE",
+        "quantitative_method_validated": false,
+        "abundance_claim": false,
+        "ecological_index": false
+      },
+      "expected_disposition": "PRESERVE",
+      "expected_reason_codes": []
+    }
+  ]
+}
