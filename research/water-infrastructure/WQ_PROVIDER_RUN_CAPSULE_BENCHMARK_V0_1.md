@@ -15,7 +15,7 @@ A successful v0.1 receipt means the declared policy and execution envelope passe
 
 ## Capsule bindings
 
-The manifest binds benchmark fixture/oracle digests; evaluator source, built artifact and lockfile digests; toolchain/build provenance; provider namespace and opaque local snapshot ID; provider-local HMAC commitment (salt stays provider-side); policy issuer, purpose, permitted operations/exports, validity and signature envelope; sandbox runtime, network/mount restrictions and quotas; output classes, suppression threshold, digest and receipt.
+The authority receipt is scoped to the exact opaque provider-local snapshot ID and is purpose-specific. LIMITED rights only authorize non-commercial research in this policy profile. The manifest binds benchmark fixture/oracle digests; evaluator source, built artifact and lockfile digests; toolchain/build provenance; provider namespace and opaque local snapshot ID; provider-local HMAC commitment (salt stays provider-side); policy issuer, purpose, permitted operations/exports, validity and signature envelope; sandbox runtime, network/mount restrictions and quotas; output classes, suppression threshold, digest and receipt.
 
 ## Export rules
 
@@ -27,7 +27,7 @@ Providers may authorize LIMITED or RESTRICTED local inputs for a specific purpos
 
 ## Trust model and limits
 
-The v0.1 validator checks the signature-envelope structure and binds receipt IDs/digests; it does **not** cryptographically verify Ed25519 signatures or provide a hardened sandbox. Those require a canonical signed payload, trusted-key registry, verified signature implementation and hardened runner in a later milestone.
+The v0.1 validator checks the signature-envelope structure, exact snapshot-scope binding and signature length, and binds receipt IDs/digests; it does **not** cryptographically verify Ed25519 signatures or provide a hardened sandbox. Those require a canonical signed payload, trusted-key registry, verified signature implementation and hardened runner in a later milestone.
 
 Threats include malicious evaluators, provider-side tampering, covert output channels, timing/storage side channels, aggregate inference and false provider attestations. Mitigations include source review, reproducible builds, no-network execution, read-only mounts, quotas, output allowlists, suppression, query budgets, dual-run/independent audit and provider-side review. Hardware-backed attestation, TEEs and zero-knowledge proofs are optional future research, not v0.1 guarantees.
 
