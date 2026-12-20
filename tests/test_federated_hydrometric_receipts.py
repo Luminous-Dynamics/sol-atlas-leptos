@@ -45,6 +45,26 @@ class FederatedHydrometricReceiptTests(unittest.TestCase):
         self.assertGreaterEqual(result["counts"]["priority_region_strata_count"], 2)
         self.assertTrue(result["counts"]["african_priority_stratum_present"])
 
+
+    def test_provider_pseudonyms_require_random_256_bit_generation(self):
+        receipt = copy.deepcopy(self.bundle["receipts"][0])
+        self.assertEqual(receipt["dataset"]["provider_token_generation"], "random_256_bit")
+        receipt["dataset"]["provider_token_generation"] = "sha256_of_agency_name"
+        self.assertTrue(validate_receipt(receipt))
+
+    def test_instrument_family_vocabulary_is_controlled(self):
+        receipt = copy.deepcopy(self.bundle["receipts"][0])
+        receipt["dataset"]["instrument_families"] = ["unknown_sensor_type"]
+        self.assertTrue(validate_receipt(receipt))
+
+    def test_bundle_cannot_mix_synthetic_and_empirical_receipts(self):
+        payload = copy.deepcopy(self.bundle)
+        payload["evidence_class"] = "empirical_federated_local"
+        self.assertTrue(any("may not mix synthetic and empirical" in error for error in validate_bundle(payload)))
+
+    def test_bundle_schema_uses_no_remote_reference_resolution(self):
+        self.assertNotIn("$ref", json.dumps(self.bundle_schema))
+
     def test_unique_dataset_fingerprints_are_required(self):
         payload = copy.deepcopy(self.bundle)
         payload["receipts"][1]["dataset"]["manifest_sha256"] = payload["receipts"][0]["dataset"]["manifest_sha256"]
