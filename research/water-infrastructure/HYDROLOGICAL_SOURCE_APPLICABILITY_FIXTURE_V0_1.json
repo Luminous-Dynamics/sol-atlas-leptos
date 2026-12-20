@@ -1,0 +1,780 @@
+{
+  "benchmark_id": "AQUAFABRIC-SOURCE-APPLICABILITY-001",
+  "version": "0.1.0",
+  "claim_ceiling": "SYNTHETIC_METADATA_APPLICABILITY_ONLY",
+  "sources": [
+    {
+      "profile_id": "chirps-v3-final-monthly",
+      "catalog_source_id": "chirps-v3",
+      "publisher": "Climate Hazards Center, University of California Santa Barbara",
+      "product_name": "CHIRPS v3 final monthly precipitation",
+      "product_version": "CHIRPS v3 final monthly; registry snapshot 2026-12-20",
+      "source_url": "https://www.chc.ucsb.edu/data/chirps3",
+      "observed_variable": "precipitation",
+      "modality": "satellite_gauge_merged",
+      "spatial_support_class": "raster_grid",
+      "nominal_spatial_resolution_m": 5500,
+      "supported_target_scales": [
+        "catchment",
+        "regional",
+        "country",
+        "continental"
+      ],
+      "temporal_support_kind": "time_series",
+      "temporal_support_seconds": 2592000,
+      "coverage_status": "known",
+      "coverage_regions": [
+        "africa"
+      ],
+      "permitted_claim_scopes": [
+        "basin_precipitation_context"
+      ],
+      "prohibited_claim_scopes": [
+        "subdaily_flood_warning",
+        "reach_discharge",
+        "groundwater_recharge",
+        "sustainable_groundwater_yield",
+        "local_rainfall_observation"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": true,
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "ongoing_unverified",
+      "temporal_extent_start": "1981-01-01",
+      "temporal_extent_end": null
+    },
+    {
+      "profile_id": "jrc-global-surface-water-v1-5",
+      "catalog_source_id": "jrc-global-surface-water-v1-5",
+      "publisher": "European Commission Joint Research Centre / Copernicus Programme",
+      "product_name": "Global Surface Water v1.5 monthly history",
+      "product_version": "v1.5 series 1984-2024; registry snapshot 2026-12-20",
+      "source_url": "https://global-surface-water.appspot.com/download",
+      "observed_variable": "surface_water_extent",
+      "modality": "satellite_derived",
+      "spatial_support_class": "raster_grid",
+      "nominal_spatial_resolution_m": 30,
+      "supported_target_scales": [
+        "reach",
+        "catchment",
+        "regional",
+        "country",
+        "continental"
+      ],
+      "temporal_support_kind": "time_series",
+      "temporal_support_seconds": 2592000,
+      "coverage_status": "known",
+      "coverage_regions": [
+        "global"
+      ],
+      "permitted_claim_scopes": [
+        "historical_surface_water_extent"
+      ],
+      "prohibited_claim_scopes": [
+        "reach_discharge",
+        "water_depth",
+        "water_quality",
+        "legal_water_availability"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": true,
+      "licence_state": "open_attribution_required",
+      "temporal_extent_status": "known",
+      "temporal_extent_start": "1984-01-01",
+      "temporal_extent_end": "2024-12-31"
+    },
+    {
+      "profile_id": "grace-terrestrial-water-storage-monthly",
+      "catalog_source_id": "nasa-grace-fo-storage",
+      "publisher": "NASA / GRACE and GRACE-FO mission teams",
+      "product_name": "GRACE / GRACE-FO monthly terrestrial water-storage anomaly",
+      "product_version": "Monthly product family; exact centre, release and processing version required at retrieval",
+      "source_url": "https://www.nasa.gov/missions/grace/",
+      "observed_variable": "terrestrial_water_storage_anomaly",
+      "modality": "satellite_derived",
+      "spatial_support_class": "coarse_gravity_grid",
+      "nominal_spatial_resolution_m": 300000,
+      "supported_target_scales": [
+        "regional",
+        "continental"
+      ],
+      "temporal_support_kind": "time_series",
+      "temporal_support_seconds": 2592000,
+      "coverage_status": "known",
+      "coverage_regions": [
+        "global"
+      ],
+      "permitted_claim_scopes": [
+        "regional_total_water_storage_context"
+      ],
+      "prohibited_claim_scopes": [
+        "local_groundwater_level",
+        "local_groundwater_yield",
+        "groundwater_recharge",
+        "borehole_yield",
+        "sustainable_groundwater_yield"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": false,
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "unknown",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null
+    },
+    {
+      "profile_id": "bgs-africa-groundwater-atlas",
+      "catalog_source_id": "bgs-africa-groundwater-atlas",
+      "publisher": "British Geological Survey",
+      "product_name": "Africa Groundwater Atlas regional hydrogeology profiles and maps",
+      "product_version": "Living national profiles; exact country-map file revision must be pinned at retrieval",
+      "source_url": "https://www.bgs.ac.uk/geology-projects/africa-groundwater-atlas/",
+      "observed_variable": "regional_hydrogeology_context",
+      "modality": "static_reference",
+      "spatial_support_class": "regional_map",
+      "nominal_spatial_resolution_m": null,
+      "supported_target_scales": [
+        "regional",
+        "country",
+        "continental"
+      ],
+      "temporal_support_kind": "static",
+      "temporal_support_seconds": null,
+      "coverage_status": "known",
+      "coverage_regions": [
+        "africa"
+      ],
+      "permitted_claim_scopes": [
+        "regional_groundwater_hydrogeology_context"
+      ],
+      "prohibited_claim_scopes": [
+        "local_groundwater_yield",
+        "borehole_yield",
+        "site_aquifer_properties",
+        "sustainable_groundwater_yield"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": false,
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "static_reference",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null
+    },
+    {
+      "profile_id": "hydrobasins-v1",
+      "catalog_source_id": "hydrosheds-v1-hydrobasins",
+      "publisher": "HydroSHEDS consortium",
+      "product_name": "HydroBASINS v1 nested sub-basin polygons",
+      "product_version": "HydroBASINS v1; exact level, region and tile must be pinned at retrieval",
+      "source_url": "https://www.hydrosheds.org/products/hydrobasins",
+      "observed_variable": "hydrographic_topology",
+      "modality": "static_reference",
+      "spatial_support_class": "nested_basin_vectors",
+      "nominal_spatial_resolution_m": null,
+      "supported_target_scales": [
+        "catchment",
+        "regional",
+        "country",
+        "continental"
+      ],
+      "temporal_support_kind": "static",
+      "temporal_support_seconds": null,
+      "coverage_status": "known",
+      "coverage_regions": [
+        "global"
+      ],
+      "permitted_claim_scopes": [
+        "catchment_topology"
+      ],
+      "prohibited_claim_scopes": [
+        "reach_discharge",
+        "streamflow_volume",
+        "water_availability",
+        "sustainable_yield"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": false,
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "static_reference",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null
+    },
+    {
+      "profile_id": "fao-aquastat-country-statistics",
+      "catalog_source_id": "fao-aquastat-2026",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "product_name": "AQUASTAT country-level water statistics",
+      "product_version": "Country indicator series; exact indicator release and observation year required at retrieval",
+      "source_url": "https://www.fao.org/aquastat/",
+      "observed_variable": "national_water_statistics",
+      "modality": "administrative_statistic",
+      "spatial_support_class": "country_statistics",
+      "nominal_spatial_resolution_m": null,
+      "supported_target_scales": [
+        "country",
+        "continental"
+      ],
+      "temporal_support_kind": "time_series",
+      "temporal_support_seconds": 31536000,
+      "coverage_status": "known",
+      "coverage_regions": [
+        "global"
+      ],
+      "permitted_claim_scopes": [
+        "national_water_statistics_context"
+      ],
+      "prohibited_claim_scopes": [
+        "local_water_availability",
+        "site_abstraction_authority",
+        "household_service_compliance"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": false,
+      "licence_state": "product_specific_review_required",
+      "temporal_extent_status": "unknown",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null
+    },
+    {
+      "profile_id": "jukskei-headwaters-wftf-station",
+      "catalog_source_id": "jukskei-headwaters-wftf-station",
+      "publisher": "Water for the Future, with City of Johannesburg and SRK Consulting; Bureau Veritas laboratory analysis is named on the source page",
+      "product_name": "Upper Jukskei headwaters monitoring station and associated laboratory samples",
+      "product_version": "Public station-description page; instrument model, firmware, station ID and dataset revision not published",
+      "source_url": "https://www.waterforthefuture.co.za/water-monitoring",
+      "observed_variable": "surface_water_flow_and_water_quality",
+      "modality": "in_situ",
+      "spatial_support_class": "unspecified",
+      "nominal_spatial_resolution_m": null,
+      "supported_target_scales": [],
+      "temporal_support_kind": "unknown",
+      "temporal_support_seconds": null,
+      "temporal_extent_status": "unknown",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null,
+      "coverage_status": "partial",
+      "coverage_regions": [
+        "south_africa"
+      ],
+      "permitted_claim_scopes": [
+        "site_station_metadata_discovery"
+      ],
+      "prohibited_claim_scopes": [
+        "pollutant_mass_load",
+        "current_station_operational_status"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": false,
+      "licence_state": "portal_or_request_terms"
+    },
+    {
+      "profile_id": "dws-rqis-surface-water-quality",
+      "catalog_source_id": "dws-rqis-surface-water-quality",
+      "publisher": "South African Department of Water and Sanitation, Resource Quality Information Services",
+      "product_name": "National surface-water quality monitoring records and Water Management System data",
+      "product_version": "Live WMS database and published snapshots; station, programme, parameter and extract revision must be pinned at acquisition",
+      "source_url": "https://www.dwa.gov.za/iwqs/",
+      "observed_variable": "surface_water_quality_samples",
+      "modality": "in_situ",
+      "spatial_support_class": "unspecified",
+      "nominal_spatial_resolution_m": null,
+      "supported_target_scales": [],
+      "temporal_support_kind": "unknown",
+      "temporal_support_seconds": null,
+      "temporal_extent_status": "unknown",
+      "temporal_extent_start": null,
+      "temporal_extent_end": null,
+      "coverage_status": "partial",
+      "coverage_regions": [
+        "south_africa"
+      ],
+      "permitted_claim_scopes": [
+        "national_monitoring_network_discovery"
+      ],
+      "prohibited_claim_scopes": [
+        "current_water_quality_compliance",
+        "continuous_water_quality",
+        "pollutant_mass_load"
+      ],
+      "source_state": "metadata_only",
+      "version_pinned": false,
+      "licence_state": "portal_or_request_terms"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "chirps-catchment-precipitation-context",
+      "description": "CHIRPS monthly precipitation metadata can nominate basin-scale rainfall context for follow-up screening.",
+      "source_profile_id": "chirps-v3-final-monthly",
+      "task": {
+        "claim_scope": "basin_precipitation_context",
+        "target_region": "gauteng",
+        "target_scale": "catchment",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 10000,
+        "max_temporal_interval_seconds": 2592000,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "SCREENING_CANDIDATE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "chirps-subdaily-flood-warning",
+      "description": "A monthly precipitation product cannot substantiate a local sub-daily flood warning.",
+      "source_profile_id": "chirps-v3-final-monthly",
+      "task": {
+        "claim_scope": "subdaily_flood_warning",
+        "target_region": "gauteng",
+        "target_scale": "site",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 1000,
+        "max_temporal_interval_seconds": 3600,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "spatial_support_incompatible",
+        "spatial_resolution_too_coarse",
+        "temporal_support_too_coarse"
+      ]
+    },
+    {
+      "case_id": "jrc-historical-surface-water-extent",
+      "description": "JRC surface-water history can support screening of historical extent and seasonality, not a discharge estimate.",
+      "source_profile_id": "jrc-global-surface-water-v1-5",
+      "task": {
+        "claim_scope": "historical_surface_water_extent",
+        "target_region": "south_africa",
+        "target_scale": "catchment",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 100,
+        "max_temporal_interval_seconds": 2592000,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": "2000-01-01",
+        "requested_period_end": "2024-12-31"
+      },
+      "expected_disposition": "SCREENING_CANDIDATE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "jrc-surface-water-to-discharge",
+      "description": "Surface-water extent is not stream discharge, even when the raster is spatially detailed.",
+      "source_profile_id": "jrc-global-surface-water-v1-5",
+      "task": {
+        "claim_scope": "reach_discharge",
+        "target_region": "south_africa",
+        "target_scale": "reach",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 100,
+        "max_temporal_interval_seconds": 3600,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "temporal_support_too_coarse"
+      ]
+    },
+    {
+      "case_id": "grace-regional-storage-context",
+      "description": "Monthly GRACE terrestrial-water-storage anomalies can provide coarse regional context only.",
+      "source_profile_id": "grace-terrestrial-water-storage-monthly",
+      "task": {
+        "claim_scope": "regional_total_water_storage_context",
+        "target_region": "africa",
+        "target_scale": "regional",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 500000,
+        "max_temporal_interval_seconds": 2592000,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": false,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "SCREENING_CANDIDATE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "grace-local-groundwater-yield",
+      "description": "Coarse terrestrial-water-storage anomalies cannot establish local groundwater levels or borehole yield.",
+      "source_profile_id": "grace-terrestrial-water-storage-monthly",
+      "task": {
+        "claim_scope": "local_groundwater_yield",
+        "target_region": "gauteng",
+        "target_scale": "site",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 1000,
+        "max_temporal_interval_seconds": 86400,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "spatial_support_incompatible",
+        "spatial_resolution_too_coarse",
+        "temporal_support_too_coarse",
+        "product_version_unpinned"
+      ]
+    },
+    {
+      "case_id": "bgs-regional-groundwater-context",
+      "description": "The BGS atlas can nominate regional hydrogeological context for later site-specific investigation.",
+      "source_profile_id": "bgs-africa-groundwater-atlas",
+      "task": {
+        "claim_scope": "regional_groundwater_hydrogeology_context",
+        "target_region": "south_africa",
+        "target_scale": "regional",
+        "temporal_requirement": "static",
+        "max_spatial_resolution_m": null,
+        "max_temporal_interval_seconds": null,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": false,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "SCREENING_CANDIDATE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "bgs-site-borehole-yield",
+      "description": "A regional atlas cannot certify site aquifer properties or borehole yield.",
+      "source_profile_id": "bgs-africa-groundwater-atlas",
+      "task": {
+        "claim_scope": "local_groundwater_yield",
+        "target_region": "south_africa",
+        "target_scale": "site",
+        "temporal_requirement": "static",
+        "max_spatial_resolution_m": 1000,
+        "max_temporal_interval_seconds": null,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "spatial_support_incompatible",
+        "spatial_resolution_unknown",
+        "product_version_unpinned"
+      ]
+    },
+    {
+      "case_id": "hydrobasins-catchment-topology",
+      "description": "HydroBASINS supports nested catchment topology and connectivity context, not measured water volumes.",
+      "source_profile_id": "hydrobasins-v1",
+      "task": {
+        "claim_scope": "catchment_topology",
+        "target_region": "limpopo",
+        "target_scale": "catchment",
+        "temporal_requirement": "static",
+        "max_spatial_resolution_m": null,
+        "max_temporal_interval_seconds": null,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": false,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "SCREENING_CANDIDATE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "hydrobasins-to-reach-discharge",
+      "description": "A static basin-boundary vector is not a discharge observation or hydrologic yield estimate.",
+      "source_profile_id": "hydrobasins-v1",
+      "task": {
+        "claim_scope": "reach_discharge",
+        "target_region": "limpopo",
+        "target_scale": "reach",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": null,
+        "max_temporal_interval_seconds": 86400,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": false,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "scope_prohibited",
+        "spatial_support_incompatible",
+        "temporal_support_incompatible"
+      ]
+    },
+    {
+      "case_id": "fao-country-water-statistics",
+      "description": "Country statistics may contextualise national water indicators but not prove local availability or allocation.",
+      "source_profile_id": "fao-aquastat-country-statistics",
+      "task": {
+        "claim_scope": "national_water_statistics_context",
+        "target_region": "south_africa",
+        "target_scale": "country",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": null,
+        "max_temporal_interval_seconds": 31536000,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": false,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "SCREENING_CANDIDATE",
+      "expected_reason_codes": []
+    },
+    {
+      "case_id": "bgs-required-version-pin",
+      "description": "A task requiring an exact source version must investigate a living atlas without a pinned map revision.",
+      "source_profile_id": "bgs-africa-groundwater-atlas",
+      "task": {
+        "claim_scope": "regional_groundwater_hydrogeology_context",
+        "target_region": "south_africa",
+        "target_scale": "regional",
+        "temporal_requirement": "static",
+        "max_spatial_resolution_m": null,
+        "max_temporal_interval_seconds": null,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "product_version_unpinned"
+      ]
+    },
+    {
+      "case_id": "source-state-below-minimum",
+      "description": "A metadata-only catalog record cannot satisfy a task that requires a downloaded sample.",
+      "source_profile_id": "chirps-v3-final-monthly",
+      "task": {
+        "claim_scope": "basin_precipitation_context",
+        "target_region": "gauteng",
+        "target_scale": "catchment",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 10000,
+        "max_temporal_interval_seconds": 2592000,
+        "minimum_source_state": "sample_downloaded",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "source_state_below_minimum"
+      ]
+    },
+    {
+      "case_id": "payload-access-needs-licence-review",
+      "description": "A source marked for product-specific licence review cannot be used for payload access until cleared.",
+      "source_profile_id": "chirps-v3-final-monthly",
+      "task": {
+        "claim_scope": "basin_precipitation_context",
+        "target_region": "gauteng",
+        "target_scale": "catchment",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 10000,
+        "max_temporal_interval_seconds": 2592000,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": true,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "licence_review_required"
+      ]
+    },
+    {
+      "case_id": "spatial-resolution-too-coarse",
+      "description": "A source that is not fine enough for the requested catchment-scale screening must be rejected.",
+      "source_profile_id": "chirps-v3-final-monthly",
+      "task": {
+        "claim_scope": "basin_precipitation_context",
+        "target_region": "gauteng",
+        "target_scale": "catchment",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 1000,
+        "max_temporal_interval_seconds": 2592000,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "spatial_resolution_too_coarse"
+      ]
+    },
+    {
+      "case_id": "region-outside-source-coverage",
+      "description": "An Africa-only hydrogeology profile cannot be applied to a target outside its declared geographic coverage.",
+      "source_profile_id": "bgs-africa-groundwater-atlas",
+      "task": {
+        "claim_scope": "regional_groundwater_hydrogeology_context",
+        "target_region": "north_america",
+        "target_scale": "regional",
+        "temporal_requirement": "static",
+        "max_spatial_resolution_m": null,
+        "max_temporal_interval_seconds": null,
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": false,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false,
+        "requested_period_start": null,
+        "requested_period_end": null
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "region_not_covered"
+      ]
+    },
+    {
+      "case_id": "jrc-current-period-outside-product",
+      "description": "JRC Global Surface Water v1.5 ends in 2024 and cannot support a requested 2025-2026 extent observation period.",
+      "source_profile_id": "jrc-global-surface-water-v1-5",
+      "task": {
+        "claim_scope": "historical_surface_water_extent",
+        "target_region": "south_africa",
+        "target_scale": "catchment",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 100,
+        "max_temporal_interval_seconds": 2592000,
+        "requested_period_start": "2025-01-01",
+        "requested_period_end": "2026-12-20",
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false
+      },
+      "expected_disposition": "REJECT",
+      "expected_reason_codes": [
+        "requested_period_outside_source_extent"
+      ]
+    },
+    {
+      "case_id": "chirps-current-period-end-unverified",
+      "description": "CHIRPS metadata describes an ongoing series but does not pin the exact last available date for this task period.",
+      "source_profile_id": "chirps-v3-final-monthly",
+      "task": {
+        "claim_scope": "basin_precipitation_context",
+        "target_region": "gauteng",
+        "target_scale": "catchment",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 10000,
+        "max_temporal_interval_seconds": 2592000,
+        "requested_period_start": "2026-01-01",
+        "requested_period_end": "2026-11-30",
+        "minimum_source_state": "metadata_only",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "temporal_extent_unknown"
+      ]
+    },
+    {
+      "case_id": "jukskei-site-current-water-quality-not-yet-qualified",
+      "description": "The public Jukskei station description does not pin coordinates, instrument, sampling cadence or a current observation interval.",
+      "source_profile_id": "jukskei-headwaters-wftf-station",
+      "task": {
+        "claim_scope": "site_water_quality_time_series",
+        "target_region": "gauteng",
+        "target_scale": "site",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 1000,
+        "max_temporal_interval_seconds": 86400,
+        "requested_period_start": "2026-01-01",
+        "requested_period_end": "2026-12-20",
+        "minimum_source_state": "sample_downloaded",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "claim_scope_not_permitted",
+        "region_coverage_partial",
+        "spatial_support_unknown",
+        "spatial_resolution_unknown",
+        "temporal_support_unknown",
+        "temporal_extent_unknown",
+        "source_state_below_minimum",
+        "product_version_unpinned"
+      ]
+    },
+    {
+      "case_id": "dws-jukskei-parameter-time-series-not-yet-qualified",
+      "description": "National RQIS discovery does not establish a suitable Jukskei station, parameter-specific cadence, extract version or period coverage.",
+      "source_profile_id": "dws-rqis-surface-water-quality",
+      "task": {
+        "claim_scope": "jukskei_reach_water_quality_trend",
+        "target_region": "gauteng",
+        "target_scale": "reach",
+        "temporal_requirement": "time_series",
+        "max_spatial_resolution_m": 5000,
+        "max_temporal_interval_seconds": 2592000,
+        "requested_period_start": "2020-01-01",
+        "requested_period_end": "2026-12-20",
+        "minimum_source_state": "sample_downloaded",
+        "requires_version_pin": true,
+        "payload_access_requested": false,
+        "attribution_acknowledged": false
+      },
+      "expected_disposition": "INVESTIGATE",
+      "expected_reason_codes": [
+        "claim_scope_not_permitted",
+        "region_coverage_partial",
+        "spatial_support_unknown",
+        "spatial_resolution_unknown",
+        "temporal_support_unknown",
+        "temporal_extent_unknown",
+        "source_state_below_minimum",
+        "product_version_unpinned"
+      ]
+    }
+  ]
+}
