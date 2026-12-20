@@ -302,15 +302,29 @@ def evaluate_sentinel_seed_sweep(points, budget, event_window=None, seed_start=0
     )
     signed_errors = {method: [] for method in methods}
     absolute_errors = {method: [] for method in methods}
-    event_detections = 0
+    flow_core_budget = budget - max(1, budget // 4)
+    flow_core_indices = set(sample_flow_stratified(points, flow_core_budget))
+    flow_core_event_detections = 0
+    sentinel_event_detections = 0
+    combined_event_detections = 0
+    incremental_event_detections = 0
 
     for seed in range(seed_start, seed_start + seed_count):
         indices = sample_flow_plus_random_sentinels(points, budget, seed=seed)
+        sentinel_indices = set(indices) - flow_core_indices
         if event_window is not None:
             lo, hi = event_window
-            sampled_times = [points[i]["time_minutes"] for i in indices]
-            if any(lo <= t <= hi for t in sampled_times):
-                event_detections += 1
+            core_hit = any(lo <= points[i]["time_minutes"] <= hi for i in flow_core_indices)
+            sentinel_hit = any(lo <= points[i]["time_minutes"] <= hi for i in sentinel_indices)
+            combined_hit = any(lo <= points[i]["time_minutes"] <= hi for i in indices)
+            if core_hit:
+                flow_core_event_detections += 1
+            if sentinel_hit:
+                sentinel_event_detections += 1
+            if combined_hit:
+                combined_event_detections += 1
+            if not core_hit and combined_hit:
+                incremental_event_detections += 1
         for method in methods:
             estimate = estimate_load_kg(points, indices, method)
             signed = (estimate - reference) / reference
@@ -335,9 +349,15 @@ def evaluate_sentinel_seed_sweep(points, budget, event_window=None, seed_start=0
     if event_window is not None:
         detection = {
             "event_window_minutes": event_window,
-            "detected_seed_count": event_detections,
+            "flow_core_detected_seed_count": flow_core_event_detections,
+            "flow_core_capture_rate": flow_core_event_detections / seed_count,
+            "sentinel_detected_seed_count": sentinel_event_detections,
+            "sentinel_only_capture_rate": sentinel_event_detections / seed_count,
+            "combined_detected_seed_count": combined_event_detections,
+            "combined_capture_rate": combined_event_detections / seed_count,
+            "incremental_detected_seed_count": incremental_event_detections,
+            "incremental_capture_rate": incremental_event_detections / seed_count,
             "seed_count": seed_count,
-            "event_capture_rate": event_detections / seed_count,
         }
     return {"results": summaries, "event_detection": detection}
 
