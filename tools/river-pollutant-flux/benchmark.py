@@ -194,10 +194,13 @@ def benchmark_fixture(path):
     fixture = json.loads(Path(path).read_text(encoding="utf-8"))
     if fixture.get("evidence_class") != "synthetic":
         raise ValueError("this harness accepts only explicitly synthetic fixtures")
+    sentinel_seed = 20261220
     output = {
         "status": "SYNTHETIC_ONLY",
         "benchmark_id": fixture.get("benchmark_id"),
         "sample_budget": 13,
+        "sentinel_seed": sentinel_seed,
+        "sentinel_fraction": 0.25,
         "results": [],
         "claim_ceiling": fixture.get("claim_ceiling"),
     }
@@ -207,11 +210,14 @@ def benchmark_fixture(path):
         budget = min(output["sample_budget"], len(points))
         reference = integrate_load_kg(points)
         plans = {
-            "equal_time": sample_equal_budget(points, budget),
-            "flow_stratified": sample_flow_stratified(points, budget),
-            "flow_plus_random_sentinels": sample_flow_plus_random_sentinels(points, budget),
+            "equal_time": (sample_equal_budget(points, budget), None),
+            "flow_stratified": (sample_flow_stratified(points, budget), None),
+            "flow_plus_random_sentinels": (
+                sample_flow_plus_random_sentinels(points, budget, seed=sentinel_seed),
+                sentinel_seed,
+            ),
         }
-        for plan_name, indices in plans.items():
+        for plan_name, (indices, sampling_seed) in plans.items():
             for estimator in ("piecewise_linear", "last_observation_carried_forward",
                               "sample_mean_times_total_volume"):
                 estimate = estimate_load_kg(points, indices, estimator)
@@ -219,6 +225,7 @@ def benchmark_fixture(path):
                 output["results"].append({
                     "scenario_id": scenario["scenario_id"],
                     "sampling_design": plan_name,
+                    "sampling_seed": sampling_seed,
                     "estimator": estimator,
                     "sample_count": len(indices),
                     "sample_times_minutes": [points[i]["time_minutes"] for i in indices],
