@@ -348,6 +348,11 @@ def validate_benchmark(schema: dict[str, Any], fixture: dict[str, Any]) -> list[
                 f"$.cases[{case['case_id']}]: reason codes expected "
                 f"{sorted(case['expected_reason_codes'])} got {actual['reason_codes']}"
             )
+        if actual["gate_vector"] != case["expected_gate_vector"]:
+            messages.append(
+                f"$.cases[{case['case_id']}]: gate vector expected "
+                f"{case['expected_gate_vector']} got {actual['gate_vector']}"
+            )
     return messages
 
 def main() -> int:
