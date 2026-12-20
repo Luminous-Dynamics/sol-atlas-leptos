@@ -15,7 +15,7 @@ I-ADOPT provides a lightweight framework to decompose observable variables into 
 
 Replace label-only and exact-URI-only matching with **relation-aware component alignment**.
 
-Each source/target concept pair receives exactly one relation:
+Each source/target concept pair receives exactly one relation. Directional labels are defined from the source concept toward the target concept: NARROWER means the target is narrower than the source; BROADER means the target is broader than the source:
 - EXACT
 - EQUIVALENT
 - NARROWER
@@ -57,7 +57,7 @@ Ten mapping pairs cover:
 - nitrate vs total nitrogen;
 - dissolved vs total copper;
 - same display label with different source/target meaning;
-- narrower relation;
+- both directional cases (nitrate → broader nitrogen-species concept; total nitrogen → narrower nitrate concept);
 - surface-water vs groundwater matrix;
 - missing matrix;
 - same observable property while method comparability remains unresolved;
