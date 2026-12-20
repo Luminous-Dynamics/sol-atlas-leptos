@@ -152,7 +152,9 @@
         "valid_from",
         "valid_until",
         "authority_evidence_uri",
-        "signature"
+        "signature",
+        "resource_scope_type",
+        "resource_scope_subject_id"
       ],
       "properties": {
         "receipt_id": {
@@ -246,6 +248,13 @@
               "minLength": 40
             }
           }
+        },
+        "resource_scope_type": {
+          "const": "provider_snapshot"
+        },
+        "resource_scope_subject_id": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
