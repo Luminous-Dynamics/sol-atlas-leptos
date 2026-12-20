@@ -11,10 +11,11 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/water-quality-roundtrip"))
-from validate import evaluate_case, validate_fixture  # noqa: E402
+from validate import evaluate_case, validate_fixture, validate_manifest  # noqa: E402
 
 SCHEMA = json.loads((ROOT / "schemas/water-quality-roundtrip-benchmark-v0.1.schema.json").read_text())
 FIXTURE = json.loads((ROOT / "research/water-infrastructure/WATER_QUALITY_SEMANTIC_ROUNDTRIP_FIXTURE_V0_1.json").read_text())
+MANIFEST = json.loads((ROOT / "benchmark/water-quality-roundtrip-manifest-v0.1.json").read_text())
 
 
 class WaterQualityRoundTripTests(unittest.TestCase):
@@ -29,6 +30,21 @@ class WaterQualityRoundTripTests(unittest.TestCase):
 
     def test_schema_and_frozen_oracle_pass(self) -> None:
         self.assertEqual(validate_fixture(SCHEMA, FIXTURE), [])
+
+    def test_manifest_counts_match_frozen_fixture(self) -> None:
+        self.assertEqual(validate_manifest(MANIFEST, FIXTURE), [])
+
+    def test_lossy_or_prohibited_field_always_emits_critical_loss(self) -> None:
+        for case in FIXTURE["cases"]:
+            has_loss = any(
+                item["status"] in {"lossy", "prohibited"}
+                for item in case["field_dispositions"]
+            )
+            if has_loss:
+                result = evaluate_case(case, FIXTURE["field_inventory"])
+                self.assertIn("critical_field_loss", result["reason_codes"], case["case_id"])
+                self.assertIn("critical_field_loss", case["expected_reason_codes"], case["case_id"])
+                self.assertEqual(result["status"], "REJECT", case["case_id"])
 
     def test_every_case_covers_field_inventory_exactly_once(self) -> None:
         inventory = set(FIXTURE["field_inventory"])
@@ -47,7 +63,7 @@ class WaterQualityRoundTripTests(unittest.TestCase):
             )
 
     def test_non_detect_numeric_zero_is_rejected(self) -> None:
-        case = self.case("nondetect-to-zero")
+        case = self.case("non-detect-not-zero")
         result = evaluate_case(case, FIXTURE["field_inventory"])
         self.assertEqual(result["status"], "REJECT")
         self.assertIn("non_detect_numeric_coercion", result["reason_codes"])
