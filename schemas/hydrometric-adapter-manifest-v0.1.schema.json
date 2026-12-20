@@ -168,7 +168,10 @@
                 "canonical_property": {
                   "enum": [
                     "station_identity",
+                    "provider_identity",
+                    "service_endpoint",
                     "reach_identity",
+                    "linked_gauge_identity",
                     "phenomenon_time",
                     "result_time",
                     "observed_property",
@@ -179,8 +182,11 @@
                     "horizontal_crs",
                     "vertical_datum",
                     "rating_version",
+                    "rating_conversion",
                     "rating_validity_period",
                     "gauging_method",
+                    "gauging_observation",
+                    "cross_section_geometry",
                     "measurement_uncertainty",
                     "quality_flag",
                     "detection_limit",
