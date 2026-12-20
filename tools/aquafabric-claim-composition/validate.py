@@ -219,10 +219,10 @@ def evaluate(case: dict[str, Any]) -> dict[str, Any]:
         if not outcome["intervention_record_present"]:
             _add(reasons, "intervention_record_missing")
 
-    if claim in {"OPERATIONAL_PERFORMANCE", "OBSERVED_PHYSICAL_OUTCOME"}:
-        if outcome["evidence_tier"] not in {"E3", "E4", "E5"}:
+    if claim in {"OPERATIONAL_PERFORMANCE", "OBSERVED_PHYSICAL_OUTCOME", "ATTRIBUTABLE_INTERVENTION_EFFECT"}:
+        if claim != "ATTRIBUTABLE_INTERVENTION_EFFECT" and outcome["evidence_tier"] not in {"E3", "E4", "E5"}:
             _add(reasons, "outcome_evidence_tier_insufficient")
-        if outcome["evidence_class"] not in {"observed", "experimental", "quasi_experimental", "replicated"}:
+        if claim != "ATTRIBUTABLE_INTERVENTION_EFFECT" and outcome["evidence_class"] not in {"observed", "experimental", "quasi_experimental", "replicated"}:
             _add(reasons, "outcome_evidence_class_mismatch")
         if outcome["calibration_status"] != "verified":
             _add(reasons, "calibration_not_verified")
