@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.io/schemas/decision-assurance-abstention-v0.1.json",
+  "title": "Sol-Atlas Decision Assurance and Abstention Cases v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["benchmarkId", "schemaVersion", "fixtureStatus", "cases"],
+  "properties": {
+    "benchmarkId": {"const": "sol-atlas-decision-assurance-abstention"},
+    "schemaVersion": {"const": "0.1"},
+    "fixtureStatus": {"const": "synthetic"},
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["caseId", "supportStatus", "evidenceStatus", "rightsStatus", "safetyStatus", "actions", "maxRegret", "worlds"],
+        "properties": {
+          "caseId": {"type": "string", "minLength": 1},
+          "supportStatus": {"enum": ["complete", "partial", "unknown_critical"]},
+          "evidenceStatus": {"enum": ["qualified", "missing", "invalid"]},
+          "rightsStatus": {"enum": ["authorized", "denied", "unknown"]},
+          "safetyStatus": {"enum": ["pass", "fail", "unknown"]},
+          "actions": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "maxRegret": {"type": "number", "minimum": 0},
+          "candidateObservation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["permitted", "netValue", "canChangeAction"],
+            "properties": {
+              "permitted": {"type": "boolean"},
+              "netValue": {"type": "number"},
+              "canChangeAction": {"type": "boolean"}
+            }
+          },
+          "worlds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["worldId", "losses"],
+              "properties": {
+                "worldId": {"type": "string", "minLength": 1},
+                "losses": {"type": "object", "minProperties": 2, "additionalProperties": {"type": "number"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

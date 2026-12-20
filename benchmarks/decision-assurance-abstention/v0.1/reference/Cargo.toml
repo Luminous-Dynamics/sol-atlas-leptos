@@ -1,0 +1,9 @@
+[package]
+name = "sol-atlas-decision-assurance"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Finite synthetic reference for spatial decision assurance and abstention"
+
+[dependencies]
+serde_json = "1"
