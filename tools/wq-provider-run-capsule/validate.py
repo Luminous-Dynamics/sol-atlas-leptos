@@ -56,6 +56,12 @@ def validate_capsule(schema: dict[str, Any], capsule: dict[str, Any]) -> list[st
         messages.append("$.policy.approval_status: export requires APPROVED authority receipt")
     if policy["rights_classification"] == "UNKNOWN":
         messages.append("$.policy.rights_classification: UNKNOWN is never export-eligible")
+    if policy["resource_scope_type"] != "provider_snapshot":
+        messages.append("$.policy.resource_scope_type: v0.1 must scope approval to an exact provider snapshot")
+    if policy["resource_scope_subject_id"] != source["local_snapshot_id"]:
+        messages.append("$.policy.resource_scope_subject_id: must match the exact provider-local snapshot")
+    if policy["rights_classification"] == "LIMITED" and policy["authorized_purpose"] != "noncommercial_research":
+        messages.append("$.policy.authorized_purpose: LIMITED data are restricted to noncommercial research in this contract")
     if policy["authorized_purpose"] != capsule["purpose"]:
         messages.append("$.policy.authorized_purpose: does not match capsule purpose")
     if execution["purpose"] != capsule["purpose"]:
